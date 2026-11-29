@@ -8,130 +8,185 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Tajawal:wght@500;700;800&display=swap">
 <style>
-/* Same design as the poster the user sent: navy + gold header, school scene, white 3-step card, navy start button, navy footer wave. */
-:root{--navy:#0d2a78;--navy2:#1847a8;--blue:#2a64d6;--gold:#e7b443;--gold2:#f6d27a;--ink:#102a6b;--sky:#eaf2ff}
+/* The user's poster, animated and split into pages: home → grade → track → exam. */
+:root{--navy:#0d2a78;--navy2:#1847a8;--blue:#2a64d6;--gold:#e7b443;--gold2:#f6d27a;--ink:#102a6b;--soft:#4a5f93}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;font-family:Tajawal,system-ui,sans-serif;color:var(--ink);background:#0b2363}
-button,select{font:inherit}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html,body{height:100%}
+html{overflow-x:clip}
+#view:focus{outline:none}
+body{margin:0;font-family:Tajawal,system-ui,sans-serif;color:var(--ink);background:#eef4ff;display:flex;flex-direction:column;min-height:100svh;overflow-x:clip}
+button{font:inherit;color:inherit}
 
-/* ---------- desktop: the poster itself, with live controls placed on it ---------- */
-.desk{display:none}
-@media (min-width:980px){
- .desk{display:block;min-height:100svh;display:grid;place-items:center;background:#0b2363 url(poster.jpg) center/cover;position:relative}
- .desk::before{content:"";position:fixed;inset:0;background:inherit;filter:blur(28px) brightness(.55);transform:scale(1.1)}
- .mob{display:none}
+/* background: the school, softly blurred, slowly drifting */
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden}
+.bg::before{content:"";position:absolute;inset:-6%;background:url(bg.jpg) center/cover;animation:drift 40s ease-in-out infinite alternate}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(238,244,255,.55),rgba(238,244,255,.82) 55%,rgba(238,244,255,.95))}
+@media (max-aspect-ratio:1/1){.bg::before{background-image:url(m_boy.jpg);filter:blur(6px)}}
+@keyframes drift{to{transform:scale(1.08) translate(-2%,1%)}}
+.sym{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.sym i{position:absolute;bottom:-60px;font:700 34px Amiri,serif;font-style:normal;color:rgba(24,71,168,.16);animation:rise linear infinite}
+.sym i.m{transform:scaleX(-1)}
+@keyframes rise{to{translate:0 -115vh;rotate:25deg}}
+
+/* header — navy band with gold wave, like the poster */
+.top{position:relative;z-index:5;background:linear-gradient(120deg,#0a2268,#17459f);color:#fff;padding:max(10px,env(safe-area-inset-top)) 16px 30px}
+.top .in{max-width:1180px;margin:auto;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px}
+.top .min{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.5;color:#e4ebff}
+.top .min img{width:50px;height:50px;object-fit:contain}
+.top .min span{border-inline-start:2px solid var(--gold);padding-inline-start:12px}
+.top h1{margin:0;text-align:center;font-size:clamp(20px,2.6vw,32px);font-weight:800;line-height:1.3}
+.top h1 small{display:block;color:var(--gold2);font-size:.82em}
+.top .logo{width:74px;height:74px;border-radius:18px;background:#fff;padding:4px;object-fit:contain;box-shadow:0 0 0 2px var(--gold)}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:30px;display:block}
+.wave path.ln{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.6s .3s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (max-width:760px){
+ .top{padding-bottom:28px}
+ .top .in{grid-template-columns:auto 1fr;gap:10px 12px}
+ .top .min{grid-column:1/-1;order:-1;font-size:12.5px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.15)}
+ .top .min img{width:32px;height:32px}.top .min span{border:0;padding:0}
+ .top h1{text-align:start;font-size:20px}.top .logo{width:62px;height:62px;order:-1}
 }
-.poster{position:relative;width:min(100vw,calc(100svh * 1.5));aspect-ratio:1536/1024;background:url(poster.jpg) center/100% 100% no-repeat;container-type:inline-size;box-shadow:0 0 60px rgba(0,0,0,.45)}
-.poster .sel{position:absolute;height:5.6%;margin-top:-.15%}
-.poster .sel select{width:100%;height:100%;font-size:1.32cqw;padding-inline:1.2cqw 2.9cqw;border-radius:999px;border:.13cqw solid #d6e2fb;box-shadow:0 .2cqw .6cqw rgba(16,42,107,.15)}
-.poster .sel::after{left:1.25cqw;width:.75cqw;height:.75cqw;border-width:0 .2cqw .2cqw 0}
-.poster .go{position:absolute;left:37.1%;top:77%;width:28.4%;height:9.7%;border-radius:999px;background:transparent;border:0;cursor:pointer;transition:box-shadow .2s,transform .2s}
-.poster .go:hover{box-shadow:0 0 0 .3cqw rgba(246,210,122,.8),0 0 2.4cqw rgba(246,210,122,.7)}
-.poster .go:active{transform:scale(.98)}
-.poster .go.ready{animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 .35cqw rgba(246,210,122,.9),0 0 2.6cqw rgba(246,210,122,.75)}}
 
-/* shared select look (the white pill from the poster) */
-.sel{position:relative}
-.sel select{appearance:none;-webkit-appearance:none;background:#fff;color:var(--ink);font-weight:800;cursor:pointer;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
-.sel select:disabled{color:#8b98b8;cursor:not-allowed;background:#f6f8fd}
-.sel select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.sel.on select{border-color:var(--gold)!important;box-shadow:0 0 0 2px rgba(231,180,67,.35)}
-.sel::after{content:"";position:absolute;top:50%;border:solid var(--blue);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+/* stepper */
+.steps{display:flex;width:100%;justify-content:center;gap:0;margin:18px auto 0;max-width:640px;padding:0 16px;transition:opacity .35s,transform .35s}
+.steps.off{opacity:0;transform:translateY(-10px);pointer-events:none;height:0;margin:0;overflow:hidden}
+.st{all:unset;flex:1 1 0;min-width:0;text-align:center;line-height:1.3;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;cursor:pointer;font-size:14px;font-weight:700;color:#8796bd}
+.st[disabled]{cursor:default}
+.st::before{content:"";position:absolute;top:26px;left:50%;width:100%;height:4px;background:#d3def5;z-index:-1}
+.st:first-child::before{display:none}
+.st::after{content:"";position:absolute;top:26px;left:50%;width:0;height:4px;background:var(--gold);z-index:-1;transition:width .5s}
+.st:first-child::after{display:none}
+.st.done::after,.st.cur::after{width:100%}
+.st b{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2.5px solid #c9d6f2;transition:all .35s}
+.st svg{width:26px;height:26px}
+.st.cur{color:var(--navy)}.st.cur b{border-color:var(--blue);box-shadow:0 0 0 6px rgba(42,100,214,.15);transform:scale(1.08)}
+.st.done{color:var(--navy)}.st.done b{border-color:var(--gold);background:#fff8e6}
+.st:focus-visible b{outline:3px solid var(--gold);outline-offset:3px}
 
-/* ---------- phone / tablet: the same poster rebuilt in stacked form ---------- */
-.mob{background:linear-gradient(#f4f8ff,#e3edff 60%,#f4f8ff);min-height:100svh;overflow:hidden}
-.top{position:relative;background:linear-gradient(120deg,#0a2268,#17459f);color:#fff;padding:max(10px,env(safe-area-inset-top)) 14px 34px}
-.top .min{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:#d7e2ff;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.15)}
-.top .min img{width:34px;height:34px;object-fit:contain}
-.top .min span{display:flex;align-items:center;gap:8px}
-.top .main{display:flex;align-items:center;gap:12px;margin-top:10px}
-.top .logo{width:66px;height:66px;flex:none;border-radius:16px;background:#fff;padding:4px;object-fit:contain;box-shadow:0 0 0 2px var(--gold)}
-.top h1{margin:0;font-size:21px;font-weight:800;line-height:1.3}
-.top h1 small{display:block;color:var(--gold2);font-size:18px}
-.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:28px;display:block}
-.scene{position:relative;margin-top:-6px}
-.scene .pics{display:flex;height:300px}
-.scene .pics img{flex:1;width:50%;height:100%;object-fit:cover}
-.scene .pics img.boy{object-position:20% 0}
-.scene .pics img.board{object-position:60% 30%}
-.banner{position:absolute;z-index:2;left:0;right:0;bottom:-18px;display:block;width:min(100%,600px);margin:auto;-webkit-mask:radial-gradient(ellipse 54% 58% at 50% 50%,#000 78%,transparent 100%);mask:radial-gradient(ellipse 54% 58% at 50% 50%,#000 78%,transparent 100%)}
-.card{position:relative;z-index:3;margin:26px 14px 0;background:rgba(255,255,255,.96);border-radius:24px;padding:8px 16px 18px;box-shadow:0 10px 30px rgba(13,42,120,.18);border:1px solid #dbe6fb}
-.step{display:grid;grid-template-columns:54px minmax(0,1fr);gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px dashed #cfdcf6}
-.step:last-child{border-bottom:0}
-.ic{grid-row:1/3;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--blue);box-shadow:0 4px 10px rgba(42,100,214,.2)}
-.ic svg{width:28px;height:28px}
-.lab{justify-self:start;background:linear-gradient(#173f9a,#0d2a78);color:#fff;font-weight:800;font-size:15px;padding:5px 16px;border-radius:999px}
-.mob .sel select{width:100%;height:48px;font-size:16px;padding-inline:14px 40px;border-radius:999px;border:1.5px solid #d6e2fb;box-shadow:0 3px 8px rgba(16,42,107,.1)}
-.mob .sel::after{left:17px;width:9px;height:9px;border-width:0 2.5px 2.5px 0}
-.gobox{position:relative;display:flex;justify-content:center;margin:22px 0 6px}
-.ray{position:absolute;top:50%;width:34px;height:40px;transform:translateY(-50%)}
-.ray.r{right:calc(50% + 132px)}.ray.l{left:calc(50% + 132px);transform:translateY(-50%) scaleX(-1)}
-.mgo{display:inline-flex;align-items:center;gap:14px;border:3px solid #0a2268;background:linear-gradient(#3b7bea,#1847a8 55%,#0d2a78);color:#fff;font-weight:800;font-size:23px;padding:10px 34px 10px 28px;border-radius:999px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 8px 18px rgba(13,42,120,.35);cursor:pointer}
-.mgo svg{width:26px;height:26px}
-.mgo.ready{animation:mpulse 1.6s ease-in-out infinite}
-@keyframes mpulse{50%{box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 0 0 5px rgba(246,210,122,.7)}}
-.hint{text-align:center;color:#4a5f93;font-size:14px;margin:6px 16px 0;min-height:20px}
-.foot{position:relative;margin-top:20px;background:linear-gradient(120deg,#0a2268,#17459f);color:#fff;padding:26px 16px max(18px,env(safe-area-inset-bottom));text-align:center}
-.foot .wave{top:-27px;bottom:auto;transform:scaleY(-1)}
-.foot .moto{font-family:"Aref Ruqaa",Amiri,serif;font-size:30px;color:#fff;line-height:1.2}
-.foot p{margin:8px 0 0;font-size:15px;color:#e4ebff}
-.foot b{color:var(--gold2)}
-.foot img{position:absolute;left:6px;top:-58px;width:120px;pointer-events:none}
+/* view & page transitions */
+main{flex:1;position:relative;width:100%;max-width:1180px;margin:0 auto;padding:18px 16px 30px}
+.page{animation:pin .55s cubic-bezier(.2,.8,.2,1) both}
+.page.back{animation-name:pinb}
+.page.out{animation:pout .28s ease-in both}
+.page.out.back{animation-name:poutb}
+@keyframes pin{from{opacity:0;transform:translateX(-60px)}}
+@keyframes pinb{from{opacity:0;transform:translateX(60px)}}
+@keyframes pout{to{opacity:0;transform:translateX(50px)}}
+@keyframes poutb{to{opacity:0;transform:translateX(-50px)}}
+.up{animation:up .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 90ms + 120ms)}
+@keyframes up{from{opacity:0;transform:translateY(26px) scale(.97)}}
+
+/* home */
+.home{display:grid;grid-template-columns:1fr 1.5fr 1fr;align-items:center;gap:10px;min-height:calc(100svh - 300px)}
+.pic{width:100%;aspect-ratio:4/5;object-fit:cover;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%)}
+.pic.boy{object-position:25% 0;animation:fromL .9s .2s cubic-bezier(.2,.8,.2,1) both,bob 5s 1.2s ease-in-out infinite}
+.pic.board{object-position:60% 20%;animation:fromR .9s .35s cubic-bezier(.2,.8,.2,1) both,bob 5.5s 1.4s ease-in-out infinite}
+@keyframes fromL{from{opacity:0;transform:translateX(-80px)}}
+@keyframes fromR{from{opacity:0;transform:translateX(80px)}}
+@keyframes bob{50%{translate:0 -8px}}
+.mid{text-align:center}
+.banner{width:100%;max-width:640px;-webkit-mask:radial-gradient(ellipse 54% 58% at 50% 50%,#000 78%,transparent 100%);mask:radial-gradient(ellipse 54% 58% at 50% 50%,#000 78%,transparent 100%);animation:drop .9s .1s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-70px) scale(.9)}}
+.lead{font-size:clamp(16px,1.6vw,19px);color:var(--soft);margin:6px auto 22px;max-width:38ch;animation:up .6s .6s both}
+.gobox{position:relative;display:inline-flex;justify-content:center;animation:up .6s .8s both}
+.ray{position:absolute;top:50%;width:40px;height:44px;margin-top:-22px}
+.ray.r{right:calc(100% + 12px)}.ray.l{left:calc(100% + 12px);transform:scaleX(-1)}
+.ray path{animation:ray 1.4s ease-in-out infinite}
+.ray path:nth-child(2){animation-delay:.15s}.ray path:nth-child(3){animation-delay:.3s}
+@keyframes ray{50%{opacity:.35;transform:translateX(-4px)}}
+.cta{text-decoration:none;display:inline-flex;align-items:center;gap:14px;border:3px solid #0a2268;background:linear-gradient(#3b7bea,#1847a8 55%,#0d2a78);color:#fff;font-weight:800;font-size:clamp(22px,2.4vw,30px);padding:12px 40px 12px 32px;border-radius:999px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 10px 22px rgba(13,42,120,.35);cursor:pointer;transition:transform .2s;animation:glow 2.2s 1.5s ease-in-out infinite}
+.cta:hover{transform:translateY(-3px) scale(1.03)}
+.cta svg{width:30px;height:30px;transition:transform .3s}.cta:hover svg{transform:translateX(-5px)}
+@keyframes glow{50%{box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 0 0 7px rgba(246,210,122,.55),0 10px 22px rgba(13,42,120,.35)}}
+.cta:focus-visible,.opt:focus-visible,.dl:focus-visible,.bk:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+@media (max-width:760px){
+ .st{font-size:12.5px}
+ .home{grid-template-columns:1fr 1fr;min-height:0;gap:0}
+ .mid{grid-column:1/-1;order:-1}
+ .pic{aspect-ratio:1/1}
+ .banner{max-width:100%}
+ .lead{margin:2px auto 0}
+ .lead{margin-bottom:16px}
+}
+
+/* list pages */
+.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.bk{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--navy);background:#fff;border:1.5px solid #d3def5;border-radius:999px;padding:8px 16px;min-height:28px;transition:background .2s}
+.bk:hover{background:#fff8e6;border-color:var(--gold)}
+.pill{background:linear-gradient(#173f9a,#0d2a78);color:#fff;font-weight:800;font-size:clamp(19px,2vw,24px);padding:8px 24px;border-radius:999px;box-shadow:0 6px 14px rgba(13,42,120,.25)}
+.crumb{color:var(--soft);font-size:15px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;position:relative;overflow:hidden;background:rgba(255,255,255,.95);border:2px solid #d6e2fb;border-radius:26px;padding:26px 24px;display:flex;align-items:center;gap:20px;box-shadow:0 10px 26px rgba(13,42,120,.12);transition:transform .25s,border-color .25s,box-shadow .25s}
+.opt::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(246,210,122,.35) 50%,transparent 70%);transform:translateX(100%);transition:transform .7s}
+.opt:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 16px 34px rgba(13,42,120,.2)}
+.opt:hover::after{transform:translateX(-100%)}
+.opt .big{flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#3b7bea,#0d2a78);color:#fff;font:700 48px/1 Amiri,serif;border:4px solid #fff;box-shadow:0 0 0 3px var(--gold)}
+.opt .big svg{width:46px;height:46px}
+.opt>span:nth-child(2){flex:1}
+.opt h3{margin:0;font-size:clamp(22px,2.2vw,28px);font-weight:800;color:var(--navy)}
+.opt p{margin:4px 0 0;color:var(--soft);font-size:16px}
+.opt .arr{margin-inline-start:auto;width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:#eef3ff;color:var(--blue);font-size:22px;transition:transform .25s,background .25s}
+.opt:hover .arr{transform:translateX(-6px);background:var(--gold);color:#fff}
+.opt.adv .big{background:linear-gradient(#f3c75c,#c58b1f)}
+
+.model{background:rgba(255,255,255,.96);border:2px solid #d6e2fb;border-radius:24px;padding:20px;box-shadow:0 10px 26px rgba(13,42,120,.12);display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 16px;align-items:center;transition:transform .25s,border-color .25s}
+.model:hover{transform:translateY(-4px);border-color:var(--gold)}
+.model .no{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(#3b7bea,#0d2a78);color:#fff;font:700 36px Amiri,serif;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--gold)}
+.model h3{margin:0;font-size:22px;font-weight:800;color:var(--navy)}
+.model p{margin:2px 0 0;color:var(--soft);font-size:14.5px}
+.btns{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dl{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:999px;font-weight:800;font-size:16px;transition:transform .2s,filter .2s;text-align:center}
+.dl:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.dl.ex{background:linear-gradient(#3b7bea,#1847a8 55%,#0d2a78);color:#fff;border:2px solid #0a2268}
+.dl.ky{background:linear-gradient(#f8d67f,#e7b443);color:#3a2700;border:2px solid #c58b1f}
+.dl svg{width:20px;height:20px}
+.dl .ok{display:none}.dl.done .ok{display:inline}
+.dl[aria-busy=true]{opacity:.6;pointer-events:none}
+.note{color:var(--soft);font-size:14px;margin-top:16px;text-align:center}
+
+footer{position:relative;margin-top:28px;background:linear-gradient(120deg,#0a2268,#17459f);color:#fff;padding:24px 16px max(18px,env(safe-area-inset-bottom));text-align:center}
+footer .wave{top:-29px;bottom:auto}
+.moto{font-family:"Aref Ruqaa",Amiri,serif;font-size:30px;line-height:1.2}
+footer p{margin:6px 0 0;font-size:15px;color:#e4ebff}footer b{color:var(--gold2);white-space:nowrap}
 
 #toast{visibility:hidden;position:fixed;z-index:30;inset-inline:16px;bottom:22px;margin:auto;max-width:460px;border-radius:16px;padding:13px 18px;background:#0d2a78;color:#fff;border:2px solid var(--gold);font-weight:700;text-align:center;transform:translateY(160%);transition:transform .3s}
 #toast.show{visibility:visible;transform:none}
-@media (prefers-reduced-motion:reduce){.go.ready,.mgo.ready{animation:none}}
+.burst{position:fixed;z-index:40;pointer-events:none;width:8px;height:8px;border-radius:2px;animation:burst .9s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(300deg);opacity:0}}
+
+@media (max-width:760px){.opt{padding:18px 16px;gap:14px}.opt .big{width:72px;height:72px;font-size:38px}.opt .big svg{width:36px;height:36px}.opt h3{font-size:21px}.opt p{font-size:15px}.opt .arr{width:36px;height:36px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.sym{display:none}}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"></div>
+<div class="sym" aria-hidden="true" id="sym"></div>
 
-<!-- desktop -->
-<main class="desk" aria-label="الاختبارات التجريبية">
- <div class="poster" role="img" aria-label="مدرسة يزيد بن حاتم الأزدي، قسم الرياضيات: الاختبارات التجريبية، إعداد أ. رشدي سيد، بإشراف المعلم الأول أ. قيس الجرداني">
-  <div class="sel" style="left:66.3%;top:68.05%;width:19.6%"><label class="sr" for="dG">اختر الصف الدراسي</label><select id="dG" data-k="g"></select></div>
-  <div class="sel" style="left:42.2%;top:68.05%;width:19.5%"><label class="sr" for="dT">اختر نوع الاختبار</label><select id="dT" data-k="t"></select></div>
-  <div class="sel" style="left:16.7%;top:68.05%;width:20.6%"><label class="sr" for="dE">اختر الاختبار المطلوب</label><select id="dE" data-k="e"></select></div>
-  <button class="go" id="dGo" aria-label="ابدأ الاختبار: تحميل الملف المختار"></button>
+<header class="top">
+ <div class="in">
+  <div class="min"><img src="emblem.png" alt="شعار سلطنة عُمان"><span>سلطنة عُمان<br>وزارة التربية والتعليم</span></div>
+  <h1>مدرسة يزيد بن حاتم الأزدي<small>قسم الرياضيات</small></h1>
+  <img class="logo" src="logo.png" alt="شعار مدرسة يزيد بن حاتم الأزدي">
  </div>
-</main>
+ <svg class="wave" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30V16C90 32 170 4 260 12S360 24 400 10V30Z" fill="#eef4ff"/><path class="ln" d="M0 16C90 32 170 4 260 12S360 24 400 10" fill="none" stroke="#e7b443" stroke-width="3"/></svg>
+</header>
 
-<!-- phone -->
-<main class="mob">
- <header class="top">
-  <div class="min"><span><img src="emblem.png" alt="">سلطنة عُمان – وزارة التربية والتعليم</span></div>
-  <div class="main">
-   <img class="logo" src="logo.png" alt="شعار مدرسة يزيد بن حاتم الأزدي">
-   <h1>مدرسة يزيد بن حاتم الأزدي<small>قسم الرياضيات</small></h1>
-  </div>
-  <svg class="wave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28V14C90 30 170 2 260 10S360 22 400 8V28Z" fill="#f4f8ff"/><path d="M0 14C90 30 170 2 260 10S360 22 400 8" fill="none" stroke="#e7b443" stroke-width="3"/></svg>
- </header>
+<nav class="steps off" id="steps" aria-label="خطوات الاختيار">
+ <button class="st" data-go="#/grade"><b><svg viewBox="0 0 24 24" fill="#0d2a78"><path d="M12 3 1 8.5 12 14l9-4.5V16h2V8.5z"/><path d="M5 12.2V16c0 1.7 3.1 3.5 7 3.5s7-1.8 7-3.5v-3.8l-7 3.5z"/></svg></b>الصف الدراسي</button>
+ <button class="st" data-go="track"><b><svg viewBox="0 0 24 24" fill="none" stroke="#0d2a78" stroke-width="2" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5v13"/></svg></b>نوع الاختبار</button>
+ <button class="st" data-go="exam"><b><svg viewBox="0 0 24 24" fill="none" stroke="#0d2a78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="13" height="17" rx="2"/><path d="M9 3h5v3H9zM8 10h1M11 10h4M8 14h1M11 14h3"/><circle cx="17.5" cy="17.5" r="3.5" fill="#2a64d6" stroke="#fff"/><path d="m16 17.5 1 1 2-2" stroke="#fff"/></svg></b>الاختبار المطلوب</button>
+</nav>
 
- <div class="scene">
-  <div class="pics"><img class="board" src="m_board.jpg" alt=""><img class="boy" src="m_boy.jpg" alt=""></div>
-  <img class="banner" src="m_banner.png" alt="الاختبارات التجريبية – إعداد أ. رشدي سيد">
- </div>
+<main id="view" tabindex="-1"></main>
 
- <section class="card" aria-label="اختيار الاختبار">
-  <div class="step"><span class="ic"><svg viewBox="0 0 24 24" fill="#0d2a78"><path d="M12 3 1 8.5 12 14l9-4.5V16h2V8.5z"/><path d="M5 12.2V16c0 1.7 3.1 3.5 7 3.5s7-1.8 7-3.5v-3.8l-7 3.5z"/></svg></span>
-   <label class="lab" for="mG">اختر الصف الدراسي</label><div class="sel"><select id="mG" data-k="g"></select></div></div>
-  <div class="step"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0d2a78" stroke-width="2" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5v13"/></svg></span>
-   <label class="lab" for="mT">اختر نوع الاختبار</label><div class="sel"><select id="mT" data-k="t"></select></div></div>
-  <div class="step"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0d2a78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="13" height="17" rx="2"/><path d="M9 3h5v3H9zM8 10h1M11 10h4M8 14h1M11 14h3"/><circle cx="17.5" cy="17.5" r="3.5" fill="#2a64d6" stroke="#fff"/><path d="m16 17.5 1 1 2-2" stroke="#fff"/></svg></span>
-   <label class="lab" for="mE">اختر الاختبار المطلوب</label><div class="sel"><select id="mE" data-k="e"></select></div></div>
-  <div class="gobox"><svg class="ray r" viewBox="0 0 34 40" aria-hidden="true"><g stroke="#e7b443" stroke-width="5" stroke-linecap="round"><path d="M4 20h26M6 6l22 8M6 34l22-8"/></g></svg><svg class="ray l" viewBox="0 0 34 40" aria-hidden="true"><g stroke="#e7b443" stroke-width="5" stroke-linecap="round"><path d="M4 20h26M6 6l22 8M6 34l22-8"/></g></svg><button class="mgo" id="mGo"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l12-7.5z"/></svg>ابدأ الاختبار</button></div>
-  <p class="hint" id="hint" aria-live="polite"></p>
- </section>
-
- <footer class="foot">
-  <svg class="wave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28V14C90 30 170 2 260 10S360 22 400 8V28Z" fill="#0f3488"/><path d="M0 14C90 30 170 2 260 10S360 22 400 8" fill="none" stroke="#e7b443" stroke-width="3"/></svg>
-  <div class="moto">معاً نحو التميّز</div>
-  <p>قسم الرياضيات تحت إشراف المعلم الأول <b style="white-space:nowrap">أ. قيس الجرداني</b></p>
-  <p>إعداد <b>أ. رشدي سيد</b></p>
- </footer>
-</main>
-
+<footer>
+ <svg class="wave" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30V16C90 32 170 4 260 12S360 24 400 10V30Z" fill="#0c276f"/><path d="M0 16C90 32 170 4 260 12S360 24 400 10" fill="none" stroke="#e7b443" stroke-width="3"/></svg>
+ <div class="moto">معاً نحو التميّز</div>
+ <p>مدير المدرسة <b>أ. سعيد القنزعي</b></p>
+ <p>قسم الرياضيات تحت إشراف المعلم الأول <b>أ. قيس الجرداني</b></p>
+ <p>إعداد <b>أ. رشدي سيد</b></p>
+</footer>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -140,64 +195,117 @@ const H = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const ORD = ['الأول', 'الثاني', 'الثالث', 'الرابع'];
 // pages: [exam, answer key]
 const SETS = {
-  'g11-basic': [[11, 9]],
-  'g11-adv':   [[16, 10], [16, 10], [16, 9]],
-  'g12-basic': [[18, 12], [18, 13], [17, 12]],
-  'g12-adv':   [[17, 14], [18, 15], [17, 14], [17, 15]]
+  'g11-basic': {pages: [[11, 9]], marks: 60, time: 'ساعتان ونصف'},
+  'g11-adv':   {pages: [[16, 10], [16, 10], [16, 9]], marks: 60, time: 'ساعتان ونصف'},
+  'g12-basic': {pages: [[18, 12], [18, 13], [17, 12]], marks: 70},
+  'g12-adv':   {pages: [[17, 14], [18, 15], [17, 14], [17, 15]], marks: 70}
 };
 const GN = {11: 'الصف الحادي عشر', 12: 'الصف الثاني عشر'}, TN = {basic: 'أساسية', adv: 'متقدمة'};
-const st = {g: '', t: '', e: ''};
-const $ = q => document.querySelector(q);
-let dl = null;
+const $ = q => document.querySelector(q), view = $('#view');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let dl = null, done = {}, depth = 0;
+try { done = JSON.parse(localStorage.getItem('mx-done') || '{}'); } catch (e) {}
 const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 3200); };
-const opt = (v, txt, sel) => `<option value="${v}"${sel ? ' selected' : ''}>${txt}</option>`;
+const nModels = n => n === 1 ? 'نموذج واحد' : n === 2 ? 'نموذجان' : H(n) + ' نماذج';
+const ICON_BOOK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5v13"/></svg>';
+const ICON_STAR = '<svg viewBox="0 0 24 24" fill="#fff"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>';
+const DLI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>';
 
-function render() {
-  const set = st.g && st.t ? SETS['g' + st.g + '-' + st.t] : null;
-  const g = opt('', 'اختر الصف الدراسي …', !st.g) + [11, 12].map(n => opt(n, GN[n], st.g == n)).join('');
-  const t = opt('', 'اختر نوع الاختبار …', !st.t) + ['basic', 'adv'].map(k => opt(k, 'رياضيات ' + TN[k], st.t == k)).join('');
-  const e = opt('', 'اختر الاختبار …', !st.e) + (set ? set.map((p, k) => {
-    const i = k + 1, n = set.length > 1 ? 'النموذج ' + ORD[k] : 'النموذج';
-    return `<optgroup label="${n}">${opt(i + '-exam', n + ': الاختبار', st.e == i + '-exam')}${opt(i + '-key', n + ': الإجابة', st.e == i + '-key')}</optgroup>`;
-  }).join('') : '');
-  document.querySelectorAll('select').forEach(s => {
-    const k = s.dataset.k; s.innerHTML = k == 'g' ? g : k == 't' ? t : e;
-    s.disabled = (k == 't' && !st.g) || (k == 'e' && !set);
-    s.parentNode.classList.toggle('on', !!st[k]);
-  });
-  const ready = !!(set && st.e);
-  document.querySelectorAll('.go,.mgo').forEach(b => b.classList.toggle('ready', ready));
-  const [i, kind] = (st.e || '').split('-');
-  $('#hint').textContent = ready ? `سيتم تحميل ${kind == 'key' ? 'نموذج الإجابة' : 'الاختبار'} (${H(set[i - 1][kind == 'key' ? 1 : 0])} صفحة)` : '';
+// floating symbols in the background (∑ and √ mirrored for RTL)
+const SY = [['س<sup>٢</sup>'], ['π'], ['√', 1], ['∑', 1], ['ص'], ['٪'], ['÷'], ['جا'], ['ءص'], ['∞'], ['أ<sup>٢</sup>'], ['لط']];
+if (!reduce) $('#sym').innerHTML = SY.map(([t, m], k) => `<i class="${m ? 'm' : ''}" style="left:${(k * 8.3 + Math.random() * 4).toFixed(1)}%;font-size:${26 + (k % 4) * 8}px;animation-duration:${18 + (k % 5) * 4}s;animation-delay:-${(k * 3.1).toFixed(1)}s">${t}</i>`).join('');
+
+const pages = {
+  home: () => `<section class="home">
+    <img class="pic board" src="m_board.jpg" alt="">
+    <div class="mid">
+      <img class="banner" src="m_banner.png" alt="الاختبارات التجريبية – إعداد أ. رشدي سيد">
+      <p class="lead">نماذج بنفس مواصفات امتحانات الوزارة، ومع كل نموذج دليل تصحيح تفصيلي.</p>
+    <div class="gobox"><svg class="ray r" viewBox="0 0 40 44" aria-hidden="true"><g stroke="#e7b443" stroke-width="5" stroke-linecap="round"><path d="M4 22h30"/><path d="M6 7l26 9"/><path d="M6 37l26-9"/></g></svg><svg class="ray l" viewBox="0 0 40 44" aria-hidden="true"><g stroke="#e7b443" stroke-width="5" stroke-linecap="round"><path d="M4 22h30"/><path d="M6 7l26 9"/><path d="M6 37l26-9"/></g></svg>
+      <a class="cta" href="#/grade"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l12-7.5z"/></svg>ابدأ الاختبار</a></div>
+    </div>
+    <img class="pic boy" src="m_boy.jpg" alt="">
+  </section>`,
+  grade: () => head('اختر الصف الدراسي', '#/') + `<div class="grid">` +
+    [11, 12].map((g, k) => `<a class="opt up" style="--i:${k}" href="#/g${g}"><span class="big">${H(g)}</span><span><h3>${GN[g]}</h3><p>رياضيات أساسية ومتقدمة</p></span><span class="arr">←</span></a>`).join('') + `</div>`,
+  track: g => head('اختر نوع الاختبار', '#/grade', GN[g]) + `<div class="grid">` +
+    ['basic', 'adv'].map((t, k) => { const n = SETS['g' + g + '-' + t].pages.length;
+      return `<a class="opt up ${t}" style="--i:${k}" href="#/g${g}/${t}"><span class="big">${t === 'adv' ? ICON_STAR : ICON_BOOK}</span><span><h3>رياضيات ${TN[t]}</h3><p>${nModels(n)} مع ${n === 1 ? 'دليل التصحيح' : 'أدلة التصحيح'}</p></span><span class="arr">←</span></a>`; }).join('') + `</div>`,
+  exam: (g, t) => { const s = SETS['g' + g + '-' + t];
+    return head('اختر الاختبار المطلوب', '#/g' + g, GN[g] + ' › رياضيات ' + TN[t]) +
+    `<p class="crumb up" style="margin:-6px 0 16px">الدرجة الكلية: ${H(s.marks)} درجة${s.time ? '، الزمن: ' + s.time : ''}</p><div class="grid">` +
+    s.pages.map((p, k) => { const i = k + 1, id = `g${g}-${t}-${i}`;
+      return `<div class="model up" style="--i:${k}"><span class="no">${H(i)}</span><div><h3>النموذج ${ORD[k]}</h3><p>الاختبار ${H(p[0])} صفحة، ونموذج الإجابة ${H(p[1])} صفحة</p></div>
+        <div class="btns"><button class="dl ex${done[id + 'e'] ? ' done' : ''}" data-f="${id}" data-k="exam">${DLI}تحميل الاختبار<span class="ok">✓</span></button>
+        <button class="dl ky${done[id + 'k'] ? ' done' : ''}" data-f="${id}" data-k="key">${DLI}نموذج الإجابة<span class="ok">✓</span></button></div></div>`; }).join('') +
+    `</div><p class="note">علامة ✓ تعني أنك حمّلت الملف من هذا الجهاز.</p>`; }
+};
+function head(title, back, crumb) {
+  return `<div class="head up"><a class="bk" href="${back}">→ رجوع</a><span class="pill">${title}</span>${crumb ? `<span class="crumb">${crumb}</span>` : ''}</div>`;
 }
-document.addEventListener('change', e => {
-  const s = e.target.closest('select'); if (!s) return;
-  const k = s.dataset.k; st[k] = s.value;
-  if (k == 'g' || k == 't') st.e = '';
-  render();
+
+function parse() {
+  const m = location.hash.match(/^#\/(?:(grade)|g(11|12)(?:\/(basic|adv))?)?$/);
+  if (!m) return {name: 'home', d: 0};
+  if (m[1]) return {name: 'grade', d: 1};
+  if (m[2] && m[3]) return {name: 'exam', d: 3, g: m[2], t: m[3]};
+  if (m[2]) return {name: 'track', d: 2, g: m[2]};
+  return {name: 'home', d: 0};
+}
+let busy = null;
+function route(first) {
+  const r = parse(), backward = r.d < depth; depth = r.d;
+  const html = r.name === 'home' ? pages.home() : r.name === 'grade' ? pages.grade() : r.name === 'track' ? pages.track(r.g) : pages.exam(r.g, r.t);
+  // stepper
+  const steps = $('#steps'); steps.classList.toggle('off', r.d === 0);
+  steps.querySelectorAll('.st').forEach((b, k) => {
+    b.classList.toggle('cur', k + 1 === r.d); b.classList.toggle('done', k + 1 < r.d);
+    b.disabled = k + 1 > r.d;
+    b.dataset.href = k === 0 ? '#/grade' : k === 1 ? (r.g ? '#/g' + r.g : '') : '';
+  });
+  const show = () => {
+    view.innerHTML = `<div class="page${backward ? ' back' : ''}">${html}</div>`;
+    if (!first) { view.focus({preventScroll: true}); scrollTo({top: 0, behavior: reduce ? 'auto' : 'smooth'}); }
+    document.title = (r.name === 'home' ? '' : $('.pill') ? $('.pill').textContent + ' – ' : '') + 'الاختبارات التجريبية – الرياضيات';
+  };
+  const old = view.firstElementChild;
+  clearTimeout(busy);
+  if (old && !first && !reduce) { old.classList.add('out'); if (backward) old.classList.add('back'); busy = setTimeout(show, 260); }
+  else show();
+}
+addEventListener('hashchange', () => route(false));
+document.addEventListener('click', e => {
+  const st = e.target.closest('.st'); if (st && !st.disabled && st.dataset.href) { location.hash = st.dataset.href; return; }
+  const b = e.target.closest('.dl'); if (b) download(b);
 });
 
-async function go() {
-  if (!st.g) return toast('اختر الصف الدراسي أولًا');
-  if (!st.t) return toast('اختر نوع الاختبار (أساسية أو متقدمة)');
-  if (!st.e) return toast('اختر الاختبار المطلوب');
-  const [i, kind] = st.e.split('-');
-  const url = `files/g${st.g}-${st.t}-${i}-${kind}.pdf`;
-  const name = (kind == 'exam' ? 'الاختبار_التجريبي_' : 'دليل_التصحيح_') + i + '_رياضيات_' + TN[st.t] + '_ص' + st.g + '.pdf';
-  if (!dl) { const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); toast('جاري التحميل…'); return; }
+function burst(el) {
+  if (reduce) return;
+  const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  for (let k = 0; k < 18; k++) { const p = document.createElement('i'); p.className = 'burst';
+    const a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 70;
+    p.style.cssText = `left:${cx}px;top:${cy}px;background:${['#e7b443', '#2a64d6', '#f6d27a', '#0d2a78'][k % 4]};--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d}px`;
+    document.body.appendChild(p); setTimeout(() => p.remove(), 950); }
+}
+async function download(b) {
+  const id = b.dataset.f, k = b.dataset.k, url = `files/${id}-${k}.pdf`;
+  const [g, t, i] = id.split('-');
+  const name = (k === 'exam' ? 'الاختبار_التجريبي_' : 'دليل_التصحيح_') + i + '_رياضيات_' + TN[t] + '_ص' + g.slice(1) + '.pdf';
+  const ok = () => { done[id + (k === 'exam' ? 'e' : 'k')] = 1; try { localStorage.setItem('mx-done', JSON.stringify(done)); } catch (e) {} b.classList.add('done'); burst(b); };
+  if (!dl) { const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); ok(); toast('جاري التحميل…'); return; }
+  b.setAttribute('aria-busy', 'true');
   try {
     const r = await fetch(url); if (!r.ok) throw {code: 'fetch'};
-    await dl.save({filename: name, data: await r.blob()}); toast('تم التحميل ✓');
+    await dl.save({filename: name, data: await r.blob()}); ok(); toast('تم التحميل ✓');
   } catch (err) {
     const c = err && err.code;
     if (c === 'declined') toast('تم إلغاء التحميل.');
     else if (c === 'rate_limited') toast('انتظر لحظة ثم حاول مرة أخرى.');
     else if (c === 'host_unavailable') toast('افتح الصفحة من المتصفح لتحميل الملف.');
     else { toast('سيُفتح الملف في نافذة جديدة.'); window.open(url, '_blank'); }
-  }
+  } finally { b.removeAttribute('aria-busy'); }
 }
-document.querySelectorAll('.go,.mgo').forEach(b => b.addEventListener('click', go));
-render();
+route(true);
 if (window.claude && window.claude.use) window.claude.use('downloads').then(x => { dl = x; }).catch(() => {});
 }
 </script>
