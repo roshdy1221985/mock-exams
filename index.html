@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الاختبارات التجريبية – الرياضيات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+/*
+VOICE: proud school department, warm and clear for students and parents.
+IDEA: the school's dhow sailing across a sea of exam papers — each grade is a harbour.
+PICTURE: a large dhow with a gold sail on layered navy waves under a gold sun, the logo beside it.
+COLOUR and TYPE: the logo's navy #1f2d6b and gold #c8963e on white; Amiri for titles and numerals, Tajawal for text.
+LAYOUT: navy hero band, then a three-step chooser (grade, subject, models) in one column, then tips and credits.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1330);--ink:light-dark(#14204d,#eef1fb);--soft:light-dark(#5a6488,#aab3d4);
+--navy:#1f2d6b;--deep:#142052;--gold:#c8963e;--gold2:#e2b867;
+--card:light-dark(#ffffff,#131d45);--line:light-dark(#e3e6f0,#25305e);--tint:light-dark(#f4f6fb,#101a3d);--gtint:light-dark(#fbf4e7,#2a2614)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Tajawal,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{font-family:Amiri,serif;margin:0;line-height:1.15;text-wrap:balance}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--deep),var(--navy));color:#fff;padding-bottom:0;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center}
+.badge{display:inline-flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:8px 16px 8px 8px;border-radius:999px;margin-bottom:22px}
+.badge img{width:56px;height:56px;border-radius:50%;background:#fff;object-fit:contain;padding:4px}
+.badge b{display:block;font-size:16px}.badge span{font-size:13.5px;color:#cfd6f3}
+.hero h1{font-size:clamp(36px,5.4vw,58px);color:#fff}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p.lead{font-size:18px;color:#d9def5;max-width:34ch;margin:14px 0 22px}
+.meta{display:flex;flex-wrap:wrap;gap:10px}
+.meta span{background:rgba(226,184,103,.14);color:#f3d9a3;border:1px solid rgba(226,184,103,.35);border-radius:10px;padding:6px 12px;font-size:14.5px}
+.go{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:var(--gold);color:#1a1405;font-weight:800;font-size:17px;padding:14px 26px;border-radius:14px;text-decoration:none;min-height:48px;box-shadow:0 8px 24px rgba(200,150,62,.35)}
+.go:focus-visible,.btn:focus-visible,.pick:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.scene{width:100%;height:auto;display:block;max-height:420px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.sail{transform-origin:200px 300px;animation:rock 6s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2deg) translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.sail{animation:none}html{scroll-behavior:auto}}
+.hero{padding-bottom:70px}.wave-edge{position:absolute;inset-inline:0;bottom:-1px;display:block;width:100%;height:60px}
+
+/* chooser */
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 26px}
+.step{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--soft);padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
+.step i{font-style:normal;font-family:Amiri,serif;font-weight:700;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--ink)}
+.step.on{color:var(--ink);border-color:var(--gold);background:var(--gtint)}.step.on i{background:var(--gold);color:#1a1405}
+.step.done i{background:var(--navy);color:#fff}
+h2{font-size:clamp(30px,3.6vw,42px)}
+.sub{color:var(--soft);margin:6px 0 22px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pick{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:20px;padding:22px 24px;border-radius:22px;background:var(--card);border:2px solid var(--line);box-shadow:0 10px 30px rgba(20,32,77,.07);transition:transform .2s,border-color .2s;min-height:120px}
+.pick:hover{transform:translateY(-3px);border-color:var(--gold)}
+.pick.sel{border-color:var(--gold);background:var(--gtint)}
+.pick .num{font-family:Amiri,serif;font-weight:700;font-size:64px;line-height:1;color:var(--gold);flex:none;width:86px;height:86px;border-radius:20px;display:grid;place-items:center;background:var(--tint)}
+.pick b{display:block;font-size:22px;font-family:Amiri,serif}
+.pick small{color:var(--soft);font-size:15px}
+.panel{margin-top:34px}
+.hidden{display:none}
+.back{all:unset;cursor:pointer;color:var(--soft);font-size:15px;padding:8px 2px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.back:hover{color:var(--ink)}
+.models{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.model{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(20,32,77,.06);display:flex;flex-direction:column}
+.cover{background:linear-gradient(160deg,var(--navy),var(--deep));color:#fff;padding:20px 22px;position:relative;min-height:128px}
+.cover .n{font-family:Amiri,serif;font-size:54px;line-height:1;color:var(--gold2)}
+.cover h3{font-size:24px;color:#fff;margin-top:4px}
+.cover svg{position:absolute;left:14px;bottom:12px;opacity:.9}
+.mbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.facts{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--soft)}
+.facts span{background:var(--tint);border-radius:8px;padding:3px 10px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:14px;font-weight:700;font-size:16px;text-align:center;padding:10px 14px}
+.btn.main{background:var(--gold);color:#1a1405}
+.btn.alt{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn.alt:hover{border-color:var(--navy)}
+.btn[aria-busy=true]{opacity:.65;pointer-events:none}
+.view{font-size:14px;color:var(--soft);text-align:center;text-decoration:underline;text-underline-offset:3px}
+.view:hover{color:var(--ink)}
+.note{margin-top:18px;font-size:15px;color:var(--soft)}
+#toast{visibility:hidden;position:fixed;inset-inline:16px;bottom:18px;margin:auto;max-width:520px;background:var(--deep);color:#fff;border-inline-start:5px solid var(--gold);border-radius:14px;padding:14px 18px;box-shadow:0 14px 40px rgba(0,0,0,.25);transform:translateY(140%);transition:transform .3s;z-index:5}
+#toast.show{transform:none;visibility:visible}
+
+/* tips + credits */
+.tips{background:var(--tint)}
+.tipgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.tip{background:var(--card);border-radius:18px;padding:20px;border:1px solid var(--line)}
+.tip .k{font-family:Amiri,serif;font-size:34px;color:var(--gold);line-height:1}
+.tip b{display:block;margin:8px 0 4px;font-size:18px}
+.tip p{margin:0;color:var(--soft);font-size:15.5px}
+footer{background:var(--deep);color:#dfe4f8}
+.credits{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center}
+.credits img{width:110px;height:110px;border-radius:24px;background:#fff;object-fit:contain;padding:8px}
+.person small{display:block;color:var(--gold2);font-size:14px}
+.person b{font-family:Amiri,serif;font-size:26px;color:#fff;font-weight:700}
+.copy{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:14px;color:#aeb7dd}
+
+@media (max-width:820px){.tipgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.credits{grid-template-columns:auto minmax(0,1fr)}.credits .person:last-child{grid-column:2}}
+@media (max-width:640px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .scene{max-height:250px}
+ .grid2{grid-template-columns:minmax(0,1fr)}
+ .pick{min-height:96px;padding:16px}.pick .num{width:68px;height:68px;font-size:50px}
+ .tipgrid{grid-template-columns:minmax(0,1fr)}
+ .credits{grid-template-columns:minmax(0,1fr);text-align:center}.credits img{margin:auto}.credits .person:last-child{grid-column:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <div class="badge"><img src="logo.png" alt="شعار مدرسة يزيد بن حاتم الأزدي"><div><b>مدرسة يزيد بن حاتم الأزدي</b><span>قسم الرياضيات</span></div></div>
+   <h1>الاختبارات التجريبية<br><em>في الرياضيات</em></h1>
+   <p class="lead">اختر صفك ومادتك، ونزّل نماذج الاختبارات التجريبية مع نماذج إجاباتها، بنفس مواصفات امتحانات الوزارة.</p>
+   <div class="meta"><span>الفصل الدراسي الأول</span><span>العام الدراسي ٢٠٢٦ / ٢٠٢٧ م</span><span>الحادي عشر والثاني عشر</span></div>
+   <a class="go" href="#choose">ابدأ الآن ←</a>
+  </div>
+  <svg class="scene" viewBox="0 0 400 360" role="img" aria-label="سفينة شراعية ذهبية تبحر على الأمواج">
+   <defs>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe3a3"/><stop offset=".6" stop-color="#e2b867"/><stop offset="1" stop-color="#e2b867" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sailG" x1="0" x2="1"><stop offset="0" stop-color="#e9c47c"/><stop offset="1" stop-color="#b8842f"/></linearGradient>
+    <linearGradient id="hull" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d7a24a"/><stop offset="1" stop-color="#8f6420"/></linearGradient>
+    <path id="w" d="M0 0 C40 -14 80 -14 120 0 S200 14 240 0 S320 -14 360 0 S440 14 480 0 V80 H0Z"/>
+   </defs>
+   <circle cx="280" cy="110" r="110" fill="url(#sun)" opacity=".75"/>
+   <circle cx="280" cy="110" r="46" fill="#f1cf86"/>
+   <g fill="#fff" opacity=".55"><circle cx="70" cy="60" r="2"/><circle cx="120" cy="34" r="1.5"/><circle cx="40" cy="120" r="1.4"/><circle cx="360" cy="40" r="1.6"/></g>
+   <g opacity=".9">
+    <path d="M60 92 h50 M60 104 h36 M60 116 h44" stroke="#e2b867" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+    <text x="300" y="268" font-family="Amiri" font-size="30" fill="#e2b867" opacity=".35">س² + ص²</text>
+    <text x="40" y="200" font-family="Amiri" font-size="26" fill="#e2b867" opacity=".3">∑ ح</text>
+   </g>
+   <g class="sail">
+    <path d="M200 70 L200 262" stroke="#6b4a16" stroke-width="5"/>
+    <path d="M202 74 C258 120 276 190 262 250 L204 250 Z" fill="url(#sailG)"/>
+    <path d="M198 96 C160 140 150 200 160 246 L198 246 Z" fill="#c8963e" opacity=".85"/>
+    <path d="M202 74 C258 120 276 190 262 250" fill="none" stroke="#fff3d6" stroke-width="2" opacity=".6"/>
+    <path d="M128 258 L290 258 L268 292 Q209 306 150 292 Z" fill="url(#hull)"/>
+    <path d="M140 266 L280 266" stroke="#fff1cc" stroke-width="2" opacity=".5"/>
+   </g>
+   <use href="#w" x="-40" y="290" fill="#2b3d8a" opacity=".9"/>
+   <use href="#w" x="-90" y="308" fill="#22337a"/>
+   <use href="#w" x="-20" y="326" fill="#1a2866"/>
+  </svg>
+ </div>
+ <svg class="wave-edge" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C150 0 300 0 450 30 S750 60 900 30 S1100 0 1200 24 V60 H0Z" fill="var(--bg)"/></svg>
+</header>
+
+<main class="band" id="choose">
+ <div class="wrap">
+  <div class="steps" aria-hidden="true">
+   <div class="step on" data-s="1"><i>١</i>الصف</div>
+   <div class="step" data-s="2"><i>٢</i>المادة</div>
+   <div class="step" data-s="3"><i>٣</i>النماذج</div>
+  </div>
+
+  <section id="p1">
+   <h2>اختر صفك</h2>
+   <p class="sub">النماذج معدّة على مواصفات امتحانات الوزارة الرسمية للفصل الدراسي الأول.</p>
+   <div class="grid2">
+    <button class="pick" data-grade="11"><span class="num">١١</span><span><b>الصف الحادي عشر</b><small>رياضيات أساسية ومتقدمة</small></span></button>
+    <button class="pick" data-grade="12"><span class="num">١٢</span><span><b>الصف الثاني عشر</b><small>رياضيات أساسية ومتقدمة</small></span></button>
+   </div>
+  </section>
+
+  <section id="p2" class="panel hidden">
+   <button class="back" data-to="1">→ تغيير الصف</button>
+   <h2 id="p2t">اختر المادة</h2>
+   <p class="sub">كل نموذج معه دليل تصحيح تفصيلي، تقدر تراجع به حلّك بعد ما تخلص.</p>
+   <div class="grid2" id="tracks"></div>
+  </section>
+
+  <section id="p3" class="panel hidden">
+   <button class="back" data-to="2">→ تغيير المادة</button>
+   <h2 id="p3t"></h2>
+   <p class="sub" id="p3s"></p>
+   <div class="models" id="models"></div>
+   <p class="note">نصيحة: حل الاختبار أولًا بنفسك وبالوقت المحدد، وبعدها افتح نموذج الإجابة وصحّح لنفسك.</p>
+  </section>
+ </div>
+</main>
+
+<section class="band tips">
+ <div class="wrap">
+  <h2>كيف تستفيد من الاختبار التجريبي؟</h2>
+  <div class="tipgrid">
+   <div class="tip"><div class="k">١</div><b>اطبعه أو افتحه</b><p>الملف PDF جاهز للطباعة على ورق A4، أو حل عليه في كراستك.</p></div>
+   <div class="tip"><div class="k">٢</div><b>التزم بالوقت</b><p>اضبط المنبّه على زمن الامتحان المكتوب على الغلاف، واشتغل من غير ما تبص في الحل.</p></div>
+   <div class="tip"><div class="k">٣</div><b>صحّح بدليل التصحيح</b><p>قارن كل خطوة بالدليل، وانتبه لتوزيع الدرجات على الخطوات.</p></div>
+   <div class="tip"><div class="k">٤</div><b>ارجع للدرس</b><p>جنب كل مفردة في الدليل رقم الدرس والصفحة في كتابك، فارجع للي غلطت فيه.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <div class="credits">
+   <img src="logo.png" alt="شعار المدرسة">
+   <div class="person"><small>قسم الرياضيات بإشراف المعلم الأول</small><b>أ. قيس الجرداني</b></div>
+   <div class="person"><small>إعداد</small><b>أ. رشدي سيد</b></div>
+  </div>
+  <div class="copy">مدرسة يزيد بن حاتم الأزدي – سلطنة عُمان · الاختبارات التجريبية للفصل الدراسي الأول ٢٠٢٦ / ٢٠٢٧ م</div>
+ </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const H = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const ORD = ['الأول', 'الثاني', 'الثالث', 'الرابع'];
+// pages: [exam, answer key]
+const DATA = {
+  '11': {name: 'الحادي عشر',
+    basic: {name: 'الرياضيات الأساسية', time: 'ساعتان ونصف', marks: 60, pages: [[11, 9]]},
+    adv:   {name: 'الرياضيات المتقدمة', time: 'ساعتان ونصف', marks: 60, pages: [[16, 9], [16, 10], [16, 9]]}},
+  '12': {name: 'الثاني عشر',
+    basic: {name: 'الرياضيات الأساسية', marks: 70, pages: [[18, 12], [18, 13], [17, 12]]},
+    adv:   {name: 'الرياضيات المتقدمة', marks: 70, pages: [[17, 14], [18, 15], [17, 14], [17, 15]]}}
+};
+const AR = {basic: 'أساسية', adv: 'متقدمة'};
+const file = (g, t, i, k) => `files/g${g}-${t === 'adv' ? 'adv' : 'basic'}-${i}-${k}.pdf`;
+const fname = (g, t, i, k) => (k === 'exam' ? 'الاختبار_التجريبي_' : 'دليل_التصحيح_') + i + '_رياضيات_' + AR[t] + '_ص' + g + '.pdf';
+
+let grade = null, track = null, dl = null;
+const $ = s => document.querySelector(s);
+const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 3800); };
+
+function steps(n) {
+  document.querySelectorAll('.step').forEach(s => {
+    const k = +s.dataset.s;
+    s.classList.toggle('on', k === n); s.classList.toggle('done', k < n);
+  });
+}
+function show(n, scroll) {
+  $('#p2').classList.toggle('hidden', n < 2);
+  $('#p3').classList.toggle('hidden', n < 3);
+  document.querySelectorAll('[data-grade]').forEach(b => b.classList.toggle('sel', b.dataset.grade === grade));
+  steps(n);
+  const target = n === 1 ? '#choose' : n === 2 ? '#p2' : '#p3';
+  if (scroll) $(target).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+}
+
+function renderTracks() {
+  const g = DATA[grade];
+  $('#p2t').textContent = 'الصف ' + g.name + ': اختر المادة';
+  $('#tracks').innerHTML = ['basic', 'adv'].map(t => {
+    const n = g[t].pages.length;
+    return `<button class="pick${t === track ? ' sel' : ''}" data-track="${t}"><span class="num">${t === 'adv' ? '∑' : '÷'}</span>
+      <span><b>${g[t].name}</b><small>${H(n)} ${n === 1 ? 'نموذج' : 'نماذج'} مع أدلة التصحيح</small></span></button>`;
+  }).join('');
+}
+
+function renderModels() {
+  const g = DATA[grade], t = g[track];
+  $('#p3t').textContent = t.name + ' – الصف ' + g.name;
+  $('#p3s').textContent = 'الدرجة الكلية ' + H(t.marks) + ' درجة' + (t.time ? ' · زمن الامتحان ' + t.time : '') + ' · الملفات بصيغة PDF';
+  $('#models').innerHTML = t.pages.map((p, k) => {
+    const i = k + 1;
+    return `<article class="model">
+      <div class="cover"><div class="n">${H(i)}</div><h3>النموذج ${ORD[k]}</h3>
+        <svg width="54" height="40" viewBox="0 0 54 40" aria-hidden="true"><path d="M27 2v30" stroke="#e2b867" stroke-width="2"/><path d="M28 4c10 8 13 18 11 26H28z" fill="#e2b867"/><path d="M26 9c-7 7-8 15-6 21h6z" fill="#c8963e"/><path d="M8 32h38l-5 6H13z" fill="#e2b867"/></svg></div>
+      <div class="mbody">
+        <div class="facts"><span>الاختبار: ${H(p[0])} صفحة</span><span>الدليل: ${H(p[1])} صفحة</span></div>
+        <button class="btn main" data-dl="exam" data-i="${i}">⬇ تحميل الاختبار</button>
+        <button class="btn alt" data-dl="key" data-i="${i}">⬇ تحميل نموذج الإجابة</button>
+        <a class="view" href="${file(grade, track, i, 'exam')}" target="_blank" rel="noopener">عرض الاختبار في نافذة جديدة</a>
+      </div></article>`;
+  }).join('');
+}
+
+function route(scroll) {
+  const m = /^#g(11|12)(?:-(basic|adv))?$/.exec(location.hash);
+  if (!m) { grade = null; track = null; show(1, false); return; }
+  grade = m[1]; track = m[2] || null;
+  renderTracks();
+  if (track) { renderModels(); show(3, scroll); } else show(2, scroll);
+}
+
+async function download(btn) {
+  const k = btn.dataset.dl, i = +btn.dataset.i;
+  const url = file(grade, track, i, k), name = fname(grade, track, i, k);
+  if (!dl) {
+    // outside Claude (e.g. GitHub Pages): a plain download link works
+    const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    return;
+  }
+  btn.setAttribute('aria-busy', 'true');
+  try {
+    const r = await fetch(url);
+    if (!r.ok) throw {code: 'fetch'};
+    const blob = await r.blob();
+    await dl.save({filename: name, data: blob});
+    toast('تم التحميل: ' + name.replace(/_/g, ' '));
+  } catch (e) {
+    const c = e && e.code;
+    if (c === 'declined') toast('تم إلغاء التحميل.');
+    else if (c === 'rate_limited') toast('انتظر لحظة ثم حاول مرة أخرى.');
+    else if (c === 'host_unavailable') toast('التطبيق لا يدعم حفظ الملفات هنا. افتح الصفحة من المتصفح لتحميل الملف.');
+    else { toast('تعذّر التحميل هنا، سيُفتح الملف في نافذة جديدة.'); window.open(url, '_blank'); }
+  } finally { btn.removeAttribute('aria-busy'); }
+}
+
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-grade]');
+  if (g) { location.hash = 'g' + g.dataset.grade; return; }
+  const t = e.target.closest('[data-track]');
+  if (t) { location.hash = 'g' + grade + '-' + t.dataset.track; return; }
+  const b = e.target.closest('[data-to]');
+  if (b) { location.hash = b.dataset.to === '1' ? '' : 'g' + grade; if (b.dataset.to === '1') route(true); return; }
+  const d = e.target.closest('[data-dl]');
+  if (d) download(d);
+});
+addEventListener('hashchange', () => route(true));
+route(false);
+if (window.claude && window.claude.use) window.claude.use('downloads').then(x => { dl = x; }).catch(() => {});
+}
+</script>
+</body>
+</html>
