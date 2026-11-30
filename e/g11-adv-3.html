@@ -356,6 +356,7 @@ label.f{display:block;font-weight:700;margin:14px 0 6px}
 .send{margin-top:12px;font-weight:700;text-align:center}
 .send.ok{color:var(--ok)}.send.no{color:var(--bad)}
 .hide{display:none!important}
+.m sup,.m sub,.m .pi{unicode-bidi:isolate}
 .nw{white-space:nowrap;display:inline-block}.gap{display:inline-block;width:1.1em}
 #navb{white-space:nowrap}
 @media (max-width:520px){.step{grid-template-columns:minmax(0,1fr)}.step .seg{justify-self:end}.tbl table{font-size:15.5px}.tbl td{padding:3px 7px}.stem p{font-size:18px}}
@@ -401,12 +402,13 @@ let S = null;
 try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
+const MM = t => M(t).replace(/π/g, '<span class="pi">π</span>');
 // ---------- rendering parts ----------
 // keep each equation on one line: chunks are separated by 2+ spaces in the source
 const U = h => h.replace(/⟦(.*?)⟧/g, '<span style="text-decoration:underline;text-underline-offset:4px">$1</span>');
-const mm = v => U(v.split(/\s{2,}/).map(c => /[=#^<>≤≥]/.test(c) && c.length < 30 ? `<span class="nw">${M(c)}</span>` : M(c)).join('<span class="gap"></span>'));
+const mm = v => U(v.split(/\s{2,}/).map(c => /[=#^<>≤≥]/.test(c) && c.length < 30 ? `<span class="nw">${MM(c)}</span>` : MM(c)).join('<span class="gap"></span>'));
 const part = (p, cls) => p.t === 'img' ? `<img src="img/${p.f}" alt="" style="width:${Math.round(p.w * 42)}px">`
-  : p.t === 'tbl' ? `<div class="tbl"><table>${p.rows.map(r => '<tr>' + r.map(c => `<td>${U(M(c))}</td>`).join('') + '</tr>').join('')}</table></div>`
+  : p.t === 'tbl' ? `<div class="tbl"><table>${p.rows.map(r => '<tr>' + r.map(c => `<td>${U(MM(c))}</td>`).join('') + '</tr>').join('')}</table></div>`
   : `<p class="${p.ask ? 'ask' : ''}">${mm(p.v)}</p>`;
 const inline = p => p.t === 'img' ? `<img src="img/${p.f}" alt="" style="width:${Math.round(p.w * 42)}px">` : mm(p.v);
 const stem = q => `<div class="stem">${q.stem.map(p => part(p)).join('')}</div>`;
