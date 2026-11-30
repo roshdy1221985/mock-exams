@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d2a78">
+<title>الاختبارات الإلكترونية – قسم الرياضيات</title>
+<meta property="og:title" content="الاختبارات الإلكترونية – قسم الرياضيات">
+<meta property="og:description" content="اختبارات تجريبية إلكترونية للصفين الحادي عشر والثاني عشر – أساسية ومتقدمة.">
+<meta property="og:image" content="https://roshdy1221985.github.io/mock-exams/og.jpg">
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@500;700;800&display=swap">
+<style>
+:root{--navy:#0d2a78;--blue:#2a64d6;--gold:#e7b443;--gold2:#f6d27a;--ink:#102a6b;--soft:#4a5f93;--line:#d6e2fb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:Tajawal,system-ui,sans-serif;color:var(--ink);background:#eef4ff;min-height:100svh;display:flex;flex-direction:column}
+.top{background:linear-gradient(120deg,#0a2268,#17459f);color:#fff;padding:max(12px,env(safe-area-inset-top)) 16px 14px;border-bottom:4px solid var(--gold)}
+.top .in{max-width:900px;margin:auto;display:flex;align-items:center;gap:12px}
+.top img{width:54px;height:54px;border-radius:14px;background:#fff;padding:3px;object-fit:contain;box-shadow:0 0 0 2px var(--gold)}
+.top b{display:block;font-size:18px}.top small{color:var(--gold2);font-size:15px}
+.top a{margin-inline-start:auto;color:#fff;text-decoration:none;font-weight:700;font-size:14px;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;white-space:nowrap}
+main{flex:1;width:100%;max-width:900px;margin:0 auto;padding:20px 14px 30px}
+h1{font-size:26px;margin:4px 0 4px;text-align:center}
+.lead{text-align:center;color:var(--soft);margin:0 0 18px}
+.steps{display:flex;justify-content:center;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.steps span{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px;color:#8796bd}
+.steps span.on{border-color:var(--blue);color:var(--navy)}.steps span.done{border-color:var(--gold);background:#fff8e6;color:#7a5200}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:2px solid var(--line);border-radius:22px;padding:20px;display:flex;align-items:center;gap:16px;box-shadow:0 8px 22px rgba(13,42,120,.1);transition:transform .2s,border-color .2s;animation:up .45s both;animation-delay:calc(var(--i) * 70ms)}
+.opt:hover{transform:translateY(-4px);border-color:var(--gold)}
+.opt:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.big{flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#3b7bea,#0d2a78);color:#fff;font:700 36px Amiri,serif;border:3px solid #fff;box-shadow:0 0 0 3px var(--gold)}
+.big.adv{background:linear-gradient(#f3c75c,#c58b1f)}
+.opt h3{margin:0;font-size:22px}.opt p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.st{display:inline-block;margin-top:6px;border-radius:999px;padding:2px 12px;font-weight:800;font-size:13.5px}
+.st.new{background:#eef3ff;color:var(--soft)}.st.go{background:#fff3d6;color:#7a5200}.st.fin{background:#eaf8f0;color:#1d8a4e}
+.back{all:unset;cursor:pointer;display:inline-flex;font-weight:700;color:var(--navy);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 16px;margin-bottom:14px}
+.back:focus-visible{outline:3px solid var(--gold)}
+.note{max-width:620px;margin:22px auto 0;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px 18px;color:var(--soft);font-size:15px;line-height:1.8}
+footer{background:linear-gradient(120deg,#0a2268,#17459f);border-top:4px solid var(--gold);color:#fff;text-align:center;padding:14px 12px max(14px,env(safe-area-inset-bottom))}
+.names{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:820px;margin:auto}
+.names small{display:block;font-size:12px;color:#c7d4f7}.names b{font-size:clamp(14px,2.2vw,22px);font-weight:800;color:var(--gold2);white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><img src="../logo.png" alt="شعار المدرسة"><div><b>مدرسة يزيد بن حاتم الأزدي</b><small>قسم الرياضيات</small></div><a href="../">الملفات PDF</a></div></header>
+<main>
+ <h1>الاختبارات الإلكترونية</h1>
+ <p class="lead">اختر صفك، ثم نوع الاختبار، ثم النموذج.</p>
+ <div class="steps" id="steps"></div>
+ <div id="view"></div>
+ <div class="note">الاختيار من متعدد يُصحَّح تلقائيًا، والأسئلة المقالية تحلها في ورقة ثم تصحح لنفسك بنموذج الإجابة. تصل نتيجتك إلى معلمك بعد اعتمادها.</div>
+</main>
+<footer><div class="names"><div><small>مدير المدرسة</small><b>أ. سعيد القنزعي</b></div><div><small>إشراف المعلم الأول</small><b>أ. قيس الجرداني</b></div><div><small>إعداد</small><b>أ. رشدي سيد</b></div></div></footer>
+<script>
+{
+const IDX = [{"id": "g11-basic-1", "grade": 11, "track": "basic", "model": 1, "n": 25, "marks": 60, "minutes": 150, "time": "ساعتان ونصف"}, {"id": "g11-adv-1", "grade": 11, "track": "adv", "model": 1, "n": 28, "marks": 60, "minutes": 150, "time": "ساعتان ونصف"}, {"id": "g11-adv-2", "grade": 11, "track": "adv", "model": 2, "n": 28, "marks": 60, "minutes": 150, "time": "ساعتان ونصف"}, {"id": "g11-adv-3", "grade": 11, "track": "adv", "model": 3, "n": 28, "marks": 60, "minutes": 150, "time": "ساعتان ونصف"}, {"id": "g12-basic-1", "grade": 12, "track": "basic", "model": 1, "n": 28, "marks": 70, "minutes": 180, "time": "ثلاث ساعات"}, {"id": "g12-basic-2", "grade": 12, "track": "basic", "model": 2, "n": 28, "marks": 70, "minutes": 180, "time": "ثلاث ساعات"}, {"id": "g12-basic-3", "grade": 12, "track": "basic", "model": 3, "n": 28, "marks": 70, "minutes": 180, "time": "ثلاث ساعات"}, {"id": "g12-adv-1", "grade": 12, "track": "adv", "model": 1, "n": 27, "marks": 70, "minutes": 180, "time": "ثلاث ساعات"}, {"id": "g12-adv-2", "grade": 12, "track": "adv", "model": 2, "n": 27, "marks": 70, "minutes": 180, "time": "ثلاث ساعات"}, {"id": "g12-adv-3", "grade": 12, "track": "adv", "model": 3, "n": 27, "marks": 70, "minutes": 180, "time": "ثلاث ساعات"}, {"id": "g12-adv-4", "grade": 12, "track": "adv", "model": 4, "n": 27, "marks": 70, "minutes": 180, "time": "ثلاث ساعات"}];
+const H = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const GN = {11: 'الصف الحادي عشر', 12: 'الصف الثاني عشر'}, TN = {basic: 'رياضيات أساسية', adv: 'رياضيات متقدمة'};
+const ORD = ['الأول', 'الثاني', 'الثالث', 'الرابع'];
+const $ = s => document.querySelector(s);
+const state = id => { try { return JSON.parse(localStorage.getItem('etest-' + id) || 'null'); } catch (e) { return null; } };
+function status(e) {
+  const s = state(e.id);
+  if (!s) return '<span class="st new">لم تبدأ بعد</span>';
+  if (s.stage !== 'final') return '<span class="st go">بدأته ولم تُنهِه – أكمل</span>';
+  const t = Object.values(s.sg || {}).reduce((a, b) => a + b, 0) + Object.keys(s.a || {}).length * 0;
+  return '<span class="st fin">أنهيته ✓</span>';
+}
+function render() {
+  const [g, t] = location.hash.slice(1).split('/');
+  const st = [['اختر الصف', !g ? 'on' : 'done'], ['نوع الاختبار', g && !t ? 'on' : t ? 'done' : ''], ['النموذج', t ? 'on' : '']];
+  $('#steps').innerHTML = st.map(([x, c]) => `<span class="${c}">${x}</span>`).join('');
+  let h = '';
+  if (!g || !GN[g]) {
+    h = '<div class="grid">' + [11, 12].map((n, i) => `<a class="opt" style="--i:${i}" href="#${n}"><span class="big">${H(n)}</span><span><h3>${GN[n]}</h3><p>${H(IDX.filter(e => e.grade == n).length)} اختبارات إلكترونية</p></span></a>`).join('') + '</div>';
+  } else if (!t || !TN[t]) {
+    h = `<a class="back" href="#">→ تغيير الصف</a><div class="grid">` + ['basic', 'adv'].map((k, i) => { const n = IDX.filter(e => e.grade == g && e.track == k).length;
+      return `<a class="opt" style="--i:${i}" href="#${g}/${k}"><span class="big ${k}">${k === 'adv' ? '★' : '∑'}</span><span><h3>${TN[k]}</h3><p>${GN[g]} – ${n === 1 ? 'نموذج واحد' : H(n) + ' نماذج'}</p></span></a>`; }).join('') + '</div>';
+  } else {
+    const L = IDX.filter(e => e.grade == g && e.track == t);
+    h = `<a class="back" href="#${g}">→ تغيير نوع الاختبار</a><div class="grid">` + L.map((e, i) => `<a class="opt" style="--i:${i}" href="${e.id}.html"><span class="big ${t}">${H(e.model)}</span><span><h3>${L.length > 1 ? 'النموذج ' + ORD[e.model - 1] : 'الاختبار التجريبي'}</h3><p>${H(e.n)} مفردة – ${H(e.marks)} درجة – ${e.time}</p>${status(e)}</span></a>`).join('') + '</div>';
+  }
+  $('#view').innerHTML = h;
+}
+addEventListener('hashchange', render); render();
+}
+</script>
+</body>
+</html>

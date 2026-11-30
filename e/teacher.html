@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>نتائج الاختبارات الإلكترونية – للمعلم</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&display=swap">
+<style>
+:root{--navy:#0d2a78;--blue:#2a64d6;--gold:#e7b443;--ink:#102a6b;--soft:#4a5f93;--line:#d6e2fb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:Tajawal,system-ui,sans-serif;color:var(--ink);background:#eef4ff}
+.top{background:linear-gradient(120deg,#0a2268,#17459f);color:#fff;padding:14px 16px;border-bottom:4px solid var(--gold);font-weight:800;font-size:19px}
+main{max-width:1200px;margin:auto;padding:16px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+input,select,button{font:inherit;color:inherit}
+.inp{min-height:46px;border:1.5px solid #c9d6f2;border-radius:12px;padding:6px 12px;background:#fff}
+.btn{cursor:pointer;min-height:46px;padding:0 18px;border-radius:999px;font-weight:800;border:2px solid #0a2268;background:linear-gradient(#3b7bea,#0d2a78);color:#fff}
+.btn.g{background:#fff;color:var(--navy);border-color:#c9d6f2}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.err{color:#c0392b;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stats div{background:#f4f7ff;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.stats b{display:block;font-size:24px;color:var(--navy)}.stats span{color:var(--soft);font-size:13.5px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;white-space:nowrap}
+th{background:var(--navy);color:#fff;padding:8px;position:sticky;top:0}
+td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:center}
+td.n{text-align:right;font-weight:700}
+tr.p td{color:#8a6100;background:#fffbef}
+.del{all:unset;cursor:pointer;color:#c0392b;font-weight:800;padding:2px 8px}
+</style>
+</head>
+<body>
+<div class="top">نتائج الاختبارات الإلكترونية – قسم الرياضيات <small style="display:block;font-weight:500;font-size:14px;color:#f6d27a">إعداد أ. رشدي سيد</small></div>
+<main>
+ <section class="card" id="login">
+  <div class="row"><input class="inp" id="pw" type="password" placeholder="كلمة المرور" autocomplete="current-password"><button class="btn" id="go">دخول</button></div>
+  <p class="err" id="er"></p>
+ </section>
+ <section id="panel" hidden>
+  <div class="card row">
+   <select class="inp" id="fx"><option value="">كل الاختبارات</option></select>
+   <input class="inp" id="fc" placeholder="الصف/الشعبة">
+   <select class="inp" id="fs"><option value="">كل الحالات</option><option value="نهائي">نهائي (اعتمد درجته)</option><option value="تسليم">سلّم ولم يصحح المقالي</option></select>
+   <button class="btn g" id="rf">تحديث</button><button class="btn" id="csv">تنزيل Excel (CSV)</button>
+  </div>
+  <div class="card stats" id="st"></div>
+  <div class="card tw"><table id="tb"></table></div>
+ </section>
+</main>
+<script>
+{
+const SB_URL = 'https://kwxaxwvulbcilmyzqibr.supabase.co', SB_KEY = 'sb_publishable_8CxlUsUN1YBChfXb0VS_WA_tFT59g5X';
+const IDX = [{"id": "g11-basic-1", "grade": 11, "track": "basic", "model": 1, "n": 25, "marks": 60, "minutes": 150, "time": "ساعتان ونصف"}, {"id": "g11-adv-1", "grade": 11, "track": "adv", "model": 1, "n": 28, "marks": 60, "minutes": 150, "time": "ساعتان ونصف"}, {"id": "g11-adv-2", "grade": 11, "track": "adv", "model": 2, "n": 28, "marks": 60, "minutes": 150, "time": "ساعتان ونصف"}, {"id": "g11-adv-3", "grade": 11, "track": "adv", "model": 3, "n": 28, "marks": 60, "minutes": 150, "time": "ساعتان ونصف"}, {"id": "g12-basic-1", "grade": 12, "track": "basic", "model": 1, "n": 28, "marks": 70, "minutes": 180, "time": "ثلاث ساعات"}, {"id": "g12-basic-2", "grade": 12, "track": "basic", "model": 2, "n": 28, "marks": 70, "minutes": 180, "time": "ثلاث ساعات"}, {"id": "g12-basic-3", "grade": 12, "track": "basic", "model": 3, "n": 28, "marks": 70, "minutes": 180, "time": "ثلاث ساعات"}, {"id": "g12-adv-1", "grade": 12, "track": "adv", "model": 1, "n": 27, "marks": 70, "minutes": 180, "time": "ثلاث ساعات"}, {"id": "g12-adv-2", "grade": 12, "track": "adv", "model": 2, "n": 27, "marks": 70, "minutes": 180, "time": "ثلاث ساعات"}, {"id": "g12-adv-3", "grade": 12, "track": "adv", "model": 3, "n": 27, "marks": 70, "minutes": 180, "time": "ثلاث ساعات"}, {"id": "g12-adv-4", "grade": 12, "track": "adv", "model": 4, "n": 27, "marks": 70, "minutes": 180, "time": "ثلاث ساعات"}];
+const GN = {11: 'الحادي عشر', 12: 'الثاني عشر'}, TN = {basic: 'أساسية', adv: 'متقدمة'};
+const name = id => { const e = IDX.find(x => x.id === id); return e ? `${GN[e.grade]} ${TN[e.track]} – ن${e.model}` : id; };
+const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+let pass = sessionStorage.getItem('tp') || '', rows = [];
+$('#fx').innerHTML += IDX.map(e => `<option value="${e.id}">${name(e.id)}</option>`).join('');
+const rpc = (fn, body) => fetch(`${SB_URL}/rest/v1/rpc/${fn}`, {method: 'POST', headers: {'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY}, body: JSON.stringify(body)});
+async function load() {
+  const r = await rpc('teacher_results', {pass, exam: $('#fx').value || null});
+  if (!r.ok) { $('#er').textContent = 'كلمة المرور غير صحيحة أو لا يوجد اتصال.'; $('#login').hidden = false; $('#panel').hidden = true; return; }
+  sessionStorage.setItem('tp', pass); rows = await r.json(); $('#login').hidden = true; $('#panel').hidden = false; show();
+}
+function filtered() {
+  const c = $('#fc').value.trim(), s = $('#fs').value;
+  return rows.filter(r => (!c || r.class_name.includes(c)) && (!s || r.stage === s));
+}
+function show() {
+  const R = filtered(), fin = R.filter(r => r.stage === 'نهائي');
+  const avg = fin.length ? Math.round(fin.reduce((a, r) => a + r.total / r.max_total, 0) / fin.length * 100) : 0;
+  $('#st').innerHTML = `<div><b>${R.length}</b><span>محاولة</span></div><div><b>${fin.length}</b><span>اعتمد درجته</span></div><div><b>${avg}%</b><span>متوسط النسبة</span></div><div><b>${fin.filter(r => r.total / r.max_total < .5).length}</b><span>أقل من ٥٠٪</span></div>`;
+  $('#tb').innerHTML = '<tr><th>الطالب</th><th>الصف</th><th>الاختبار</th><th>الحالة</th><th>اختيار</th><th>مقالي</th><th>المجموع</th><th>النسبة</th><th>المدة</th><th>التاريخ</th><th>الإجابات</th><th></th></tr>' +
+    R.map(r => `<tr class="${r.stage === 'نهائي' ? '' : 'p'}"><td class="n">${esc(r.student_name)}</td><td>${esc(r.class_name)}</td><td>${esc(name(r.exam_id))}</td><td>${esc(r.stage)}</td>
+      <td>${r.mcq}/${r.mcq_max}</td><td>${r.wr ?? '-'}/${r.wr_max}</td><td><b>${r.total ?? '-'}</b>/${r.max_total}</td><td>${r.total == null ? '-' : Math.round(r.total / r.max_total * 100) + '%'}</td>
+      <td>${r.minutes} د</td><td>${new Date(r.updated_at).toLocaleString('ar-OM', {dateStyle: 'short', timeStyle: 'short'})}</td>
+      <td title="${esc((r.answers || []).map((a, i) => 'س' + (i + 1) + ': ' + a).join('  '))}">${(r.answers || []).length ? 'مرّر للعرض' : ''}</td><td><button class="del" data-id="${esc(r.id)}">حذف</button></td></tr>`).join('');
+}
+$('#go').onclick = () => { pass = $('#pw').value; load(); };
+$('#pw').onkeydown = e => { if (e.key === 'Enter') { pass = $('#pw').value; load(); } };
+$('#rf').onclick = load; $('#fx').onchange = load; $('#fc').oninput = show; $('#fs').onchange = show;
+$('#tb').onclick = async e => { const b = e.target.closest('.del'); if (!b || !confirm('حذف هذه المحاولة نهائيًا؟')) return; await rpc('teacher_delete', {pass, rid: b.dataset.id}); load(); };
+$('#csv').onclick = () => {
+  const R = filtered(), n = Math.max(0, ...R.map(r => (r.answers || []).length));
+  const head = ['الطالب', 'الصف', 'الاختبار', 'الحالة', 'اختيار', 'من', 'مقالي', 'من', 'المجموع', 'من', 'النسبة', 'المدة (دقيقة)', 'التاريخ', ...Array.from({length: n}, (_, i) => 'س' + (i + 1))];
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const csv = [head, ...R.map(r => [r.student_name, r.class_name, name(r.exam_id), r.stage, r.mcq, r.mcq_max, r.wr, r.wr_max, r.total, r.max_total,
+    r.total == null ? '' : Math.round(r.total / r.max_total * 100) + '%', r.minutes, new Date(r.updated_at).toLocaleString('ar-OM'), ...(r.answers || [])])].map(x => x.map(q).join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], {type: 'text/csv;charset=utf-8'}));
+  a.download = 'نتائج_الاختبارات_الإلكترونية.csv'; a.click();
+};
+if (pass) load();
+}
+</script>
+</body>
+</html>
