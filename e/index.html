@@ -38,6 +38,7 @@ h1{font-size:26px;margin:4px 0 4px;text-align:center}
 .st.new{background:#eef3ff;color:var(--soft)}.st.go{background:#fff3d6;color:#7a5200}.st.fin{background:#eaf8f0;color:#1d8a4e}
 .back{all:unset;cursor:pointer;display:inline-flex;font-weight:700;color:var(--navy);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 16px;margin-bottom:14px}
 .back:focus-visible{outline:3px solid var(--gold)}
+.rev{display:block;text-decoration:none;background:#fff8e6;border:2px solid var(--gold);color:#6b4b00;font-weight:800;border-radius:16px;padding:12px 16px;margin-bottom:14px}
 .note{max-width:620px;margin:22px auto 0;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px 18px;color:var(--soft);font-size:15px;line-height:1.8}
 footer{background:linear-gradient(120deg,#0a2268,#17459f);border-top:4px solid var(--gold);color:#fff;text-align:center;padding:14px 12px max(14px,env(safe-area-inset-bottom))}
 .names{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:820px;margin:auto}
@@ -60,6 +61,7 @@ const IDX = [{"id": "g11-basic-1", "grade": 11, "track": "basic", "model": 1, "n
 const H = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const GN = {11: 'الصف الحادي عشر', 12: 'الصف الثاني عشر'}, TN = {basic: 'رياضيات أساسية', adv: 'رياضيات متقدمة'};
 const ORD = ['الأول', 'الثاني', 'الثالث', 'الرابع'];
+const REV = {'g11-adv': 'https://roshdy1221985.github.io/11-advanced-math/', 'g12-basic': 'https://roshdy1221985.github.io/12-math-basic/', 'g12-adv': 'https://roshdy1221985.github.io/advanced-math-G12/'};
 const $ = s => document.querySelector(s);
 const state = id => { try { return JSON.parse(localStorage.getItem('etest-' + id) || 'null'); } catch (e) { return null; } };
 function status(e) {
@@ -81,7 +83,8 @@ function render() {
       return `<a class="opt" style="--i:${i}" href="#${g}/${k}"><span class="big ${k}">${k === 'adv' ? '★' : '∑'}</span><span><h3>${TN[k]}</h3><p>${GN[g]} – ${n === 1 ? 'نموذج واحد' : H(n) + ' نماذج'}</p></span></a>`; }).join('') + '</div>';
   } else {
     const L = IDX.filter(e => e.grade == g && e.track == t);
-    h = `<a class="back" href="#${g}">→ تغيير نوع الاختبار</a><div class="grid">` + L.map((e, i) => `<a class="opt" style="--i:${i}" href="${e.id}.html"><span class="big ${t}">${H(e.model)}</span><span><h3>${L.length > 1 ? 'النموذج ' + ORD[e.model - 1] : 'الاختبار التجريبي'}</h3><p>${H(e.n)} مفردة – ${H(e.marks)} درجة – ${e.time}</p>${status(e)}</span></a>`).join('') + '</div>';
+    const rv = REV['g' + g + '-' + t];
+    h = `<a class="back" href="#${g}">→ تغيير نوع الاختبار</a>` + (rv ? `<a class="rev" href="${rv}" target="_blank" rel="noopener">📚 راجع قبل الاختبار: المراجعة التفاعلية – ${TN[t]}</a>` : '') + `<div class="grid">` + L.map((e, i) => `<a class="opt" style="--i:${i}" href="${e.id}.html"><span class="big ${t}">${H(e.model)}</span><span><h3>${L.length > 1 ? 'النموذج ' + ORD[e.model - 1] : 'الاختبار التجريبي'}</h3><p>${H(e.n)} مفردة – ${H(e.marks)} درجة – ${e.time}</p>${status(e)}</span></a>`).join('') + '</div>';
   }
   $('#view').innerHTML = h;
 }

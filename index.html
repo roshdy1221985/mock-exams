@@ -190,6 +190,7 @@ footer .moto::before,footer .moto::after{content:"";display:inline-block;width:4
 @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(300deg);opacity:0}}
 
 @media (max-width:760px){.opt{padding:18px 16px;gap:14px}.opt .big{width:72px;height:72px;font-size:38px}.opt .big svg{width:36px;height:36px}.opt h3{font-size:21px}.opt p{font-size:15px}.opt .arr{width:36px;height:36px}}
+.lk{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
 .cta2{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:clamp(16px,1.7vw,19px);color:var(--navy);background:#fff;border:2.5px solid var(--gold);border-radius:999px;padding:10px 22px;box-shadow:0 6px 16px rgba(13,42,120,.15);transition:transform .2s}.cta2:hover{transform:translateY(-3px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.sym{display:none}}
 </style>
@@ -253,6 +254,9 @@ const DLI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const SY = [['س<sup>٢</sup>'], ['π'], ['√', 1], ['∑', 1], ['ص'], ['٪'], ['÷'], ['جا'], ['ءص'], ['∞'], ['أ<sup>٢</sup>'], ['لط']];
 if (!reduce) $('#sym').innerHTML = SY.map(([t, m], k) => `<i class="${m ? 'm' : ''}" style="left:${(k * 8.3 + Math.random() * 4).toFixed(1)}%;font-size:${26 + (k % 4) * 8}px;animation-duration:${18 + (k % 5) * 4}s;animation-delay:-${(k * 3.1).toFixed(1)}s">${t}</i>`).join('');
 
+const REV = {'g11-adv': 'https://roshdy1221985.github.io/11-advanced-math/', 'g12-basic': 'https://roshdy1221985.github.io/12-math-basic/', 'g12-adv': 'https://roshdy1221985.github.io/advanced-math-G12/'};
+const REVN = {'g11-adv': 'الرياضيات المتقدمة – الصف الحادي عشر', 'g12-basic': 'الرياضيات الأساسية – الصف الثاني عشر', 'g12-adv': 'الرياضيات المتقدمة – الصف الثاني عشر'};
+const links = (g, t) => `<div class="lk up" style="--i:1"><a class="cta2" href="e/#${g}/${t}">💻 الاختبار الإلكتروني</a>${REV['g' + g + '-' + t] ? `<a class="cta2" href="${REV['g' + g + '-' + t]}" target="_blank" rel="noopener">📚 المراجعة التفاعلية</a>` : ''}</div>`;
 const pages = {
   home: () => `<section class="home">
     <img class="pic board" src="m_board.jpg" alt="">
@@ -261,7 +265,7 @@ const pages = {
       <p class="lead">نماذج بنفس مواصفات امتحانات الوزارة، ومع كل نموذج دليل تصحيح تفصيلي.</p>
     <div class="gobox"><svg class="ray r" viewBox="0 0 40 44" aria-hidden="true"><g stroke="#e7b443" stroke-width="5" stroke-linecap="round"><path d="M4 22h30"/><path d="M6 7l26 9"/><path d="M6 37l26-9"/></g></svg><svg class="ray l" viewBox="0 0 40 44" aria-hidden="true"><g stroke="#e7b443" stroke-width="5" stroke-linecap="round"><path d="M4 22h30"/><path d="M6 7l26 9"/><path d="M6 37l26-9"/></g></svg>
       <a class="cta" href="#/grade"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l12-7.5z"/></svg>ابدأ الاختبار</a></div>
-      <div class="up" style="--i:6;margin-top:14px"><a class="cta2" href="e/">💻 الاختبارات الإلكترونية – حل وصحح فورًا</a></div>
+      <div class="up lk" style="--i:6;margin-top:14px;justify-content:center"><a class="cta2" href="e/">💻 الاختبارات الإلكترونية</a><a class="cta2" href="#/reviews">📚 المراجعات التفاعلية</a></div>
     </div>
     <img class="pic boy" src="m_boy.jpg" alt="">
   </section>`,
@@ -272,13 +276,15 @@ const pages = {
       return `<a class="opt up ${t}" style="--i:${k}" href="#/g${g}/${t}"><span class="big">${t === 'adv' ? ICON_STAR : ICON_BOOK}</span><span><h3>رياضيات ${TN[t]}</h3><p>${nModels(n)} مع ${n === 1 ? 'دليل التصحيح' : 'أدلة التصحيح'}</p></span><span class="arr">←</span></a>`; }).join('') + `</div>`,
   exam: (g, t) => { const s = SETS['g' + g + '-' + t];
     return head('اختر الاختبار المطلوب', '#/g' + g, GN[g] + ' › رياضيات ' + TN[t]) +
-    `<p class="crumb up" style="margin:-6px 0 16px">الدرجة الكلية: ${H(s.marks)} درجة${s.time ? '، الزمن: ' + s.time : ''}</p><div class="grid">` +
+    `<p class="crumb up" style="margin:-6px 0 12px">الدرجة الكلية: ${H(s.marks)} درجة${s.time ? '، الزمن: ' + s.time : ''}</p>` + links(g, t) + `<div class="grid">` +
     s.pages.map((p, k) => { const i = k + 1, id = `g${g}-${t}-${i}`;
       return `<div class="model up" style="--i:${k}"><span class="no">${H(i)}</span><div><h3>النموذج ${ORD[k]}</h3><p>الاختبار ${H(p[0])} صفحة، ونموذج الإجابة ${H(p[1])} صفحة</p></div>
         <div class="btns"><a class="pv" href="#/g${g}/${t}/${i}/exam">${EYE}معاينة</a><button class="dl ex${done[id + 'e'] ? ' done' : ''}" data-f="${id}" data-k="exam">${DLI}تحميل الاختبار<span class="ok">✓</span></button>
         <a class="pv" href="#/g${g}/${t}/${i}/key">${EYE}معاينة</a><button class="dl ky${done[id + 'k'] ? ' done' : ''}" data-f="${id}" data-k="key">${DLI}نموذج الإجابة<span class="ok">✓</span></button></div></div>`; }).join('') +
     `</div><p class="note">علامة ✓ تعني أنك حمّلت الملف من هذا الجهاز.</p>`; }
 };
+pages.reviews = () => head('المراجعات التفاعلية', '#/') + `<p class="crumb up" style="margin:-6px 0 16px">شرح ودروس وتمارين محلولة وأوراق عمل واختبارات قصيرة لكل درس.</p><div class="grid">` +
+  Object.keys(REV).map((k, i) => `<a class="opt up ${k.split('-')[1]}" style="--i:${i}" href="${REV[k]}" target="_blank" rel="noopener"><span class="big">${H(k.slice(1, 3))}</span><span><h3>${REVN[k].split(' – ')[0]}</h3><p>${REVN[k].split(' – ')[1]}</p></span><span class="arr">←</span></a>`).join('') + `</div>`;
 pages.view = (g, t, i, k) => { const s = SETS['g' + g + '-' + t], id = `g${g}-${t}-${i}`, n = s.pages[i - 1][k === 'exam' ? 0 : 1];
   const nm = s.pages.length > 1 ? 'النموذج ' + ORD[i - 1] : 'النموذج';
   return head('معاينة ' + nm, '#/g' + g + '/' + t, GN[g] + ' › رياضيات ' + TN[t]) +
@@ -323,6 +329,7 @@ function head(title, back, crumb) {
 }
 
 function parse() {
+  if (location.hash === '#/reviews') return {name: 'reviews', d: 1};
   const v = location.hash.match(/^#\/g(11|12)\/(basic|adv)\/([1-4])\/(exam|key)$/);
   if (v && SETS['g' + v[1] + '-' + v[2]].pages[v[3] - 1]) return {name: 'view', d: 4, g: v[1], t: v[2], i: +v[3], k: v[4]};
   const m = location.hash.match(/^#\/(?:(grade)|g(11|12)(?:\/(basic|adv))?)?$/);
@@ -335,9 +342,9 @@ function parse() {
 let busy = null;
 function route(first) {
   const r = parse(), backward = r.d < depth, sameView = r.d === 4 && depth === 4; depth = r.d; viewTok++;
-  const html = r.name === 'home' ? pages.home() : r.name === 'grade' ? pages.grade() : r.name === 'track' ? pages.track(r.g) : r.name === 'exam' ? pages.exam(r.g, r.t) : pages.view(r.g, r.t, r.i, r.k);
+  const html = r.name === 'home' ? pages.home() : r.name === 'grade' ? pages.grade() : r.name === 'track' ? pages.track(r.g) : r.name === 'exam' ? pages.exam(r.g, r.t) : r.name === 'reviews' ? pages.reviews() : pages.view(r.g, r.t, r.i, r.k);
   // stepper
-  const steps = $('#steps'); steps.classList.toggle('off', r.d === 0);
+  const steps = $('#steps'); steps.classList.toggle('off', r.d === 0 || r.name === 'reviews');
   steps.querySelectorAll('.st').forEach((b, k) => {
     b.classList.toggle('cur', k + 1 === r.d); b.classList.toggle('done', k + 1 < r.d);
     b.disabled = k + 1 > r.d;
