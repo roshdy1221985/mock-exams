@@ -148,6 +148,7 @@ main{flex:1;position:relative;width:100%;max-width:1180px;margin:0 auto;padding:
 .dl{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:999px;font-weight:800;font-size:16px;transition:transform .2s,filter .2s;text-align:center}
 .dl:hover{transform:translateY(-2px);filter:brightness(1.08)}
 .dl.ex{background:linear-gradient(#3b7bea,#1847a8 55%,#0d2a78);color:#fff;border:2px solid #0a2268}
+.dl.qa{background:linear-gradient(#5fd39a,#1e8e4f);color:#fff;border:2px solid #156b3a}
 .dl.ky{background:linear-gradient(#f8d67f,#e7b443);color:#3a2700;border:2px solid #c58b1f}
 .dl svg{width:20px;height:20px}
 .dl .ok{display:none}.dl.done .ok{display:inline}
@@ -161,6 +162,7 @@ main{flex:1;position:relative;width:100%;max-width:1180px;margin:0 auto;padding:
 .pv svg{width:20px;height:20px}
 .tabs{display:inline-flex;background:#fff;border:1.5px solid #d3def5;border-radius:999px;padding:4px;gap:4px}
 .tabs a{text-decoration:none;color:var(--soft);font-weight:800;padding:7px 16px;border-radius:999px}
+.tabs a{white-space:nowrap}@media (max-width:520px){.tabs a{padding:6px 10px;font-size:14px}}
 .tabs a.on{background:linear-gradient(#173f9a,#0d2a78);color:#fff}
 .vbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .vbar .dl{padding:0 20px;min-height:44px;margin-inline-start:auto}
@@ -257,6 +259,8 @@ if (!reduce) $('#sym').innerHTML = SY.map(([t, m], k) => `<i class="${m ? 'm' : 
 const REV = {'g11-adv': 'https://roshdy1221985.github.io/11-advanced-math/', 'g12-basic': 'https://roshdy1221985.github.io/12-math-basic/', 'g12-adv': 'https://roshdy1221985.github.io/advanced-math-G12/'};
 const REVN = {'g11-adv': 'الرياضيات المتقدمة – الصف الحادي عشر', 'g12-basic': 'الرياضيات الأساسية – الصف الثاني عشر', 'g12-adv': 'الرياضيات المتقدمة – الصف الثاني عشر'};
 const links = (g, t) => `<div class="lk up" style="--i:1"><a class="cta2" href="e/#${g}/${t}">💻 الاختبار الإلكتروني</a>${REV['g' + g + '-' + t] ? `<a class="cta2" href="${REV['g' + g + '-' + t]}" target="_blank" rel="noopener">📚 المراجعة التفاعلية</a>` : ''}</div>`;
+const QAP = {"g11-basic": [13], "g11-adv": [14, 14, 14], "g12-basic": [14, 14, 13], "g12-adv": [14, 14, 14, 15]};
+const KN = {exam: 'الاختبار', key: 'نموذج الإجابة', qa: 'الأسئلة والحلول'}, KC = {exam: 'e', key: 'k', qa: 'q'};
 const pages = {
   home: () => `<section class="home">
     <img class="pic board" src="m_board.jpg" alt="">
@@ -278,19 +282,20 @@ const pages = {
     return head('اختر الاختبار المطلوب', '#/g' + g, GN[g] + ' › رياضيات ' + TN[t]) +
     `<p class="crumb up" style="margin:-6px 0 12px">الدرجة الكلية: ${H(s.marks)} درجة${s.time ? '، الزمن: ' + s.time : ''}</p>` + links(g, t) + `<div class="grid">` +
     s.pages.map((p, k) => { const i = k + 1, id = `g${g}-${t}-${i}`;
-      return `<div class="model up" style="--i:${k}"><span class="no">${H(i)}</span><div><h3>النموذج ${ORD[k]}</h3><p>الاختبار ${H(p[0])} صفحة، ونموذج الإجابة ${H(p[1])} صفحة</p></div>
+      return `<div class="model up" style="--i:${k}"><span class="no">${H(i)}</span><div><h3>النموذج ${ORD[k]}</h3><p>الاختبار ${H(p[0])} صفحة، ونموذج الإجابة ${H(p[1])} صفحة، والأسئلة والحلول ${H(QAP['g' + g + '-' + t][k])} صفحة</p></div>
         <div class="btns"><a class="pv" href="#/g${g}/${t}/${i}/exam">${EYE}معاينة</a><button class="dl ex${done[id + 'e'] ? ' done' : ''}" data-f="${id}" data-k="exam">${DLI}تحميل الاختبار<span class="ok">✓</span></button>
-        <a class="pv" href="#/g${g}/${t}/${i}/key">${EYE}معاينة</a><button class="dl ky${done[id + 'k'] ? ' done' : ''}" data-f="${id}" data-k="key">${DLI}نموذج الإجابة<span class="ok">✓</span></button></div></div>`; }).join('') +
+        <a class="pv" href="#/g${g}/${t}/${i}/key">${EYE}معاينة</a><button class="dl ky${done[id + 'k'] ? ' done' : ''}" data-f="${id}" data-k="key">${DLI}نموذج الإجابة<span class="ok">✓</span></button>
+        <a class="pv" href="#/g${g}/${t}/${i}/qa">${EYE}معاينة</a><button class="dl qa${done[id + 'q'] ? ' done' : ''}" data-f="${id}" data-k="qa">${DLI}الأسئلة والحلول<span class="ok">✓</span></button></div></div>`; }).join('') +
     `</div><p class="note">علامة ✓ تعني أنك حمّلت الملف من هذا الجهاز.</p>`; }
 };
 pages.reviews = () => head('المراجعات التفاعلية', '#/') + `<p class="crumb up" style="margin:-6px 0 16px">شرح ودروس وتمارين محلولة وأوراق عمل واختبارات قصيرة لكل درس.</p><div class="grid">` +
   Object.keys(REV).map((k, i) => `<a class="opt up ${k.split('-')[1]}" style="--i:${i}" href="${REV[k]}" target="_blank" rel="noopener"><span class="big">${H(k.slice(1, 3))}</span><span><h3>${REVN[k].split(' – ')[0]}</h3><p>${REVN[k].split(' – ')[1]}</p></span><span class="arr">←</span></a>`).join('') + `</div>`;
-pages.view = (g, t, i, k) => { const s = SETS['g' + g + '-' + t], id = `g${g}-${t}-${i}`, n = s.pages[i - 1][k === 'exam' ? 0 : 1];
+pages.view = (g, t, i, k) => { const s = SETS['g' + g + '-' + t], id = `g${g}-${t}-${i}`, n = k === 'qa' ? QAP['g' + g + '-' + t][i - 1] : s.pages[i - 1][k === 'exam' ? 0 : 1];
   const nm = s.pages.length > 1 ? 'النموذج ' + ORD[i - 1] : 'النموذج';
   return head('معاينة ' + nm, '#/g' + g + '/' + t, GN[g] + ' › رياضيات ' + TN[t]) +
-    `<div class="vbar up"><nav class="tabs"><a href="#/g${g}/${t}/${i}/exam" class="${k === 'exam' ? 'on' : ''}">الاختبار</a><a href="#/g${g}/${t}/${i}/key" class="${k === 'key' ? 'on' : ''}">نموذج الإجابة</a></nav>
+    `<div class="vbar up"><nav class="tabs"><a href="#/g${g}/${t}/${i}/exam" class="${k === 'exam' ? 'on' : ''}">الاختبار</a><a href="#/g${g}/${t}/${i}/key" class="${k === 'key' ? 'on' : ''}">نموذج الإجابة</a><a href="#/g${g}/${t}/${i}/qa" class="${k === 'qa' ? 'on' : ''}">الأسئلة والحلول</a></nav>
      <span class="crumb">${H(n)} صفحة</span>
-     <button class="dl ${k === 'exam' ? 'ex' : 'ky'}${done[id + (k === 'exam' ? 'e' : 'k')] ? ' done' : ''}" data-f="${id}" data-k="${k}">${DLI}${k === 'exam' ? 'تحميل الاختبار' : 'تحميل نموذج الإجابة'}<span class="ok">✓</span></button></div>
+     <button class="dl ${k === 'exam' ? 'ex' : k === 'key' ? 'ky' : 'qa'}${done[id + KC[k]] ? ' done' : ''}" data-f="${id}" data-k="${k}">${DLI}تحميل ${KN[k]}<span class="ok">✓</span></button></div>
     <div class="sheets" id="sheets">${Array.from({length: n}, (_, p) => `<div class="sheet wait" data-p="${p + 1}"><span class="pn">صفحة ${H(p + 1)} من ${H(n)}</span></div>`).join('')}</div>`;
 };
 // --- PDF preview with pdf.js, pages drawn only when they scroll into view ---
@@ -330,7 +335,7 @@ function head(title, back, crumb) {
 
 function parse() {
   if (location.hash === '#/reviews') return {name: 'reviews', d: 1};
-  const v = location.hash.match(/^#\/g(11|12)\/(basic|adv)\/([1-4])\/(exam|key)$/);
+  const v = location.hash.match(/^#\/g(11|12)\/(basic|adv)\/([1-4])\/(exam|key|qa)$/);
   if (v && SETS['g' + v[1] + '-' + v[2]].pages[v[3] - 1]) return {name: 'view', d: 4, g: v[1], t: v[2], i: +v[3], k: v[4]};
   const m = location.hash.match(/^#\/(?:(grade)|g(11|12)(?:\/(basic|adv))?)?$/);
   if (!m) return {name: 'home', d: 0};
@@ -379,8 +384,8 @@ function burst(el) {
 async function download(b) {
   const id = b.dataset.f, k = b.dataset.k, url = `files/${id}-${k}.pdf`;
   const [g, t, i] = id.split('-');
-  const name = (k === 'exam' ? 'الاختبار_التجريبي_' : 'دليل_التصحيح_') + i + '_رياضيات_' + TN[t] + '_ص' + g.slice(1) + '.pdf';
-  const ok = () => { done[id + (k === 'exam' ? 'e' : 'k')] = 1; try { localStorage.setItem('mx-done', JSON.stringify(done)); } catch (e) {} b.classList.add('done'); burst(b); };
+  const name = (k === 'exam' ? 'الاختبار_التجريبي_' : k === 'key' ? 'دليل_التصحيح_' : 'الأسئلة_والحلول_') + i + '_رياضيات_' + TN[t] + '_ص' + g.slice(1) + '.pdf';
+  const ok = () => { done[id + KC[k]] = 1; try { localStorage.setItem('mx-done', JSON.stringify(done)); } catch (e) {} b.classList.add('done'); burst(b); };
   if (!dl) { const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); ok(); toast('جاري التحميل…'); return; }
   b.setAttribute('aria-busy', 'true');
   try {
