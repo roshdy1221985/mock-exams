@@ -263,11 +263,15 @@ const links = (g, t) => `<div class="lk up" style="--i:1"><a class="cta2" href="
 const QAP = {"g11-basic": [13], "g11-adv": [14, 14, 14], "g12-basic": [14, 14, 13], "g12-adv": [14, 14, 14, 15]};
 const KN = {exam: 'الاختبار', key: 'نموذج الإجابة', qa: 'الأسئلة والحلول'}, KC = {exam: 'e', key: 'k', qa: 'q'};
 const wzDev = () => { try { let d = localStorage.getItem('rs_dev'); if (!d || !/^[A-Z2-9]{8}$/.test(d)) { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = new Uint32Array(8); crypto.getRandomValues(r); d = [...r].map(x => A[x % 32]).join(''); localStorage.setItem('rs_dev', d); } return d.slice(0, 4) + '-' + d.slice(4); } catch (e) { return ''; } };
-const WZF = 'https://kwxaxwvulbcilmyzqibr.supabase.co/functions/v1/wz-file', WZ = {'g11-adv': 1};
-const WZL = [['الأولى', 'المعادلات والمتباينات والدوال التربيعية', 52, 30], ['الثانية', 'الدوال', 45, 26], ['الثالثة', 'المتتاليات والمتسلسلات', 42, 22], ['الرابعة', 'تحليل البيانات', 28, 16], ['الخامسة', 'الهندسة الإحداثية', 29, 19], ['السادسة', 'المصفوفات', 28, 19]];
-const wz = () => `<h2 class="wzh up">📘 أسئلة امتحانات الوزارة موزّعة على الوحدات <span class="free">مجاني الآن</span></h2><div class="lk up" style="margin:0 0 12px"><a class="cta2" href="wizara/">📲 تطبيق «أسئلة الوزارة» المستقل</a></div><p class="crumb up" style="margin:-4px 0 12px">امتحانات نهاية الفصل الأول من ٢٠٢٢/٢٠٢٣ إلى ٢٠٢٥/٢٠٢٦ – شرح كل درس وأسئلته الوزارية وحلولها بتوزيع الدرجات.</p><div class="grid">` +
-  WZL.map((u, k) => `<div class="model up" style="--i:${k}"><span class="no">${H(k + 1)}</span><div><h3>الوحدة ${u[0]}: ${u[1]}</h3><p>${H(u[2])} سؤالًا وزاريًّا – ${H(u[3])} صفحة</p></div>
-    <div class="btns"><a class="pv wzb" href="#" data-u="${k + 1}">${EYE}معاينة</a><a class="dl qa wzb" href="#" data-u="${k + 1}" data-dl="1">${DLI}تحميل الملف</a></div></div>`).join('') + `</div>`;
+const WZF = 'https://kwxaxwvulbcilmyzqibr.supabase.co/functions/v1/wz-file';
+const WZ = {
+  'g11-adv': {g: '11a', app: 'wizara/', t: 'أسئلة امتحانات الوزارة موزّعة على الوحدات', an: 'أسئلة الوزارة', d: 'امتحانات نهاية الفصل الأول من ٢٠٢٢/٢٠٢٣ إلى ٢٠٢٥/٢٠٢٦ – شرح كل درس وأسئلته الوزارية وحلولها بتوزيع الدرجات.',
+    L: [['الأولى', 'المعادلات والمتباينات والدوال التربيعية', '٥٢ سؤالًا وزاريًّا', 30], ['الثانية', 'الدوال', '٤٥ سؤالًا وزاريًّا', 26], ['الثالثة', 'المتتاليات والمتسلسلات', '٤٢ سؤالًا وزاريًّا', 22], ['الرابعة', 'تحليل البيانات', '٢٨ سؤالًا وزاريًّا', 16], ['الخامسة', 'الهندسة الإحداثية', '٢٩ سؤالًا وزاريًّا', 19], ['السادسة', 'المصفوفات', '٢٨ سؤالًا وزاريًّا', 19]]},
+  'g12-adv': {g: '12a', app: 'wizara12/', t: 'أسئلة امتحانات الدبلوم موزّعة على الوحدات', an: 'أسئلة الدبلوم ١٢', d: 'امتحانات الدبلوم من ٢٠٢٣/٢٠٢٤ إلى ٢٠٢٥/٢٠٢٦ + تدريب إضافي من ٨ امتحانات تجريبية – شرح مفصّل وأمثلة محلولة لكل درس، والحلول بتوزيع الدرجات.',
+    L: [['الأولى', 'القياس الدائري', '٢٨ وزاري + ٣٤ تدريبي', 37], ['الثانية', 'حساب المثلثات', '٥٠ وزاري + ٦٧ تدريبي', 66], ['الثالثة', 'مقدمة في النهايات والاتصال', '٤٢ وزاري + ٥٦ تدريبي', 52], ['الرابعة', 'التفاضل', '٤٨ وزاري + ٦٥ تدريبي', 60]]}};
+const wz = k => { const W = WZ[k]; return `<h2 class="wzh up">📘 ${W.t} <span class="free">مجاني الآن</span></h2><div class="lk up" style="margin:0 0 12px"><a class="cta2" href="${W.app}">📲 تطبيق «${W.an}» المستقل</a></div><p class="crumb up" style="margin:-4px 0 12px">${W.d}</p><div class="grid">` +
+  W.L.map((u, i) => `<div class="model up" style="--i:${i}"><span class="no">${H(i + 1)}</span><div><h3>الوحدة ${u[0]}: ${u[1]}</h3><p>${u[2]} – ${H(u[3])} صفحة</p></div>
+    <div class="btns"><a class="pv wzb" href="#" data-g="${W.g}" data-r="${k}" data-u="${i + 1}">${EYE}معاينة</a><a class="dl qa wzb" href="#" data-g="${W.g}" data-r="${k}" data-u="${i + 1}" data-dl="1">${DLI}تحميل الملف</a></div></div>`).join('') + `</div>`; };
 const pages = {
   home: () => `<section class="home">
     <img class="pic board" src="m_board.jpg" alt="">
@@ -293,7 +297,7 @@ const pages = {
         <div class="btns"><a class="pv" href="#/g${g}/${t}/${i}/exam">${EYE}معاينة</a><button class="dl ex${done[id + 'e'] ? ' done' : ''}" data-f="${id}" data-k="exam">${DLI}تحميل الاختبار<span class="ok">✓</span></button>
         <a class="pv" href="#/g${g}/${t}/${i}/key">${EYE}معاينة</a><button class="dl ky${done[id + 'k'] ? ' done' : ''}" data-f="${id}" data-k="key">${DLI}نموذج الإجابة<span class="ok">✓</span></button>
         <a class="pv" href="#/g${g}/${t}/${i}/qa">${EYE}معاينة</a><button class="dl qa${done[id + 'q'] ? ' done' : ''}" data-f="${id}" data-k="qa">${DLI}الأسئلة والحلول<span class="ok">✓</span></button></div></div>`; }).join('') +
-    `</div>` + (WZ['g' + g + '-' + t] ? wz() : '') + `<p class="note">علامة ✓ تعني أنك حمّلت الملف من هذا الجهاز.</p>`; }
+    `</div>` + (WZ['g' + g + '-' + t] ? wz('g' + g + '-' + t) : '') + `<p class="note">علامة ✓ تعني أنك حمّلت الملف من هذا الجهاز.</p>`; }
 };
 pages.reviews = () => head('المراجعات التفاعلية', '#/') + `<p class="crumb up" style="margin:-6px 0 16px">شرح ودروس وتمارين محلولة وأوراق عمل واختبارات قصيرة لكل درس.</p><div class="grid">` +
   Object.keys(REV).map((k, i) => `<a class="opt up ${k.split('-')[1]}" style="--i:${i}" href="${REV[k]}" target="_blank" rel="noopener"><span class="big">${H(k.slice(1, 3))}</span><span><h3>${REVN[k].split(' – ')[0]}</h3><p>${REVN[k].split(' – ')[1]}</p></span><span class="arr">←</span></a>`).join('') + `</div>`;
@@ -379,10 +383,10 @@ document.addEventListener('click', e => {
   const st = e.target.closest('.st'); if (st && !st.disabled && st.dataset.href) { location.hash = st.dataset.href; return; }
   const b = e.target.closest('button.dl'); if (b) download(b);
   const z = e.target.closest('.wzb'); if (z) { e.preventDefault(); const w = window.open('about:blank', '_blank');
-    fetch(WZF, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({u: +z.dataset.u, dl: !!z.dataset.dl, src: 'portal', dev: wzDev()})}).then(r => r.json()).then(j => {
+    fetch(WZF, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({g: z.dataset.g, u: +z.dataset.u, dl: !!z.dataset.dl, src: 'portal', dev: wzDev()})}).then(r => r.json()).then(j => {
       if (j.url) { if (w) w.location.href = j.url; else location.href = j.url; return; }
-      if (w) w.close(); alert(j.locked ? 'ملفات أسئلة الوزارة متاحة للمشتركين في تطبيق المراجعات التفاعلية.' : 'تعذّر فتح الملف، حاول مرة أخرى.');
-      if (j.locked) window.open(REV['g11-adv'], '_blank'); }).catch(() => { if (w) w.close(); alert('تحتاج اتصالًا بالإنترنت لفتح الملف.'); }); }
+      if (w) w.close(); alert(j.locked ? 'هذه الملفات متاحة للمشتركين في تطبيق المراجعات التفاعلية.' : 'تعذّر فتح الملف، حاول مرة أخرى.');
+      if (j.locked) window.open(REV[z.dataset.r], '_blank'); }).catch(() => { if (w) w.close(); alert('تحتاج اتصالًا بالإنترنت لفتح الملف.'); }); }
 });
 
 function burst(el) {

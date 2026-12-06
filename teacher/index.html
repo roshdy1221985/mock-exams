@@ -213,6 +213,7 @@ const L={
   g12a:{n:'مراجعة الثاني عشر متقدم',d:'القياس الدائري وحساب المثلثات',u:GH+'/advanced-math-G12/',ic:'١٢'},
   mock:{n:'الاختبارات التجريبية',d:'نماذج + نماذج إجابة للحادي عشر والثاني عشر',u:GH+'/mock-exams/',ic:'📝'},
   wiz:{n:'أسئلة الوزارة – متقدم ١١',d:'٦ وحدات مرتبة بالحلول',u:GH+'/mock-exams/wizara/',ic:'📘'},
+  wiz12:{n:'أسئلة الدبلوم – متقدم ١٢',d:'٤ وحدات: شرح مفصّل + ٣٩٠ سؤالًا محلولًا',u:GH+'/mock-exams/wizara12/',ic:'📗'},
   board:{n:'سبورة الإمبراطورية',d:'سبورة رياضيات للعرض والشرح في الفصل',u:GH+'/Sabora/'+encodeURIComponent('سبورة الإمبراطورية.html'),ic:'🖊️'},
   tafaul:{n:'تفاعل الحصة',d:'مجموعات ونقاط وتحفيز الطلاب',u:GH+'/tafaul/teacher.html',ic:'⚡'},
   editor:{n:'محرر الرياضيات',d:'كتابة المعادلات ورسم الدوال بالعربي والتصدير لـ Word',u:GH+'/rasem-dawal/',ic:'∑'},
@@ -226,10 +227,10 @@ const L={
 const CARDS=[['grades','gradebook'],['board','@board'],['reviews','@reviews'],['noor','noor'],['editor','editor'],['library','@library']];
 const P={
   board:{t:'سبورة الإمبراطورية',img:'board_top',c:'#14a06c',g:[['أدوات الحصة',['board','tafaul','editor']],['التقويم',['gradebook']]]},
-  reviews:{t:'مراجعات واختبارات تفاعلية',img:'reviews',c:'#7a3fe0',g:[['المراجعات التفاعلية',['g8','g11','g12b','g12a']],['الاختبارات',['mock','wiz']]]},
-  library:{t:'المكتبة الرياضية',img:'library',c:'#14a08c',g:[['ملفات وأسئلة',['wiz','mock']],['المنصة',['emp','fame','empst','student']]]},
+  reviews:{t:'مراجعات واختبارات تفاعلية',img:'reviews',c:'#7a3fe0',g:[['المراجعات التفاعلية',['g8','g11','g12b','g12a']],['الاختبارات',['mock','wiz','wiz12']]]},
+  library:{t:'المكتبة الرياضية',img:'library',c:'#14a08c',g:[['ملفات وأسئلة',['wiz','wiz12','mock']],['المنصة',['emp','fame','empst','student']]]},
   empire:{t:'إمبراطورية الرياضيات',img:'empire',c:'#0b2a8a',g:[['المنصة التعليمية',['emp','fame','empst']],['شارك طلابك',['student']]]},
-  content:{t:'محتوى الدروس',c:'#1f4fd1',g:[['المراجعات التفاعلية',['g8','g11','g12b','g12a']],['ملفات وأسئلة',['wiz','mock']],['أدوات',['board','editor','noor','tafaul']]]}
+  content:{t:'محتوى الدروس',c:'#1f4fd1',g:[['المراجعات التفاعلية',['g8','g11','g12b','g12a']],['ملفات وأسئلة',['wiz','wiz12','mock']],['أدوات',['board','editor','noor','tafaul']]]}
 };
 const GR={g5:'الخامس',g6:'السادس',g7:'السابع',g8:'الثامن',g9:'التاسع',g10:'العاشر',g11b:'١١ أساسي',g11a:'١١ متقدم',g12b:'١٢ أساسي',g12a:'١٢ متقدم'};
 const REG=['مسقط','الباطنة شمال','الباطنة جنوب','الداخلية','الشرقية شمال','الشرقية جنوب','الظاهرة','البريمي','الوسطى','ظفار','مسندم'];
@@ -416,7 +417,7 @@ async function saveProfile(p,mid){const m=document.getElementById(mid);if(m){m.c
 document.getElementById('avf').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),S=256,s=Math.min(im.width,im.height);c.width=c.height=S;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,S,S);saveProfile({avatar:c.toDataURL('image/jpeg',.82)},'mP');URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f);e.target.value=''};
 const dr=document.getElementById('dr'),closeDr=()=>dr.classList.remove('show');
 function openDr(){const grp=(t,ks)=>`<div class="t">${t}</div>`+ks.map(k=>`<a ${L[k].u?`href="${L[k].u}" data-t="${k}"`:`href="#" data-soon="${k}" style="opacity:.55"`}><span>${L[k].ic}</span>${L[k].n}${L[k].soon?' (قريبًا)':''}</a>`).join('');
-  document.getElementById('drIn').innerHTML=`<h3>👑 كل الأدوات</h3>`+grp('أدوات الحصة',['board','tafaul','editor'])+grp('المراجعات',['g8','g11','g12b','g12a'])+grp('الاختبارات والتقويم',['mock','wiz','gradebook'])+grp('المنصة والتحضير',['emp','fame','empst','noor','student'])+`<div class="t">حسابي</div><a href="#" data-n="dash">📊 لوحة التحكم</a><a href="#" data-n="profile">👤 الملف الشخصي</a><a href="#" data-n="subs">💳 الاشتراكات</a>`;
+  document.getElementById('drIn').innerHTML=`<h3>👑 كل الأدوات</h3>`+grp('أدوات الحصة',['board','tafaul','editor'])+grp('المراجعات',['g8','g11','g12b','g12a'])+grp('الاختبارات والتقويم',['mock','wiz','wiz12','gradebook'])+grp('المنصة والتحضير',['emp','fame','empst','noor','student'])+`<div class="t">حسابي</div><a href="#" data-n="dash">📊 لوحة التحكم</a><a href="#" data-n="profile">👤 الملف الشخصي</a><a href="#" data-n="subs">💳 الاشتراكات</a>`;
   dr.classList.add('show')}
 dr.onclick=e=>{if(e.target===dr)closeDr()};
 
