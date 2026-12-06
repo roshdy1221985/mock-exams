@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>إدارة حسابات المعلمين</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Tajawal,system-ui;background:#eef2ff;color:#14214d}
+.w{max-width:760px;margin:auto;padding:14px}
+h1{color:#0b2a8a;font-size:22px;margin:6px 0 12px}
+.box{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 4px 14px rgba(11,42,138,.1)}
+input,select,button{font:inherit;padding:9px 10px;border-radius:10px;border:1.5px solid #dfe6fa}
+button{background:#1f4fd1;color:#fff;border:0;font-weight:800;cursor:pointer}
+.k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.k div{background:#fff;border-radius:14px;padding:10px;text-align:center}.k b{display:block;font-size:24px;color:#1f4fd1}
+.u{border-bottom:1px solid #eef1fb;padding:10px 0}.u:last-child{border:0}.u b{font-size:15.5px}.u small{color:#5b6b9a;display:block}
+.u .f{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.u .f input{width:130px}
+.p{display:inline-block;background:#fff2cf;color:#8a5c00;border-radius:9px;padding:0 8px;font-size:12px;font-weight:800}
+</style></head><body><div class="w">
+<h1>👑 إدارة حسابات منصة المعلم</h1>
+<div class="box" id="lg"><input type="password" id="pw" placeholder="كلمة سر الإدارة"> <button id="go">دخول</button> <span id="m"></span></div>
+<div id="out"></div></div>
+<script>
+const SB='https://kwxaxwvulbcilmyzqibr.supabase.co',KEY='sb_publishable_8CxlUsUN1YBChfXb0VS_WA_tFT59g5X';
+const H=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fd=d=>d?new Intl.DateTimeFormat('ar-OM-u-nu-arab',{day:'numeric',month:'short',year:'numeric'}).format(new Date(d)):'—';
+async function rpc(fn,a){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(a)});const j=await r.json().catch(()=>null);if(!r.ok)throw new Error(j&&j.message||r.status);return j}
+let PW='';
+async function load(){const m=document.getElementById('m');m.textContent='…';
+ try{const us=await rpc('tp_admin_users',{pass:PW});m.textContent='';document.getElementById('lg').style.display='none';
+  const wk=us.filter(u=>u.last_login&&new Date(u.last_login)>Date.now()-7*864e5).length,paid=us.filter(u=>u.plan!=='free').length;
+  document.getElementById('out').innerHTML=`<div class="k"><div><b>${H(us.length)}</b>معلم مسجّل</div><div><b>${H(wk)}</b>نشط هذا الأسبوع</div><div><b>${H(paid)}</b>مشترك</div></div>
+  <div class="box"><input id="q" placeholder="بحث بالاسم أو الهاتف" style="width:100%">${us.map(u=>`<div class="u" data-s="${esc((u.name+' '+u.login+' '+(u.school||'')).toLowerCase())}"><b>${esc(u.name)}</b> <span class="p">${esc(u.plan)}${u.plan_until?' حتى '+fd(u.plan_until):''}</span><small dir="auto">${esc(u.login)} · ${esc(u.school||'—')} · سجّل ${fd(u.created_at)} · آخر دخول ${fd(u.last_login)} · ${H(u.events)} استخدام</small>
+   <div class="f"><select data-p><option ${u.plan==='free'?'selected':''} value="free">مجاني</option><option ${u.plan==='pro'?'selected':''} value="pro">احترافي</option><option ${u.plan==='school'?'selected':''} value="school">مدرسة</option><option ${u.plan==='vip'?'selected':''} value="vip">ذهبي</option></select><input type="date" data-d value="${u.plan_until||''}"><input data-np placeholder="كلمة سر جديدة؟"><button data-id="${u.id}">حفظ</button></div></div>`).join('')}</div>`;
+  document.getElementById('q').oninput=e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.u').forEach(d=>d.style.display=d.dataset.s.includes(q)?'':'none')}}
+ catch(e){m.textContent='❌ '+e.message}}
+document.getElementById('go').onclick=()=>{PW=document.getElementById('pw').value;load()};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-id]');if(!b)return;const r=b.closest('.u');
+ try{await rpc('tp_admin_set',{pass:PW,uid:b.dataset.id,p_plan:r.querySelector('[data-p]').value,p_until:r.querySelector('[data-d]').value||null,p_newpass:r.querySelector('[data-np]').value||null});b.textContent='✓';setTimeout(load,600)}catch(x){alert(x.message)}});
+</script></body></html>
