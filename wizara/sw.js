@@ -1,4 +1,4 @@
-const V='wz11-v1';
+const V='wz11-v2';
 const FILES=['./','./index.html','./cover.jpg','./manifest.webmanifest','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('wz11-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

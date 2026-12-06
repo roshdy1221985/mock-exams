@@ -89,7 +89,7 @@ function toast(m) { const t = document.createElement('div'); t.className = 'toas
 function paint() { const s = seen();
   document.getElementById('units').innerHTML = U.map((u, k) => `<div class="u ${s[k + 1] ? 'seen' : ''}" style="--i:${k}"><div class="no">${s[k + 1] ? '✓' : H(k + 1)}</div><div class="tx"><h3>الوحدة ${u[0]}: ${u[1]}</h3><p>${H(u[2])} سؤالًا وزاريًّا – ${H(u[3])} صفحة PDF${s[k + 1] ? '<span class="tag">فتحتها من قبل</span>' : ''}</p>
     <div class="bt"><button data-u="${k + 1}">👁️ قراءة</button><button class="dl" data-u="${k + 1}" data-dl="1">⬇️ تحميل</button></div></div></div>`).join(''); }
-async function open(u, dl, w) {
+async function getFile(u, dl, w) {
   try { const r = await fetch(FN, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({u, dl, app: APP, src: 'wapp', dev: dev(), code: myCode()})}); const j = await r.json();
     if (j.url) { const s = seen(); s[u] = 1; ls.set('wz_seen', JSON.stringify(s)); paint(); if (w) w.location.href = j.url; else location.href = j.url; return; }
     if (w) w.close(); if (j.locked) { setFree(false); lic(u, dl); return; } toast('تعذّر فتح الملف، حاول مرة أخرى');
@@ -105,7 +105,7 @@ function lic(u, dl) { const d = document.createElement('div'); d.className = 'dl
 function setFree(f) { const b = document.getElementById('free'); b.classList.toggle('lk', !f); document.getElementById('freeTx').textContent = f ? 'كل الملفات مجانية الآن' : (myCode() ? '✅ اشتراكك مفعّل' : '🔒 الملفات للمشتركين'); }
 document.addEventListener('click', e => { const b = e.target.closest('button[data-u]'); if (!b) return; const w = window.open('about:blank', '_blank');
   if (w) try { w.document.write('<p dir=rtl style="font:20px sans-serif;text-align:center;margin-top:40vh">⏳ جاري فتح الملف...</p>'); } catch (_) {}
-  open(+b.dataset.u, !!b.dataset.dl, w); });
+  getFile(+b.dataset.u, !!b.dataset.dl, w); });
 document.getElementById('share').onclick = e => { e.preventDefault(); const d = {title: 'أسئلة الوزارة – متقدم الحادي عشر', text: 'أسئلة امتحانات الوزارة موزّعة على الوحدات بالحلول – أ. رشدي سيد', url: location.href.split('#')[0]};
   if (navigator.share) navigator.share(d).catch(() => {}); else { try { navigator.clipboard.writeText(d.url); toast('تم نسخ الرابط'); } catch (_) {} } };
 if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) document.getElementById('inst').remove();
