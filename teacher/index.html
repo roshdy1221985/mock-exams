@@ -1,50 +1,160 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>تطبيق المعلم – إمبراطورية الرياضيات | أ. رشدي سيد</title>
-<meta name="theme-color" content="#0a2268"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="تطبيق المعلم"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
-<meta property="og:title" content="تطبيق المعلم – إمبراطورية الرياضيات | أ. رشدي سيد"><meta property="og:image" content="https://roshdy1221985.github.io/mock-exams/wizara/cover.jpg">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>إمبراطورية الرياضيات – تطبيق المعلم | أ. رشدي سيد</title>
+<meta name="theme-color" content="#0b2a8a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="تطبيق المعلم">
+<meta property="og:title" content="إمبراطورية الرياضيات – منصة شاملة للمعلم">
+<meta property="og:image" content="https://roshdy1221985.github.io/mock-exams/teacher/img/hero.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&family=El+Messiri:wght@700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--n:#0a2268;--n2:#1a3fa8;--g:#e7b443;--g2:#f6d27a;--ink:#13204a}
+:root{--n:#0b2a8a;--n2:#1f4fd1;--g:#e7b443;--g2:#f6d27a;--ink:#14214d;--bg:#e9eefc}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;min-height:100%}
-body{font-family:Tajawal,system-ui,sans-serif;color:var(--ink);background:#061440;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-.sky{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% -10%,#2b5fd0 0,#0a2268 45%,#040d2e 100%);overflow:hidden}
-.sky i{position:absolute;color:rgba(246,210,122,.16);font:700 28px 'Amiri',serif;animation:fl linear infinite}
-@keyframes fl{from{transform:translateY(105vh) rotate(0)}to{transform:translateY(-15vh) rotate(25deg)}}
-.top{text-align:center;color:#fff;padding:22px 16px 8px}
-.crown{font-size:54px;display:inline-block;animation:cr 3s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(231,180,67,.5))}
-@keyframes cr{50%{transform:translateY(-6px) rotate(-4deg)}}
-.top h1{margin:2px 0 0;font:700 27px 'El Messiri',Tajawal;background:linear-gradient(#fff6d8,#f6d27a 55%,#d79c12);-webkit-background-clip:text;background-clip:text;color:transparent}
-.top .who{margin-top:4px;color:#dbe5ff;font-weight:700}
-.top .hi{display:inline-block;margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(231,180,67,.5);border-radius:20px;padding:5px 14px;font-weight:700;font-size:14px;color:var(--g2)}
-main{max-width:720px;margin:auto;padding:6px 14px 30px}
-.sec{margin:18px 0 10px;display:flex;align-items:center;gap:10px;color:#fff;font:700 19px 'El Messiri',Tajawal}
-.sec .b{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--c);box-shadow:0 0 0 2px var(--g);font-size:19px}
-.sec::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,rgba(231,180,67,.6))}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.t{position:relative;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:linear-gradient(180deg,#fff,#f3f6ff);border-radius:18px;padding:12px 12px 12px;min-height:118px;box-shadow:0 8px 20px rgba(0,0,0,.25);border-top:4px solid var(--c);overflow:hidden;animation:up .5s ease both;animation-delay:calc(var(--i)*60ms);transition:transform .15s}
-.t:active{transform:scale(.96)}
-@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.t .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:800 20px 'El Messiri',Tajawal;color:#fff;background:linear-gradient(145deg,var(--c),#1d2148);box-shadow:0 3px 0 var(--g)}
-.t b{font-size:15.5px;line-height:1.35}.t small{font-size:12.5px;color:#56679a;line-height:1.5}
-.t::after{content:"⬅";position:absolute;left:12px;top:14px;color:var(--c);font-size:15px;opacity:.6}
-.t.soon{opacity:.55}.t.soon::after{content:"قريبًا";font:800 11px Tajawal;opacity:1;background:var(--g);color:var(--n);border-radius:10px;padding:1px 7px}
-.t.hot::before{content:"جديد";position:absolute;left:-26px;top:12px;transform:rotate(-45deg);background:#c0392b;color:#fff;font:800 11px Tajawal;padding:2px 30px}
-.t.emp{grid-column:1/-1;flex-direction:row;align-items:center;min-height:auto;background:linear-gradient(135deg,#0a2268,#1a3fa8);color:#fff;border-top-color:var(--g)}
-.t.emp small{color:#dbe5ff}.t.emp .ic{background:linear-gradient(#f8d67f,#e7b443);color:var(--n)}
-.wide{grid-column:1/-1}
-footer{text-align:center;color:#c9d5ff;font-weight:700;padding:16px 10px 26px;font-size:13.5px}
-footer b{color:var(--g2);font-size:16px}
-.inst{margin-top:16px;background:rgba(255,255,255,.08);border:1.5px dashed rgba(231,180,67,.6);border-radius:16px;color:#e8eeff;padding:10px 14px;font-size:13px;line-height:1.7}
-</style></head><body><div class="sky" id="sky"></div>
-<div class="top"><span class="crown">👑</span><h1>تطبيق المعلم</h1><div class="who">إمبراطورية الرياضيات – أ. رشدي سيد</div><div class="hi" id="hi"></div></div>
-<main><div class="sec" style="--c:#3d35b5"><span class="b">📚</span>المراجعات التفاعلية</div><div class="grid"><a class="t" style="--i:0;--c:#3d35b5" href="https://roshdy1221985.github.io/math-G8/"><span class="ic">٨</span><span><b>الصف الثامن</b><br><small>الأعداد الصحيحة والقوى والجذور …</small></span></a><a class="t" style="--i:1;--c:#3d35b5" href="https://roshdy1221985.github.io/11-advanced-math/"><span class="ic">١١</span><span><b>الحادي عشر متقدم</b><br><small>٥ وحدات – شرح وأوراق عمل واختبارات</small></span></a><a class="t" style="--i:2;--c:#3d35b5" href="https://roshdy1221985.github.io/12-math-basic/"><span class="ic">١٢</span><span><b>الثاني عشر أساسي</b><br><small>الأسس واللوغاريتمات والتفاضل</small></span></a><a class="t" style="--i:3;--c:#3d35b5" href="https://roshdy1221985.github.io/advanced-math-G12/"><span class="ic">١٢</span><span><b>الثاني عشر متقدم</b><br><small>القياس الدائري وحساب المثلثات</small></span></a></div><div class="sec" style="--c:#13895a"><span class="b">🧑‍🏫</span>أدوات الحصة</div><div class="grid"><a class="t" style="--i:4;--c:#13895a" href="https://roshdy1221985.github.io/Sabora/سبورة الإمبراطورية.html"><span class="ic">🖊️</span><span><b>سبورة الإمبراطورية</b><br><small>سبورة رياضيات للعرض في الفصل</small></span></a><a class="t" style="--i:5;--c:#13895a" href="https://roshdy1221985.github.io/tafaul/teacher.html"><span class="ic">⚡</span><span><b>تفاعل الحصة</b><br><small>لوحة المعلم: مجموعات ونقاط وتفاعل</small></span></a><a class="t" style="--i:6;--c:#13895a" href="https://roshdy1221985.github.io/rasem-dawal/"><span class="ic">📈</span><span><b>راسم الدوال</b><br><small>رسم الدوال بالعربي والتصدير لـ Word</small></span></a></div><div class="sec" style="--c:#d9822b"><span class="b">📝</span>الاختبارات والتقويم</div><div class="grid"><a class="t" style="--i:7;--c:#d9822b" href="https://roshdy1221985.github.io/mock-exams/"><span class="ic">📄</span><span><b>الاختبارات التجريبية</b><br><small>نماذج + نماذج إجابة + الأسئلة والحلول</small></span></a><a class="t" style="--i:8;--c:#d9822b" href="https://roshdy1221985.github.io/mock-exams/e/teacher.html"><span class="ic">📊</span><span><b>نتائج الاختبارات الإلكترونية</b><br><small>درجات الطلاب لكل نموذج</small></span></a><a class="t" style="--i:9;--c:#d9822b" href="https://roshdy1221985.github.io/mock-exams/wizara/stats.html"><span class="ic">📘</span><span><b>أسئلة الوزارة – متقدم ١١</b><br><small>الملفات + إحصائيات المتفاعلين</small></span></a><a class="t soon" style="--i:10;--c:#d9822b" href="#" onclick="return false"><span class="ic">📒</span><span><b>سجل الدرجات</b><br><small>سجل التقويم المستمر</small></span></a></div><div class="sec" style="--c:#c0392b"><span class="b">👑</span>الإمبراطورية والتحضير</div><div class="grid"><a class="t" style="--i:11;--c:#c0392b" href="https://math-empire22.onrender.com/teachers"><span class="ic">👑</span><span><b>إمبراطورية الرياضيات</b><br><small>بوابة المعلم في المنصة</small></span></a><a class="t" style="--i:12;--c:#c0392b" href="https://roshdy1221985.github.io/noor-filler/"><span class="ic">🗂️</span><span><b>عبّي تحضير نور</b><br><small>تعبئة التحضير على منصة نور</small></span></a><a class="t" style="--i:13;--c:#c0392b" href="https://math-empire22.onrender.com/wall-of-fame"><span class="ic">🏆</span><span><b>لوحة الشرف</b><br><small>جدار المتميزين في المنصة</small></span></a></div><div class="inst" id="inst"><b style="color:#f6d27a">📲 ثبّت التطبيق:</b> آيفون: Safari ← مشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية». أندرويد: القائمة ⋮ ← «تثبيت التطبيق».</div></main><footer>إعداد<br><b>أ. رشدي سيد</b><br>٩٦٦٩٠١٢٣</footer>
-<script>const S=['∑','π','√','∞','س²','Δ','θ','∫','ص','٪','÷','≤'],sk=document.getElementById('sky');for(let i=0;i<18;i++){const e=document.createElement('i');e.textContent=S[i%S.length];e.style.left=(Math.random()*95)+'%';e.style.fontSize=(18+Math.random()*26)+'px';e.style.animationDuration=(14+Math.random()*16)+'s';e.style.animationDelay=(-Math.random()*20)+'s';sk.appendChild(e)}
-const greet=()=>{const h=new Date().getHours();return h<12?'صباح الخير':h<17?'نهارك سعيد':'مساء الخير'};
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-const D=new Intl.DateTimeFormat('ar-OM-u-nu-arab',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
-document.getElementById('hi').textContent=greet()+' يا أستاذ ✦ '+D;if(standalone)document.getElementById('inst').remove();
-</script></body></html>
+html,body{margin:0}
+body{font-family:Tajawal,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+.app{max-width:560px;margin:auto;min-height:100vh;background:linear-gradient(#f3f6ff,#e3e9fb);padding-bottom:calc(84px + env(safe-area-inset-bottom));position:relative}
+img{display:block;width:100%;height:auto}
+.hdr{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top);background:#f3f6ff}
+.hdr .menu{position:absolute;left:1.5%;bottom:0;width:15%;height:100%;border:0;background:transparent}
+.hero{padding:0 0 4px;animation:fade .7s ease both}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px 8px}
+.cards button{border:0;padding:0;background:none;border-radius:14px;overflow:hidden;box-shadow:0 6px 16px rgba(11,42,138,.14);animation:up .5s ease both;animation-delay:calc(var(--i)*90ms);transition:transform .15s}
+.cards button:active{transform:scale(.96)}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.greet{margin:6px 10px 2px;text-align:center;font-weight:800;color:var(--n);font-size:14.5px}
+.greet span{color:#8a5c00}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;z-index:30;padding-bottom:env(safe-area-inset-bottom);background:#f3f6ff}
+.nav .hit{position:absolute;top:0;height:100%;width:20%;border:0;background:transparent}
+.nav .on{position:absolute;top:8%;height:84%;width:18.6%;border-radius:16px;box-shadow:0 0 0 3px var(--g2) inset;pointer-events:none;transition:right .25s}
+/* inner pages */
+.page{display:none;padding:10px 10px 20px;animation:fade .35s ease both}
+.page.show{display:block}
+.home.hide{display:none}
+.ph{display:flex;align-items:center;gap:10px;margin:4px 2px 12px}
+.ph button{flex:none;width:40px;height:40px;border-radius:12px;border:0;background:var(--n);color:#fff;font-size:20px}
+.ph h2{margin:0;font-size:21px;color:var(--n)}
+.banner{border-radius:16px;overflow:hidden;box-shadow:0 6px 16px rgba(11,42,138,.14);margin-bottom:12px}
+.row{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:#fff;border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:0 4px 14px rgba(11,42,138,.10);border-right:5px solid var(--c,#1f4fd1);animation:up .4s ease both;animation-delay:calc(var(--i)*60ms)}
+.row:active{transform:scale(.98)}
+.row .ic{flex:none;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font:800 22px Tajawal;color:#fff;background:linear-gradient(145deg,var(--c,#1f4fd1),#0b1f5e);box-shadow:0 3px 0 var(--g)}
+.row b{display:block;font-size:16px}.row small{color:#56679a;font-size:13px;line-height:1.5}
+.row .go{margin-inline-start:auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--c,#1f4fd1);color:#fff;font-size:15px;flex:none}
+.row.soon{opacity:.55}.row.soon .go{background:var(--g);color:var(--n);font-size:10px;font-weight:800;width:auto;padding:0 8px;border-radius:10px}
+.grp{margin:16px 4px 8px;font-weight:800;color:var(--n);font-size:15px;display:flex;align-items:center;gap:8px}
+.grp::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--g))}
+.box{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 4px 14px rgba(11,42,138,.10);line-height:1.8;font-size:14.5px}
+.btn{display:block;width:100%;text-align:center;font:800 15px Tajawal;border:0;border-radius:14px;padding:12px;background:linear-gradient(135deg,var(--n2),var(--n));color:#fff;text-decoration:none;margin-top:8px}
+.btn.gold{background:linear-gradient(#f8d67f,#e7b443);color:var(--n)}.btn.wa{background:linear-gradient(#2ee07a,#1aa956)}
+/* drawer */
+.dr{position:fixed;inset:0;z-index:50;background:rgba(6,20,64,.55);display:none}
+.dr.show{display:block}
+.dr>div{position:absolute;top:0;bottom:0;left:0;width:84%;max-width:360px;background:#fff;overflow:auto;padding:calc(14px + env(safe-area-inset-top)) 12px 20px;animation:sl .25s ease both}
+@keyframes sl{from{transform:translateX(-100%)}to{transform:none}}
+.dr h3{margin:0 0 6px;color:var(--n)}
+.dr a{display:flex;align-items:center;gap:10px;padding:10px 6px;border-bottom:1px solid #eef1fb;text-decoration:none;color:var(--ink);font-weight:700;font-size:14.5px}
+.dr .t{font-size:12px;color:#8a5c00;font-weight:800;margin:12px 4px 2px}
+footer{text-align:center;color:#56679a;font-size:12.5px;padding:10px 0 4px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hdr"><img src="img/header.jpg" alt="إمبراطورية الرياضيات – أ. رشدي سيد معلم رياضيات"><button class="menu" id="menu" aria-label="القائمة"></button></div>
+
+  <div class="home" id="home">
+    <div class="hero"><img src="img/hero.jpg" alt="إمبراطورية الرياضيات – منصة شاملة للمعلم"></div>
+    <div class="greet" id="greet"></div>
+    <div class="cards">
+      <button style="--i:0" data-p="board"><img src="img/board.jpg" alt="سبورة الإمبراطورية"></button>
+      <button style="--i:1" data-p="grades"><img src="img/grades.jpg" alt="سجل الدرجات الإلكتروني"></button>
+      <button style="--i:2" data-p="library"><img src="img/library.jpg" alt="المكتبة الرياضية"></button>
+      <button style="--i:3" data-p="reviews"><img src="img/reviews.jpg" alt="مراجعات واختبارات تفاعلية"></button>
+    </div>
+    <footer>إعداد أ. رشدي سيد – ٩٦٦٩٠١٢٣</footer>
+  </div>
+
+  <div id="pages"></div>
+
+  <div class="nav"><img src="img/nav.jpg" alt="">
+    <span class="on" id="on" style="right:40.7%"></span>
+    <button class="hit" style="right:0" data-n="support" aria-label="الدعم الفني"></button>
+    <button class="hit" style="right:20%" data-n="content" aria-label="محتوى الدروس"></button>
+    <button class="hit" style="right:40%" data-n="home" aria-label="الرئيسية"></button>
+    <button class="hit" style="right:60%" data-n="reports" aria-label="التقارير"></button>
+    <button class="hit" style="right:80%" data-n="settings" aria-label="الإعدادات"></button>
+  </div>
+</div>
+<div class="dr" id="dr"><div id="drIn"></div></div>
+<script>
+const GH = 'https://roshdy1221985.github.io', ME = 'https://math-empire22.onrender.com', WA = 'https://wa.me/96896690123';
+const L = {
+  g8: {n: 'مراجعة الصف الثامن', d: 'الأعداد الصحيحة والقوى والجذور …', u: GH + '/math-G8/', ic: '٨'},
+  g11: {n: 'مراجعة الحادي عشر متقدم', d: '٥ وحدات – شرح وأوراق عمل واختبارات', u: GH + '/11-advanced-math/', ic: '١١'},
+  g12b: {n: 'مراجعة الثاني عشر أساسي', d: 'الأسس واللوغاريتمات والتفاضل', u: GH + '/12-math-basic/', ic: '١٢'},
+  g12a: {n: 'مراجعة الثاني عشر متقدم', d: 'القياس الدائري وحساب المثلثات', u: GH + '/advanced-math-G12/', ic: '١٢'},
+  mock: {n: 'الاختبارات التجريبية', d: 'نماذج + نماذج إجابة + الأسئلة والحلول', u: GH + '/mock-exams/', ic: '📝'},
+  etest: {n: 'الاختبارات الإلكترونية', d: 'الصفحة التي يحل منها الطلاب', u: GH + '/mock-exams/e/', ic: '💻'},
+  wiz: {n: 'أسئلة الوزارة – متقدم ١١', d: 'تطبيق الطلاب: ٦ وحدات بالحلول', u: GH + '/mock-exams/wizara/', ic: '📘'},
+  board: {n: 'سبورة الإمبراطورية', d: 'سبورة رياضيات للعرض في الفصل', u: GH + '/Sabora/' + encodeURIComponent('سبورة الإمبراطورية.html'), ic: '🖊️'},
+  tafaul: {n: 'تفاعل الحصة', d: 'لوحة المعلم: مجموعات ونقاط وتفاعل', u: GH + '/tafaul/teacher.html', ic: '⚡'},
+  rasem: {n: 'راسم الدوال', d: 'رسم الدوال بالعربي والتصدير لـ Word', u: GH + '/rasem-dawal/', ic: '📈'},
+  gradebook: {n: 'سجل الدرجات الإلكتروني', d: 'سجل التقويم المستمر', u: '', ic: '📒', soon: 1},
+  eres: {n: 'نتائج الاختبارات الإلكترونية', d: 'درجات الطلاب في كل نموذج', u: GH + '/mock-exams/e/teacher.html', ic: '📊'},
+  wstats: {n: 'إحصائيات أسئلة الوزارة', d: 'عدد الطلاب المتفاعلين وقفل الاشتراك', u: GH + '/mock-exams/wizara/stats.html', ic: '📈'},
+  emp: {n: 'إمبراطورية الرياضيات', d: 'بوابة المعلم في المنصة', u: ME + '/teachers', ic: '👑'},
+  fame: {n: 'لوحة الشرف', d: 'جدار المتميزين في المنصة', u: ME + '/wall-of-fame', ic: '🏆'},
+  noor: {n: 'عبّي تحضير نور', d: 'تعبئة التحضير على منصة نور', u: GH + '/noor-filler/', ic: '🗂️'},
+  student: {n: 'تطبيق الطالب', d: 'شاركه مع طلابك – يبدأ باختيار الصف', u: GH + '/mock-exams/student/', ic: '🎒'}
+};
+const P = {
+  board: {t: 'سبورة الإمبراطورية', img: 'board', c: '#1aa956', g: [['أدوات الحصة', ['board', 'tafaul', 'rasem']]]},
+  grades: {t: 'سجل الدرجات والتقويم', img: 'grades', c: '#1f6fe0', g: [['التقويم', ['gradebook', 'eres', 'wstats']]]},
+  library: {t: 'المكتبة الرياضية', img: 'library', c: '#e9851d', g: [['المنصة والتحضير', ['emp', 'noor', 'fame']], ['ملفات للطلاب', ['wiz', 'mock']]]},
+  reviews: {t: 'مراجعات واختبارات تفاعلية', img: 'reviews', c: '#7a3fe0', g: [['المراجعات التفاعلية', ['g8', 'g11', 'g12b', 'g12a']], ['الاختبارات', ['mock', 'etest', 'wiz']]]},
+  content: {t: 'محتوى الدروس', c: '#1f4fd1', g: [['المراجعات التفاعلية', ['g8', 'g11', 'g12b', 'g12a']], ['ملفات وأسئلة', ['wiz', 'mock']]]},
+  reports: {t: 'التقارير', c: '#0b2a8a', g: [['التقارير', ['eres', 'wstats', 'gradebook']]]}
+};
+const H = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const row = (k, i, c) => { const x = L[k]; return `<a class="row ${x.soon ? 'soon' : ''}" style="--i:${i};--c:${c}" ${x.u ? `href="${x.u}"` : 'href="#" onclick="return false"'}><span class="ic">${x.ic}</span><span><b>${x.n}</b><small>${x.d}</small></span><span class="go">${x.soon ? 'قريبًا' : '⬅'}</span></a>`; };
+const head = t => `<div class="ph"><button data-n="home" aria-label="رجوع">→</button><h2>${t}</h2></div>`;
+function page(id) { const p = P[id]; let i = 0;
+  return head(p.t) + (p.img ? `<div class="banner"><img src="img/${p.img}.jpg" alt=""></div>` : '') + p.g.map(([t, ks]) => `<div class="grp">${t}</div>` + ks.map(k => row(k, i++, p.c)).join('')).join(''); }
+const extra = {
+  settings: () => head('الإعدادات') + `<div class="box"><b>📲 تثبيت التطبيق على الجوال</b><br>آيفون: افتح الرابط في Safari ← زر المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية».<br>أندرويد: قائمة المتصفح ⋮ ← «تثبيت التطبيق».</div>
+    <div class="box"><b>👨‍🎓 تطبيق الطالب</b><br>ابعت الرابط ده لطلابك؛ بيختار صفه ويلاقي المحتوى المناسب.<button class="btn gold" data-share="${L.student.u}">📤 مشاركة تطبيق الطالب</button></div>
+    <div class="box"><b>ℹ️ عن التطبيق</b><br>إمبراطورية الرياضيات – تطبيق المعلم<br>إعداد أ. رشدي سيد – ٩٦٦٩٠١٢٣<button class="btn" data-share="${location.href.split('#')[0]}">📤 مشاركة تطبيق المعلم</button></div>`,
+  support: () => head('الدعم الفني') + `<div class="box" style="text-align:center"><div style="font-size:46px">🎧</div><b>أ. رشدي سيد</b><br>لأي استفسار أو مشكلة في التطبيقات أو طلب كود تفعيل<a class="btn wa" href="${WA}?text=${encodeURIComponent('السلام عليكم أ. رشدي، عندي استفسار بخصوص تطبيق المعلم')}">💬 تواصل عبر واتساب</a><a class="btn" href="tel:+96896690123">📞 ٩٦٦٩٠١٢٣</a></div>`
+};
+const NAVPOS = {support: 0.2, content: 20.6, home: 40.7, reports: 60.6, settings: 80.6};
+function go(id, push = true) {
+  const pg = document.getElementById('pages'), home = document.getElementById('home');
+  if (id === 'home' || !(P[id] || extra[id])) { pg.innerHTML = ''; home.classList.remove('hide'); }
+  else { home.classList.add('hide'); pg.innerHTML = `<div class="page show">${P[id] ? page(id) : extra[id]()}</div>`; }
+  document.getElementById('on').style.right = (NAVPOS[id] ?? NAVPOS.home) + '%';
+  if (push) history.pushState({id}, '', id === 'home' ? location.pathname : '#' + id); scrollTo(0, 0);
+}
+addEventListener('popstate', e => go((e.state && e.state.id) || location.hash.slice(1) || 'home', false));
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-p],[data-n]'); if (b) { go(b.dataset.p || b.dataset.n); closeDr(); return; }
+  const s = e.target.closest('[data-share]'); if (s) { const url = s.dataset.share; if (navigator.share) navigator.share({title: 'إمبراطورية الرياضيات – أ. رشدي سيد', url}).catch(() => {}); else { try { navigator.clipboard.writeText(url); s.textContent = '✓ تم نسخ الرابط'; } catch (_) {} } }
+});
+const dr = document.getElementById('dr'), closeDr = () => dr.classList.remove('show');
+document.getElementById('menu').onclick = () => {
+  const grp = (t, ks) => `<div class="t">${t}</div>` + ks.map(k => `<a ${L[k].u ? `href="${L[k].u}"` : 'href="#" onclick="return false" style="opacity:.5"'}><span>${L[k].ic}</span>${L[k].n}${L[k].soon ? ' (قريبًا)' : ''}</a>`).join('');
+  document.getElementById('drIn').innerHTML = `<h3>👑 كل الأدوات</h3>` + grp('المراجعات', ['g8', 'g11', 'g12b', 'g12a']) + grp('الحصة', ['board', 'tafaul', 'rasem']) + grp('الاختبارات والتقويم', ['mock', 'etest', 'wiz', 'eres', 'wstats', 'gradebook']) + grp('المنصة والتحضير', ['emp', 'noor', 'fame', 'student']);
+  dr.classList.add('show'); };
+dr.onclick = e => { if (e.target === dr) closeDr(); };
+const h = new Date().getHours(), D = new Intl.DateTimeFormat('ar-OM-u-nu-arab', {weekday: 'long', day: 'numeric', month: 'long'}).format(new Date());
+document.getElementById('greet').innerHTML = `${h < 12 ? 'صباح الخير' : h < 17 ? 'نهارك سعيد' : 'مساء الخير'} يا أستاذ ✦ <span>${D}</span>`;
+go(location.hash.slice(1) || 'home', false);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
