@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>إحصائيات أسئلة الوزارة – للمعلم</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--n:#0a2268;--g:#e7b443}
+body{margin:0;font-family:Tajawal,sans-serif;background:#eef3ff;color:#13204a}
+header{background:linear-gradient(135deg,#0a2268,#1a3fa8);color:#fff;padding:18px 16px;text-align:center}
+header h1{margin:0;font-size:20px}header p{margin:4px 0 0;color:#f6d27a;font-weight:700;font-size:13px}
+main{max-width:720px;margin:auto;padding:14px}
+.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 4px 14px rgba(10,34,104,.1)}
+input,button{font:800 16px Tajawal;border-radius:12px;padding:10px 14px}
+input{border:2px solid #1a3fa8;width:100%;box-sizing:border-box;text-align:center}
+button{border:0;background:var(--n);color:#fff;cursor:pointer}
+.kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kpi div{background:#fff;border-radius:16px;padding:12px;text-align:center;box-shadow:0 4px 14px rgba(10,34,104,.1);border-bottom:4px solid var(--g)}
+.kpi b{display:block;font-size:30px;color:var(--n)}.kpi small{font-weight:700;color:#4a5f93}
+h2{font-size:16px;margin:0 0 10px;color:var(--n)}
+.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13.5px}
+.bar span{flex:none;width:118px;font-weight:700}
+.bar i{display:block;height:18px;border-radius:9px;background:linear-gradient(90deg,#1a3fa8,#4f7dff);min-width:4px}
+.bar em{font-style:normal;font-weight:800;color:var(--n);white-space:nowrap}
+.sw{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.m{color:#c0392b;font-weight:700;text-align:center;min-height:20px;margin-top:6px}
+</style>
+</head>
+<body>
+<header><h1>📊 إحصائيات «أسئلة الوزارة – متقدم ١١»</h1><p>صفحة المعلم – أ. رشدي سيد</p></header>
+<main>
+<div class="card" id="login"><input id="pw" type="password" placeholder="كلمة مرور المعلم"><div style="text-align:center;margin-top:10px"><button id="go">دخول</button></div><div class="m" id="msg"></div></div>
+<div id="out" hidden></div>
+</main>
+<script>
+const SB = 'https://kwxaxwvulbcilmyzqibr.supabase.co', KEY = 'sb_publishable_8CxlUsUN1YBChfXb0VS_WA_tFT59g5X';
+const H = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const UN = ['', 'المعادلات والمتباينات', 'الدوال', 'المتتاليات', 'تحليل البيانات', 'الهندسة الإحداثية', 'المصفوفات'];
+const SRC = {app: 'تطبيق المراجعات', wapp: 'تطبيق أسئلة الوزارة', portal: 'بوابة الاختبارات', 'wapp-act': 'تفعيل كود'};
+const rpc = (f, b) => fetch(`${SB}/rest/v1/rpc/${f}`, {method: 'POST', headers: {apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json'}, body: JSON.stringify(b)}).then(async r => { const j = await r.json(); if (!r.ok) throw j; return j; });
+let PW = '';
+const bars = (rows, lab, max) => rows.map(r => `<div class="bar"><span>${lab(r)}</span><i style="width:${Math.max(2, 70 * r.opens / (max || 1))}%"></i><em>${H(r.devices)} جهاز · ${H(r.opens)} فتح</em></div>`).join('') || '<p style="color:#888">لا توجد بيانات بعد.</p>';
+async function load() {
+  const s = await rpc('wz_stats', {pass: PW});
+  const mu = Math.max(...s.by_unit.map(r => r.opens), 1), ms = Math.max(...s.by_src.map(r => r.opens), 1), md = Math.max(...s.by_day.map(r => r.opens), 1);
+  document.getElementById('out').innerHTML = `
+  <div class="kpi"><div><b>${H(s.devices)}</b><small>طالب (جهاز) تفاعل</small></div><div><b>${H(s.opens)}</b><small>مرة فتح/تحميل</small></div>
+  <div><b>${H(s.today_devices)}</b><small>أجهزة اليوم</small></div><div><b>${H(s.today_opens)}</b><small>مرات اليوم</small></div></div><br>
+  <div class="card sw"><b>${s.free ? '🎁 الملفات مجانية الآن' : '🔒 الملفات للمشتركين فقط'}</b><button id="tg">${s.free ? 'اقفل بالاشتراك' : 'اجعلها مجانية'}</button></div>
+  <div class="card"><h2>حسب الوحدة</h2>${bars(s.by_unit, r => 'الوحدة ' + H(r.u) + ' ' + (UN[r.u] || ''), mu)}</div>
+  <div class="card"><h2>حسب مصدر الدخول</h2>${bars(s.by_src, r => SRC[r.src] || r.src || 'غير معروف', ms)}</div>
+  <div class="card"><h2>آخر ٣٠ يومًا</h2>${bars(s.by_day, r => H(r.d.slice(5).replace('-', '/')), md)}</div>
+  <div class="card" style="font-size:13px;color:#4a5f93">${H(s.blocked)} محاولة فتح رُفضت (بدون اشتراك). «جهاز» = جهاز مختلف فتح الملفات مرة واحدة على الأقل.</div>
+  <div style="text-align:center"><button id="rf">🔄 تحديث</button></div>`;
+  document.getElementById('rf').onclick = load;
+  document.getElementById('tg').onclick = async () => { if (!confirm(s.free ? 'قفل الملفات للمشتركين فقط؟' : 'جعل الملفات مجانية للجميع؟')) return; await rpc('wz_set_free', {pass: PW, f: !s.free}); load(); };
+}
+document.getElementById('go').onclick = async () => { PW = document.getElementById('pw').value; try { await load(); document.getElementById('login').hidden = true; document.getElementById('out').hidden = false; } catch (e) { document.getElementById('msg').textContent = '✗ كلمة المرور غير صحيحة'; } };
+document.getElementById('pw').onkeydown = e => { if (e.key === 'Enter') document.getElementById('go').click(); };
+</script>
+</body>
+</html>
