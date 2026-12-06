@@ -1,4 +1,4 @@
-const V='teacher-v5';const F=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png',...['hero','board','board_top','grades','reviews','noor','editor','library','nav','empire','dev'].map(n=>'./img/'+n+'.jpg')];
+const V='teacher-v6';const F=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png',...['hero','board','board_top','grades','reviews','noor','editor','library','nav','empire','dev'].map(n=>'./img/'+n+'.jpg')];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('teacher-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==location.origin||!u.pathname.includes('/teacher/')||u.pathname.endsWith('admin.html'))return;
