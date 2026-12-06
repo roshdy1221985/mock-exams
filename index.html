@@ -195,6 +195,7 @@ footer .moto::before,footer .moto::after{content:"";display:inline-block;width:4
 .lk{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
 .cta2{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:clamp(16px,1.7vw,19px);color:var(--navy);background:#fff;border:2.5px solid var(--gold);border-radius:999px;padding:10px 22px;box-shadow:0 6px 16px rgba(13,42,120,.15);transition:transform .2s}.cta2:hover{transform:translateY(-3px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.sym{display:none}}
+.wzh{font-family:inherit;font-size:1.25rem;margin:26px 4px 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.wzh .free{background:linear-gradient(#2ecc71,#1e9e57);color:#fff;font-size:.8rem;border-radius:20px;padding:3px 12px}a.dl{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -261,6 +262,11 @@ const REVN = {'g11-adv': 'الرياضيات المتقدمة – الصف ال�
 const links = (g, t) => `<div class="lk up" style="--i:1"><a class="cta2" href="e/#${g}/${t}">💻 الاختبار الإلكتروني</a>${REV['g' + g + '-' + t] ? `<a class="cta2" href="${REV['g' + g + '-' + t]}" target="_blank" rel="noopener">📚 المراجعة التفاعلية</a>` : ''}</div>`;
 const QAP = {"g11-basic": [13], "g11-adv": [14, 14, 14], "g12-basic": [14, 14, 13], "g12-adv": [14, 14, 14, 15]};
 const KN = {exam: 'الاختبار', key: 'نموذج الإجابة', qa: 'الأسئلة والحلول'}, KC = {exam: 'e', key: 'k', qa: 'q'};
+const WZU = '/11-advanced-math/wizara/', WZ = {'g11-adv': 1};
+const WZL = [['الأولى', 'المعادلات والمتباينات والدوال التربيعية', 52, 30], ['الثانية', 'الدوال', 45, 26], ['الثالثة', 'المتتاليات والمتسلسلات', 42, 22], ['الرابعة', 'تحليل البيانات', 28, 16], ['الخامسة', 'الهندسة الإحداثية', 29, 19], ['السادسة', 'المصفوفات', 28, 19]];
+const wz = () => `<h2 class="wzh up">📘 أسئلة امتحانات الوزارة موزّعة على الوحدات <span class="free">مجاني الآن</span></h2><p class="crumb up" style="margin:-4px 0 12px">امتحانات نهاية الفصل الأول من ٢٠٢٢/٢٠٢٣ إلى ٢٠٢٥/٢٠٢٦ – شرح كل درس وأسئلته الوزارية وحلولها بتوزيع الدرجات.</p><div class="grid">` +
+  WZL.map((u, k) => `<div class="model up" style="--i:${k}"><span class="no">${H(k + 1)}</span><div><h3>الوحدة ${u[0]}: ${u[1]}</h3><p>${H(u[2])} سؤالًا وزاريًّا – ${H(u[3])} صفحة</p></div>
+    <div class="btns"><a class="pv" href="${WZU}u${k + 1}.pdf" target="_blank" rel="noopener">${EYE}معاينة</a><a class="dl qa" href="${WZU}u${k + 1}.pdf" download="امتحانات_الوزارة_الوحدة${k + 1}.pdf">${DLI}تحميل الملف</a></div></div>`).join('') + `</div>`;
 const pages = {
   home: () => `<section class="home">
     <img class="pic board" src="m_board.jpg" alt="">
@@ -286,7 +292,7 @@ const pages = {
         <div class="btns"><a class="pv" href="#/g${g}/${t}/${i}/exam">${EYE}معاينة</a><button class="dl ex${done[id + 'e'] ? ' done' : ''}" data-f="${id}" data-k="exam">${DLI}تحميل الاختبار<span class="ok">✓</span></button>
         <a class="pv" href="#/g${g}/${t}/${i}/key">${EYE}معاينة</a><button class="dl ky${done[id + 'k'] ? ' done' : ''}" data-f="${id}" data-k="key">${DLI}نموذج الإجابة<span class="ok">✓</span></button>
         <a class="pv" href="#/g${g}/${t}/${i}/qa">${EYE}معاينة</a><button class="dl qa${done[id + 'q'] ? ' done' : ''}" data-f="${id}" data-k="qa">${DLI}الأسئلة والحلول<span class="ok">✓</span></button></div></div>`; }).join('') +
-    `</div><p class="note">علامة ✓ تعني أنك حمّلت الملف من هذا الجهاز.</p>`; }
+    `</div>` + (WZ['g' + g + '-' + t] ? wz() : '') + `<p class="note">علامة ✓ تعني أنك حمّلت الملف من هذا الجهاز.</p>`; }
 };
 pages.reviews = () => head('المراجعات التفاعلية', '#/') + `<p class="crumb up" style="margin:-6px 0 16px">شرح ودروس وتمارين محلولة وأوراق عمل واختبارات قصيرة لكل درس.</p><div class="grid">` +
   Object.keys(REV).map((k, i) => `<a class="opt up ${k.split('-')[1]}" style="--i:${i}" href="${REV[k]}" target="_blank" rel="noopener"><span class="big">${H(k.slice(1, 3))}</span><span><h3>${REVN[k].split(' – ')[0]}</h3><p>${REVN[k].split(' – ')[1]}</p></span><span class="arr">←</span></a>`).join('') + `</div>`;
@@ -370,7 +376,7 @@ function route(first) {
 addEventListener('hashchange', () => route(false));
 document.addEventListener('click', e => {
   const st = e.target.closest('.st'); if (st && !st.disabled && st.dataset.href) { location.hash = st.dataset.href; return; }
-  const b = e.target.closest('.dl'); if (b) download(b);
+  const b = e.target.closest('button.dl'); if (b) download(b);
 });
 
 function burst(el) {
