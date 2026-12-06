@@ -78,7 +78,7 @@ footer b{color:var(--n);font-size:16px}
 <footer>إعداد<br><b>أ. رشدي سيد</b><br>٩٦٦٩٠١٢٣</footer>
 <script>
 const FN = 'https://kwxaxwvulbcilmyzqibr.supabase.co/functions/v1/wz-file', APP = 'math12a', GR = '12a';
-const U = [['الأولى', 'القياس الدائري', 28, 34, 39], ['الثانية', 'حساب المثلثات', 50, 67, 70], ['الثالثة', 'مقدمة في النهايات والاتصال', 42, 56, 54], ['الرابعة', 'التفاضل', 48, 65, 62]];
+const U = [['الأولى', 'القياس الدائري', 28, 34, 40], ['الثانية', 'حساب المثلثات', 50, 67, 71], ['الثالثة', 'مقدمة في النهايات والاتصال', 42, 56, 55], ['الرابعة', 'التفاضل', 48, 65, 63]];
 const H = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const ls = {get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }};
 const AL = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -87,7 +87,7 @@ const myCode = () => ls.get('rs_lic_WZ:' + APP) || ls.get('rs_lic_APP:' + APP) |
 const seen = () => { try { return JSON.parse(ls.get('wz12_seen') || '{}'); } catch (e) { return {}; } };
 function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
 function paint() { const s = seen();
-  document.getElementById('units').innerHTML = `<div class="u all ${s[0] ? 'seen' : ''}"><div class="no">📚</div><div class="tx"><h3>الملف الكامل: جميع الوحدات</h3><p>غلاف وفهرس + الوحدات الأربع بترقيم متصل – ${H(227)} صفحة${s[0] ? '<span class="tag">فتحته من قبل</span>' : ''}</p>
+  document.getElementById('units').innerHTML = `<div class="u all ${s[0] ? 'seen' : ''}"><div class="no">📚</div><div class="tx"><h3>الملف الكامل: جميع الوحدات</h3><p>غلاف وفهرس + الوحدات الأربع بترقيم متصل – ${H(231)} صفحة${s[0] ? '<span class="tag">فتحته من قبل</span>' : ''}</p>
     <div class="bt"><button data-u="0">👁️ قراءة</button><button class="dl" data-u="0" data-dl="1">⬇️ تحميل</button></div></div></div>` + U.map((u, k) => `<div class="u ${s[k + 1] ? 'seen' : ''}" style="--i:${k}"><div class="no">${s[k + 1] ? '✓' : H(k + 1)}</div><div class="tx"><h3>الوحدة ${u[0]}: ${u[1]}</h3><p>${H(u[2])} وزاري + ${H(u[3])} تدريبي – ${H(u[4])} صفحة${s[k + 1] ? '<span class="tag">فتحتها من قبل</span>' : ''}</p>
     <div class="bt"><button data-u="${k + 1}">👁️ قراءة</button><button class="dl" data-u="${k + 1}" data-dl="1">⬇️ تحميل</button></div></div></div>`).join(''); }
 async function getFile(u, dl, w) {
