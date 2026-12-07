@@ -82,14 +82,14 @@ label.f{display:block;font-size:13px;font-weight:800;color:var(--mut);margin:10p
 .in:focus{border-color:var(--n2)}
 .msg{min-height:20px;font-size:13.5px;font-weight:700;margin-top:6px}.msg.e{color:var(--bad)}.msg.s{color:var(--ok)}
 /* شاشة الدخول */
-#auth{position:fixed;inset:0;z-index:80;overflow:auto;background:linear-gradient(#0a2a8c,#06134a 60%)}
+#auth{position:fixed;inset:0;z-index:80;overflow:auto;background:linear-gradient(rgba(10,42,140,.25),rgba(238,244,255,.55) 40%,rgba(238,244,255,.8))}
 #auth .w{max-width:460px;margin:auto;padding-bottom:30px}
 #auth .card{margin:-6px 14px 0;background:#fff;color:#14214d;border-radius:22px;padding:16px;box-shadow:0 14px 40px rgba(0,0,0,.35);border:2px solid var(--g);animation:up .5s ease both}
 #auth .tabs{display:flex;background:#eef2ff;border-radius:14px;padding:4px;margin-bottom:6px}
 #auth .tabs button{flex:1;border:0;background:none;padding:10px;border-radius:11px;font-weight:800;font-size:15px;color:#5b6b9a}
 #auth .tabs button.on{background:linear-gradient(135deg,#1f4fd1,#0b2a8a);color:#fff}
 #auth .in{background:#f6f8ff;color:#14214d;border-color:#e2e8fa}
-#auth p.sm{color:#c9d4ff;text-align:center;font-size:12.5px;margin:14px 20px 0;line-height:1.7}
+#auth p.sm{color:#2a3d78;font-weight:700;text-align:center;font-size:12.5px;margin:14px 20px 0;line-height:1.7}
 .pw{position:relative}.pw button{position:absolute;left:8px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:18px}
 /* داشبورد */
 .hello{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,var(--n2),var(--n));color:#fff;border-radius:20px;padding:14px;box-shadow:0 10px 24px rgba(11,42,138,.28);position:relative;overflow:hidden;margin-bottom:10px}
@@ -152,7 +152,13 @@ label.f{display:block;font-size:13px;font-weight:800;color:var(--mut);margin:10p
 .toast{position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#0b2a8a;color:#fff;font-weight:800;padding:10px 18px;border-radius:14px;z-index:90;box-shadow:0 6px 18px rgba(0,0,0,.3);border:1.5px solid var(--g);animation:up .25s ease both;max-width:90%;text-align:center;font-size:14px}
 footer{text-align:center;color:var(--mut);font-size:12px;padding:12px 0 4px;font-weight:700}
 .devc{display:flex;gap:12px;align-items:center}.devc img{width:74px;height:74px;border-radius:50%;border:3px solid var(--g);flex:none}
+
+/* هوية الاختبارات التجريبية: خلفية المدرسة المتحركة والرموز الصاعدة تظهر خلف التطبيق */
+body:not([data-th]),body[data-th=royal],body[data-th=""]{background:transparent}
+body:not([data-th]) .app,body[data-th=royal] .app,body[data-th=""] .app{background:linear-gradient(rgba(243,246,255,.55),rgba(233,238,252,.78))}
+body[data-th=night] .rs-bg,body[data-th=night] .rs-sym{display:none}
 </style>
+<link rel="stylesheet" href="../theme/rs-theme.css"><script src="../theme/rs-theme.js" defer></script>
 </head>
 <body>
 <!-- شاشة الدخول -->
