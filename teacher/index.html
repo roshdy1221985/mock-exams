@@ -45,7 +45,7 @@ body[data-th=night] .greet,body[data-th=night] .ph h2,body[data-th=night] .grp{c
 .kp b{display:block;font-size:20px;color:var(--n2)}.kp small{font-size:11.5px;color:var(--mut);font-weight:700}
 .emp{position:relative;margin:6px 10px 4px;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px rgba(11,42,138,.22);border:2px solid var(--g);background:#0a2a8c;animation:up .5s ease both}
 .emp img{height:124px;object-fit:cover;object-position:center 100%}
-.emp .tx{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:10px 12px;background:linear-gradient(transparent 20%,rgba(6,22,80,.92))}
+.emp .tx{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:10px 12px;background:linear-gradient(rgba(6,22,80,.35),rgba(6,22,80,.93) 60%)}
 .emp h3{margin:0;color:#f6d27a;font-size:20px;text-shadow:0 2px 6px #000}
 .emp p{margin:2px 0 6px;color:#fff;font-size:12.5px;font-weight:700}
 .emp .bt{display:flex;gap:6px}.emp a{flex:1;text-align:center;text-decoration:none;font-weight:800;font-size:13px;padding:7px 4px;border-radius:11px;background:linear-gradient(#f8d67f,#e7b443);color:#0b2a8a}
@@ -59,6 +59,9 @@ body[data-th=night] .greet,body[data-th=night] .ph h2,body[data-th=night] .grp{c
 .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;z-index:30;padding-bottom:env(safe-area-inset-bottom);background:#0a2a8c}
 .nav .hit{position:absolute;top:0;height:100%;width:20%;border:0;background:transparent}
 .nav .on{position:absolute;top:10%;height:80%;width:19%;border-radius:16px;box-shadow:0 0 0 2.5px var(--g2) inset,0 0 14px rgba(246,210,122,.6) inset;pointer-events:none;transition:right .25s}
+.nav .dim{position:absolute;right:40%;top:0;height:100%;width:20%;background:radial-gradient(ellipse at center,rgba(8,30,110,.78),rgba(8,30,110,.55));pointer-events:none;opacity:0;transition:opacity .25s}
+.nav.off .dim{opacity:1}
+.nav.off .on{background:rgba(246,210,122,.16)}
 .page{padding:10px 10px 20px;animation:fade .35s ease both}
 .ph{display:flex;align-items:center;gap:10px;margin:4px 2px 12px}
 .ph button{flex:none;width:40px;height:40px;border-radius:12px;border:0;background:var(--n);color:#fff;font-size:20px}
@@ -203,7 +206,7 @@ body[data-th=night] .rs-bg,body[data-th=night] .rs-sym{display:none}
   <div class="top" id="top"></div>
   <div id="view"></div>
   <div class="nav"><img src="img/nav.jpg" alt="">
-    <span class="on" id="on" style="right:40.5%"></span>
+    <span class="dim" id="dim"></span><span class="on" id="on" style="right:40.5%"></span>
     <button class="hit" style="right:0" data-n="support" aria-label="الدعم الفني"></button>
     <button class="hit" style="right:20%" data-n="content" aria-label="محتوى الدروس"></button>
     <button class="hit" style="right:40%" data-n="home" aria-label="الرئيسية"></button>
@@ -306,7 +309,7 @@ V.home=()=>{const h=new Date().getHours(),D=fmtD(new Date(),{weekday:'long',day:
   const d=DASH||{},tasks=(d.tasks||[]).filter(t=>!t.done).length,dl=daysLeft(U);
   return `<div class="greet"><span>${h<12?'صباح الخير':h<17?'نهارك سعيد':'مساء الخير'} يا أ. ${esc(firstName())} ✦</span><small>${D}</small></div>
   <div class="kp"><button data-n="dash"><b>${H(d.week??'–')}</b><small>استخدام هذا الأسبوع</small></button><button data-n="dash"><b>${H(tasks)}</b><small>مهام مفتوحة</small></button><button data-n="subs"><b>${dl!=null?H(Math.max(dl,0)):'∞'}</b><small>${dl!=null?'يوم في اشتراكك':esc(PLANS[U&&U.plan]||'الباقة المجانية')}</small></button></div>
-  <div class="emp"><img src="img/empire.jpg" alt=""><div class="tx"><h3>👑 إمبراطورية الرياضيات</h3><p>المنصة التعليمية: بوابة المعلم ولوحة الشرف ودخول الطلاب</p><div class="bt"><a href="${L.emp.u}" data-t="emp">بوابة المعلم</a><a class="o" href="${L.fame.u}" data-t="fame">🏆 لوحة الشرف</a><a class="o" href="#" data-n="empire">المزيد</a></div></div></div>
+  <div class="emp"><img src="img/empire.jpg" alt=""><div class="tx"><h3>🎓 بوابات المنصة</h3><p>بوابة المعلم، لوحة الشرف، ودخول الطلاب</p><div class="bt"><a href="${L.emp.u}" data-t="emp">بوابة المعلم</a><a class="o" href="${L.fame.u}" data-t="fame">🏆 لوحة الشرف</a><a class="o" href="#" data-n="empire">المزيد</a></div></div></div>
   <div class="cards">${CARDS.map(([img,k],i)=>{const s=k[0]!=='@'&&L[k].soon;return `<button style="--i:${i}" ${k[0]==='@'?`data-n="${k.slice(1)}"`:`data-open="${k}"`}><img src="img/${img}.jpg" alt="${k[0]==='@'?P[k.slice(1)].t:L[k].n}">${s?'<span class="tag">قريبًا</span>':''}</button>`}).join('')}</div>
   <footer>إمبراطورية الرياضيات – منصة المعلم الشاملة</footer>`};
 for(const id in P)V[id]=()=>{const p=P[id];let i=0;return head(p.t)+(p.img?`<div class="banner"><img src="img/${p.img}.jpg" alt=""></div>`:'')+p.g.map(([t,ks])=>`<div class="grp">${t}</div>`+ks.map(k=>row(k,i++,p.c)).join('')).join('')};
@@ -403,7 +406,7 @@ V.support=()=>head('الدعم الفني')+`<div class="box"><div class="devc">
 const NAVPOS={support:0.5,content:20.5,home:40.5,dash:60.5,settings:80.5};
 function go(id,push=true){if(!V[id])id='home';if(!U&&id!=='home')id='home';
   topBar(id);document.getElementById('view').innerHTML=id==='home'?V.home():`<div class="page">${V[id]()}</div>`;
-  const nk=id==='subs'||id==='profile'||id==='sched'?'settings':NAVPOS[id]!=null?id:'home';document.getElementById('on').style.right=NAVPOS[nk]+'%';
+  const nk=id==='subs'||id==='profile'||id==='sched'?'settings':NAVPOS[id]!=null?id:'home';document.getElementById('on').style.right=NAVPOS[nk]+'%';document.querySelector('.nav').classList.toggle('off',nk!=='home');
   if(push)history.pushState({id},'',id==='home'?location.pathname:'#'+id);scrollTo(0,0)}
 addEventListener('popstate',e=>go((e.state&&e.state.id)||location.hash.slice(1)||'home',false));
 
