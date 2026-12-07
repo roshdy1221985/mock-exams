@@ -157,6 +157,17 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:12px 0 4px;font
 body:not([data-th]),body[data-th=royal],body[data-th=""]{background:transparent}
 body:not([data-th]) .app,body[data-th=royal] .app,body[data-th=""] .app{background:linear-gradient(rgba(243,246,255,.55),rgba(233,238,252,.78))}
 body[data-th=night] .rs-bg,body[data-th=night] .rs-sym{display:none}
+
+@media (min-width:1000px){
+ .app{max-width:940px}
+ .top{max-width:760px;margin:0 auto;border-radius:0 0 26px 26px;overflow:hidden;box-shadow:0 0 0 3px var(--g)}
+ #view{padding:0 10px}
+ .cards{grid-template-columns:repeat(3,1fr);gap:14px;padding:10px 16px}
+ .kp{grid-template-columns:repeat(3,1fr)}
+ .emp img{object-position:right center}
+ .kpi{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+}
+
 </style>
 <link rel="stylesheet" href="../theme/rs-theme.css"><script src="../theme/rs-theme.js" defer></script>
 </head>

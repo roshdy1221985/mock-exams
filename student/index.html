@@ -390,6 +390,22 @@ body[data-th=night] .stats b{color:var(--g2)}
 .rem{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .foot{text-align:center;color:var(--mut);font-weight:700;font-size:13px;margin:20px 0 6px}
 .foot b{color:var(--n)}
+
+@media (min-width:960px){
+ body{padding-bottom:30px;padding-right:230px}
+ .nav{top:0;bottom:0;right:0;left:auto;width:230px;flex-direction:column;justify-content:flex-start;gap:6px;padding:24px 14px;border-top:0;border-left:3px solid var(--g);box-shadow:-6px 0 20px rgba(0,0,0,.2)}
+ .nav::before{content:"👑 إمبراطورية الرياضيات";display:block;color:#f6d27a;font:800 18px Tajawal;text-align:center;margin:0 0 18px}
+ .nav button{max-width:none;flex:none;flex-direction:row;gap:12px;font-size:16px;padding:12px 14px;border-radius:14px;justify-content:flex-start}
+ .nav button i{font-size:22px}
+ .nav button.on{background:rgba(255,255,255,.12)}.nav button.on i{transform:none}
+ .hd .row,main{max-width:1060px}
+ main{padding:0 28px}
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .t{min-height:140px}
+ .toast{bottom:30px}
+ #app>.card,.cd{max-width:none}
+}
+@media (min-width:1300px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style></head><body>
 <header class="hd" id="hd"></header>
 <main id="app"></main>

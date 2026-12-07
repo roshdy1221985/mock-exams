@@ -39,11 +39,60 @@
  ],
  "screenshots": [
   {
-   "src": "shots/01_login.jpg",
+   "src": "shots/w_01_home.jpg",
    "sizes": "1366x768",
    "type": "image/jpeg",
    "form_factor": "wide",
-   "label": "تسجيل الدخول"
+   "label": "الرئيسية"
+  },
+  {
+   "src": "shots/w_02_content.jpg",
+   "sizes": "1366x768",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "محتوى الدروس"
+  },
+  {
+   "src": "shots/w_03_dash.jpg",
+   "sizes": "1366x768",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "لوحة التحكم والتقارير"
+  },
+  {
+   "src": "shots/w_04_settings.jpg",
+   "sizes": "1366x768",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "الإعدادات"
+  },
+  {
+   "src": "shots/p_01_home.jpg",
+   "sizes": "1080x1919",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "الرئيسية"
+  },
+  {
+   "src": "shots/p_02_content.jpg",
+   "sizes": "1080x1919",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "محتوى الدروس"
+  },
+  {
+   "src": "shots/p_03_dash.jpg",
+   "sizes": "1080x1919",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "لوحة التحكم والتقارير"
+  },
+  {
+   "src": "shots/p_04_settings.jpg",
+   "sizes": "1080x1919",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "الإعدادات"
   }
  ]
 }
