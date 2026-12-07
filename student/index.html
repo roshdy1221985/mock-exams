@@ -466,7 +466,7 @@ function home(){const g=G[grade()];if(!g){pickGrade();return}
  <div class="ttl">✨ محتوى ${esc(g.n)}<small>+٥ نقاط لكل فتح</small></div><div class="grid">${g.items.map(tile).join('')}</div>
  <div class="ttl">👑 المنصة والأنشطة</div><div class="grid">${COMMON.map(tile).join('')}</div>
  ${standalone()?'':`<div class="card" style="margin-top:14px;font-size:13.5px;line-height:1.8"><b>📲 ثبّت التطبيق على جوالك:</b><br>آيفون: Safari ← زر المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية».<br>أندرويد: القائمة ⋮ ← «تثبيت التطبيق».</div>`}
- <div class="foot">إعداد <b>أ. رشدي سيد</b> – ٩٦٦٩٠١٢٣</div>`;
+ <div class="foot">إعداد <b>أ. رشدي سيد</b> – ٩٦٦٩٠١٢٣<br><a href="../privacy.html" style="color:inherit">سياسة الخصوصية</a></div>`;
  const ta=$('#toAuth');if(ta)ta.onclick=()=>authScreen('reg');}
 document.addEventListener('click',e=>{const f=e.target.closest('[data-fav]');if(f){e.stopPropagation();e.preventDefault();const k=f.dataset.fav;let a=(D().favs||[]).slice();a=a.includes(k)?a.filter(x=>x!==k):[k,...a];setData({favs:a});toast(a.includes(k)?'⭐ اتضافت للمفضلة':'اتشالت من المفضلة');if(CUR==='home')home();return}
  const o=e.target.closest('[data-open]');if(o){e.preventDefault();openItem(o.dataset.open)}});
@@ -545,7 +545,7 @@ async function me(){if(!ME){$('#app').innerHTML=`<div class="card up" style="mar
  <p style="font-weight:800;margin:14px 0 6px">🎒 الصف: ${esc((G[ME.grade]||{}).n||'')}</p><button class="btn w" id="cg">تغيير الصف</button>
  <p style="font-weight:800;margin:14px 0 6px">🔒 تغيير كلمة السر</p><input class="in" type="password" id="po" placeholder="كلمة السر الحالية"><input class="in" type="password" id="pn" placeholder="كلمة السر الجديدة (٦ أحرف على الأقل)"><button class="btn w" id="pc">تغيير كلمة السر</button><div class="err" id="pe"></div>
  <div style="display:flex;gap:8px;margin-top:12px"><button class="btn w" id="sh" style="flex:1">📤 شارك التطبيق</button><button class="btn w" id="lo" style="flex:1;color:#c0392b">🚪 خروج</button></div></div>
- <div class="foot">إعداد <b>أ. رشدي سيد</b> – ٩٦٦٩٠١٢٣</div>`;
+ <div class="foot">إعداد <b>أ. رشدي سيد</b> – ٩٦٦٩٠١٢٣<br><a href="../privacy.html" style="color:inherit">سياسة الخصوصية</a></div>`;
  $('#pf').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=async()=>{const c=document.createElement('canvas'),S=160,k=Math.max(S/im.width,S/im.height);c.width=c.height=S;c.getContext('2d').drawImage(im,(S-im.width*k)/2,(S-im.height*k)/2,im.width*k,im.height*k);try{ME=await rpc('st_update',{p_token:TOKEN,p:{avatar:c.toDataURL('image/jpeg',.82)}});header();me();toast('✔ اتغيرت الصورة')}catch(er){toast(errMsg(er))}};im.src=URL.createObjectURL(f)};
  $('#sv').onclick=async()=>{try{ME=await rpc('st_update',{p_token:TOKEN,p:{name:$('#nm').value,school:$('#sc').value}});header();toast('✔ اتحفظ')}catch(e){toast(errMsg(e))}};
  document.querySelectorAll('.th [data-th]').forEach(b=>b.onclick=async()=>{applyTheme(b.dataset.th);try{ME=await rpc('st_update',{p_token:TOKEN,p:{theme:b.dataset.th}})}catch(e){}me()});

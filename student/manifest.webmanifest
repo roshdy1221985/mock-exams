@@ -25,5 +25,47 @@
    "type": "image/png",
    "purpose": "maskable"
   }
+ ],
+ "id": "/mock-exams/student/",
+ "description": "تطبيق الطالب من إمبراطورية الرياضيات – أ. رشدي سيد: مراجعات تفاعلية وأسئلة امتحانات الوزارة والدبلوم محلولة، تحدي يومي، لوحة أبطال، جدول مذاكرة، نقاط وأوسمة لطلاب سلطنة عُمان.",
+ "categories": [
+  "education",
+  "kids",
+  "productivity"
+ ],
+ "orientation": "any",
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "screenshots": [
+  {
+   "src": "shots/02_home.jpg",
+   "sizes": "1366x768",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "الرئيسية"
+  },
+  {
+   "src": "shots/04_ch.jpg",
+   "sizes": "1366x768",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "تحدي اليوم"
+  },
+  {
+   "src": "shots/07_heroes.jpg",
+   "sizes": "1366x768",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "لوحة الأبطال"
+  },
+  {
+   "src": "shots/08_me.jpg",
+   "sizes": "1366x768",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "حسابي وإحصائياتي"
+  }
  ]
 }
