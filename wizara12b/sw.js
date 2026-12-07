@@ -1,4 +1,4 @@
-const V='wz12b-v2';
+const V='wz12b-v3';
 const FILES=['./','./index.html','./cover.jpg','./manifest.webmanifest','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png','../theme/rs-theme.css','../theme/rs-theme.js','../bg.jpg','../m_boy.jpg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('wz12a-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

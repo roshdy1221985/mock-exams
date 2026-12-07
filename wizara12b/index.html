@@ -81,7 +81,7 @@ main>p{background:rgba(255,255,255,.9);border-radius:16px;padding:8px 12px!impor
 <footer class="rs-foot"><svg class="rs-wave" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30V16C90 32 170 4 260 12S360 24 400 10V30Z" fill="#0c276f"/><path d="M0 16C90 32 170 4 260 12S360 24 400 10" fill="none" stroke="#e7b443" stroke-width="3"/></svg><div class="moto">معاً نحو التميّز</div><small>إعداد</small><b>أ. رشدي سيد</b><small>٩٦٦٩٠١٢٣</small></footer>
 <script>
 const FN = 'https://kwxaxwvulbcilmyzqibr.supabase.co/functions/v1/wz-file', APP = 'math12', GR = '12b';
-const U = [['الأولى', 'الأسس واللوغاريتمات الطبيعية', 50, 27, 46], ['الثانية', 'التفاضل', 74, 35, 57], ['الثالثة', 'المتغيرات العشوائية المتقطعة', 42, 22, 41]];
+const U = [['الأولى', 'الأسس واللوغاريتمات الطبيعية', 50, 27, 46], ['الثانية', 'التفاضل', 74, 35, 58], ['الثالثة', 'المتغيرات العشوائية المتقطعة', 42, 22, 41]];
 const H = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const ls = {get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }};
 const AL = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -90,7 +90,7 @@ const myCode = () => ls.get('rs_lic_WZ:' + APP) || ls.get('rs_lic_APP:' + APP) |
 const seen = () => { try { return JSON.parse(ls.get('wz12b_seen') || '{}'); } catch (e) { return {}; } };
 function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
 function paint() { const s = seen();
-  document.getElementById('units').innerHTML = `<div class="u all ${s[0] ? 'seen' : ''}"><div class="no">📚</div><div class="tx"><h3>الملف الكامل: جميع الوحدات</h3><p>غلاف وفهرس + الوحدات الثلاث بترقيم متصل – ${H(146)} صفحة${s[0] ? '<span class="tag">فتحته من قبل</span>' : ''}</p>
+  document.getElementById('units').innerHTML = `<div class="u all ${s[0] ? 'seen' : ''}"><div class="no">📚</div><div class="tx"><h3>الملف الكامل: جميع الوحدات</h3><p>غلاف وفهرس + الوحدات الثلاث بترقيم متصل – ${H(147)} صفحة${s[0] ? '<span class="tag">فتحته من قبل</span>' : ''}</p>
     <div class="bt"><button data-u="0">👁️ قراءة</button><button class="dl" data-u="0" data-dl="1">⬇️ تحميل</button></div></div></div>` + U.map((u, k) => `<div class="u ${s[k + 1] ? 'seen' : ''}" style="--i:${k}"><div class="no">${s[k + 1] ? '✓' : H(k + 1)}</div><div class="tx"><h3>الوحدة ${u[0]}: ${u[1]}</h3><p>${H(u[2])} وزاري + ${H(u[3])} تدريبي – ${H(u[4])} صفحة${s[k + 1] ? '<span class="tag">فتحتها من قبل</span>' : ''}</p>
     <div class="bt"><button data-u="${k + 1}">👁️ قراءة</button><button class="dl" data-u="${k + 1}" data-dl="1">⬇️ تحميل</button></div></div></div>`).join(''); }
 async function getFile(u, dl, w) {
