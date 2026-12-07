@@ -1,0 +1,26 @@
+/* هوية تطبيقات أ. رشدي سيد — مأخوذة من تطبيق الاختبارات التجريبية */
+:root{--rs-navy:#0d2a78;--rs-navy2:#1847a8;--rs-blue:#2a64d6;--rs-gold:#e7b443;--rs-gold2:#f6d27a;--rs-ink:#102a6b;--rs-soft:#4a5f93;--rs-bgc:#eef4ff}
+.rs-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.rs-bg::before{content:"";position:absolute;inset:-6%;background:url(https://roshdy1221985.github.io/mock-exams/bg.jpg) center/cover;animation:rsdrift 40s ease-in-out infinite alternate}
+.rs-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(238,244,255,.55),rgba(238,244,255,.82) 55%,rgba(238,244,255,.95))}
+@media (max-aspect-ratio:1/1){.rs-bg::before{background-image:url(https://roshdy1221985.github.io/mock-exams/m_boy.jpg);filter:blur(6px)}}
+@keyframes rsdrift{to{transform:scale(1.08) translate(-2%,1%)}}
+.rs-sym{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.rs-sym i{position:absolute;bottom:-60px;font:700 34px Amiri,serif;font-style:normal;color:rgba(24,71,168,.16);animation:rsrise linear infinite}
+.rs-sym i.m{transform:scaleX(-1)}
+@keyframes rsrise{to{translate:0 -115vh;rotate:25deg}}
+.rs-top{position:relative;z-index:5;background:linear-gradient(120deg,#0a2268,#17459f);color:#fff;padding:max(12px,env(safe-area-inset-top)) 16px 34px;text-align:center}
+.rs-top h1{margin:0;font-size:clamp(20px,2.6vw,30px);font-weight:800;line-height:1.35}
+.rs-top h1 small{display:block;color:var(--rs-gold2);font-size:.72em;font-weight:700}
+.rs-wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:30px;display:block}
+.rs-wave path.ln{stroke-dasharray:900;stroke-dashoffset:900;animation:rsdraw 1.6s .3s ease-out forwards}
+@keyframes rsdraw{to{stroke-dashoffset:0}}
+.rs-foot{position:relative;margin-top:34px;background:linear-gradient(120deg,#0a2268,#17459f);color:#fff;padding:22px 16px max(18px,env(safe-area-inset-bottom));text-align:center}
+.rs-foot .rs-wave{top:-29px;bottom:auto}
+.rs-foot .moto{font-weight:800;font-size:20px}
+.rs-foot .moto::before,.rs-foot .moto::after{content:"";display:inline-block;width:34px;height:2px;background:var(--rs-gold);vertical-align:middle;margin:0 10px}
+.rs-foot b{display:block;margin-top:6px;font-weight:800;font-size:22px;background:linear-gradient(180deg,#fff3cf,#e7b443 70%,#c58b1f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rs-foot small{color:#c7d4f7;font-weight:700}
+.rs-up{animation:rsup .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 90ms + 120ms)}
+@keyframes rsup{from{opacity:0;transform:translateY(26px) scale(.97)}}
+@media (prefers-reduced-motion:reduce){.rs-bg::before,.rs-sym i,.rs-up{animation:none!important}.rs-sym{display:none}}
