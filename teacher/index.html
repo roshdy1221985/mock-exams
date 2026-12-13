@@ -62,6 +62,7 @@ body[data-th=night] .greet,body[data-th=night] .ph h2,body[data-th=night] .grp{c
 .nav .dim{position:absolute;right:40%;top:0;height:100%;width:20%;background:radial-gradient(ellipse at center,rgba(8,30,110,.78),rgba(8,30,110,.55));pointer-events:none;opacity:0;transition:opacity .25s}
 .nav.off .dim{opacity:1}
 .nav.off .on{background:rgba(246,210,122,.16)}
+.pbar{display:block;width:calc(100% - 20px);margin:6px 10px 2px;padding:10px 12px;border:1.5px solid var(--g);border-radius:14px;background:linear-gradient(#fff8e6,#fff3d1);color:#5a3d00;font:800 13.5px/1.5 inherit;text-align:right;cursor:pointer}.pbar u{color:#0b2a8a}.pbar.x{background:linear-gradient(#ffecec,#ffe0e0);border-color:#e05a5a;color:#8a1f1f}
 .page{padding:10px 10px 20px;animation:fade .35s ease both}
 .ph{display:flex;align-items:center;gap:10px;margin:4px 2px 12px}
 .ph button{flex:none;width:40px;height:40px;border-radius:12px;border:0;background:var(--n);color:#fff;font-size:20px}
@@ -256,7 +257,7 @@ const P={
 const GR={g5:'الخامس',g6:'السادس',g7:'السابع',g8:'الثامن',g9:'التاسع',g10:'العاشر',g11b:'١١ أساسي',g11a:'١١ متقدم',g12b:'١٢ أساسي',g12a:'١٢ متقدم'};
 const REG=['مسقط','الباطنة شمال','الباطنة جنوب','الداخلية','الشرقية شمال','الشرقية جنوب','الظاهرة','البريمي','الوسطى','ظفار','مسندم'];
 const THEMES=[['royal','ملكي','linear-gradient(135deg,#1f4fd1,#0b2a8a)'],['emerald','زمردي','linear-gradient(135deg,#14a06c,#075e45)'],['violet','بنفسجي','linear-gradient(135deg,#7a3fe0,#3b1d8f)'],['sunset','غروب','linear-gradient(135deg,#e9851d,#8a2b0b)'],['night','ليلي','linear-gradient(135deg,#3b6cff,#070d24)']];
-const PLANS={free:'الباقة المجانية',pro:'الباقة الاحترافية',school:'باقة المدرسة',vip:'الباقة الذهبية'};
+const PLANS={trial:'التجربة المجانية',free:'حساب مجاني',pro:'الباقة الاحترافية',school:'باقة المدرسة',vip:'الباقة الذهبية'};
 const DAYS=[['sun','الأحد'],['mon','الإثنين'],['tue','الثلاثاء'],['wed','الأربعاء'],['thu','الخميس']];
 
 /* ============ الحساب والسحابة ============ */
@@ -295,22 +296,30 @@ function chip(top,h){return `<button class="chip" data-n="profile" style="top:ca
 function topBar(id){const t=document.getElementById('top');
   if(id==='board') t.innerHTML=`<img src="img/board_top.jpg" alt="سبورة الإمبراطورية">${chip(3,44)}<button class="back" data-n="home" aria-label="رجوع"></button>`;
   else t.innerHTML=`<img src="img/hero.jpg" alt="إمبراطورية الرياضيات – منصة المعلم الشاملة">${chip(1.3,31)}<button class="menu" id="menu" aria-label="القائمة"></button>`;}
-const row=(k,i,c)=>{const x=L[k];return `<a class="row ${x.soon?'soon':''}" style="--i:${i};--c:${c}" ${x.u?`href="${x.u}" data-t="${k}"`:`href="#" data-soon="${k}"`}><span class="ic">${x.ic}</span><span><b>${x.n}</b><small>${x.d}</small></span><span class="go">${x.soon?'قريبًا':'⬅'}</span></a>`};
+const row=(k,i,c)=>{const x=L[k];return `<a class="row ${x.soon?'soon':''}" style="--i:${i};--c:${c}" ${x.u?`href="${x.u}" data-t="${k}"`:`href="#" data-soon="${k}"`}><span class="ic">${x.ic}</span><span><b>${x.n}</b><small>${x.d}</small></span><span class="go">${x.soon?'قريبًا':locked(k)?'🔒':'⬅'}</span></a>`};
 const head=t=>`<div class="ph"><button data-n="home" aria-label="رجوع">→</button><h2>${t}</h2></div>`;
 function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2600)}
 const fmtD=(d,o={day:'numeric',month:'long'})=>new Intl.DateTimeFormat('ar-OM-u-nu-arab',o).format(new Date(d));
+const PAID=new Set(['g8','g11','g12b','g12a','wiz','wiz12','wiz12b','board','tafaul','editor','gradebook','noor']);
+const isActive=()=>{if(LIC.ok('ALL'))return true;if(!U)return false;if(U.plan==='free')return false;const d=daysLeft(U);return d==null||d>=0};
+const locked=k=>PAID.has(k)&&!isActive();
+function lockMsg(k){toast('🔒 '+L[k].n+' – متاحة للمشتركين');setTimeout(()=>go('subs'),700)}
 const daysLeft=u=>u&&u.plan_until?Math.ceil((new Date(u.plan_until+'T23:59:59')-new Date())/864e5):null;
 const ring=(p,c='#f6d27a',bg='rgba(255,255,255,.22)')=>`<div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="${bg}" stroke-width="3.5"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${(p*97.4/100).toFixed(1)} 97.4"/></svg><b>${H(Math.round(p))}٪</b></div>`;
 function completeness(u=U){if(!u)return 0;const s=u.data&&u.data.sched;const f=[u.name,u.school,u.subject,u.region,(u.grades||[]).length,u.avatar,s&&Object.values(s).some(a=>a&&a.some(Boolean))];return f.filter(Boolean).length/f.length*100}
 
+function planBar(){if(!U||LIC.ok('ALL'))return '';const d=daysLeft(U);
+ if(!isActive())return `<button class="pbar x" data-n="subs">🔒 ${U.plan==='trial'?'انتهت تجربتك المجانية':'اشتراكك غير مفعّل'} – الأدوات المدفوعة مقفولة. <u>اشترك الآن</u></button>`;
+ if(U.plan==='trial')return `<button class="pbar" data-n="subs">🎁 تجربتك المجانية: باقي ${H(Math.max(d,0))} ${d===1?'يوم':'يوم'} – <u>اختر باقتك</u></button>`;
+ if(d!=null&&d<=7)return `<button class="pbar" data-n="subs">⏳ اشتراكك ينتهي بعد ${H(Math.max(d,0))} يوم – <u>جدّد الآن</u></button>`;return ''}
 /* ============ الصفحات ============ */
 const V={};
 V.home=()=>{const h=new Date().getHours(),D=fmtD(new Date(),{weekday:'long',day:'numeric',month:'long'});
   const d=DASH||{},tasks=(d.tasks||[]).filter(t=>!t.done).length,dl=daysLeft(U);
   return `<div class="greet"><span>${h<12?'صباح الخير':h<17?'نهارك سعيد':'مساء الخير'} يا أ. ${esc(firstName())} ✦</span><small>${D}</small></div>
   <div class="kp"><button data-n="dash"><b>${H(d.week??'–')}</b><small>استخدام هذا الأسبوع</small></button><button data-n="dash"><b>${H(tasks)}</b><small>مهام مفتوحة</small></button><button data-n="subs"><b>${dl!=null?H(Math.max(dl,0)):'∞'}</b><small>${dl!=null?'يوم في اشتراكك':esc(PLANS[U&&U.plan]||'الباقة المجانية')}</small></button></div>
-  <div class="emp"><img src="img/empire.jpg" alt=""><div class="tx"><h3>🎓 بوابات المنصة</h3><p>بوابة المعلم، لوحة الشرف، ودخول الطلاب</p><div class="bt"><a href="${L.emp.u}" data-t="emp">بوابة المعلم</a><a class="o" href="${L.fame.u}" data-t="fame">🏆 لوحة الشرف</a><a class="o" href="#" data-n="empire">المزيد</a></div></div></div>
-  <div class="cards">${CARDS.map(([img,k],i)=>{const s=k[0]!=='@'&&L[k].soon;return `<button style="--i:${i}" ${k[0]==='@'?`data-n="${k.slice(1)}"`:`data-open="${k}"`}><img src="img/${img}.jpg" alt="${k[0]==='@'?P[k.slice(1)].t:L[k].n}">${s?'<span class="tag">قريبًا</span>':''}</button>`}).join('')}</div>
+  ${planBar()}<div class="emp"><img src="img/empire.jpg" alt=""><div class="tx"><h3>🎓 بوابات المنصة</h3><p>بوابة المعلم، لوحة الشرف، ودخول الطلاب</p><div class="bt"><a href="${L.emp.u}" data-t="emp">بوابة المعلم</a><a class="o" href="${L.fame.u}" data-t="fame">🏆 لوحة الشرف</a><a class="o" href="#" data-n="empire">المزيد</a></div></div></div>
+  <div class="cards">${CARDS.map(([img,k],i)=>{const s=k[0]!=='@'&&L[k].soon;return `<button style="--i:${i}" ${k[0]==='@'?`data-n="${k.slice(1)}"`:`data-open="${k}"`}><img src="img/${img}.jpg" alt="${k[0]==='@'?P[k.slice(1)].t:L[k].n}">${s?'<span class="tag">قريبًا</span>':k[0]!=='@'&&locked(k)?'<span class="tag">🔒 للمشتركين</span>':''}</button>`}).join('')}</div>
   <footer>إمبراطورية الرياضيات – منصة المعلم الشاملة</footer>`};
 for(const id in P)V[id]=()=>{const p=P[id];let i=0;return head(p.t)+(p.img?`<div class="banner"><img src="img/${p.img}.jpg" alt=""></div>`:'')+p.g.map(([t,ks])=>`<div class="grp">${t}</div>`+ks.map(k=>row(k,i++,p.c)).join('')).join('')};
 
@@ -387,14 +396,15 @@ const LIC=(function(){const SEC='252eb1c1a232cea2d350c69f';
  const save=(scope,c)=>{if(check(c,scope)){ls.set('rs_lic_'+scope,norm(c));return true}return false};
  return {dev,ok,save}})();
 const PRODS=[['ALL','الباقة الشاملة – كل التطبيقات'],['APP:math11','مراجعة الحادي عشر متقدم'],['WZ:math11','أسئلة الوزارة – متقدم ١١'],['PRINT','الطباعة من المراجعات']];
-function subSummary(u){const dl=daysLeft(u),paid=u.plan&&u.plan!=='free';
-  return `<div class="sub"><b>${esc(PLANS[u.plan]||'الباقة المجانية')}</b><span class="st ${paid?(dl!=null&&dl<0?'n':'y'):'f'}">${paid?(dl==null?'مفعّل':dl<0?'منتهي':'مفعّل'):'مجاني'}</span></div>${dl!=null?`<div class="sub"><b>تاريخ الانتهاء</b><span>${fmtD(u.plan_until,{day:'numeric',month:'long',year:'numeric'})}</span></div>`:''}`}
+function subSummary(u){const dl=daysLeft(u),act=isActive();
+  return `<div class="sub"><b>${esc(PLANS[u.plan]||'حساب مجاني')}</b><span class="st ${act?'y':'n'}">${act?(u.plan==='trial'?'تجربة سارية':'مفعّل'):(u.plan==='free'?'غير مشترك':'منتهي')}</span></div>${dl!=null?`<div class="sub"><b>تاريخ الانتهاء</b><span>${fmtD(u.plan_until,{day:'numeric',month:'long',year:'numeric'})}</span></div>`:''}`}
 V.subs=()=>{const u=U,dl=daysLeft(u),dev=LIC.dev();const wa=WA+'?text='+encodeURIComponent('السلام عليكم أ. رشدي\nطلب اشتراك/كود تفعيل\nالاسم: '+u.name+'\nحساب المنصة: '+u.login+'\nرقم الجهاز: '+dev);
- return head('الاشتراكات والتفعيل')+`<div class="hello"><span class="av"><i>💳</i></span><span><b>${esc(PLANS[u.plan]||'الباقة المجانية')}</b><small>${dl!=null?(dl>=0?'متبقٍ '+H(dl)+' يوم – ينتهي '+fmtD(u.plan_until,{day:'numeric',month:'long',year:'numeric'}):'انتهى الاشتراك – جدّده من الدعم'):'كل أدوات المنصة متاحة لك الآن'}</small></span>${dl!=null?ring(Math.max(0,Math.min(100,dl/365*100))):''}</div>
- <div class="box"><h4>📦 حساب المنصة</h4>${subSummary(u)}<div class="sub"><b>الأدوات المتاحة</b><span class="st y">${H(Object.values(L).filter(x=>!x.soon).length)} أداة</span></div></div>
+ return head('الاشتراكات والتفعيل')+`<div class="hello"><span class="av"><i>💳</i></span><span><b>${esc(PLANS[u.plan]||'الباقة المجانية')}</b><small>${dl!=null?(dl>=0?'متبقٍ '+H(dl)+' يوم – ينتهي '+fmtD(u.plan_until,{day:'numeric',month:'long',year:'numeric'}):'انتهى الاشتراك – جدّده من الدعم'):(isActive()?'كل أدوات المنصة متاحة لك الآن':'الأدوات المدفوعة مقفولة')}</small></span>${dl!=null?ring(Math.max(0,Math.min(100,dl/365*100))):''}</div>
+ <div class="box"><h4>📦 حساب المنصة</h4>${subSummary(u)}<div class="sub"><b>الأدوات المتاحة</b><span class="st ${isActive()?'y':'n'}">${isActive()?H(Object.values(L).filter(x=>!x.soon).length)+' أداة':'المجانية فقط'}</span></div></div>
  <div class="box"><h4>🔑 تفعيلات هذا الجهاز</h4><div class="dev"><span><small style="display:block;color:var(--mut);font-size:12px">رقم جهازك</small><b dir="ltr">${dev}</b></span><button data-copy="${dev}">نسخ</button></div>
-  ${PRODS.map(([s,n])=>{const on=LIC.ok(s);return `<div class="sub"><b>${n}</b><span class="st ${on?'y':s==='WZ:math11'?'f':'n'}">${on?'مفعّل ✓':s==='WZ:math11'?'مجاني حاليًا':'غير مفعّل'}</span></div>`}).join('')}
+  ${PRODS.map(([s,n])=>{const on=LIC.ok(s);return `<div class="sub"><b>${n}</b><span class="st ${on?'y':'n'}">${on?'مفعّل ✓':'غير مفعّل'}</span></div>`}).join('')}
   <label class="f">عندك كود تفعيل؟</label><div class="addt" style="margin:0"><input class="in" id="code" dir="ltr" placeholder="XXXX-XXXX"><button id="act" style="font-size:14px">تفعيل</button></div><div class="msg" id="mC"></div></div>
+ <div class="box"><h4>💰 الباقات</h4><div class="sub"><b>الباقة الاحترافية</b><span>٥ ر.ع / فصل – ٨ ر.ع / سنة</span></div><div class="sub"><b>الباقة الذهبية</b><span>١٥ ر.ع / سنة</span></div><div class="sub"><b>باقة المدرسة (حتى ٨ معلمين)</b><span>٢٥ ر.ع / سنة</span></div><small style="color:var(--mut)">الدفع بالمحفظة أو التحويل عبر الهاتف، والتفعيل خلال ٢٤ ساعة على حسابك من أي جهاز.</small></div>
  <a class="btn wa" href="${wa}">💬 طلب اشتراك أو كود تفعيل</a>`};
 
 /* ---- الدعم ---- */
@@ -412,8 +422,8 @@ addEventListener('popstate',e=>go((e.state&&e.state.id)||location.hash.slice(1)|
 
 document.addEventListener('click',async e=>{
   const n=e.target.closest('[data-n]');if(n){e.preventDefault();go(n.dataset.n);closeDr();return}
-  const o=e.target.closest('[data-open]');if(o){const k=o.dataset.open;if(L[k].soon){toast(L[k].n+' – قريبًا ✦');return}track(k);location.href=L[k].u;return}
-  const t=e.target.closest('[data-t]');if(t){track(t.dataset.t);return}
+  const o=e.target.closest('[data-open]');if(o){const k=o.dataset.open;if(L[k].soon){toast(L[k].n+' – قريبًا ✦');return}if(locked(k)){lockMsg(k);return}track(k);location.href=L[k].u;return}
+  const t=e.target.closest('[data-t]');if(t){if(locked(t.dataset.t)){e.preventDefault();lockMsg(t.dataset.t);return}track(t.dataset.t);return}
   const s=e.target.closest('[data-soon]');if(s){e.preventDefault();toast(L[s.dataset.soon].n+' – قريبًا ✦');return}
   const sh=e.target.closest('[data-share]');if(sh){const url=sh.dataset.share;if(navigator.share)navigator.share({title:'إمبراطورية الرياضيات',url}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(url);toast('✓ تم نسخ الرابط')}return}
   const cp=e.target.closest('[data-copy]');if(cp){navigator.clipboard&&navigator.clipboard.writeText(cp.dataset.copy);toast('✓ تم النسخ');return}
@@ -437,7 +447,7 @@ async function saveProfile(p,mid){const m=document.getElementById(mid);if(m){m.c
   catch(e){if(m){m.className='msg e';m.textContent=em(e)}}}
 document.getElementById('avf').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),S=256,s=Math.min(im.width,im.height);c.width=c.height=S;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,S,S);saveProfile({avatar:c.toDataURL('image/jpeg',.82)},'mP');URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f);e.target.value=''};
 const dr=document.getElementById('dr'),closeDr=()=>dr.classList.remove('show');
-function openDr(){const grp=(t,ks)=>`<div class="t">${t}</div>`+ks.map(k=>`<a ${L[k].u?`href="${L[k].u}" data-t="${k}"`:`href="#" data-soon="${k}" style="opacity:.55"`}><span>${L[k].ic}</span>${L[k].n}${L[k].soon?' (قريبًا)':''}</a>`).join('');
+function openDr(){const grp=(t,ks)=>`<div class="t">${t}</div>`+ks.map(k=>`<a ${L[k].u?`href="${L[k].u}" data-t="${k}"`:`href="#" data-soon="${k}" style="opacity:.55"`}><span>${L[k].ic}</span>${L[k].n}${L[k].soon?' (قريبًا)':locked(k)?' 🔒':''}</a>`).join('');
   document.getElementById('drIn').innerHTML=`<h3>👑 كل الأدوات</h3>`+grp('أدوات الحصة',['board','tafaul','editor'])+grp('المراجعات',['g8','g11','g12b','g12a'])+grp('الاختبارات والتقويم',['mock','wiz','wiz12','gradebook'])+grp('المنصة والتحضير',['emp','fame','empst','noor','student'])+`<div class="t">حسابي</div><a href="#" data-n="dash">📊 لوحة التحكم</a><a href="#" data-n="profile">👤 الملف الشخصي</a><a href="#" data-n="subs">💳 الاشتراكات</a>`;
   dr.classList.add('show')}
 dr.onclick=e=>{if(e.target===dr)closeDr()};
