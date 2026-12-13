@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://math-empire22.onrender.com; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>أرقام الإمبراطورية</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#13214a;--muted:#5d6478;--gold:#c9961a;--ok:#1e8e5a;--bad:#c0392b;--line:#e3e7f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1526;--card:#18213a;--ink:#e8ecf7;--muted:#a3abc2;--line:#2a3555}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,"Segoe UI",Tahoma,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:8px 0 4px}.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi b{display:block;font-size:26px}.kpi span{color:var(--muted);font-size:13px}
+input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:var(--card);color:var(--ink)}
+button{background:var(--gold);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;margin-top:10px}
+button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+th{color:var(--muted);font-weight:600}.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.err{color:var(--bad);margin-top:8px;min-height:1.2em}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.hide{display:none}.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tbl{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🏛️ أرقام الإمبراطورية</h1>
+  <p class="sub">قراءة فقط — من منصة إمبراطورية الرياضيات (math-empire22). مفيش أي بيانات طلاب أو معلمين هنا.</p>
+
+  <div id="login" class="card">
+    <label for="pw">كلمة سر الأرقام (مش كلمة سر الأدمن)</label>
+    <input id="pw" type="password" autocomplete="off" maxlength="200">
+    <button id="go">دخول</button>
+    <div id="lerr" class="err"></div>
+  </div>
+
+  <div id="dash" class="hide">
+    <div class="row"><span id="stamp" class="sub"></span><span><button id="refresh" class="ghost">↻ تحديث</button> <button id="out" class="ghost">خروج</button></span></div>
+    <div class="card kpis" id="kpis"></div>
+    <div class="card"><h3 style="margin-top:0">الصفوف</h3><div class="tbl"><table id="grades"><thead><tr><th>الصف</th><th>أسئلة منشورة</th><th>دروس مكتملة</th><th>التغطية</th></tr></thead><tbody></tbody></table></div></div>
+    <div class="card"><h3 style="margin-top:0">طلبات الموظفين المفتوحة</h3><div class="tbl"><table id="reqs"><thead><tr><th>#</th><th>الموظف</th><th>الطلب</th></tr></thead><tbody></tbody></table></div></div>
+    <div class="card"><h3 style="margin-top:0">آخر وردية لكل موظف</h3><div class="tbl"><table id="runs"><thead><tr><th>الموظف</th><th>الحالة</th><th>الوقت</th></tr></thead><tbody></tbody></table></div></div>
+  </div>
+</div>
+<script>
+(function(){
+  "use strict";
+  var API = "https://math-empire22.onrender.com";
+  var token = null, timer = null;          // التوكن في الذاكرة بس — يتمسح أول ما الصفحة تتقفل
+  var $ = function(id){ return document.getElementById(id); };
+  var HD = "٠١٢٣٤٥٦٧٨٩";
+  var ar = function(v){ return v == null ? "—" : String(v).replace(/[0-9]/g, function(d){ return HD[d]; }); };
+  var num = function(v){ return v == null ? "—" : ar(Number(v).toLocaleString("en-US").replace(/,/g, "٬")); };
+  function el(tag, text, cls){ var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+  function row(tb, cells){ var tr = document.createElement("tr"); cells.forEach(function(c){ var td = document.createElement("td"); if (c instanceof Node) td.appendChild(c); else td.textContent = c; tr.appendChild(td); }); tb.appendChild(tr); }
+
+  function logout(msg){
+    token = null; if (timer) clearTimeout(timer);
+    $("dash").classList.add("hide"); $("login").classList.remove("hide");
+    $("lerr").textContent = msg || ""; $("pw").value = "";
+  }
+
+  async function login(){
+    var pw = $("pw").value; $("lerr").textContent = "";
+    if (!pw){ $("lerr").textContent = "اكتب كلمة السر"; return; }
+    $("go").disabled = true;
+    try {
+      var body = new URLSearchParams(); body.set("password", pw);
+      var r = await fetch(API + "/api/hq/login", { method: "POST", body: body, credentials: "omit", cache: "no-store" });
+      var j = {}; try { j = await r.json(); } catch(e){}
+      if (!r.ok){ $("lerr").textContent = j.detail || ("تعذّر الدخول (" + r.status + ")"); return; }
+      token = j.access_token; $("pw").value = "";
+      timer = setTimeout(function(){ logout("انتهت الساعة — ادخل تاني"); }, Math.max(60, (j.expires_in || 3600) - 30) * 1000);
+      $("login").classList.add("hide"); $("dash").classList.remove("hide");
+      load();
+    } catch(e){ $("lerr").textContent = "السيرفر مش بيرد — ممكن يكون نايم ، استنى دقيقة وجرّب تاني"; }
+    finally { $("go").disabled = false; }
+  }
+
+  async function load(){
+    if (!token) return;
+    $("stamp").textContent = "جاري التحميل…";
+    try {
+      var r = await fetch(API + "/api/hq/summary", { headers: { "Authorization": "Bearer " + token }, credentials: "omit", cache: "no-store" });
+      if (r.status === 401 || r.status === 403){ logout("انتهت الجلسة — ادخل تاني"); return; }
+      if (!r.ok){ $("stamp").textContent = "تعذّر التحميل (" + r.status + ")"; return; }
+      render(await r.json());
+    } catch(e){ $("stamp").textContent = "السيرفر مش بيرد"; }
+  }
+
+  function render(d){
+    $("stamp").textContent = "آخر تحديث: " + ar(new Date(d.at).toLocaleString("en-GB", { timeZone: "Asia/Muscat" }));
+    var k = $("kpis"); k.textContent = "";
+    [["أسئلة منشورة", num(d.published)], ["في طابور المراجعة", num(d.pending)],
+     ["دروس مكتملة (٣٠ سؤال)", num(d.lessons_complete) + " من " + num(d.lessons_total)],
+     ["دروس تفاعلية جاهزة", num(d.studio && d.studio.ready)], ["دروس تفاعلية منشورة", num(d.studio && d.studio.published)],
+     ["أسئلة مؤرشفة", num(d.archived)]].forEach(function(p){ var b = el("div", null, "kpi"); b.appendChild(el("b", p[1])); b.appendChild(el("span", p[0])); k.appendChild(b); });
+    var g = $("grades").tBodies[0]; g.textContent = "";
+    (d.grades || []).forEach(function(x){ var bar = el("div", null, "bar"), i = el("i"); i.style.width = Math.max(0, Math.min(100, +x.pct || 0)) + "%"; bar.appendChild(i);
+      var w = el("div"); w.appendChild(el("span", ar(x.pct) + "٪")); w.appendChild(bar); row(g, [x.grade, num(x.questions), num(x.complete) + " / " + num(x.lessons), w]); });
+    var q = $("reqs").tBodies[0]; q.textContent = "";
+    if (!(d.requests || []).length) row(q, ["", "", "مفيش طلبات مفتوحة 👌"]);
+    (d.requests || []).forEach(function(x){ row(q, [ar(x.id), x.employee || "", (x.priority === 1 ? "🔴 " : "") + (x.title || "")]); });
+    var s = $("runs").tBodies[0]; s.textContent = "";
+    (d.staff_runs || []).forEach(function(x){ var st = el("span", x.status === "ok" ? "✅ نجحت" : x.status === "failed" ? "❌ فشلت" : (x.status || ""), x.status === "ok" ? "ok" : x.status === "failed" ? "bad" : "");
+      row(s, [x.employee || "", st, x.at ? ar(new Date(x.at).toLocaleString("en-GB", { timeZone: "Asia/Muscat" })) : "—"]); });
+  }
+
+  $("go").addEventListener("click", login);
+  $("pw").addEventListener("keydown", function(e){ if (e.key === "Enter") login(); });
+  $("refresh").addEventListener("click", load);
+  $("out").addEventListener("click", function(){ logout(""); });
+})();
+</script>
+</body>
+</html>
