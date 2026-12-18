@@ -1,0 +1,21 @@
+{
+  "background_color": "#eaf4ff",
+  "description": "الصف الثاني الابتدائي — الترم الأول: فيديو ولعبة واختبار لكل درس",
+  "dir": "rtl",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "lang": "ar",
+  "name": "أبطال الصف الثاني — إعداد أ. رشدي سيد",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "أبطال الصف الثاني",
+  "start_url": "./",
+  "theme_color": "#4f8ff7"
+}

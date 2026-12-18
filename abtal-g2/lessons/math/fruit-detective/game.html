@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>لعبة محقق الفواكه 🕵️ — الرسوم البيانية والجداول</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238}
+  .wrap{max-width:560px;margin:0 auto;padding:14px 14px 40px}
+  header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:22px;font-weight:800}
+  .stars{color:#f9a825;letter-spacing:2px}
+  .points{background:#fff3e0;border:3px solid #ffb74d;border-radius:999px;padding:2px 14px}
+  h1{font-size:34px;text-align:center;margin:16px 0 4px;color:#1565c0}
+  .sub{text-align:center;font-size:20px;margin:0 0 14px;color:#455a64;font-weight:700}
+  .card{background:#fff;border-radius:26px;padding:20px 16px;box-shadow:0 6px 20px rgba(0,0,0,.13);margin-bottom:16px}
+  .mission{font-size:26px;font-weight:800;text-align:center;line-height:1.6;margin:4px 0 14px}
+  .detective{font-size:64px;text-align:center;line-height:1.1}
+  .levelTag{display:inline-block;background:#7e57c2;color:#fff;font-size:19px;font-weight:800;border-radius:999px;padding:4px 18px}
+  .center{text-align:center}
+  .basket{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;background:#fff8e1;border:4px dashed #ffb74d;border-radius:22px;padding:16px 10px;min-height:120px}
+  .fruit{font-size:58px;background:#fff;border:4px solid #e0e0e0;border-radius:20px;width:86px;height:86px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:transform .15s}
+  .fruit:active{transform:scale(.92)}
+  .fruit.counted{border-color:#43a047;background:#e8f5e9;transform:scale(1.05)}
+  .fruit .num{position:absolute;top:-14px;inset-inline-start:-10px;background:#e53935;color:#fff;font-size:22px;font-weight:900;width:38px;height:38px;border-radius:50%;display:none;align-items:center;justify-content:center;border:3px solid #fff}
+  .fruit.counted .num{display:flex}
+  .counter{font-size:30px;font-weight:900;text-align:center;margin:14px 0 4px;color:#2e7d32}
+  .bigbtn{display:block;width:100%;font-size:27px;font-weight:900;padding:18px;border:none;border-radius:22px;background:linear-gradient(180deg,#66bb6a,#43a047);color:#fff;cursor:pointer;box-shadow:0 6px 0 #2e7d32;margin-top:14px;font-family:inherit}
+  .bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #2e7d32}
+  .bigbtn.blue{background:linear-gradient(180deg,#42a5f5,#1e88e5);box-shadow:0 6px 0 #1565c0}
+  .bigbtn.orange{background:linear-gradient(180deg,#ffb74d,#fb8c00);box-shadow:0 6px 0 #e65100}
+  .opts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+  .opt{font-size:34px;font-weight:900;min-width:96px;padding:16px 10px;border:4px solid #90caf9;border-radius:22px;background:#e3f2fd;cursor:pointer;font-family:inherit;color:#0d47a1}
+  .opt:active{transform:scale(.94)}
+  .opt.right{background:#c8e6c9;border-color:#43a047;color:#1b5e20}
+  .opt.wrong{background:#ffcdd2;border-color:#e53935;color:#b71c1c;animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+  .feedback{font-size:27px;font-weight:900;text-align:center;min-height:42px;margin-top:14px}
+  .chart{display:flex;justify-content:space-between;align-items:flex-end;background:#fafafa;border:3px solid #e0e0e0;border-radius:20px;padding:16px 4px 10px;min-height:230px}
+  .col{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .stack{display:flex;flex-direction:column-reverse;gap:2px;min-height:150px;justify-content:flex-start}
+  .stack span{font-size:38px;line-height:1.05;animation:pop .25s}
+  @keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}
+  .colLabel{font-size:21px;font-weight:900;border-top:5px solid #78909c;padding-top:6px;width:104px;text-align:center}
+  .plusminus{display:flex;gap:8px}
+  .pm{font-size:32px;font-weight:900;width:50px;height:58px;border-radius:18px;border:none;cursor:pointer;color:#fff;font-family:inherit}
+  .pm.plus{background:#43a047;box-shadow:0 4px 0 #2e7d32}
+  .pm.minus{background:#ef5350;box-shadow:0 4px 0 #b71c1c}
+  .pm:active{transform:translateY(3px);box-shadow:none}
+  table{width:100%;border-collapse:collapse;font-size:22px;font-weight:800;text-align:center}
+  td,th{border:3px solid #90caf9;padding:10px 6px;border-radius:8px}
+  th{background:#e3f2fd;color:#0d47a1}
+  .hidden{display:none!important}
+  .winStar{font-size:90px;text-align:center;animation:pop .5s}
+  .progress{display:flex;gap:8px;justify-content:center;margin:10px 0}
+  .dot{width:22px;height:22px;border-radius:50%;background:#cfd8dc;border:3px solid #fff}
+  .dot.done{background:#fdd835}
+  .dot.now{background:#42a5f5}
+
+  /* ===== احتفال الإجابة الصحيحة ===== */
+  #cheerBanner{position:fixed;top:24%;left:50%;width:max-content;transform:translate(-50%,-50%) scale(.4);z-index:10000;pointer-events:none;opacity:0;max-width:92vw;text-align:center;font-size:42px;font-weight:900;line-height:1.35;color:#fff;background:linear-gradient(135deg,#fb8c00,#e53935 55%,#8e24aa);border:5px solid #fff;border-radius:28px;padding:16px 26px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+  #cheerBanner.big{font-size:50px;padding:22px 30px}
+  #cheerBanner.gentle{font-size:29px;background:linear-gradient(135deg,#42a5f5,#7e57c2)}
+  #cheerBanner.show{animation:cheerPop .5s cubic-bezier(.2,1.6,.4,1) forwards}
+  @keyframes cheerPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-4deg)}60%{opacity:1;transform:translate(-50%,-50%) scale(1.12) rotate(2deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
+  .confettiPiece{position:fixed;top:-24px;z-index:9998;pointer-events:none;animation:confettiFall linear forwards}
+  @keyframes confettiFall{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--drift),108vh) rotate(var(--spin));opacity:.85}}
+  .flyStar{position:fixed;z-index:9999;pointer-events:none;line-height:1;animation:starFly 1.25s ease-out forwards;text-shadow:0 3px 8px rgba(0,0,0,.25)}
+  @keyframes starFly{0%{transform:translate(-50%,-50%) scale(.4) rotate(0);opacity:1}70%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.6) rotate(330deg);opacity:0}}
+  .points{position:relative;display:inline-block;white-space:nowrap}
+  .points.jump{animation:pointsJump .6s cubic-bezier(.2,1.8,.4,1)}
+  @keyframes pointsJump{0%{transform:scale(1)}35%{transform:scale(1.5) rotate(-4deg)}65%{transform:scale(1.2) rotate(3deg)}100%{transform:scale(1)}}
+  .floatPlus{position:absolute;top:-14px;inset-inline-end:-10px;color:#2e7d32;font-size:24px;font-weight:900;pointer-events:none;animation:floatUp 1s ease-out forwards;text-shadow:0 2px 0 #fff}
+  @keyframes floatUp{0%{transform:translateY(6px) scale(.7);opacity:0}25%{opacity:1}100%{transform:translateY(-34px) scale(1.25);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.confettiPiece,.flyStar{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="stars" id="starsBar">☆☆☆</div>
+    <div>🕵️ محقق الفواكه</div>
+    <div class="points">⭐ <span id="points">0</span></div>
+  </header>
+  <h1>الرسوم البيانية والجداول</h1>
+  <p class="sub">رياضيات — الصف الثاني الابتدائي — الفصل الأول</p>
+  <div class="progress" id="progress"></div>
+
+  <!-- البداية -->
+  <section class="card" id="screen-start">
+    <div class="detective">🕵️🔍</div>
+    <p class="mission">أهلًا يا بطل! أنا محقق الفواكه.<br>سلة الفواكه اتلخبطت، ومهمتك تعدّ وترتّب!<br>عندك 3 مهمات قصيرة، وكل مهمة بنجمة ⭐</p>
+    <button class="bigbtn" onclick="startLevel(1)">ابدأ المهمة الأولى ▶</button>
+  </section>
+
+  <!-- المستوى 1: عدّ باللمس -->
+  <section class="card hidden" id="screen-1">
+    <div class="center"><span class="levelTag">المهمة 1 — عدّ باللمس 👆</span></div>
+    <p class="mission">المس كل تفاحة 🍎 عشان تعدّها.<br>وخلي بالك: ما تعدّش الموز 🍌!</p>
+    <div class="basket" id="basket1"></div>
+    <div class="counter" id="counter1">عدّينا: 0 تفاحة</div>
+    <div id="q1" class="hidden">
+      <p class="mission">برافو! كم عدد التفاح كله؟</p>
+      <div class="opts" id="opts1"></div>
+    </div>
+    <div class="feedback" id="fb1"></div>
+  </section>
+
+  <!-- المستوى 2: ابنِ الرسم -->
+  <section class="card hidden" id="screen-2">
+    <div class="center"><span class="levelTag">المهمة 2 — ابنِ الرسم المصور 📊</span></div>
+    <p class="mission">ده جدول الفواكه. ابنِ الرسم زي الجدول بالضبط!<br>المس ➕ عشان تزود صورة في العمود.</p>
+    <table>
+      <tr><th>الفاكهة</th><th>🍌 موز</th><th>🍊 برتقال</th><th>🍇 عنب</th></tr>
+      <tr><td>العدد</td><td>4</td><td>2</td><td>5</td></tr>
+    </table>
+    <div style="height:14px"></div>
+    <div class="chart" id="chart2"></div>
+    <button class="bigbtn blue" onclick="checkLevel2()">خلصت! شوف الرسم ✅</button>
+    <div class="feedback" id="fb2"></div>
+  </section>
+
+  <!-- المستوى 3: قارن -->
+  <section class="card hidden" id="screen-3">
+    <div class="center"><span class="levelTag">المهمة 3 — المحقق يقارن 🔍</span></div>
+    <p class="mission">بص على الرسم المصور وجاوب:</p>
+    <div class="chart" id="chart3"></div>
+    <p class="mission" id="q3text"></p>
+    <div class="opts" id="opts3"></div>
+    <div class="feedback" id="fb3"></div>
+  </section>
+
+  <!-- النهاية -->
+  <section class="card hidden" id="screen-end">
+    <div class="winStar">🏆</div>
+    <p class="mission" id="endText"></p>
+    <button class="bigbtn orange" onclick="location.reload()">العب من الأول 🔄</button>
+  </section>
+</div>
+
+<script>
+const AR = n => String(n);
+let points = 0, stars = 0;
+let audioCtx = null;
+function beep(freq, dur=0.15){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.frequency.value = freq; o.type = "sine";
+    g.gain.setValueAtTime(0.18, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  }catch(e){}
+}
+
+/* ===== احتفال الإجابة الصحيحة: قصاصات + نجوم + صوت مولّد داخليًا ===== */
+const CHEER_PHRASES = ["أحسنت يا بطل! 🎉","رائع! 🌟","أنت نجم! ⭐","ممتاز! 🏆","برافو يا بطل! 👏","عبقري يا بطل! ✨"];
+let cheerIdx = 0, cheerTimer = null;
+function ensureAudio(){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }catch(e){ return null; }
+}
+function clapSound(ctx, at){
+  const dur = 0.09, buf = ctx.createBuffer(1, ctx.sampleRate*dur, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  for(let i=0;i<data.length;i++) data[i] = (Math.random()*2-1) * (1 - i/data.length);
+  const src = ctx.createBufferSource(); src.buffer = buf;
+  const filter = ctx.createBiquadFilter(); filter.type = "bandpass"; filter.frequency.value = 1700; filter.Q.value = 0.9;
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0.5, at);
+  g.gain.exponentialRampToValueAtTime(0.001, at + dur);
+  src.connect(filter); filter.connect(g); g.connect(ctx.destination);
+  src.start(at);
+}
+function playCelebrationSound(big){
+  const ctx = ensureAudio(); if(!ctx) return;
+  const notes = big ? [523,659,784,1047,1319,1568,2093] : [659,784,1047,1319];
+  const t0 = ctx.currentTime + 0.02;
+  notes.forEach((f,i) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "triangle"; o.frequency.value = f;
+    const at = t0 + i*0.13;
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(0.22, at + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.001, at + 0.42);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(at); o.stop(at + 0.45);
+  });
+  const claps = big ? 14 : 7;
+  for(let i=0;i<claps;i++) clapSound(ctx, t0 + 0.08 + i*0.16 + Math.random()*0.05);
+}
+function playGentleSound(){
+  const ctx = ensureAudio(); if(!ctx) return;
+  [392,523].forEach((f,i) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine"; o.frequency.value = f;
+    const at = ctx.currentTime + i*0.16;
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(0.07, at + 0.04);
+    g.gain.exponentialRampToValueAtTime(0.001, at + 0.35);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(at); o.stop(at + 0.4);
+  });
+}
+function spawnConfetti(count){
+  const colors = ["#e53935","#fb8c00","#fdd835","#43a047","#1e88e5","#8e24aa","#ec407a"];
+  for(let i=0;i<count;i++){
+    const p = document.createElement("div");
+    p.className = "confettiPiece";
+    const size = 8 + Math.random()*8;
+    p.style.left = (Math.random()*100) + "vw";
+    p.style.width = size + "px";
+    p.style.height = (size * (0.5 + Math.random())) + "px";
+    p.style.background = colors[i % colors.length];
+    p.style.borderRadius = Math.random() < 0.4 ? "50%" : "3px";
+    p.style.setProperty("--drift", ((Math.random()-0.5)*240) + "px");
+    p.style.setProperty("--spin", (540 + Math.random()*720) + "deg");
+    p.style.animationDuration = (1.7 + Math.random()*1.3) + "s";
+    p.style.animationDelay = (Math.random()*0.35) + "s";
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 3800);
+  }
+}
+function spawnStars(count){
+  const glyphs = ["⭐","🌟","✨","💫"];
+  for(let i=0;i<count;i++){
+    const s = document.createElement("div");
+    s.className = "flyStar";
+    s.textContent = glyphs[i % glyphs.length];
+    const angle = (i / count) * Math.PI * 2 + Math.random()*0.5;
+    const dist = 110 + Math.random()*150;
+    s.style.left = "50vw"; s.style.top = "38vh";
+    s.style.fontSize = (26 + Math.random()*22) + "px";
+    s.style.setProperty("--dx", (Math.cos(angle)*dist) + "px");
+    s.style.setProperty("--dy", (Math.sin(angle)*dist - 40) + "px");
+    s.style.animationDelay = (Math.random()*0.15) + "s";
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1700);
+  }
+}
+function showCheerBanner(text, cls, holdMs){
+  let banner = document.getElementById("cheerBanner");
+  if(!banner){
+    banner = document.createElement("div");
+    banner.id = "cheerBanner";
+    banner.setAttribute("aria-live", "polite");
+    document.body.appendChild(banner);
+  }
+  banner.textContent = text;
+  banner.className = cls;
+  void banner.offsetWidth;
+  banner.classList.add("show");
+  clearTimeout(cheerTimer);
+  cheerTimer = setTimeout(() => { banner.classList.remove("show"); banner.style.opacity = "0"; }, holdMs);
+  banner.style.opacity = "";
+}
+function celebrate(big, phrase){
+  const text = phrase || CHEER_PHRASES[cheerIdx++ % CHEER_PHRASES.length];
+  showCheerBanner(text, big ? "big" : "", big ? 2600 : 1650);
+  spawnConfetti(big ? 150 : 60);
+  spawnStars(big ? 24 : 13);
+  playCelebrationSound(!!big);
+  if(big) setTimeout(() => { spawnConfetti(90); spawnStars(16); }, 650);
+}
+function gentleEncourage(phrase){
+  showCheerBanner(phrase || "قربت! حاول تاني يا بطل 💪", "gentle", 1500);
+  playGentleSound();
+}
+
+function addPoints(n){
+  points += n;
+  document.getElementById("points").textContent = AR(points);
+  const box = document.querySelector(".points");
+  box.classList.remove("jump"); void box.offsetWidth; box.classList.add("jump");
+  const plus = document.createElement("span");
+  plus.className = "floatPlus"; plus.textContent = "+" + AR(n);
+  box.appendChild(plus);
+  setTimeout(() => plus.remove(), 1050);
+}
+function awardStar(){
+  stars++;
+  document.getElementById("starsBar").textContent = "★".repeat(stars) + "☆".repeat(3-stars);
+  spawnStars(10);
+}
+function setProgress(level){
+  const p = document.getElementById("progress");
+  p.innerHTML = [1,2,3].map(i =>
+    `<div class="dot ${i<level?'done':i===level?'now':''}"></div>`).join("");
+}
+function show(id){
+  ["screen-start","screen-1","screen-2","screen-3","screen-end"]
+    .forEach(s => document.getElementById(s).classList.toggle("hidden", s!==id));
+  window.scrollTo(0,0);
+}
+function startLevel(n){
+  setProgress(n);
+  show("screen-"+n);
+  if(n===1) buildLevel1();
+  if(n===2) buildLevel2();
+  if(n===3) buildLevel3();
+}
+
+/* ---------- المستوى 1 ---------- */
+let countedApples = 0; const TOTAL_APPLES = 6;
+function buildLevel1(){
+  countedApples = 0;
+  const fruits = ["🍎","🍌","🍎","🍎","🍌","🍎","🍌","🍎","🍎"]; // 6 تفاحات و3 موزات
+  const basket = document.getElementById("basket1");
+  basket.innerHTML = "";
+  document.getElementById("counter1").textContent = "عدّينا: 0 تفاحة";
+  document.getElementById("q1").classList.add("hidden");
+  document.getElementById("fb1").textContent = "";
+  fruits.forEach(f => {
+    const b = document.createElement("button");
+    b.className = "fruit"; b.type = "button";
+    b.innerHTML = f + '<span class="num"></span>';
+    b.onclick = () => {
+      if(b.classList.contains("counted")) return;
+      if(f === "🍌"){
+        gentleEncourage("قربت! حاول تاني يا بطل 💪");
+        document.getElementById("fb1").textContent = "دي موزة 🍌! إحنا بنعدّ التفاح بس 🍎";
+        b.animate([{transform:"translateX(0)"},{transform:"translateX(7px)"},{transform:"translateX(-7px)"},{transform:"translateX(0)"}],{duration:350});
+        return;
+      }
+      countedApples++;
+      b.classList.add("counted");
+      b.querySelector(".num").textContent = AR(countedApples);
+      addPoints(2);
+      celebrate(false);
+      document.getElementById("counter1").textContent = "عدّينا: " + AR(countedApples) + " تفاحة";
+      document.getElementById("fb1").textContent = ["أحسنت! 👏","كمّل يا بطل! 💪","برافو! 🌟","رائع! 🎉","قربت تخلص! 🔍","خلصنا العدّ! 🏅"][countedApples-1];
+      if(countedApples === TOTAL_APPLES){
+        const opts = document.getElementById("opts1");
+        opts.innerHTML = "";
+        delete opts.dataset.done;
+        [5,6,7].forEach(v => {
+          const o = document.createElement("button");
+          o.className = "opt"; o.textContent = AR(v);
+          o.onclick = () => {
+            if(opts.dataset.done) return;
+            if(v === TOTAL_APPLES){
+              opts.dataset.done = "1";
+              o.classList.add("right"); addPoints(10); awardStar();
+              celebrate(true, "أحسنت يا بطل! نجمة للمحقق ⭐");
+              document.getElementById("fb1").textContent = "صح! التفاح 6 🍎 نجمة للمحقق ⭐";
+              setTimeout(()=>startLevel(2), 2400);
+            } else {
+              o.classList.add("wrong");
+              gentleEncourage("قربت! حاول تاني يا بطل 💪");
+              document.getElementById("fb1").textContent = "بص على الأرقام فوق التفاح وعدّ تاني 🔍";
+              setTimeout(()=>o.classList.remove("wrong"), 600);
+            }
+          };
+          opts.appendChild(o);
+        });
+        document.getElementById("q1").classList.remove("hidden");
+      }
+    };
+    basket.appendChild(b);
+  });
+}
+
+/* ---------- المستوى 2 ---------- */
+const target2 = [4,2,5];
+const fruits2 = [["🍌","موز"],["🍊","برتقال"],["🍇","عنب"]];
+let built2 = [0,0,0];
+function buildLevel2(){
+  level2Done = false;
+  built2 = [0,0,0];
+  document.getElementById("fb2").textContent = "";
+  renderChart2();
+}
+function renderChart2(){
+  const chart = document.getElementById("chart2");
+  chart.innerHTML = "";
+  fruits2.forEach(([emoji,name],i) => {
+    const col = document.createElement("div"); col.className = "col";
+    const stack = document.createElement("div"); stack.className = "stack";
+    for(let k=0;k<built2[i];k++){ const s=document.createElement("span"); s.textContent=emoji; stack.appendChild(s); }
+    const label = document.createElement("div"); label.className = "colLabel";
+    label.textContent = name + " " + AR(built2[i]);
+    const pm = document.createElement("div"); pm.className = "plusminus";
+    const plus = document.createElement("button"); plus.className="pm plus"; plus.textContent="+";
+    plus.onclick = () => { if(built2[i]<7){ built2[i]++; beep(600+built2[i]*50); renderChart2();
+      if(built2[i]===target2[i]) celebrate(false, "عمود " + name + " كمل! أحسنت يا بطل! 🎉");
+      else spawnStars(4); } };
+    const minus = document.createElement("button"); minus.className="pm minus"; minus.textContent="−";
+    minus.onclick = () => { if(built2[i]>0){ built2[i]--; beep(350); renderChart2();
+      if(built2[i]===target2[i]) celebrate(false, "عمود " + name + " كمل! أحسنت يا بطل! 🎉"); } };
+    pm.appendChild(plus); pm.appendChild(minus);
+    col.appendChild(stack); col.appendChild(label); col.appendChild(pm);
+    chart.appendChild(col);
+  });
+}
+let level2Done = false;
+function checkLevel2(){
+  if(level2Done) return;
+  const fb = document.getElementById("fb2");
+  if(built2.every((v,i)=>v===target2[i])){
+    level2Done = true;
+    addPoints(15); awardStar();
+    celebrate(true, "رائع! الرسم مطابق للجدول! 📊⭐");
+    fb.textContent = "الرسم مطابق للجدول بالضبط! 📊⭐";
+    setTimeout(()=>startLevel(3), 2400);
+  } else {
+    gentleEncourage("قربت! حاول تاني يا بطل 💪");
+    const wrong = fruits2.filter((f,i)=>built2[i]!==target2[i]).map(f=>f[1]).join(" و");
+    fb.textContent = "قريب! راجع عمود: " + wrong + " وقارنه بالجدول 🔍";
+  }
+}
+
+/* ---------- المستوى 3 ---------- */
+const data3 = [["🍓","فراولة",5],["🍐","كمثرى",3],["🍑","خوخ",4]];
+const questions3 = [
+  {q:"أي فاكهة هي الأكثر؟", opts:["🍓 فراولة","🍐 كمثرى","🍑 خوخ"], a:0, why:"عمود الفراولة أطول عمود: 5"},
+  {q:"أي فاكهة هي الأقل؟", opts:["🍓 فراولة","🍐 كمثرى","🍑 خوخ"], a:1, why:"عمود الكمثرى أقصر عمود: 3"},
+  {q:"الفراولة أكثر من الكمثرى بكام؟", opts:["1","2","3"], a:1, why:"5 − 3 = 2"}
+];
+let q3i = 0;
+function buildLevel3(){
+  q3i = 0;
+  const chart = document.getElementById("chart3");
+  chart.innerHTML = "";
+  data3.forEach(([emoji,name,count]) => {
+    const col = document.createElement("div"); col.className = "col";
+    const stack = document.createElement("div"); stack.className = "stack";
+    for(let k=0;k<count;k++){ const s=document.createElement("span"); s.textContent=emoji; stack.appendChild(s); }
+    const label = document.createElement("div"); label.className = "colLabel"; label.textContent = name;
+    col.appendChild(stack); col.appendChild(label);
+    chart.appendChild(col);
+  });
+  askQ3();
+}
+function askQ3(){
+  const item = questions3[q3i];
+  document.getElementById("q3text").textContent = item.q;
+  document.getElementById("fb3").textContent = "";
+  const opts = document.getElementById("opts3");
+  opts.innerHTML = "";
+  delete opts.dataset.done;
+  item.opts.forEach((text,i) => {
+    const o = document.createElement("button");
+    o.className = "opt"; o.style.fontSize = "26px"; o.textContent = text;
+    o.onclick = () => {
+      if(opts.dataset.done) return;
+      if(i === item.a){
+        opts.dataset.done = "1";
+        o.classList.add("right"); addPoints(10);
+        celebrate(q3i === questions3.length - 1);
+        document.getElementById("fb3").textContent = "صح! " + item.why + " 🎉";
+        q3i++;
+        setTimeout(() => {
+          if(q3i < questions3.length) askQ3();
+          else { awardStar(); finish(); }
+        }, 2000);
+      } else {
+        o.classList.add("wrong");
+        gentleEncourage("قربت! حاول تاني يا بطل 💪");
+        document.getElementById("fb3").textContent = "عدّ الصور في كل عمود وحاول تاني 🔍";
+        setTimeout(()=>o.classList.remove("wrong"), 600);
+      }
+    };
+    opts.appendChild(o);
+  });
+}
+function finish(){
+  setProgress(4);
+  document.getElementById("endText").innerHTML =
+    "مبروك يا محقق الفواكه! 🕵️🏆<br>جمعت " + AR(stars) + " نجوم و" + AR(points) + " نقطة!<br>اتعلمت تعدّ، وتبني رسمًا مصورًا من جدول، وتقارن بين الأعمدة.";
+  show("screen-end");
+  celebrate(true, "مبروك يا بطل! أنت محقق الفواكه! 🏆");
+  setTimeout(() => celebrate(true, "أنت نجم! ⭐⭐⭐"), 1400);
+}
+setProgress(0);
+</script>
+<footer style="text-align:center;padding:14px 10px 22px;color:#607d8b;font-size:15px;font-weight:700">إعداد أ. رشدي سيد</footer>
+</body>
+</html>

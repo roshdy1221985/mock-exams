@@ -1,0 +1,70 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Noto Sans Arabic",system-ui,sans-serif;background:linear-gradient(180deg,#eaf4ff 0%,#fff7e8 55%,#ffeef6 100%);color:#24304d;min-height:100dvh}
+#app{max-width:560px;margin:0 auto;padding:16px 16px 28px}
+.hero{text-align:center;padding:18px 8px 8px}
+.hero .mascot{font-size:64px;line-height:1;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+.hero h1{font-size:34px;margin:8px 0 2px;color:#1d4fa1}
+.hero p{margin:2px 0;font-size:17px;color:#5a6a8a}
+.stars-pill{display:inline-block;margin-top:10px;background:#fff;border:3px solid #ffd34d;color:#8a6100;font-weight:800;font-size:18px;border-radius:999px;padding:6px 18px;box-shadow:0 4px 0 #f2c94c}
+.subjects{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.subject-card{border:none;cursor:pointer;text-align:center;color:#fff;border-radius:26px;padding:22px 10px 18px;font-family:inherit;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .12s}
+.subject-card:active{transform:scale(.96)}
+.subject-card .emoji{font-size:52px;line-height:1.1;display:block}
+.subject-card .title{font-size:21px;font-weight:900;display:block;margin-top:6px}
+.subject-card .tagline{font-size:13.5px;opacity:.95;display:block;margin-top:3px;min-height:18px}
+.subject-card .meta{font-size:14px;font-weight:700;background:rgba(255,255,255,.28);border-radius:999px;padding:3px 12px;display:inline-block;margin-top:10px}
+.topbar{display:flex;align-items:center;gap:10px;margin:6px 0 14px}
+.back-btn{border:none;cursor:pointer;font-family:inherit;font-size:17px;font-weight:900;background:#fff;color:#1d4fa1;border-radius:999px;padding:10px 18px;box-shadow:0 4px 0 #c9dcf5}
+.back-btn:active{transform:scale(.96)}
+.topbar h2{font-size:25px;margin:0;color:#1d4fa1}
+.topbar .sub{font-size:14px;color:#5a6a8a}
+.lesson-list{display:flex;flex-direction:column;gap:12px}
+.lesson-card{display:flex;align-items:center;gap:12px;width:100%;text-align:right;border:3px solid #e3ecfa;cursor:pointer;font-family:inherit;background:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 4px 0 #e3ecfa}
+.lesson-card:active{transform:scale(.98)}
+.lesson-card .emoji{font-size:38px}
+.lesson-card .texts{flex:1}
+.lesson-card .title{font-size:19px;font-weight:900;color:#24304d}
+.lesson-card .subtitle{font-size:13.5px;color:#71809f;margin-top:2px}
+.lesson-card .stars{font-size:17px;letter-spacing:2px;white-space:nowrap}
+.lesson-card .done-badge{font-size:12.5px;font-weight:900;color:#1d9e75;background:#e2f8ef;border-radius:999px;padding:2px 10px}
+.empty{background:#fff;border:3px dashed #c9dcf5;border-radius:22px;padding:26px;text-align:center;font-size:17px;color:#5a6a8a}
+.lesson-hero{text-align:center;padding:10px 0 4px}
+.lesson-hero .emoji{font-size:60px}
+.lesson-hero h2{font-size:27px;margin:6px 0 2px;color:#1d4fa1}
+.lesson-hero p{margin:0;color:#5a6a8a;font-size:15px}
+.lesson-hero .stars{font-size:24px;letter-spacing:4px;margin-top:8px}
+.actions{display:flex;flex-direction:column;gap:14px;margin-top:20px}
+.big-btn{border:none;cursor:pointer;font-family:inherit;font-size:22px;font-weight:900;color:#fff;border-radius:24px;padding:20px 16px;box-shadow:0 6px 0 rgba(0,0,0,.2);width:100%}
+.big-btn:active{transform:scale(.97)}
+.big-btn .hint{display:block;font-size:14px;font-weight:700;opacity:.95;margin-top:4px}
+.big-btn.video{background:linear-gradient(135deg,#ff5d73,#ff8a5c)}
+.big-btn.game{background:linear-gradient(135deg,#2ec4a6,#38c6d9)}
+.big-btn.test{background:linear-gradient(135deg,#9b5de5,#f15bb5)}
+.big-btn.primary{background:linear-gradient(135deg,#4f8ff7,#38c6d9)}
+.big-btn.ghost{background:#fff;color:#1d4fa1;box-shadow:0 4px 0 #c9dcf5;font-size:17px;padding:13px}
+.big-btn.soon{background:linear-gradient(135deg,#b9c4d8,#d3dcee);color:#5a6a8a;box-shadow:0 6px 0 #aab8cf}
+.big-btn .tick{float:left;background:rgba(255,255,255,.35);border-radius:999px;padding:1px 12px;font-size:16px}
+.footer{text-align:center;margin-top:30px;color:#71809f;font-size:15px;font-weight:700}
+.player{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;z-index:20}
+.player-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#1d4fa1;color:#fff}
+.player-bar .back-btn{box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.player-bar .player-title{font-weight:900;font-size:16.5px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-bar .finish-btn{border:none;cursor:pointer;font-family:inherit;font-weight:900;font-size:15px;background:#ffd34d;color:#8a6100;border-radius:999px;padding:10px 14px;box-shadow:0 3px 0 #d9a91f}
+.player iframe{flex:1;width:100%;border:none;background:#fff}
+.celebration{position:fixed;inset:0;z-index:40;background:rgba(20,35,70,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.celebration[hidden]{display:none}
+.celebration-card{background:#fff;border-radius:30px;padding:28px 22px;text-align:center;max-width:380px;width:100%;box-shadow:0 14px 40px rgba(0,0,0,.3);animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.celebration-emoji{font-size:70px;animation:bob 1.6s ease-in-out infinite}
+.celebration-card h2{font-size:30px;margin:8px 0 4px;color:#1d4fa1}
+.celebration-card p{font-size:17px;color:#5a6a8a;margin:4px 0}
+.celebration-stars{font-size:34px;letter-spacing:6px;margin:12px 0 18px}
+.celebration-card .big-btn{margin-top:10px}
+.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.confetti span{position:absolute;top:-40px;font-size:26px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110dvh) rotate(560deg)}}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:50;background:#24304d;color:#fff;font-size:16px;font-weight:800;border-radius:999px;padding:12px 22px;box-shadow:0 8px 24px rgba(0,0,0,.3);width:max-content;max-width:92vw;text-align:center}
+.toast[hidden]{display:none}
+@media (max-width:360px){.subjects{grid-template-columns:1fr 1fr;gap:10px}.subject-card .title{font-size:18px}.hero h1{font-size:29px}}

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>اختبار محقق الفواكه 🕵️ — الرسوم البيانية والجداول</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#c5cae9,#e8eaf6 45%,#fff8e1);min-height:100vh;color:#263238}
+  .wrap{max-width:560px;margin:0 auto;padding:14px 14px 40px}
+  header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:21px;font-weight:800}
+  h1{font-size:32px;text-align:center;margin:16px 0 4px;color:#283593}
+  .sub{text-align:center;font-size:19px;margin:0 0 14px;color:#455a64;font-weight:700}
+  .card{background:#fff;border-radius:26px;padding:20px 16px;box-shadow:0 6px 20px rgba(0,0,0,.13);margin-bottom:16px}
+  .mission{font-size:25px;font-weight:800;text-align:center;line-height:1.65;margin:4px 0 14px}
+  .detective{font-size:64px;text-align:center;line-height:1.1}
+  .bigbtn{display:block;width:100%;font-size:27px;font-weight:900;padding:18px;border:none;border-radius:22px;background:linear-gradient(180deg,#66bb6a,#43a047);color:#fff;cursor:pointer;box-shadow:0 6px 0 #2e7d32;margin-top:14px;font-family:inherit}
+  .bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #2e7d32}
+  .bigbtn.orange{background:linear-gradient(180deg,#ffb74d,#fb8c00);box-shadow:0 6px 0 #e65100}
+  .qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .qtag{background:#5e35b1;color:#fff;font-size:19px;font-weight:800;border-radius:999px;padding:4px 16px}
+  .qtext{font-size:27px;font-weight:900;line-height:1.6;margin:8px 0 12px}
+  .chart{display:flex;justify-content:space-around;align-items:flex-end;background:#fafafa;border:3px solid #e0e0e0;border-radius:20px;padding:14px 6px 10px;margin-bottom:14px}
+  .col{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .stack{display:flex;flex-direction:column-reverse;gap:2px;justify-content:flex-start}
+  .stack span{font-size:40px;line-height:1.05}
+  .colLabel{font-size:22px;font-weight:900;border-top:5px solid #78909c;padding-top:6px;width:92px;text-align:center}
+  table{width:100%;border-collapse:collapse;font-size:25px;font-weight:800;text-align:center;margin-bottom:14px}
+  td,th{border:3px solid #9fa8da;padding:10px 6px}
+  th{background:#e8eaf6;color:#283593}
+  .opts{display:flex;flex-direction:column;gap:12px}
+  .opt{font-size:27px;font-weight:900;padding:17px 12px;border:4px solid #9fa8da;border-radius:22px;background:#e8eaf6;cursor:pointer;font-family:inherit;color:#1a237e;text-align:center}
+  .opt:active{transform:scale(.98)}
+  .opt.picked{background:#fff9c4;border-color:#f9a825;color:#4e342e}
+  .opt.correct{background:#c8e6c9;border-color:#43a047;color:#1b5e20}
+  .opt.wrongPick{background:#ffcdd2;border-color:#e53935;color:#b71c1c}
+  .nav{display:flex;gap:12px;margin-top:16px}
+  .nav button{flex:1;font-size:24px;font-weight:900;padding:16px;border:none;border-radius:20px;cursor:pointer;font-family:inherit;color:#fff}
+  .prevBtn{background:#90a4ae;box-shadow:0 5px 0 #607d8b}
+  .nextBtn{background:#42a5f5;box-shadow:0 5px 0 #1565c0}
+  .nav button:disabled{opacity:.35}
+  .dots{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+  .dot{width:34px;height:34px;border-radius:50%;background:#eceff1;border:3px solid #b0bec5;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .dot.answered{background:#a5d6a7;border-color:#43a047}
+  .dot.now{outline:3px solid #f9a825}
+  .hidden{display:none!important}
+  .score{font-size:64px;font-weight:900;text-align:center;color:#283593;margin:6px 0}
+  .starsBig{font-size:52px;text-align:center;letter-spacing:6px;color:#f9a825}
+  .reviewItem{border:3px solid #e0e0e0;border-radius:20px;padding:14px;margin-bottom:14px}
+  .reviewItem.ok{border-color:#66bb6a;background:#f1f8e9}
+  .reviewItem.no{border-color:#ef9a9a;background:#fff3e0}
+  .explain{font-size:22px;font-weight:700;line-height:1.65;margin-top:8px}
+  .warn{font-size:22px;font-weight:800;text-align:center;color:#c62828;min-height:34px}
+
+  /* ===== احتفال الإجابة الصحيحة ===== */
+  #cheerBanner{position:fixed;top:24%;left:50%;width:max-content;transform:translate(-50%,-50%) scale(.4);z-index:10000;pointer-events:none;opacity:0;max-width:92vw;text-align:center;font-size:42px;font-weight:900;line-height:1.35;color:#fff;background:linear-gradient(135deg,#fb8c00,#e53935 55%,#8e24aa);border:5px solid #fff;border-radius:28px;padding:16px 26px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+  #cheerBanner.big{font-size:50px;padding:22px 30px}
+  #cheerBanner.gentle{font-size:29px;background:linear-gradient(135deg,#42a5f5,#7e57c2)}
+  #cheerBanner.show{animation:cheerPop .5s cubic-bezier(.2,1.6,.4,1) forwards}
+  @keyframes cheerPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-4deg)}60%{opacity:1;transform:translate(-50%,-50%) scale(1.12) rotate(2deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
+  .confettiPiece{position:fixed;top:-24px;z-index:9998;pointer-events:none;animation:confettiFall linear forwards}
+  @keyframes confettiFall{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--drift),108vh) rotate(var(--spin));opacity:.85}}
+  .flyStar{position:fixed;z-index:9999;pointer-events:none;line-height:1;animation:starFly 1.25s ease-out forwards;text-shadow:0 3px 8px rgba(0,0,0,.25)}
+  @keyframes starFly{0%{transform:translate(-50%,-50%) scale(.4) rotate(0);opacity:1}70%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.6) rotate(330deg);opacity:0}}
+  .points{position:relative;display:inline-block;white-space:nowrap}
+  .points.jump{animation:pointsJump .6s cubic-bezier(.2,1.8,.4,1)}
+  @keyframes pointsJump{0%{transform:scale(1)}35%{transform:scale(1.5) rotate(-4deg)}65%{transform:scale(1.2) rotate(3deg)}100%{transform:scale(1)}}
+  .floatPlus{position:absolute;top:-14px;inset-inline-end:-10px;color:#2e7d32;font-size:24px;font-weight:900;pointer-events:none;animation:floatUp 1s ease-out forwards;text-shadow:0 2px 0 #fff}
+  @keyframes floatUp{0%{transform:translateY(6px) scale(.7);opacity:0}25%{opacity:1}100%{transform:translateY(-34px) scale(1.25);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.confettiPiece,.flyStar{animation-duration:.01s}}
+
+  .reviewItem{position:relative;overflow:hidden}
+  .reviewCeleb{position:relative;z-index:2;text-align:center;font-size:25px;font-weight:900;color:#4e342e;background:linear-gradient(135deg,#fff59d,#ffcc80);border:3px solid #f9a825;border-radius:16px;padding:10px 8px;margin-bottom:12px;animation:reviewPop .5s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes reviewPop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+  .reviewCeleb .bounceStar{display:inline-block;animation:starBounce .65s ease-in-out infinite alternate}
+  @keyframes starBounce{from{transform:translateY(0) scale(1) rotate(-8deg)}to{transform:translateY(-8px) scale(1.3) rotate(8deg)}}
+  .miniConfetti{position:absolute;top:-14px;z-index:1;width:9px;height:13px;pointer-events:none;animation:miniFall 2.8s linear infinite}
+  @keyframes miniFall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(460px) rotate(640deg);opacity:0}}
+  .reviewGentle{position:relative;z-index:2;text-align:center;font-size:23px;font-weight:900;color:#1565c0;background:#e3f2fd;border:3px solid #90caf9;border-radius:16px;padding:10px 8px;margin-bottom:12px}
+  #resultText{font-size:31px}
+  .starsBig{animation:pointsJump .8s cubic-bezier(.2,1.8,.4,1)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>🕵️ اختبار المحقق</div>
+    <div id="answeredCount">جاوبت: 0 من 10</div>
+  </header>
+  <h1>الرسوم البيانية والجداول</h1>
+  <p class="sub">رياضيات — الصف الثاني الابتدائي — الفصل الأول — 10 أسئلة</p>
+  <div class="dots" id="dots"></div>
+
+  <section class="card" id="screen-start">
+    <div class="detective">🕵️🔍🍎</div>
+    <p class="mission">يا محقق الفواكه، عندك 10 أسئلة مصورة.<br>اختار إجابة لكل سؤال، وتقدر ترجع وتغيّر إجابتك.<br>النتيجة والنجوم والشرح هيظهروا بعد ما تسلّم في الآخر ⭐</p>
+    <button class="bigbtn" onclick="startTest()">ابدأ الاختبار ▶</button>
+  </section>
+
+  <section class="card hidden" id="screen-q">
+    <div class="qhead">
+      <span class="qtag" id="qtag"></span>
+      <span style="font-size:22px">🍎🍌🍊</span>
+    </div>
+    <div id="qbody"></div>
+    <div class="opts" id="opts"></div>
+    <div class="nav">
+      <button class="prevBtn" id="prevBtn" onclick="move(-1)">⬅ اللي قبله</button>
+      <button class="nextBtn" id="nextBtn" onclick="move(1)">اللي بعده ➡</button>
+    </div>
+    <p class="warn" id="warn"></p>
+    <button class="bigbtn orange hidden" id="submitBtn" onclick="submitTest()">سلّم الاختبار 🏁</button>
+  </section>
+
+  <section class="card hidden" id="screen-result">
+    <div class="detective">🏆</div>
+    <div class="starsBig" id="starsBig"></div>
+    <div class="score" id="score"></div>
+    <p class="mission" id="resultText"></p>
+    <div id="review"></div>
+    <button class="bigbtn" onclick="location.reload()">العب الاختبار من الأول 🔄</button>
+  </section>
+</div>
+
+<script>
+const AR = n => String(n);
+let audioCtx = null;
+
+/* ===== احتفال الإجابة الصحيحة: قصاصات + نجوم + صوت مولّد داخليًا ===== */
+const CHEER_PHRASES = ["أحسنت يا بطل! 🎉","رائع! 🌟","أنت نجم! ⭐","ممتاز! 🏆","برافو يا بطل! 👏","عبقري يا بطل! ✨"];
+let cheerIdx = 0, cheerTimer = null;
+function ensureAudio(){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }catch(e){ return null; }
+}
+function clapSound(ctx, at){
+  const dur = 0.09, buf = ctx.createBuffer(1, ctx.sampleRate*dur, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  for(let i=0;i<data.length;i++) data[i] = (Math.random()*2-1) * (1 - i/data.length);
+  const src = ctx.createBufferSource(); src.buffer = buf;
+  const filter = ctx.createBiquadFilter(); filter.type = "bandpass"; filter.frequency.value = 1700; filter.Q.value = 0.9;
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0.5, at);
+  g.gain.exponentialRampToValueAtTime(0.001, at + dur);
+  src.connect(filter); filter.connect(g); g.connect(ctx.destination);
+  src.start(at);
+}
+function playCelebrationSound(big){
+  const ctx = ensureAudio(); if(!ctx) return;
+  const notes = big ? [523,659,784,1047,1319,1568,2093] : [659,784,1047,1319];
+  const t0 = ctx.currentTime + 0.02;
+  notes.forEach((f,i) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "triangle"; o.frequency.value = f;
+    const at = t0 + i*0.13;
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(0.22, at + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.001, at + 0.42);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(at); o.stop(at + 0.45);
+  });
+  const claps = big ? 14 : 7;
+  for(let i=0;i<claps;i++) clapSound(ctx, t0 + 0.08 + i*0.16 + Math.random()*0.05);
+}
+function playGentleSound(){
+  const ctx = ensureAudio(); if(!ctx) return;
+  [392,523].forEach((f,i) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine"; o.frequency.value = f;
+    const at = ctx.currentTime + i*0.16;
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(0.07, at + 0.04);
+    g.gain.exponentialRampToValueAtTime(0.001, at + 0.35);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(at); o.stop(at + 0.4);
+  });
+}
+function spawnConfetti(count){
+  const colors = ["#e53935","#fb8c00","#fdd835","#43a047","#1e88e5","#8e24aa","#ec407a"];
+  for(let i=0;i<count;i++){
+    const p = document.createElement("div");
+    p.className = "confettiPiece";
+    const size = 8 + Math.random()*8;
+    p.style.left = (Math.random()*100) + "vw";
+    p.style.width = size + "px";
+    p.style.height = (size * (0.5 + Math.random())) + "px";
+    p.style.background = colors[i % colors.length];
+    p.style.borderRadius = Math.random() < 0.4 ? "50%" : "3px";
+    p.style.setProperty("--drift", ((Math.random()-0.5)*240) + "px");
+    p.style.setProperty("--spin", (540 + Math.random()*720) + "deg");
+    p.style.animationDuration = (1.7 + Math.random()*1.3) + "s";
+    p.style.animationDelay = (Math.random()*0.35) + "s";
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 3800);
+  }
+}
+function spawnStars(count){
+  const glyphs = ["⭐","🌟","✨","💫"];
+  for(let i=0;i<count;i++){
+    const s = document.createElement("div");
+    s.className = "flyStar";
+    s.textContent = glyphs[i % glyphs.length];
+    const angle = (i / count) * Math.PI * 2 + Math.random()*0.5;
+    const dist = 110 + Math.random()*150;
+    s.style.left = "50vw"; s.style.top = "38vh";
+    s.style.fontSize = (26 + Math.random()*22) + "px";
+    s.style.setProperty("--dx", (Math.cos(angle)*dist) + "px");
+    s.style.setProperty("--dy", (Math.sin(angle)*dist - 40) + "px");
+    s.style.animationDelay = (Math.random()*0.15) + "s";
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1700);
+  }
+}
+function showCheerBanner(text, cls, holdMs){
+  let banner = document.getElementById("cheerBanner");
+  if(!banner){
+    banner = document.createElement("div");
+    banner.id = "cheerBanner";
+    banner.setAttribute("aria-live", "polite");
+    document.body.appendChild(banner);
+  }
+  banner.textContent = text;
+  banner.className = cls;
+  void banner.offsetWidth;
+  banner.classList.add("show");
+  clearTimeout(cheerTimer);
+  cheerTimer = setTimeout(() => { banner.classList.remove("show"); banner.style.opacity = "0"; }, holdMs);
+  banner.style.opacity = "";
+}
+function celebrate(big, phrase){
+  const text = phrase || CHEER_PHRASES[cheerIdx++ % CHEER_PHRASES.length];
+  showCheerBanner(text, big ? "big" : "", big ? 2600 : 1650);
+  spawnConfetti(big ? 150 : 60);
+  spawnStars(big ? 24 : 13);
+  playCelebrationSound(!!big);
+  if(big) setTimeout(() => { spawnConfetti(90); spawnStars(16); }, 650);
+}
+function gentleEncourage(phrase){
+  showCheerBanner(phrase || "قربت! حاول تاني يا بطل 💪", "gentle", 1500);
+  playGentleSound();
+}
+
+function miniConfettiHTML(){
+  const colors = ["#e53935","#fb8c00","#fdd835","#43a047","#1e88e5","#8e24aa"];
+  let html = "";
+  for(let i=0;i<16;i++){
+    html += '<span class="miniConfetti" style="left:' + (Math.random()*96) + '%;background:' +
+      colors[i % colors.length] + ';animation-delay:' + (Math.random()*2.6) + 's;border-radius:' +
+      (i % 3 === 0 ? "50%" : "3px") + '"></span>';
+  }
+  return html;
+}
+
+function chartHTML(data){
+  return '<div class="chart">' + data.map(([emoji,name,count]) =>
+    '<div class="col"><div class="stack">' +
+    Array.from({length:count},()=>'<span>'+emoji+'</span>').join("") +
+    '</div><div class="colLabel">'+name+'</div></div>').join("") + '</div>';
+}
+function tableHTML(rows){
+  return '<table><tr><th>الفاكهة</th>' + rows.map(r=>'<th>'+r[0]+' '+r[1]+'</th>').join("") +
+    '</tr><tr><td>العدد</td>' + rows.map(r=>'<td>'+AR(r[2])+'</td>').join("") + '</tr></table>';
+}
+const chartA = [["🍎","تفاح",6],["🍌","موز",3],["🍊","برتقال",4]];
+const tableB = [["🍓","فراولة",5],["🍇","عنب",7],["🍑","خوخ",2]];
+const chartC = [["🍋","ليمون",4],["🥝","كيوي",4],["🍍","أناناس",2]];
+
+const QUESTIONS = [
+  { visual: chartHTML(chartA), q:"كم عدد التفاح 🍎 في الرسم؟",
+    opts:["4","5","6"], a:2, why:"عدّ صور التفاح في عموده: 6 صور." },
+  { visual: chartHTML(chartA), q:"أي فاكهة هي الأكثر في الرسم؟",
+    opts:["🍎 التفاح","🍌 الموز","🍊 البرتقال"], a:0, why:"عمود التفاح أطول عمود، وعدد التفاح 6." },
+  { visual: chartHTML(chartA), q:"أي فاكهة هي الأقل في الرسم؟",
+    opts:["🍎 التفاح","🍌 الموز","🍊 البرتقال"], a:1, why:"عمود الموز أقصر عمود، وعدد الموز 3." },
+  { visual: chartHTML(chartA), q:"كم عدد التفاح والموز معًا؟",
+    opts:["8","9","10"], a:1, why:"التفاح 6 والموز 3، والمجموع 6 + 3 = 9." },
+  { visual: chartHTML(chartA), q:"التفاح أكثر من البرتقال بكام؟",
+    opts:["1","2","3"], a:1, why:"التفاح 6 والبرتقال 4، والفرق 6 − 4 = 2." },
+  { visual: tableHTML(tableB), q:"من الجدول: كم عدد العنب 🍇؟",
+    opts:["5","7","2"], a:1, why:"في الجدول، العدد اللي تحت العنب هو 7." },
+  { visual: tableHTML(tableB), q:"من الجدول: كم مجموع الفواكه كلها؟",
+    opts:["12","13","14"], a:2, why:"5 + 7 + 2 = 14." },
+  { visual: chartHTML([["🍐","كمثرى",3],["🍑","خوخ",5]]),
+    q:"عمود الكمثرى 🍐 فيه 3 صور. عشان يبقى زي عمود الخوخ اللي فيه 5، نزود كام صورة؟",
+    opts:["صورة واحدة","صورتين","3 صور"], a:1, why:"5 − 3 = 2، فنزود صورتين." },
+  { visual: chartHTML(chartC), q:"أي فاكهتين عددهما متساوٍ في الرسم؟",
+    opts:["🍋 الليمون و🥝 الكيوي","🍋 الليمون و🍍 الأناناس","🥝 الكيوي و🍍 الأناناس"], a:0,
+    why:"الليمون 4 والكيوي 4، فهما متساويان." },
+  { visual: tableHTML([["🥭","مانجو",3]]),
+    q:"الجدول بيقول المانجو 🥭 عددها 3. أي رسم هو الصح؟",
+    opts:["🥭🥭","🥭🥭🥭","🥭🥭🥭🥭"], a:1, why:"الرسم الصح فيه 3 صور مانجو زي الجدول بالضبط." }
+];
+
+let current = 0;
+const answers = Array(QUESTIONS.length).fill(-1);
+
+function show(id){
+  ["screen-start","screen-q","screen-result"].forEach(s =>
+    document.getElementById(s).classList.toggle("hidden", s!==id));
+  window.scrollTo(0,0);
+}
+function startTest(){ show("screen-q"); renderQ(); }
+function renderDots(){
+  const d = document.getElementById("dots");
+  d.innerHTML = QUESTIONS.map((_,i) =>
+    `<div class="dot ${answers[i]>=0?'answered':''} ${i===current?'now':''}" onclick="goTo(${i})">${AR(i+1)}</div>`).join("");
+  const done = answers.filter(a=>a>=0).length;
+  document.getElementById("answeredCount").textContent =
+    "جاوبت: " + AR(done) + " من " + AR(QUESTIONS.length);
+}
+function renderQ(){
+  const item = QUESTIONS[current];
+  document.getElementById("qtag").textContent =
+    "السؤال " + AR(current+1) + " من " + AR(QUESTIONS.length);
+  document.getElementById("qbody").innerHTML =
+    item.visual + '<p class="qtext">' + item.q + '</p>';
+  const opts = document.getElementById("opts");
+  opts.innerHTML = "";
+  item.opts.forEach((text,i) => {
+    const b = document.createElement("button");
+    b.className = "opt" + (answers[current]===i ? " picked" : "");
+    b.textContent = text;
+    b.onclick = () => { answers[current] = i; document.getElementById("warn").textContent=""; renderQ(); };
+    opts.appendChild(b);
+  });
+  document.getElementById("prevBtn").disabled = current===0;
+  document.getElementById("nextBtn").disabled = current===QUESTIONS.length-1;
+  document.getElementById("submitBtn").classList.toggle("hidden", current!==QUESTIONS.length-1);
+  renderDots();
+}
+function move(step){
+  current = Math.min(QUESTIONS.length-1, Math.max(0, current+step));
+  document.getElementById("warn").textContent = "";
+  renderQ();
+}
+function goTo(i){
+  if(document.getElementById("screen-q").classList.contains("hidden")) return;
+  current = i; renderQ();
+}
+function submitTest(){
+  const missing = answers.map((a,i)=>a<0?i+1:null).filter(Boolean);
+  if(missing.length){
+    document.getElementById("warn").textContent =
+      "لسه فيه أسئلة من غير إجابة: " + missing.map(AR).join("، ") + " — دوس على رقمها فوق وجاوبها 🔍";
+    return;
+  }
+  let score = 0;
+  const review = document.getElementById("review");
+  review.innerHTML = "";
+  QUESTIONS.forEach((item,i) => {
+    const ok = answers[i] === item.a;
+    if(ok) score++;
+    const div = document.createElement("div");
+    div.className = "reviewItem " + (ok ? "ok" : "no");
+    div.innerHTML =
+      (ok ? miniConfettiHTML() +
+            '<div class="reviewCeleb"><span class="bounceStar">⭐</span> أحسنت يا بطل! إجابة صحيحة <span class="bounceStar">🎉</span></div>'
+          : '<div class="reviewGentle">قربت يا بطل! بص على الشرح وهتعرفها المرة الجاية 💪</div>') +
+      '<p class="qtext" style="font-size:24px">' + (ok?"✅":"❌") + " السؤال " + AR(i+1) + ": " + item.q + "</p>" +
+      item.visual +
+      item.opts.map((text,j) =>
+        '<button class="opt ' + (j===item.a ? "correct" : (j===answers[i] ? "wrongPick" : "")) +
+        '" style="width:100%;margin-bottom:8px" disabled>' + text +
+        (j===item.a ? " ✔" : "") + (j===answers[i] && !ok ? " ← إجابتك" : "") + "</button>").join("") +
+      '<p class="explain">💡 ' + item.why + "</p>";
+    review.appendChild(div);
+  });
+  const starCount = score>=9 ? 3 : score>=7 ? 2 : score>=5 ? 1 : 0;
+  document.getElementById("starsBig").textContent =
+    "★".repeat(starCount) + "☆".repeat(3-starCount);
+  document.getElementById("score").textContent = AR(score) + " / " + AR(QUESTIONS.length);
+  document.getElementById("resultText").textContent =
+    score===10 ? "مذهل يا محقق! كل الإجابات صح 🏆" :
+    score>=7 ? "برافو يا بطل! شغل محققين حقيقي 🕵️⭐" :
+    score>=5 ? "أحسنت! راجع الشرح تحت وهتبقى أقوى 💪" :
+               "محاولة شجاعة! بص على الشرح والعب تاني، هتقدر 🔍";
+  show("screen-result");
+  const cheerPhrase =
+    score===10 ? "مذهل يا بطل! العلامة الكاملة! 🏆" :
+    score>=7 ? "رائع! أنت نجم! ⭐" :
+    score>=5 ? "أحسنت يا بطل! 🎉" :
+               "محاولة شجاعة يا بطل! 💪";
+  setTimeout(() => celebrate(score>=5, cheerPhrase), 300);
+  if(score===10) setTimeout(() => celebrate(true, "أنت نجم! ⭐⭐⭐"), 1800);
+}
+renderDots();
+</script>
+<footer style="text-align:center;padding:14px 10px 22px;color:#607d8b;font-size:15px;font-weight:700">إعداد أ. رشدي سيد</footer>
+</body>
+</html>

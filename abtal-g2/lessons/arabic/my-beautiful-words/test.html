@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>اختبار كلماتي الجميلة — اللغة العربية — الصف الثاني الابتدائي</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 30px}
+header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:18px;font-weight:800}
+h1{font-size:34px;text-align:center;margin:16px 0 4px;color:#1565c0}
+.sub{text-align:center;font-size:20px;margin:0 0 14px;color:#455a64;font-weight:700}
+.card{background:#fff;border-radius:26px;padding:20px 16px;box-shadow:0 6px 20px rgba(0,0,0,.13);margin-bottom:16px}
+.progress{height:18px;background:#eceff1;border-radius:999px;overflow:hidden;margin:8px 0 14px}
+.progress>div{height:100%;background:linear-gradient(90deg,#42a5f5,#1565c0);border-radius:999px;transition:width .4s ease;width:0}
+.qnum{display:inline-block;background:#1565c0;color:#fff;font-size:19px;font-weight:800;border-radius:999px;padding:4px 18px}
+.scene{font-size:58px;text-align:center;letter-spacing:6px;background:#fff8e1;border:4px dashed #ffb74d;border-radius:22px;padding:14px 8px;margin:12px 0;line-height:1.3}
+.q{font-size:27px;font-weight:800;text-align:center;line-height:1.65;margin:8px 0}
+.opts{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.opt{font-family:inherit;font-size:27px;font-weight:900;padding:17px 12px;border:4px solid #90caf9;border-radius:22px;background:#e3f2fd;color:#0d47a1;cursor:pointer;min-height:74px;text-align:right;display:flex;align-items:center;gap:12px}
+.letter{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:#1565c0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px}
+.opt.sel{border-color:#fb8c00;background:#fff3e0;color:#e65100}
+.opt.sel .letter{background:#fb8c00}
+.nav{display:flex;gap:12px;margin-top:16px}
+.bigbtn{flex:1;font-size:26px;font-weight:900;padding:17px;border:none;border-radius:22px;background:linear-gradient(180deg,#66bb6a,#43a047);color:#fff;cursor:pointer;box-shadow:0 6px 0 #2e7d32;font-family:inherit;min-height:70px}
+.bigbtn.blue{background:linear-gradient(180deg,#42a5f5,#1e88e5);box-shadow:0 6px 0 #1565c0}
+.bigbtn:disabled{opacity:.45}
+.note{text-align:center;font-size:21px;font-weight:800;color:#e65100;min-height:34px;margin-top:10px}
+footer{text-align:center;font-size:19px;font-weight:800;color:#546e7a;padding:8px}
+.score{font-size:34px;font-weight:900;text-align:center;line-height:1.6;color:#e65100}
+.trophy{font-size:96px;text-align:center;line-height:1.2}
+.review{border-radius:22px;padding:16px;margin-bottom:14px;position:relative;overflow:hidden}
+.review.ok{background:#e8f5e9;border:4px solid #66bb6a}
+.review.no{background:#fff3e0;border:4px solid #ffb74d}
+.review .rq{font-size:24px;font-weight:900;line-height:1.6}
+.review .ra{font-size:23px;font-weight:800;line-height:1.7;margin-top:6px}
+.review .why{font-size:22px;font-weight:700;line-height:1.7;color:#37474f}
+.ministars{font-size:30px;color:#ffb300;letter-spacing:4px;animation:ministar 1s ease infinite alternate}
+@keyframes ministar{from{transform:scale(1)}to{transform:scale(1.18)}}
+.hidden{display:none!important}
+#praise{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:60;pointer-events:none}
+#praise .box{background:rgba(255,255,255,.97);border:6px solid #ffb300;border-radius:34px;padding:26px 34px;font-size:42px;font-weight:900;color:#e65100;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.28);animation:pop .55s ease;max-width:92vw;line-height:1.45}
+@keyframes pop{0%{transform:scale(.4) rotate(-5deg);opacity:0}60%{transform:scale(1.12) rotate(2deg);opacity:1}100%{transform:scale(1)}}
+.confetti{position:fixed;top:-20px;z-index:55;pointer-events:none;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(720deg)}}
+.flystar{position:fixed;z-index:56;pointer-events:none;font-size:42px;color:#ffb300;text-shadow:0 2px 6px rgba(0,0,0,.25);animation:fly 1.25s ease-out forwards}
+@keyframes fly{0%{transform:translate(0,0) scale(.5) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.5) rotate(260deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span>📝 اختبار كلماتي الجميلة</span><span id="counter">سؤال 1 من 10</span></header>
+<h1>اختبار كلماتي الجميلة</h1>
+<p class="sub">اللغة العربية — الصف الثاني الابتدائي — الوحدة الأولى: المعاملة الطيبة</p>
+<div class="progress"><div id="bar"></div></div>
+
+<div class="card" id="quizCard">
+  <span class="qnum" id="qnum"></span>
+  <div class="scene" id="scene"></div>
+  <div class="q" id="qtext"></div>
+  <div class="opts" id="opts"></div>
+  <div class="note" id="note"></div>
+  <div class="nav">
+    <button class="bigbtn blue" id="prevBtn">السابق ▶</button>
+    <button class="bigbtn" id="nextBtn">التالي ◀</button>
+  </div>
+  <button class="bigbtn hidden" id="submitBtn" style="width:100%;margin-top:12px">سلّم الاختبار ✅</button>
+</div>
+
+<div id="result" class="hidden">
+  <div class="card">
+    <div class="trophy" id="trophy">🏆</div>
+    <div class="score" id="scoreText"></div>
+    <div class="score" id="starsText" style="color:#f9a825"></div>
+  </div>
+  <div id="reviewList"></div>
+  <button class="bigbtn" style="width:100%" onclick="location.reload()">العب الاختبار من جديد 🔁</button>
+</div>
+<footer>إعداد أ. رشدي سيد</footer>
+</div>
+<div id="praise"><div class="box" id="praiseBox"></div></div>
+<script>
+const QS=[
+ {scene:"🥛🙋",q:"عايز تطلب كوباية مية بأدب… تقول إيه؟",opts:["من فضلك، ممكن أشرب مية؟","هات مية بسرعة!","أنا عطشان وخلاص."],a:0,why:"كلمة (من فضلك) هي الكلمة الجميلة لما نطلب حاجة."},
+ {scene:"🎁😊",q:"صاحبك قالك: «شكرًا»… ترد عليه بإيه؟",opts:["مع السلامة.","عفوًا، أنا مبسوط إني ساعدتك.","ليه؟"],a:1,why:"الرد الجميل على (شكرًا) هو (عفوًا)."},
+ {scene:"📕",q:"أي كلمة من دول مفرد (يعني واحد بس)؟",opts:["كتابان","قلمان","كتاب"],a:2,why:"(كتاب) واحد بس يبقى مفرد، أما كتابان وقلمان فهما مثنى."},
+ {scene:"✏️ ✏️",q:"مثنى كلمة «قلم» هو…",opts:["قلمان","أقلام","قلم"],a:0,why:"المثنى بنزود (ان) آخر الكلمة: قلم + ان = قلمان."},
+ {scene:"🌹 🌹",q:"مثنى كلمة «وردة» هو…",opts:["وردةان","وردتان","ورود"],a:1,why:"التاء المربوطة بقت تاء مفتوحة وزودنا (ان): وردتان."},
+ {scene:"📕🔊",q:"تحليل كلمة «كِتَاب» إلى مقاطع صوتية هو…",opts:["كِتَا / ب","كِ / تَا / ب","كِ / تَاب"],a:1,why:"كِتَاب = كِ / تَا / ب، وحرف المد (ا) يمشي مع اللي قبله."},
+ {scene:"🏫🔊",q:"تحليل كلمة «مَدْرَسَة» إلى مقاطع صوتية هو…",opts:["مَدْ / رَ / سَة","مَ / دْ / رَسَة","مَدْرَ / سَة"],a:0,why:"مَدْرَسَة = مَدْ / رَ / سَة، والدال الساكنة تمشي مع اللي قبلها."},
+ {scene:"🌞🔊",q:"كلمة «شَمْس» فيها كام مقطع صوتي؟",opts:["مقطع واحد","3 مقاطع","مقطعان: شَمْ / س"],a:2,why:"شَمْس = شَمْ / س، يعني مقطعان."},
+ {scene:"🐰🥕🌳",q:"أحلى وصف للصورة دي هو…",opts:["أرنب.","أرنب أبيض يأكل جزرة تحت الشجرة.","جزرة."],a:1,why:"الوصف الكامل يقول مين وبيعمل إيه وفين."},
+ {scene:"⚽😢",q:"وقّعت صاحبك وانت بتلعب… الموقف اللي يسعده هو إنك…",opts:["تجري وتسيبه.","تضحك عليه.","تساعده يقوم وتقوله: أنا آسف."],a:2,why:"المساعدة وكلمة (أنا آسف) بيسعدوا صاحبك ويرجعوا الابتسامة."}
+];
+const LETTERS=["أ","ب","ج"];
+let cur=0; const answers=new Array(QS.length).fill(-1);
+let audioCtx=null;
+function sound(){
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    const t=audioCtx.currentTime;
+    [523,659,784,1047,1319].forEach((f,i)=>{
+      const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type="triangle";o.frequency.value=f;
+      g.gain.setValueAtTime(.0001,t+i*.12);
+      g.gain.exponentialRampToValueAtTime(.28,t+i*.12+.03);
+      g.gain.exponentialRampToValueAtTime(.0001,t+i*.12+.36);
+      o.connect(g).connect(audioCtx.destination);o.start(t+i*.12);o.stop(t+i*.12+.42);
+    });
+    for(let i=0;i<18;i++){
+      const len=audioCtx.sampleRate*.05,buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate),ch=buf.getChannelData(0);
+      for(let j=0;j<len;j++)ch[j]=(Math.random()*2-1)*(1-j/len);
+      const src=audioCtx.createBufferSource();src.buffer=buf;
+      const bp=audioCtx.createBiquadFilter();bp.type="bandpass";bp.frequency.value=1600;
+      const g=audioCtx.createGain();g.gain.value=.16;
+      src.connect(bp).connect(g).connect(audioCtx.destination);
+      src.start(t+.05+i*.085+Math.random()*.03);
+    }
+  }catch(e){}
+}
+function celebrate(big){
+  sound();
+  const colors=["#e53935","#fb8c00","#fdd835","#43a047","#1e88e5","#8e24aa","#ec407a"];
+  for(let i=0;i<(big?180:70);i++){
+    const c=document.createElement("div");c.className="confetti";
+    const s=7+Math.random()*9;
+    c.style.cssText=`left:${Math.random()*100}vw;width:${s}px;height:${s*1.6}px;background:${colors[i%colors.length]};animation-duration:${1.5+Math.random()*1.5}s;animation-delay:${Math.random()*.4}s`;
+    document.body.appendChild(c);setTimeout(()=>c.remove(),3800);
+  }
+  for(let i=0;i<(big?30:14);i++){
+    const st=document.createElement("div");st.className="flystar";st.textContent="★";
+    st.style.left=(12+Math.random()*76)+"vw";st.style.top=(30+Math.random()*40)+"vh";
+    st.style.setProperty("--dx",(Math.random()*360-180)+"px");
+    st.style.setProperty("--dy",(-150-Math.random()*280)+"px");
+    document.body.appendChild(st);setTimeout(()=>st.remove(),1400);
+  }
+}
+function render(){
+  const item=QS[cur];
+  document.getElementById("counter").textContent="سؤال "+(cur+1)+" من "+QS.length;
+  document.getElementById("qnum").textContent="السؤال "+(cur+1);
+  document.getElementById("scene").textContent=item.scene;
+  document.getElementById("qtext").textContent=item.q;
+  document.getElementById("note").textContent="";
+  document.getElementById("bar").style.width=((cur+1)/QS.length*100)+"%";
+  const box=document.getElementById("opts");box.innerHTML="";
+  item.opts.forEach((o,i)=>{
+    const b=document.createElement("button");
+    b.className="opt"+(answers[cur]===i?" sel":"");
+    b.innerHTML='<span class="letter">'+LETTERS[i]+"</span><span></span>";
+    b.lastChild.textContent=o;
+    b.onclick=()=>{answers[cur]=i;render();};
+    box.appendChild(b);
+  });
+  document.getElementById("prevBtn").disabled=(cur===0);
+  document.getElementById("nextBtn").classList.toggle("hidden",cur===QS.length-1);
+  document.getElementById("submitBtn").classList.toggle("hidden",cur!==QS.length-1);
+}
+document.getElementById("prevBtn").onclick=()=>{if(cur>0){cur--;render();}};
+document.getElementById("nextBtn").onclick=()=>{
+  if(answers[cur]<0){document.getElementById("note").textContent="اختر إجابة الأول يا بطل 💪";return;}
+  cur++;render();
+};
+document.getElementById("submitBtn").onclick=()=>{
+  const missing=answers.findIndex(a=>a<0);
+  if(missing>=0){cur=missing;render();document.getElementById("note").textContent="لسه في سؤال من غير إجابة يا بطل 💪";return;}
+  let score=0;QS.forEach((item,i)=>{if(answers[i]===item.a)score++;});
+  document.getElementById("quizCard").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+  document.getElementById("counter").textContent="النتيجة";
+  document.getElementById("bar").style.width="100%";
+  const praise=score===10?"علامة كاملة! انت نجم الكلمات الجميلة! 🌟":
+               score>=8?"برافو يا بطل! نتيجة رائعة! 🎉":
+               score>=5?"أحسنت يا بطل! راجع الشرح وهتبقى نجم! ⭐":
+               "محاولة شجاعة يا بطل! راجع الشرح والعب تاني 💪";
+  document.getElementById("scoreText").textContent=praise+" نتيجتك: "+score+" من "+QS.length;
+  document.getElementById("starsText").textContent="★".repeat(score)+"☆".repeat(QS.length-score);
+  const p=document.getElementById("praise"),b=document.getElementById("praiseBox");
+  b.textContent=praise;p.style.display="flex";
+  setTimeout(()=>{p.style.display="none"},2600);
+  celebrate(true);
+  const list=document.getElementById("reviewList");list.innerHTML="";
+  QS.forEach((item,i)=>{
+    const ok=answers[i]===item.a;
+    const div=document.createElement("div");
+    div.className="review "+(ok?"ok":"no");
+    div.innerHTML=
+      (ok?'<div class="ministars">★ ★ ★ 🎉</div>':"")+
+      '<div class="rq">'+(i+1)+". "+item.scene+" "+item.q+"</div>"+
+      '<div class="ra">'+(ok?"✅ إجابتك صح: ":"💪 إجابتك: ")+item.opts[answers[i]]+"</div>"+
+      (ok?"":'<div class="ra">الإجابة الصحيحة: '+item.opts[item.a]+"</div>")+
+      '<div class="why">'+item.why+"</div>";
+    list.appendChild(div);
+    if(ok){ // احتفال صغير متتابع عند كل سؤال صحيح في المراجعة
+      setTimeout(()=>celebrate(false),900+i*650);
+    }
+  });
+  window.scrollTo(0,0);
+};
+render();
+</script>
+</body>
+</html>
