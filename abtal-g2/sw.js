@@ -1,9 +1,9 @@
 /* أبطال الصف الثاني — Service Worker خفيف
    هيكل التطبيق والـ manifest: الشبكة أولًا (دروس جديدة تظهر فورًا) مع بديل من الكاش.
    ملفات الدروس والأيقونات: الكاش أولًا (تعمل أوفلاين بعد أول فتح). */
-const CACHE = "abtal-g2-v1";
+const CACHE = "abtal-g2-v2";
 const SHELL = ["./", "index.html", "style.css", "app.js", "manifest.json", "manifest.js",
-               "manifest.webmanifest", "icons/icon.svg"];
+               "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

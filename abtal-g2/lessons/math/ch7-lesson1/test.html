@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>✏️ اختبار وحدات السعة</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 34px}
+header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:21px;font-weight:800}
+.stars{color:#f9a825;letter-spacing:2px;font-size:22px}
+.points{background:#fff3e0;border:3px solid #ffb74d;border-radius:999px;padding:2px 16px;position:relative;transition:transform .25s}
+.points.jump{transform:scale(1.35) rotate(-3deg)}
+.plus10{position:absolute;top:-26px;inset-inline-start:8px;color:#2e7d32;font-size:24px;font-weight:900;opacity:0;pointer-events:none}
+.plus10.go{animation:rise 1s ease-out}
+@keyframes rise{0%{opacity:0;transform:translateY(8px)}30%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+h1{font-size:31px;text-align:center;margin:16px 0 2px;color:#1565c0;line-height:1.35}
+.sub{text-align:center;font-size:19px;margin:0 0 14px;color:#455a64;font-weight:700}
+.card{background:#fff;border-radius:26px;padding:20px 16px;box-shadow:0 6px 20px rgba(0,0,0,.13);margin-bottom:16px}
+.mission{font-size:25px;font-weight:800;text-align:center;line-height:1.65;margin:4px 0 12px}
+.hero{font-size:62px;text-align:center;line-height:1.15}
+.tag{display:inline-block;background:#7e57c2;color:#fff;font-size:18px;font-weight:800;border-radius:999px;padding:4px 18px}
+.center{text-align:center}
+.board{direction:ltr;display:flex;justify-content:center;margin:16px 0 4px}
+.board table{border-collapse:separate;border-spacing:6px}
+.board td{width:66px;height:66px;text-align:center;font-size:42px;font-weight:900;border-radius:16px;background:#e3f2fd;color:#1565c0;border:3px solid #90caf9;position:relative}
+.board td.head{height:40px;font-size:19px;background:#fff3e0;color:#e65100;border-color:#ffcc80}
+.board td.empty{background:#fafafa;border:3px dashed #cfd8dc}
+.board td.plus{background:#fff;border:none;color:#e65100;font-size:42px;width:40px}
+.board td.res{background:#fff8e1;border-color:#ffd54f;color:#ef6c00}
+.board td.res.ok{background:#e8f5e9;border-color:#66bb6a;color:#2e7d32}
+.board td.linecell{height:10px!important;font-size:0;line-height:0;padding:0;background:#455a64;border:none;border-radius:5px}
+.carry{position:absolute;top:-30px;inset-inline-start:2px;font-size:24px;color:#e53935;font-weight:900;background:#ffebee;border:3px solid #ef9a9a;border-radius:50%;min-width:38px;height:38px;line-height:32px;padding:0 4px}
+.eq{direction:ltr;text-align:center;font-size:42px;font-weight:900;color:#1565c0;background:#e3f2fd;border-radius:20px;padding:14px 8px;margin:12px 0;letter-spacing:1px;white-space:nowrap;overflow-x:auto}
+.vis{margin:10px 0}
+.vis svg{width:100%;height:auto;display:block}
+.opts{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+.opt{font-size:26px;font-weight:900;padding:18px 12px;border:4px solid #90caf9;background:#fff;border-radius:22px;cursor:pointer;color:#263238;font-family:inherit;line-height:1.45;transition:transform .15s,background .15s}
+.opt:active{transform:scale(.96)}
+.opt.num{direction:ltr;font-size:34px}
+.opt.sel{border-color:#7e57c2;background:#ede7f6}
+.opt.good{border-color:#43a047;background:#e8f5e9;color:#2e7d32}
+.opt.bad{border-color:#e53935;background:#ffebee;color:#c62828}
+.opt:disabled{cursor:default;opacity:.92}
+.feedback{min-height:44px;text-align:center;font-size:24px;font-weight:900;margin:14px 0 2px;line-height:1.55}
+.feedback.good{color:#2e7d32}.feedback.gentle{color:#ef6c00}
+.bigbtn{display:block;width:100%;font-size:27px;font-weight:900;padding:18px;border:none;border-radius:22px;background:#43a047;color:#fff;cursor:pointer;font-family:inherit;box-shadow:0 6px 16px rgba(67,160,71,.4);margin-top:14px}
+.bigbtn:active{transform:scale(.97)}
+.bigbtn.blue{background:#1565c0;box-shadow:0 6px 16px rgba(21,101,192,.4)}
+.progress{height:18px;background:#eceff1;border-radius:999px;overflow:hidden;margin:10px 0 4px}
+.progress>div{height:100%;background:linear-gradient(90deg,#ffb300,#ff8f00);border-radius:999px;transition:width .4s}
+.reviewItem{border:3px solid #eceff1;border-radius:20px;padding:14px;margin-bottom:14px}
+.reviewItem.ok{border-color:#a5d6a7;background:#f1f8e9}
+.reviewItem.no{border-color:#ef9a9a;background:#fff5f5}
+.reviewItem .rq{font-size:22px;font-weight:800;line-height:1.6}
+.reviewItem .ra{font-size:21px;font-weight:700;line-height:1.7;margin-top:6px}
+.footer{text-align:center;color:#78909c;font-size:16px;font-weight:700;margin-top:10px;line-height:1.7}
+.confetti{position:fixed;top:-20px;z-index:99;pointer-events:none;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.7}}
+.burstStar{position:fixed;z-index:99;pointer-events:none;color:#ffb300;font-weight:900;animation:burst 1.1s ease-out forwards}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.7) rotate(160deg)}}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.pop{animation:pop .45s}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+table.tbl{width:100%;border-collapse:separate;border-spacing:5px}
+table.tbl td,table.tbl th{text-align:center;font-size:24px;font-weight:900;padding:13px 6px;border-radius:14px;background:#fff;border:3px solid #90caf9}
+table.tbl th{background:#1565c0;color:#fff;font-size:22px}
+table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
+.steps div{direction:ltr;text-align:center;font-size:36px;font-weight:900;border-radius:18px;padding:12px 6px;margin:8px 0;white-space:nowrap;overflow-x:auto}
+.countgrid{text-align:center;font-size:44px;line-height:1.5;letter-spacing:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span class="stars" id="stars"></span><span class="points">أجبت: <span id="answered">0 / 10</span></span></header>
+<h1>✏️ اختبار وحدات السعة</h1>
+<p class="sub">وحدات السعة - جاوب على كل الأسئلة وبعدين سلّم يا بطل!</p>
+<div class="progress"><div id="bar" style="width:0%"></div></div>
+<div id="main"></div>
+<p class="footer">رياضيات - الصف الثاني الابتدائي - وحدات السعة - إعداد أ. رشدي سيد</p>
+</div>
+<script id="data" type="application/json">{"title": "✏️ اختبار وحدات السعة", "items": [{"q": "أيهما سعته أكبر: الجردل ولا الكوباية؟", "options": ["الكوباية", "زي بعض", "الجردل"], "ans": "الجردل", "hint": "الجردل يشيل أكتر بكتير.", "explain": "الجردل سعته أكبر.", "vis": null, "eq": null}, {"q": "زجاجة اتملت بـ3 أكواب، سعتها كام؟", "options": ["3 أكواب", "1 كوباية", "6 أكواب"], "ans": "3 أكواب", "hint": "عدّ الأكواب.", "explain": "سعة الزجاجة 3 أكواب.", "vis": null, "eq": null}, {"q": "الإناء المليان على آخره وصل لإيه؟", "options": ["ولا حاجة", "سعته الكاملة", "نص سعته"], "ans": "سعته الكاملة", "hint": "مليان على آخره.", "explain": "وصل لسعته الكاملة.", "vis": null, "eq": null}, {"q": "إبريق 8 أكواب وزجاجة 5 أكواب، الفرق كام كوباية؟", "options": [13, 5, 3], "ans": 3, "hint": "8 - 5.", "explain": "8 - 5 = 3 أكواب.", "vis": null, "eq": null}, {"q": "رتّب من الأصغر: كوباية وإبريق وملعقة، الأول إيه؟", "options": ["الملعقة", "الكوباية", "الإبريق"], "ans": "الملعقة", "hint": "أصغر سعة الأول.", "explain": "الملعقة ثم الكوباية ثم الإبريق.", "vis": null, "eq": null}, {"q": "إبريق سعته 7 أكواب، صبينا 3، فاضل كام؟", "options": [7, 4, 10], "ans": 4, "hint": "7 - 3.", "explain": "7 - 3 = 4 أكواب.", "vis": null, "eq": null}, {"q": "ليه منخدعش بطول الإناء؟", "options": ["الطويل دايمًا أكبر", "مش مهم", "الرفيع ممكن يشيل أقل"], "ans": "الرفيع ممكن يشيل أقل", "hint": "العرض بيفرق كمان.", "explain": "الطويل الرفيع قد يشيل أقل من القصير العريض.", "vis": null, "eq": null}, {"q": "أيهما سعته أصغر: الإبريق ولا الكوباية؟", "options": ["الكوباية", "الإبريق", "زي بعض"], "ans": "الكوباية", "hint": "الكوباية أصغر.", "explain": "الكوباية سعتها أصغر.", "vis": null, "eq": null}, {"q": "حلة اتملت بـ12 كوباية، سعتها كام؟", "options": ["2 كوباية", "12 كوباية", "6 أكواب"], "ans": "12 كوباية", "hint": "عدّ الأكواب اللي ملتها.", "explain": "سعة الحلة 12 كوباية.", "vis": null, "eq": null}, {"q": "زجاجتين كل واحدة 4 أكواب، مع بعض كام كوباية؟", "options": [0, 4, 8], "ans": 8, "hint": "4 + 4.", "explain": "4 + 4 = 8 أكواب.", "vis": null, "eq": null}]}</script>
+<script>
+const DATA=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const bidi=s=>String(s).replace(/(\d+(?:\s*(?:[+\-<>=\u00d7:]|\bcm\b|\bmm\b|\bml\b|\bdl\b)\s*\d*)+(?:\s*(?:cm|mm|ml|dl|l))?)/g,'\u2066$1\u2069');
+let AC=null;
+function tone(f,t0,d,type='sine',v=.16){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+ const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;
+ g.gain.setValueAtTime(v,AC.currentTime+t0);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t0+d);
+ o.connect(g).connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+d);}catch(e){}}
+function cheerSound(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.32,'triangle',.18));tone(1319,.46,.45,'triangle',.16);}
+function gentleSound(){tone(392,0,.25,'sine',.1);tone(330,.18,.3,'sine',.1);}
+const PRAISE=['برافو يا بطل! 🎉','ممتاز يا بطل! ⭐','أحسنت! أنت نجم الرياضيات! 🌟','رائع يا بطل! 🏆','عبقري! كمل كده! 🚀'];
+const GENTLE=['قربت يا بطل! جرّب تاني 💪','مش دي، بس أنت تقدر! 🌈','فكّر شوية كمان يا بطل 🧠'];
+function celebrate(big){
+ const colors=['#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa','#ec407a'];
+ const n=big?140:70;
+ for(let i=0;i<n;i++){const c=document.createElement('div');c.className='confetti';
+  const s=7+Math.random()*9;c.style.width=s+'px';c.style.height=(s*.55)+'px';
+  c.style.left=Math.random()*100+'vw';c.style.background=colors[i%colors.length];
+  c.style.animationDuration=(1.4+Math.random()*1.4)+'s';c.style.animationDelay=(Math.random()*.35)+'s';
+  document.body.appendChild(c);setTimeout(()=>c.remove(),3400);}
+ for(let i=0;i<(big?26:14);i++){const s=document.createElement('div');s.className='burstStar';s.textContent='★';
+  s.style.left=(15+Math.random()*70)+'vw';s.style.top=(25+Math.random()*35)+'vh';
+  s.style.fontSize=(24+Math.random()*30)+'px';
+  s.style.setProperty('--dx',(Math.random()*260-130)+'px');s.style.setProperty('--dy',(Math.random()*-260-40)+'px');
+  document.body.appendChild(s);setTimeout(()=>s.remove(),1200);}
+ cheerSound();
+}
+const PAL=['#1565c0','#e65100','#2e7d32','#7e57c2','#d81b60','#00897b','#f9a825','#5d4037'];
+const LGT=['#e3f2fd','#fff3e0','#e8f5e9','#f3e5f5','#fce4ec','#e0f2f1','#fff8e1','#efebe9'];
+function boardHTML(v,showRes){
+ const a=String(v.a),b=String(v.b);
+ let res=v.res!==undefined&&v.res!==null?String(v.res):null;
+ if(res===null&&showRes!==undefined&&showRes!==null)res=String(showRes);
+ if(res===null&&/^\d+$/.test(a)&&/^\d+$/.test(b))res=String(v.op==='+'?+a+ +b:+a- +b);
+ const ncol=Math.max(a.length,b.length,res?res.length:2);
+ const pad=s=>s.padStart(ncol,' ');
+ const A=pad(a),B=pad(b),R=res?pad(res):'';
+ const names=['آحاد','عشرات','مئات','آلاف'];
+ const cell=(ch,cls)=>ch===' '?`<td class="empty"></td>`:`<td class="${cls||''}">${ch}</td>`;
+ let head='<tr><td class="plus"></td>',ra='<tr><td class="plus"></td>',rb=`<tr><td class="plus">${v.op}</td>`,rr='<tr><td class="plus"></td>';
+ for(let i=0;i<ncol;i++){
+  const col=ncol-1-i;
+  let ann='';
+  if((v.carry||[]).includes(col))ann='<span class="carry">1</span>';
+  if(v.ann&&v.ann[col]!==undefined)ann=`<span class="carry">${v.ann[col]}</span>`;
+  head+=`<td class="head">${names[col]}${ann}</td>`;
+  ra+=cell(A[i]);rb+=cell(B[i]);
+  if(res!==null&&(showRes!==undefined&&showRes!==null||v.res!==undefined&&v.res!==null||col<(v.stage||0)))
+    rr+=cell(R[i],'res '+(showRes!==undefined&&showRes!==null?'ok':''));
+  else rr+=`<td class="res">?</td>`;
+ }
+ return `<div class="board"><table>${head}</tr>${ra}</tr>${rb}</tr>
+  <tr><td class="linecell" style="background:transparent"></td><td colspan="${ncol}" class="linecell"></td></tr>
+  ${rr}</tr></table></div>`;
+}
+function svgWrap(inner,vb){return `<div class="vis"><svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${inner}</svg></div>`;}
+function visHTML(item,showRes){
+ const v=item.vis;
+ if(!v)return item.eq?`<div class="eq">${item.eq}</div>`:'';
+ let out='';
+ if(v.t==='board')out=boardHTML(v,showRes);
+ else if(v.t==='chart'){
+  const mx=Math.max(...v.values),W=520,H=330,base=270,top=45,n=v.labels.length,slot=(W-80)/n;
+  let s='';
+  for(let g=0;g<=mx;g++){const y=base-(base-top)*g/mx;
+   s+=`<line x1="55" y1="${y}" x2="${W-15}" y2="${y}" stroke="#cfd8dc" stroke-width="2"/><text x="30" y="${y+7}" font-size="21" font-weight="700" fill="#546e7a" text-anchor="middle">${g}</text>`;}
+  s+=`<line x1="55" y1="${base}" x2="${W-15}" y2="${base}" stroke="#546e7a" stroke-width="4"/>`;
+  const hls=Array.isArray(v.hl)?v.hl:(v.hl===null||v.hl===undefined?[]:[v.hl]);
+  v.labels.forEach((lab,i)=>{const cx=55+slot*(i+.5);
+   if(v.mode==='picto'){const ch=(base-top)/mx;
+    for(let k=0;k<v.values[i];k++)s+=`<text x="${cx}" y="${base-ch*(k+.5)+13}" font-size="34" text-anchor="middle">${v.icons[i]}</text>`;
+    if(hls.includes(i))s+=`<rect x="${cx-slot/2+6}" y="${top-18}" width="${slot-12}" height="${base-top+26}" rx="16" fill="none" stroke="#ffb300" stroke-width="6"/>`;
+   }else{const bh=(base-top)*v.values[i]/mx,bw=Math.min(86,slot*.58);
+    s+=`<rect x="${cx-bw/2}" y="${base-bh}" width="${bw}" height="${bh}" rx="10" fill="${PAL[i%8]}" ${hls.includes(i)?'stroke="#ffb300" stroke-width="7"':''}/>`;
+    s+=`<text x="${cx}" y="${base-bh-12}" font-size="30" font-weight="900" fill="${PAL[i%8]}" text-anchor="middle">${v.values[i]}</text>`;}
+   s+=`<text x="${cx}" y="${base+38}" font-size="26" font-weight="800" fill="#263238" text-anchor="middle">${lab}</text>`;});
+  out=svgWrap(s,`0 0 ${W} ${H}`);
+ }
+ else if(v.t==='table'){
+  let s='<table class="tbl"><tr>'+v.head.map(h=>`<th>${h}</th>`).join('')+'</tr>';
+  v.rows.forEach((row,r)=>{s+='<tr>'+row.map((c,ci)=>
+   `<td class="${v.hl&&v.hl[0]===r&&v.hl[1]===ci?'hl':''}">${bidi(c)}</td>`).join('')+'</tr>';});
+  out=`<div class="vis">${s}</table></div>`;
+ }
+ else if(v.t==='clock'){
+  const cx=170,cy=165,r=140;let s=`<circle cx="${cx}" cy="${cy}" r="${r+12}" fill="#fff3e0" stroke="#e65100" stroke-width="7"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff"/>`;
+  for(let i=0;i<60;i++){const a=(i*6-90)*Math.PI/180,big=i%5===0,r1=r-(big?22:11);
+   s+=`<line x1="${cx+r1*Math.cos(a)}" y1="${cy+r1*Math.sin(a)}" x2="${cx+(r-5)*Math.cos(a)}" y2="${cy+(r-5)*Math.sin(a)}" stroke="${big?'#263238':'#b0bec5'}" stroke-width="${big?5:2}"/>`;}
+  for(let i=1;i<=12;i++){const a=(i*30-90)*Math.PI/180;
+   s+=`<text x="${cx+(r-44)*Math.cos(a)}" y="${cy+(r-44)*Math.sin(a)+11}" font-size="32" font-weight="900" fill="#1565c0" text-anchor="middle">${i}</text>`;}
+  const ha=((v.h%12)+v.m/60)*30-90,ma=v.m*6-90;
+  s+=`<line x1="${cx}" y1="${cy}" x2="${cx+r*.52*Math.cos(ha*Math.PI/180)}" y2="${cy+r*.52*Math.sin(ha*Math.PI/180)}" stroke="#e53935" stroke-width="13" stroke-linecap="round"/>`;
+  s+=`<line x1="${cx}" y1="${cy}" x2="${cx+r*.78*Math.cos(ma*Math.PI/180)}" y2="${cy+r*.78*Math.sin(ma*Math.PI/180)}" stroke="#1565c0" stroke-width="8" stroke-linecap="round"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="13" fill="#fb8c00" stroke="#263238" stroke-width="3"/>`;
+  if(v.label)s+=`<text x="${cx}" y="352" font-size="32" font-weight="900" fill="#7e57c2" text-anchor="middle">${v.label}</text>`;
+  out=svgWrap(s,'0 0 340 370');
+ }
+ else if(v.t==='ruler'){
+  const W=540,x0=45,x1=495,ry=150,X=val=>x0+(x1-x0)*val/v.maxv;
+  let s=`<rect x="${X(v.start||0)}" y="55" width="${X((v.start||0)+v.length)-X(v.start||0)}" height="48" rx="14" fill="#ffcdd2" stroke="#d81b60" stroke-width="4"/>`;
+  if(v.label)s+=`<text x="${(X(v.start||0)+X((v.start||0)+v.length))/2}" y="90" font-size="27" font-weight="900" fill="#d81b60" text-anchor="middle">${v.label}</text>`;
+  s+=`<line x1="${X(v.start||0)}" y1="103" x2="${X(v.start||0)}" y2="${ry}" stroke="#d81b60" stroke-width="4"/><line x1="${X((v.start||0)+v.length)}" y1="103" x2="${X((v.start||0)+v.length)}" y2="${ry}" stroke="#d81b60" stroke-width="4"/>`;
+  s+=`<rect x="${x0-22}" y="${ry}" width="${x1-x0+44}" height="92" rx="14" fill="#fff8e1" stroke="#ffd54f" stroke-width="4"/>`;
+  const minor=v.unit==='cm'?10:1;
+  for(let i=0;i<=v.maxv*minor;i++){const val=i/minor,px=X(val);
+   if(v.unit==='cm'&&i%10===0){s+=`<line x1="${px}" y1="${ry}" x2="${px}" y2="${ry+44}" stroke="#263238" stroke-width="4"/><text x="${px}" y="${ry+76}" font-size="25" font-weight="800" text-anchor="middle">${val}</text>`;}
+   else if(v.unit==='cm'&&i%5===0)s+=`<line x1="${px}" y1="${ry}" x2="${px}" y2="${ry+32}" stroke="#546e7a" stroke-width="3"/>`;
+   else if(v.unit==='mm'){s+=`<line x1="${px}" y1="${ry}" x2="${px}" y2="${ry+36}" stroke="#263238" stroke-width="3"/><text x="${px}" y="${ry+72}" font-size="23" font-weight="800" text-anchor="middle">${i}</text>`;}
+   else s+=`<line x1="${px}" y1="${ry}" x2="${px}" y2="${ry+20}" stroke="#b0bec5" stroke-width="2"/>`;}
+  s+=`<text x="${x1}" y="36" font-size="30" font-weight="900" fill="#e65100" text-anchor="end">${v.unit}</text>`;
+  out=svgWrap(s,`0 0 ${W} 262`);
+ }
+ else if(v.t==='segments'){
+  const mx=Math.max(...v.items.map(i=>i[1]));let s='';
+  v.items.forEach((it,i)=>{const y=18+i*74,bw=290*it[1]/mx;
+   s+=`<text x="128" y="${y+40}" font-size="27" font-weight="800" fill="#263238" text-anchor="end">${it[0]}</text>`;
+   s+=`<rect x="140" y="${y}" width="${bw}" height="46" rx="12" fill="${PAL[i%8]}"/>`;
+   s+=`<text x="${150+bw}" y="${y+36}" font-size="28" font-weight="900" fill="${PAL[i%8]}">${it[1]} cm</text>`;});
+  out=svgWrap(s,`0 0 540 ${v.items.length*74+24}`);
+ }
+ else if(v.t==='blocks'){
+  let s='';
+  const grp=(x,lab)=>`<text x="${x}" y="34" font-size="26" font-weight="900" fill="#e65100" text-anchor="middle">${lab}</text>`;
+  if(v.h){s+=grp(88,'مئات');
+   for(let i=0;i<v.h;i++){const bx=12+(i%3)*54,by=52+Math.floor(i/3)*54;
+    s+=`<rect x="${bx}" y="${by}" width="48" height="48" rx="8" fill="#bbdefb" stroke="#1565c0" stroke-width="3"/>`;}}
+  if(v.tens){s+=grp(272,'عشرات');
+   for(let i=0;i<v.tens;i++){const bx=196+i*17;
+    s+=`<rect x="${bx}" y="52" width="13" height="150" rx="5" fill="#c8e6c9" stroke="#2e7d32" stroke-width="2"/>`;}}
+  if(v.o){s+=grp(438,'آحاد');
+   for(let i=0;i<v.o;i++){const bx=398+(i%3)*34,by=66+Math.floor(i/3)*34;
+    s+=`<circle cx="${bx}" cy="${by}" r="14" fill="#ffe0b2" stroke="#e65100" stroke-width="3"/>`;}}
+  if(v.show_num)s+=`<text x="270" y="262" font-size="52" font-weight="900" fill="#7e57c2" text-anchor="middle">${v.h*100+v.tens*10+v.o}</text>`;
+  out=svgWrap(s,'0 0 540 282');
+ }
+ else if(v.t==='numline'){
+  const W=540,lx=45,rx=480,ly=140,X=val=>lx+(rx-lx)*(val-v.lo)/(v.hi-v.lo);
+  let s=`<line x1="${lx-22}" y1="${ly}" x2="${rx+28}" y2="${ly}" stroke="#263238" stroke-width="5"/><polygon points="${rx+42},${ly} ${rx+16},${ly-12} ${rx+16},${ly+12}" fill="#263238"/>`;
+  for(let val=v.lo;val<=v.hi+1e-9;val+=v.step){const px=X(val);
+   s+=`<line x1="${px}" y1="${ly-15}" x2="${px}" y2="${ly+15}" stroke="#263238" stroke-width="4"/><text x="${px}" y="${ly+48}" font-size="25" font-weight="800" text-anchor="middle">${Math.round(val*100)/100}</text>`;}
+  (v.jumps||[]).forEach(j=>{const xa=X(j[0]),xb=X(j[1]);
+   s+=`<path d="M ${xa} ${ly-14} Q ${(xa+xb)/2} ${ly-105} ${xb} ${ly-14}" fill="none" stroke="#00897b" stroke-width="5"/>`;
+   if(j[2])s+=`<text x="${(xa+xb)/2}" y="${ly-82}" font-size="27" font-weight="900" fill="#00897b" text-anchor="middle">${j[2]}</text>`;});
+  (v.marks||[]).forEach(m=>{const px=X(m[0]);
+   s+=`<circle cx="${px}" cy="${ly}" r="14" fill="${m[2]?'#e53935':'#ffb300'}" stroke="#263238" stroke-width="3"/>`;
+   if(m[1])s+=`<text x="${px}" y="${ly-34}" font-size="27" font-weight="900" fill="${m[2]?'#e53935':'#7e57c2'}" text-anchor="middle">${m[1]}</text>`;});
+  out=svgWrap(s,`0 0 ${W} 205`);
+ }
+ else if(v.t==='compare'){
+  let s='';
+  [[v.a,v.la,0],[v.b,v.lb,1]].forEach(([val,lab,i])=>{const cx=i?398:142;
+   s+=`<rect x="${cx-122}" y="35" width="244" height="170" rx="24" fill="${LGT[i]}" stroke="${PAL[i]}" stroke-width="5"/>`;
+   s+=`<text x="${cx}" y="128" font-size="54" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
+   if(lab)s+=`<text x="${cx}" y="178" font-size="27" font-weight="800" fill="#546e7a" text-anchor="middle">${lab}</text>`;});
+  s+=`<circle cx="270" cy="120" r="42" fill="#fff8e1" stroke="#ffb300" stroke-width="5"/><text x="270" y="140" font-size="54" font-weight="900" fill="#e65100" text-anchor="middle">${v.sym||'?'}</text>`;
+  out=svgWrap(s,'0 0 540 240');
+ }
+ else if(v.t==='container'){
+  const n=v.items.length,slot=540/n;let s='';
+  v.items.forEach((it,i)=>{const cx=slot*(i+.5),jw=Math.min(150,slot*.62),jh=225,jy1=285,jy0=jy1-jh;
+   const fh=jh*Math.max(0,Math.min(1,it[1])),topw=jw*(.76+.24*(fh/jh));
+   s+=`<text x="${cx}" y="${jy0-18}" font-size="29" font-weight="900" fill="#263238" text-anchor="middle">${it[0]}</text>`;
+   s+=`<polygon points="${cx-jw/2},${jy0} ${cx+jw/2},${jy0} ${cx+jw*.38},${jy1} ${cx-jw*.38},${jy1}" fill="#eceff1"/>`;
+   if(fh>3)s+=`<polygon points="${cx-topw/2},${jy1-fh} ${cx+topw/2},${jy1-fh} ${cx+jw*.38},${jy1} ${cx-jw*.38},${jy1}" fill="#81d4fa"/>`;
+   s+=`<polyline points="${cx-jw/2},${jy0} ${cx-jw*.38},${jy1} ${cx+jw*.38},${jy1} ${cx+jw/2},${jy0}" fill="none" stroke="#546e7a" stroke-width="6"/>`;
+   if(it[2])s+=`<text x="${cx}" y="${jy1+42}" font-size="30" font-weight="900" fill="${PAL[i%8]}" text-anchor="middle">${it[2]}</text>`;});
+  out=svgWrap(s,'0 0 540 345');
+ }
+ else if(v.t==='steps'){
+  out='<div class="vis steps">'+v.lines.map((l,i)=>
+   `<div style="background:${LGT[i%8]};color:${PAL[i%8]};border:4px solid ${PAL[i%8]}">${l}</div>`).join('')+'</div>';
+ }
+ else if(v.t==='count'){
+  let icons='';for(let i=0;i<v.n;i++)icons+=v.icon+(i%5===4?'<br>':' ');
+  out=`<div class="vis"><div class="countgrid">${icons}</div>${v.label?`<div class="center" style="font-size:26px;font-weight:900;color:#7e57c2">${bidi(v.label)}</div>`:''}</div>`;
+ }
+ else if(v.t==='groups'){
+  const n=v.items.length,slot=540/n;let s='';
+  v.items.forEach((it,i)=>{const cx0=slot*i;
+   s+=`<text x="${cx0+slot/2}" y="36" font-size="29" font-weight="900" fill="#263238" text-anchor="middle">${it[0]}</text>`;
+   for(let k=0;k<it[1];k++){const cx=cx0+slot*(.16+.17*(k%5)),cy=88+58*Math.floor(k/5);
+    s+=`<text x="${cx}" y="${cy}" font-size="38" text-anchor="middle">${it[2]}</text>`;}
+   s+=`<text x="${cx0+slot/2}" y="292" font-size="42" font-weight="900" fill="${PAL[i%8]}" text-anchor="middle">${it[1]}</text>`;});
+  out=svgWrap(s,'0 0 540 312');
+ }
+ else if(v.t==='ten'){
+  let s='';
+  for(let i=0;i<10;i++){const cx=45+(i%5)*92,cy=18+Math.floor(i/5)*92,on=i<v.filled;
+   s+=`<rect x="${cx}" y="${cy}" width="84" height="84" rx="16" fill="${on?'#ffe0b2':'#fafafa'}" stroke="${on?'#e65100':'#cfd8dc'}" stroke-width="4"/>`;
+   if(on)s+=`<text x="${cx+42}" y="${cy+62}" font-size="50" text-anchor="middle">⭐</text>`;}
+  let y=215;
+  if(v.extra){s+=`<text x="270" y="${y}" font-size="26" font-weight="800" fill="#546e7a" text-anchor="middle">والباقي</text>`;
+   for(let i=0;i<v.extra;i++)s+=`<text x="${270-v.extra*30+i*60+30}" y="${y+58}" font-size="48" text-anchor="middle">⭐</text>`;
+   y+=78;}
+  if(v.label)s+=`<text x="270" y="${y+30}" font-size="32" font-weight="900" fill="#7e57c2" text-anchor="middle">${v.label}</text>`;
+  out=svgWrap(s,`0 0 540 ${y+52}`);
+ }
+ if(item.eq)out+=`<div class="eq">${item.eq}</div>`;
+ return out;
+}
+function optHTML(item,idx,cls,dis){
+ const o=item.options[idx];const num=typeof o==='number';
+ return `<button class="opt ${num?'num':''} ${cls||''}" data-i="${idx}" ${dis?'disabled':''}>${bidi(o)}</button>`;
+}
+
+const answers=new Array(DATA.items.length).fill(null);
+function render(){
+ $('main').innerHTML=DATA.items.map((item,i)=>`
+  <div class="card" id="card${i}">
+   <div class="center"><span class="tag">السؤال ${i+1} من ${DATA.items.length}</span></div>
+   <div class="mission">${bidi(item.q)}</div>
+   ${visHTML(item)}
+   <div class="opts">${item.options.map((o,j)=>optHTML(item,j)).join('')}</div>
+  </div>`).join('')+`
+  <div class="feedback gentle" id="warn"></div>
+  <button class="bigbtn blue" id="submit">سلّم الاختبار يا بطل ✏️</button>`;
+ document.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{
+  const card=btn.closest('.card');const qi=+card.id.replace('card','');
+  answers[qi]=+btn.dataset.i;
+  card.querySelectorAll('.opt').forEach(b=>b.classList.toggle('sel',b===btn));
+  $('answered').textContent=answers.filter(x=>x!==null).length+' / '+DATA.items.length;
+  $('bar').style.width=(answers.filter(x=>x!==null).length/DATA.items.length*100)+'%';
+ });
+ $('submit').onclick=submit;
+}
+function submit(){
+ const missing=answers.findIndex(x=>x===null);
+ if(missing>=0){
+  $('warn').textContent=`لسه في سؤال من غير إجابة يا بطل (السؤال ${missing+1}) 💪`;
+  document.getElementById('card'+missing).scrollIntoView({behavior:'smooth',block:'center'});
+  gentleSound();return;
+ }
+ let correct=0;
+ const review=DATA.items.map((item,i)=>{
+  const ok=item.options[answers[i]]===item.ans;if(ok)correct++;
+  return `<div class="reviewItem ${ok?'ok':'no'}">
+   <div class="rq">${ok?'✅':'💪'} السؤال ${i+1}: ${bidi(item.q)}</div>
+   ${visHTML(item,(item.vis&&item.vis.t==='board'&&typeof item.ans==='number')?item.ans:null)}
+   <div class="ra">إجابتك: <b>${bidi(item.options[answers[i]])}</b>${ok?'':'<br>الإجابة الصح: <b>'+bidi(item.ans)+'</b>'}
+   <br>${bidi(item.explain)}</div></div>`;
+ }).join('');
+ const total=DATA.items.length;
+ const starCount=correct===total?3:(correct>=Math.ceil(total*.7)?2:(correct>=Math.ceil(total*.4)?1:0));
+ const msg=correct===total?'نتيجة كاملة! أنت بطل الرياضيات! 🏆':
+   correct>=Math.ceil(total*.7)?'برافو يا بطل! نتيجة جميلة! 🎉':
+   correct>=Math.ceil(total*.4)?'أحسنت يا بطل! راجع الشرح وهتبقى أقوى! 💪':
+   'محاولة شجاعة يا بطل! راجع الشرح والعب تاني! 🌈';
+ $('main').innerHTML=`<div class="card center pop"><div class="hero">${correct>=Math.ceil(total*.7)?'🏆':'🌟'}</div>
+  <div class="mission">${msg}</div>
+  <div dir="ltr" style="font-size:34px;font-weight:900;color:#1565c0">${correct} / ${total}</div>
+  <div style="font-size:44px;color:#f9a825;letter-spacing:6px">${'★'.repeat(starCount)}${'☆'.repeat(3-starCount)}</div>
+  </div><div class="card"><div class="mission">مراجعة الإجابات والشرح</div>${review}
+  <button class="bigbtn" onclick="location.reload()">اختبار تاني 🔄</button></div>`;
+ $('bar').style.width='100%';
+ window.scrollTo(0,0);
+ celebrate(true);if(correct>=Math.ceil(total*.7))setTimeout(()=>celebrate(true),700);
+}
+render();
+</script>
+</body>
+</html>

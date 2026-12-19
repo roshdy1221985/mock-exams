@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>اختبار أرتب حياتي — اللغة العربية — الصف الثاني الابتدائي</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 30px}
+header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:18px;font-weight:800}
+h1{font-size:34px;text-align:center;margin:16px 0 4px;color:#1565c0}
+.sub{text-align:center;font-size:20px;margin:0 0 14px;color:#455a64;font-weight:700}
+.card{background:#fff;border-radius:26px;padding:20px 16px;box-shadow:0 6px 20px rgba(0,0,0,.13);margin-bottom:16px}
+.progress{height:18px;background:#eceff1;border-radius:999px;overflow:hidden;margin:8px 0 14px}
+.progress>div{height:100%;background:linear-gradient(90deg,#42a5f5,#1565c0);border-radius:999px;transition:width .4s ease;width:0}
+.qnum{display:inline-block;background:#1565c0;color:#fff;font-size:19px;font-weight:800;border-radius:999px;padding:4px 18px}
+.scene{font-size:58px;text-align:center;letter-spacing:6px;background:#fff8e1;border:4px dashed #ffb74d;border-radius:22px;padding:14px 8px;margin:12px 0;line-height:1.3}
+.listen{display:block;margin:6px auto 2px;font-family:inherit;font-size:24px;font-weight:900;padding:14px 26px;border:4px solid #42a5f5;border-radius:999px;background:#e3f2fd;color:#0d47a1;cursor:pointer;min-height:64px}
+.q{font-size:27px;font-weight:800;text-align:center;line-height:1.65;margin:8px 0}
+.opts{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.opt{font-family:inherit;font-size:27px;font-weight:900;padding:17px 12px;border:4px solid #90caf9;border-radius:22px;background:#e3f2fd;color:#0d47a1;cursor:pointer;min-height:74px;text-align:right;display:flex;align-items:center;gap:12px;line-height:1.5}
+.letter{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:#1565c0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px}
+.opt.sel{border-color:#fb8c00;background:#fff3e0;color:#e65100}
+.opt.sel .letter{background:#fb8c00}
+.nav{display:flex;gap:12px;margin-top:16px}
+.bigbtn{flex:1;font-size:26px;font-weight:900;padding:17px;border:none;border-radius:22px;background:linear-gradient(180deg,#66bb6a,#43a047);color:#fff;cursor:pointer;box-shadow:0 6px 0 #2e7d32;font-family:inherit;min-height:70px}
+.bigbtn.blue{background:linear-gradient(180deg,#42a5f5,#1e88e5);box-shadow:0 6px 0 #1565c0}
+.bigbtn:disabled{opacity:.45}
+.note{text-align:center;font-size:21px;font-weight:800;color:#e65100;min-height:34px;margin-top:10px}
+footer{text-align:center;font-size:19px;font-weight:800;color:#546e7a;padding:8px}
+.score{font-size:32px;font-weight:900;text-align:center;line-height:1.6;color:#e65100}
+.trophy{font-size:96px;text-align:center;line-height:1.2}
+.review{border-radius:22px;padding:16px;margin-bottom:14px;position:relative;overflow:hidden}
+.review.ok{background:#e8f5e9;border:4px solid #66bb6a}
+.review.no{background:#fff3e0;border:4px solid #ffb74d}
+.review .rq{font-size:24px;font-weight:900;line-height:1.6}
+.review .ra{font-size:23px;font-weight:800;line-height:1.7;margin-top:6px}
+.review .why{font-size:22px;font-weight:700;line-height:1.7;color:#37474f}
+.ministars{font-size:30px;color:#ffb300;letter-spacing:4px;animation:ministar 1s ease infinite alternate}
+@keyframes ministar{from{transform:scale(1)}to{transform:scale(1.18)}}
+.hidden{display:none!important}
+#praise{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:60;pointer-events:none}
+#praise .box{background:rgba(255,255,255,.97);border:6px solid #ffb300;border-radius:34px;padding:26px 34px;font-size:42px;font-weight:900;color:#e65100;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.28);animation:pop .55s ease;max-width:92vw;line-height:1.45}
+@keyframes pop{0%{transform:scale(.4) rotate(-5deg);opacity:0}60%{transform:scale(1.12) rotate(2deg);opacity:1}100%{transform:scale(1)}}
+.confetti{position:fixed;top:-20px;z-index:55;pointer-events:none;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(720deg)}}
+.flystar{position:fixed;z-index:56;pointer-events:none;font-size:42px;color:#ffb300;text-shadow:0 2px 6px rgba(0,0,0,.25);animation:fly 1.25s ease-out forwards}
+@keyframes fly{0%{transform:translate(0,0) scale(.5) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.5) rotate(260deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span>📝 اختبار أرتب حياتي</span><span id="counter"></span></header>
+<h1>اختبار أرتب حياتي</h1>
+<p class="sub">اللغة العربية — الصف الثاني الابتدائي — الوحدة الثانية: عادات صحية</p>
+<div class="progress"><div id="bar"></div></div>
+<div class="card" id="quizCard">
+  <span class="qnum" id="qnum"></span>
+  <div class="scene" id="scene"></div>
+  <button class="listen hidden" id="listenBtn">🔊 اسمع يا بطل</button>
+  <div class="q" id="qtext"></div>
+  <div class="opts" id="opts"></div>
+  <div class="note" id="note"></div>
+  <div class="nav">
+    <button class="bigbtn blue" id="prevBtn">السابق ▶</button>
+    <button class="bigbtn" id="nextBtn">التالي ◀</button>
+  </div>
+  <button class="bigbtn hidden" id="submitBtn" style="width:100%;margin-top:12px">سلّم الاختبار ✅</button>
+</div>
+<div id="result" class="hidden">
+  <div class="card">
+    <div class="trophy" id="trophy">🏆</div>
+    <div class="score" id="scoreText"></div>
+    <div class="score" id="starsText" style="color:#f9a825"></div>
+  </div>
+  <div id="reviewList"></div>
+  <button class="bigbtn" style="width:100%" onclick="location.reload()">العب الاختبار من جديد 🔁</button>
+</div>
+<footer>إعداد أ. رشدي سيد</footer>
+</div>
+<div id="praise"><div class="box" id="praiseBox"></div></div>
+<script>
+
+const PRAISES=["برافو يا بطل! 🎉","رائع جدًا! ⭐","أحسنت يا نجم! 🌟","ممتاز! كمل كده 💪","يا سلام عليك! 🎊","عبقري! 🏅","صح الصح! 🎈"];
+let praiseIdx=0, audioCtx=null;
+function sound(){
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    const t=audioCtx.currentTime;
+    [523,659,784,1047].forEach((f,i)=>{
+      const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type="triangle";o.frequency.value=f;
+      g.gain.setValueAtTime(.0001,t+i*.11);
+      g.gain.exponentialRampToValueAtTime(.28,t+i*.11+.03);
+      gainFix(g,t,i);o.connect(g).connect(audioCtx.destination);o.start(t+i*.11);o.stop(t+i*.11+.4);
+    });
+    for(let i=0;i<14;i++){
+      const len=audioCtx.sampleRate*.05, buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate), ch=buf.getChannelData(0);
+      for(let j=0;j<len;j++) ch[j]=(Math.random()*2-1)*(1-j/len);
+      const src=audioCtx.createBufferSource();src.buffer=buf;
+      const bp=audioCtx.createBiquadFilter();bp.type="bandpass";bp.frequency.value=1600;
+      const g=audioCtx.createGain();g.gain.value=.16;
+      src.connect(bp).connect(g).connect(audioCtx.destination);
+      src.start(t+.05+i*.085+Math.random()*.03);
+    }
+  }catch(e){}
+}
+function gainFix(g,t,i){g.gain.exponentialRampToValueAtTime(.0001,t+i*.11+.34);}
+function celebrate(big){
+  sound();
+  const colors=["#e53935","#fb8c00","#fdd835","#43a047","#1e88e5","#8e24aa","#ec407a"];
+  const n=big?160:80;
+  for(let i=0;i<n;i++){
+    const c=document.createElement("div");c.className="confetti";
+    const s=7+Math.random()*9;
+    c.style.cssText=`left:${Math.random()*100}vw;width:${s}px;height:${s*1.6}px;background:${colors[i%colors.length]};animation-duration:${1.4+Math.random()*1.4}s;animation-delay:${Math.random()*.35}s`;
+    document.body.appendChild(c);setTimeout(()=>c.remove(),3600);
+  }
+  for(let i=0;i<(big?26:14);i++){
+    const st=document.createElement("div");st.className="flystar";st.textContent="★";
+    st.style.left=(15+Math.random()*70)+"vw";st.style.top=(35+Math.random()*35)+"vh";
+    st.style.setProperty("--dx",(Math.random()*340-170)+"px");
+    st.style.setProperty("--dy",(-140-Math.random()*260)+"px");
+    document.body.appendChild(st);setTimeout(()=>st.remove(),1400);
+  }
+  const p=document.getElementById("praise"),b=document.getElementById("praiseBox");
+  if(p&&b){b.textContent=PRAISES[praiseIdx++%PRAISES.length];p.style.display="flex";
+  setTimeout(()=>{p.style.display="none"},big?2400:2000);}
+  const pb=document.getElementById("pointsBox");
+  if(pb){pb.classList.remove("jump");void pb.offsetWidth;pb.classList.add("jump");}
+}
+function speak(txt){
+  try{const u=new SpeechSynthesisUtterance(txt);u.lang="ar-EG";u.rate=.88;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
+}
+
+const QS=[{"scene": "🌞🛏️", "q": "اسمع القصة، وبعدين جاوب: أول حاجة عملها البطل في يومه هي…", "opts": ["لعب في الحديقة.", "صحي بدري وغسل وجهه ويديه.", "نام بدري."], "a": 1, "why": "صحي بدري وغسل وجهه ويديه بالماء والصابون.", "listen": "صحي البطل بدري، وغسل وجهه ويديه، وفطر حليبًا وبيضًا وتفاحة، ورتّب حقيبته بنفسه. في المدرسة كان نشيطًا ومركزًا، ولعب مع أصدقائه وشرب الماء وغسل يديه قبل الأكل وبعده. رجع البيت فكتب واجبه قبل اللعب، وفي المساء رتّب غرفته، وقبل النوم غسل أسنانه وقرأ قصة ونام بدري سعيدًا."}, {"scene": "🥛🍳", "q": "فطور البطل الصحي كان…", "opts": ["حلويات ومشروب غازي.", "مفيش فطور.", "حليب وبيض وخبز وتفاحة."], "a": 2, "why": "الفطور الصحي يعطي قوة ونشاطًا في المدرسة.", "listen": "صحي البطل بدري، وغسل وجهه ويديه، وفطر حليبًا وبيضًا وتفاحة، ورتّب حقيبته بنفسه. في المدرسة كان نشيطًا ومركزًا، ولعب مع أصدقائه وشرب الماء وغسل يديه قبل الأكل وبعده. رجع البيت فكتب واجبه قبل اللعب، وفي المساء رتّب غرفته، وقبل النوم غسل أسنانه وقرأ قصة ونام بدري سعيدًا."}, {"scene": "🎒", "q": "البطل رتّب حقيبته بنفسه عشان…", "opts": ["لا ينسى شيئًا وكل حاجة في مكانها.", "يلعب بيها.", "يخبيها."], "a": 0, "why": "الكتب في مكانها والأقلام في المقلمة وزجاجة الماء في جيبها.", "listen": "صحي البطل بدري، وغسل وجهه ويديه، وفطر حليبًا وبيضًا وتفاحة، ورتّب حقيبته بنفسه. في المدرسة كان نشيطًا ومركزًا، ولعب مع أصدقائه وشرب الماء وغسل يديه قبل الأكل وبعده. رجع البيت فكتب واجبه قبل اللعب، وفي المساء رتّب غرفته، وقبل النوم غسل أسنانه وقرأ قصة ونام بدري سعيدًا."}, {"scene": "🏫😊", "q": "البطل كان نشيطًا ومركزًا في المدرسة لأنه…", "opts": ["سهر طول الليل.", "نام بدري وفطر كويس.", "مفطرش."], "a": 1, "why": "النوم بدري والفطور الصحي يساعدان على التركيز."}, {"scene": "📚⚽", "q": "بعد المدرسة، البطل عمل إيه الأول؟", "opts": ["كتب واجبه بهدوء، ثم لعب.", "لعب ونسي الواجب.", "نام طول اليوم."], "a": 0, "why": "الواجب قبل اللعب عادة البطل المرتب."}, {"scene": "🧩🌙", "q": "إيه الحدث اللي حصل أخيرًا في القصة؟", "opts": ["صحي على صوت المنبه.", "رتّب حقيبته.", "غسل أسنانه وقرأ قصة ونام بدري."], "a": 2, "why": "أخيرًا غسل أسنانه ونام بدري ليصحى نشيطًا."}, {"scene": "💡🌟", "q": "الفكرة الرئيسية للقصة هي…", "opts": ["العادات الصحية وترتيب اليوم يسعداننا.", "اللعب طول اليوم.", "السهر جميل."], "a": 0, "why": "رتّب حياتك بعادات صحية، يبقى يومك سهلًا وجميلًا."}, {"scene": "🔊 صِحَّة", "q": "تحليل كلمة «صِحَّة» إلى مقاطع صوتية هو…", "opts": ["صِ / حَّة", "صِحْ / حَة", "صِحَّة كلها مقطع واحد"], "a": 1, "why": "صِحَّة = صِحْ / حَة، والحاء الساكنة تمشي مع اللي قبلها."}, {"scene": "🔊 نَشَاط", "q": "كلمة «نَشَاط» فيها كام مقطع صوتي؟", "opts": ["مقطعان: نَ / شَاط", "3 مقاطع", "مقطع واحد"], "a": 0, "why": "نَشَاط = نَ / شَاط، يعني مقطعان."}, {"scene": "🧼🍽️", "q": "عادة صحية قبل الأكل هي…", "opts": ["اللعب بالتراب.", "غسل اليدين بالماء والصابون.", "الأكل بسرعة."], "a": 1, "why": "نغسل يدينا قبل الأكل وبعده لنحمي صحتنا."}];
+const LETTERS=["أ","ب","ج"];
+let cur=0; const answers=new Array(QS.length).fill(-1);
+function render(){
+  const item=QS[cur];
+  document.getElementById("counter").textContent="سؤال "+(cur+1)+" من "+QS.length;
+  document.getElementById("qnum").textContent="السؤال "+(cur+1);
+  document.getElementById("scene").textContent=item.scene;
+  document.getElementById("qtext").textContent=item.q;
+  document.getElementById("note").textContent="";
+  document.getElementById("bar").style.width=((cur+1)/QS.length*100)+"%";
+  const lb=document.getElementById("listenBtn");
+  if(item.listen){lb.classList.remove("hidden");lb.onclick=()=>speak(item.listen);}
+  else lb.classList.add("hidden");
+  const box=document.getElementById("opts");box.innerHTML="";
+  item.opts.forEach((o,i)=>{
+    const b=document.createElement("button");
+    b.className="opt"+(answers[cur]===i?" sel":"");
+    b.innerHTML='<span class="letter">'+LETTERS[i]+"</span><span></span>";
+    b.lastChild.textContent=o;
+    b.onclick=()=>{answers[cur]=i;render();};
+    box.appendChild(b);
+  });
+  document.getElementById("prevBtn").disabled=(cur===0);
+  document.getElementById("nextBtn").classList.toggle("hidden",cur===QS.length-1);
+  document.getElementById("submitBtn").classList.toggle("hidden",cur!==QS.length-1);
+}
+document.getElementById("prevBtn").onclick=()=>{if(cur>0){cur--;render();}};
+document.getElementById("nextBtn").onclick=()=>{
+  if(answers[cur]<0){document.getElementById("note").textContent="اختر إجابة الأول يا بطل 💪";return;}
+  cur++;render();
+};
+document.getElementById("submitBtn").onclick=()=>{
+  const missing=answers.findIndex(a=>a<0);
+  if(missing>=0){cur=missing;render();document.getElementById("note").textContent="لسه في سؤال من غير إجابة يا بطل 💪";return;}
+  let score=0;QS.forEach((item,i)=>{if(answers[i]===item.a)score++;});
+  document.getElementById("quizCard").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+  document.getElementById("counter").textContent="النتيجة";
+  document.getElementById("bar").style.width="100%";
+  const praise=score===QS.length?"علامة كاملة! انت نجم الوحدة! 🌟":
+               score>=QS.length*0.8?"برافو يا بطل! نتيجة رائعة! 🎉":
+               score>=QS.length*0.5?"أحسنت يا بطل! راجع الشرح وهتبقى نجم! ⭐":
+               "محاولة شجاعة يا بطل! راجع الشرح والعب تاني 💪";
+  document.getElementById("scoreText").textContent=praise+" نتيجتك: "+score+" من "+QS.length;
+  document.getElementById("starsText").textContent="★".repeat(score)+"☆".repeat(QS.length-score);
+  const p=document.getElementById("praise"),b=document.getElementById("praiseBox");
+  celebrate(true);
+  b.textContent=praise;p.style.display="flex";
+  setTimeout(()=>{p.style.display="none"},2600);
+  const list=document.getElementById("reviewList");list.innerHTML="";
+  QS.forEach((item,i)=>{
+    const ok=answers[i]===item.a;
+    const div=document.createElement("div");
+    div.className="review "+(ok?"ok":"no");
+    div.innerHTML=
+      (ok?'<div class="ministars">★ ★ ★ 🎉</div>':"")+
+      '<div class="rq">'+(i+1)+". "+item.scene+" "+item.q+"</div>"+
+      '<div class="ra">'+(ok?"✅ إجابتك صح: ":"💪 إجابتك: ")+item.opts[answers[i]]+"</div>"+
+      (ok?"":'<div class="ra">الإجابة الصحيحة: '+item.opts[item.a]+"</div>")+
+      '<div class="why">'+item.why+"</div>";
+    list.appendChild(div);
+    if(ok) setTimeout(()=>celebrate(false),900+i*650);
+  });
+  window.scrollTo(0,0);
+};
+render();
+</script>
+</body>
+</html>

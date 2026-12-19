@@ -35,6 +35,14 @@ function starsText(n) { return "⭐".repeat(n) + "☆".repeat(3 - n); }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function findSubject(id) { return MANIFEST.subjects.find(s => s.id === id); }
 function findLesson(subject, id) { return subject.lessons.find(l => l.id === id); }
+function subjectUnits(subject) {
+  if (subject.units && subject.units.length) return subject.units;
+  const seen = [];
+  subject.lessons.forEach(l => { if (l.unit && !seen.includes(l.unit)) seen.push(l.unit); });
+  return seen.map(name => ({ name, title: name, emoji: "📂" }));
+}
+function unitLessons(subject, unit) { return subject.lessons.filter(l => l.unit === unit.name); }
+function unitIndexOf(subject, lesson) { return subjectUnits(subject).findIndex(u => u.name === lesson.unit); }
 function totalStars() {
   let got = 0, max = 0;
   MANIFEST.subjects.forEach(s => s.lessons.forEach(l => { got += lessonStars(l); max += 3; }));
@@ -85,13 +93,45 @@ function renderHome() {
 
 function renderSubject(subject) {
   stopPlayer();
+  const units = subjectUnits(subject);
   appEl.innerHTML = `
     <div class="topbar">
       <button class="back-btn" id="back">➡️ رجوع</button>
-      <div><h2>${esc(subject.emoji)} ${esc(subject.title)}</h2><div class="sub">اختار درس يا بطل 👇</div></div>
+      <div><h2>${esc(subject.emoji)} ${esc(subject.title)}</h2><div class="sub">اختار وحدة يا بطل 👇</div></div>
     </div>
     <div class="lesson-list">
-      ${subject.lessons.length ? subject.lessons.map(l => `
+      ${units.length ? units.map((u, i) => {
+        const ls = unitLessons(subject, u);
+        const done = ls.filter(lessonDone).length;
+        const stars = ls.reduce((a, l) => a + lessonStars(l), 0);
+        return `<button class="lesson-card" data-unit="${i}">
+          <span class="emoji">${esc(u.emoji || "📂")}</span>
+          <span class="texts"><span class="title">${esc(u.title || u.name)}</span>
+          <div class="subtitle">${ls.length} ${ls.length === 1 ? "درس" : "دروس"} · ⭐ ${stars} من ${ls.length * 3}${done ? ` · ✅ خلصت ${done}` : ""}</div></span>
+          <span class="stars">◀️</span>
+        </button>`;
+      }).join("")
+      : '<div class="empty">الدروس جاية قريبًا يا بطل 🚀</div>'}
+    </div>
+    ${footerHtml()}`;
+  document.getElementById("back").addEventListener("click", () => { location.hash = "#/"; });
+  appEl.querySelectorAll("[data-unit]").forEach(b =>
+    b.addEventListener("click", () => { location.hash = `#/s/${subject.id}/u/${b.dataset.unit}`; }));
+}
+
+function renderUnit(subject, unitIdx) {
+  stopPlayer();
+  const units = subjectUnits(subject);
+  const unit = units[unitIdx];
+  if (!unit) { renderSubject(subject); return; }
+  const lessons = unitLessons(subject, unit);
+  appEl.innerHTML = `
+    <div class="topbar">
+      <button class="back-btn" id="back">➡️ رجوع</button>
+      <div><h2>${esc(unit.emoji || "📂")} ${esc(unit.title || unit.name)}</h2><div class="sub">${esc(subject.title)} — اختار درس يا بطل 👇</div></div>
+    </div>
+    <div class="lesson-list">
+      ${lessons.length ? lessons.map(l => `
         <button class="lesson-card" data-lesson="${esc(l.id)}">
           <span class="emoji">${esc(l.emoji || "📖")}</span>
           <span class="texts"><span class="title">${esc(l.title)}</span>
@@ -102,7 +142,7 @@ function renderSubject(subject) {
       : '<div class="empty">الدروس جاية قريبًا يا بطل 🚀</div>'}
     </div>
     ${footerHtml()}`;
-  document.getElementById("back").addEventListener("click", () => { location.hash = "#/"; });
+  document.getElementById("back").addEventListener("click", () => { location.hash = "#/s/" + subject.id; });
   appEl.querySelectorAll("[data-lesson]").forEach(b =>
     b.addEventListener("click", () => { location.hash = `#/s/${subject.id}/${b.dataset.lesson}`; }));
 }
@@ -145,7 +185,10 @@ function renderLesson(subject, lesson) {
       </button>` : ""}
     </div>
     ${footerHtml()}`;
-  document.getElementById("back").addEventListener("click", () => { location.hash = "#/s/" + subject.id; });
+  document.getElementById("back").addEventListener("click", () => {
+    const ui = unitIndexOf(subject, lesson);
+    location.hash = ui >= 0 ? `#/s/${subject.id}/u/${ui}` : "#/s/" + subject.id;
+  });
   document.getElementById("btn-video").addEventListener("click", () => {
     if (!hasVideo) { showToast("🎬 الفيديو جاي قريبًا يا بطل! العب واختبر نفسك دلوقتي 🎮"); return; }
     const embed = driveEmbedUrl(lesson.videoDriveUrl);
@@ -257,7 +300,8 @@ function showCelebration(subject, lesson) {
   box.hidden = false;
   document.getElementById("celebration-back").onclick = () => {
     box.hidden = true; stopPlayer();
-    location.hash = "#/s/" + subject.id; route();
+    const ui = unitIndexOf(subject, lesson);
+    location.hash = ui >= 0 ? `#/s/${subject.id}/u/${ui}` : "#/s/" + subject.id; route();
   };
   document.getElementById("celebration-stay").onclick = () => { box.hidden = true; };
 }
@@ -276,6 +320,9 @@ function route() {
   if (parts[0] === "s" && parts[1]) {
     const subject = findSubject(parts[1]);
     if (subject) {
+      if (parts[2] === "u" && parts[3] !== undefined) {
+        renderUnit(subject, Number(parts[3])); window.scrollTo(0, 0); return;
+      }
       if (parts[2]) {
         const lesson = findLesson(subject, parts[2]);
         if (lesson) { renderLesson(subject, lesson); window.scrollTo(0, 0); return; }

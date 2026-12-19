@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🍎 لعبة طعام صحي لذيذ — Unit 6 · Lesson 1: Healthy food</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
+  .wrap{max-width:560px;margin:0 auto;padding:14px 14px 30px;position:relative;z-index:2}
+  header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:22px;font-weight:800}
+  .stars{color:#f9a825;letter-spacing:2px}
+  .points{background:#fff3e0;border:3px solid #ffb74d;border-radius:999px;padding:2px 14px;position:relative}
+  .points.jump{animation:jump .6s}
+  @keyframes jump{0%{transform:scale(1)}40%{transform:scale(1.35) rotate(-4deg)}100%{transform:scale(1)}}
+  .plusTen{position:absolute;top:-34px;inset-inline-start:8px;color:#2e7d32;font-size:26px;font-weight:900;animation:floatUp 1.1s forwards;pointer-events:none}
+  @keyframes floatUp{0%{opacity:0;transform:translateY(8px)}25%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+  h1{font-size:32px;text-align:center;margin:14px 0 2px;color:#1565c0}
+  .en{font-family:"Comic Sans MS","Segoe UI",Arial,sans-serif;direction:ltr;unicode-bidi:isolate}
+  .sub{text-align:center;font-size:19px;margin:0 0 12px;color:#455a64;font-weight:700}
+  .card{background:#fff;border-radius:26px;padding:20px 16px;box-shadow:0 6px 20px rgba(0,0,0,.13);margin-bottom:16px;text-align:center}
+  .mission{font-size:25px;font-weight:800;line-height:1.6;margin:4px 0 12px}
+  .bigEmoji{font-size:96px;line-height:1.15;margin:6px 0}
+  .bigWord{font-size:46px;font-weight:900;color:#1565c0;margin:4px 0}
+  .levelTag{display:inline-block;background:#7e57c2;color:#fff;font-size:19px;font-weight:800;border-radius:999px;padding:4px 18px}
+  .bigbtn{display:block;width:100%;font-size:26px;font-weight:900;padding:18px;border:none;border-radius:22px;background:linear-gradient(180deg,#66bb6a,#43a047);color:#fff;cursor:pointer;box-shadow:0 6px 0 #2e7d32;margin-top:14px;font-family:inherit}
+  .bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #2e7d32}
+  .bigbtn.blue{background:linear-gradient(180deg,#42a5f5,#1e88e5);box-shadow:0 6px 0 #1565c0}
+  .opts{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+  .opt{font-size:30px;font-weight:900;padding:16px 10px;border:4px solid #90caf9;border-radius:22px;background:#e3f2fd;cursor:pointer;font-family:inherit;color:#0d47a1;min-height:72px}
+  .opt:active{transform:scale(.96)}
+  .opt.right{background:#c8e6c9;border-color:#43a047;color:#1b5e20;animation:pop .45s}
+  .opt.wrong{background:#fff3e0;border-color:#ffb74d;color:#e65100;animation:shake .4s}
+  .opt.hint{border-color:#fdd835;background:#fffde7;animation:pulse 1s infinite}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
+  @keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  .feedback{font-size:28px;font-weight:900;text-align:center;min-height:44px;margin-top:14px;line-height:1.4}
+  .feedback.good{color:#2e7d32}
+  .feedback.try{color:#e65100}
+  .speakBtn{font-size:24px;font-weight:900;border:4px solid #ce93d8;background:#f3e5f5;color:#6a1b9a;border-radius:999px;padding:10px 24px;cursor:pointer;font-family:inherit;margin-top:8px}
+  .progress{display:flex;gap:8px;justify-content:center;margin:10px 0}
+  .dot{width:22px;height:22px;border-radius:50%;background:#cfd8dc;border:3px solid #fff}
+  .dot.done{background:#fdd835}
+  .dot.now{background:#42a5f5}
+  .hidden{display:none!important}
+  .winStar{font-size:96px;animation:pop .6s}
+  footer{text-align:center;font-size:17px;color:#607d8b;font-weight:700;padding:6px 0 10px}
+  /* ===== الاحتفال ===== */
+  #celebrate{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+  .confetti{position:absolute;top:-30px;width:14px;height:20px;border-radius:3px;animation:fall linear forwards}
+  @keyframes fall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(110vh) rotate(720deg)}}
+  .flyStar{position:absolute;font-size:40px;animation:fly 1.5s ease-out forwards}
+  @keyframes fly{0%{transform:translate(0,0) scale(.4) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.5) rotate(260deg);opacity:0}}
+  #praise{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:51;pointer-events:none}
+  #praise span{font-size:44px;font-weight:900;color:#fff;background:linear-gradient(180deg,#66bb6a,#2e7d32);border:5px solid #fdd835;border-radius:30px;padding:16px 34px;box-shadow:0 12px 34px rgba(0,0,0,.3);animation:praisePop .5s;text-align:center;max-width:92vw;line-height:1.3}
+  @keyframes praisePop{0%{transform:scale(.3) rotate(-8deg);opacity:0}60%{transform:scale(1.15) rotate(2deg);opacity:1}100%{transform:scale(1)}}
+</style>
+</head>
+<body>
+<div id="celebrate"></div>
+<div id="praise" class="hidden"><span id="praiseText"></span></div>
+<div class="wrap">
+  <header>
+    <div class="stars" id="starsBar">☆☆☆☆</div>
+    <div>🍎 طعام صحي لذيذ</div>
+    <div class="points" id="pointsBox">⭐ <span id="points">0</span></div>
+  </header>
+  <h1><span class="en">Healthy food</span></h1>
+  <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — <span class="en">Unit 6 · Lesson 1</span></p>
+  <div class="progress" id="progress"></div>
+
+  <section class="card" id="screen-start">
+    <div class="bigEmoji" style="font-size:58px">🍎⭐🎉</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>النهارده هنفتح علبة الأكل ونتعرف على أكل صحي لذيذ بيخلينا أقوياء ونشيطين!<br>عندك 4 مهمات قصيرة، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
+  </section>
+
+  <section class="card hidden" id="screen-game">
+    <span class="levelTag" id="missionTag"></span>
+    <p class="mission" id="questionText"></p>
+    <div class="bigEmoji" id="questionEmoji"></div>
+    <div class="bigWord en hidden" id="questionWord"></div>
+    <button class="speakBtn hidden" id="speakBtn" onclick="speakCurrent()">🔊 اسمع النطق</button>
+    <div class="opts" id="options"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="bigbtn blue hidden" id="nextBtn" onclick="nextRound()">التالي ▶</button>
+  </section>
+
+  <section class="card hidden" id="screen-win">
+    <div class="winStar">🏆⭐🎉</div>
+    <p class="mission" id="winText"></p>
+    <button class="bigbtn" onclick="location.reload()">العب مرة أخرى 🔁</button>
+  </section>
+
+  <footer>إعداد أ. رشدي سيد</footer>
+</div>
+
+<script>
+// ===== بيانات المهمات =====
+const MISSIONS = [
+ {
+  "tag": "المهمة 1 — كلماتي الجديدة 🍎",
+  "rounds": [
+   {
+    "q": "تفاحة بالإنجليزي إيه يا بطل؟",
+    "emoji": "🍎",
+    "speak": "An apple a day is healthy.",
+    "opts": [
+     "orange",
+     "apple",
+     "carrot"
+    ],
+    "a": 1,
+    "ar": "تفاحة"
+   },
+   {
+    "q": "موزة بالإنجليزي إيه يا بطل؟",
+    "emoji": "🍌",
+    "speak": "The banana is yellow.",
+    "opts": [
+     "grapes",
+     "cucumber",
+     "banana"
+    ],
+    "a": 2,
+    "ar": "موزة"
+   },
+   {
+    "q": "برتقالة بالإنجليزي إيه يا بطل؟",
+    "emoji": "🍊",
+    "speak": "I eat an orange.",
+    "opts": [
+     "orange",
+     "carrot",
+     "sandwich"
+    ],
+    "a": 0,
+    "ar": "برتقالة"
+   },
+   {
+    "q": "عنب بالإنجليزي إيه يا بطل؟",
+    "emoji": "🍇",
+    "speak": "The grapes are sweet.",
+    "opts": [
+     "cucumber",
+     "grapes",
+     "cheese"
+    ],
+    "a": 1,
+    "ar": "عنب"
+   },
+   {
+    "q": "جزرة بالإنجليزي إيه يا بطل؟",
+    "emoji": "🥕",
+    "speak": "The carrot is orange.",
+    "opts": [
+     "sandwich",
+     "bread",
+     "carrot"
+    ],
+    "a": 2,
+    "ar": "جزرة"
+   },
+   {
+    "q": "خيارة بالإنجليزي إيه يا بطل؟",
+    "emoji": "🥒",
+    "speak": "The cucumber is green.",
+    "opts": [
+     "cucumber",
+     "cheese",
+     "lunchbox"
+    ],
+    "a": 0,
+    "ar": "خيارة"
+   }
+  ]
+ },
+ {
+  "tag": "المهمة 2 — كلمة ومعنى 🔤",
+  "rounds": [
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "🍎",
+    "speak": "An apple a day is healthy.",
+    "word": "apple",
+    "opts": [
+     "عنب",
+     "خيارة",
+     "تفاحة"
+    ],
+    "a": 2,
+    "ar": "تفاحة"
+   },
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "🍌",
+    "speak": "The banana is yellow.",
+    "word": "banana",
+    "opts": [
+     "موزة",
+     "جزرة",
+     "ساندويتش"
+    ],
+    "a": 0,
+    "ar": "موزة"
+   },
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "🍊",
+    "speak": "I eat an orange.",
+    "word": "orange",
+    "opts": [
+     "خيارة",
+     "برتقالة",
+     "جبن"
+    ],
+    "a": 1,
+    "ar": "برتقالة"
+   },
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "🍇",
+    "speak": "The grapes are sweet.",
+    "word": "grapes",
+    "opts": [
+     "ساندويتش",
+     "خبز",
+     "عنب"
+    ],
+    "a": 2,
+    "ar": "عنب"
+   },
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "🥕",
+    "speak": "The carrot is orange.",
+    "word": "carrot",
+    "opts": [
+     "جزرة",
+     "جبن",
+     "علبة الطعام"
+    ],
+    "a": 0,
+    "ar": "جزرة"
+   },
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "🥒",
+    "speak": "The cucumber is green.",
+    "word": "cucumber",
+    "opts": [
+     "خبز",
+     "خيارة",
+     "تفاحة"
+    ],
+    "a": 1,
+    "ar": "خيارة"
+   }
+  ]
+ },
+ {
+  "tag": "المهمة 3 — جملتي الجميلة 💬",
+  "rounds": [
+   {
+    "q": "آكل بيضة، أقول إيه؟",
+    "emoji": "🥚",
+    "speak": "I eat an egg.",
+    "opts": [
+     "I eat an egg",
+     "I eat a egg",
+     "I drink an egg"
+    ],
+    "a": 0,
+    "ar": "آكل بيضة"
+   },
+   {
+    "q": "أشرب لبنًا، أقول إيه؟",
+    "emoji": "🥛",
+    "speak": "I drink milk.",
+    "opts": [
+     "I eat milk",
+     "I drink milk",
+     "I drink bread"
+    ],
+    "a": 1,
+    "ar": "أشرب لبنًا"
+   },
+   {
+    "q": "الخبز والجبن بالإنجليزي إيه؟",
+    "emoji": "🍞",
+    "speak": "I eat bread and cheese.",
+    "opts": [
+     "bread and cheese",
+     "milk and egg",
+     "apple and banana"
+    ],
+    "a": 0,
+    "ar": "آكل خبزًا وجبنًا"
+   },
+   {
+    "q": "ساندويتش بالإنجليزي إيه يا بطل؟",
+    "emoji": "🥪",
+    "speak": "This is my sandwich.",
+    "opts": [
+     "sandwich",
+     "grapes",
+     "cucumber"
+    ],
+    "a": 0,
+    "ar": "ساندويتش"
+   }
+  ]
+ },
+ {
+  "tag": "المهمة 4 — في علبة أكلي ⭐",
+  "rounds": [
+   {
+    "q": "جبن بالإنجليزي إيه يا بطل؟",
+    "emoji": "🧀",
+    "speak": "I like cheese.",
+    "opts": [
+     "orange",
+     "carrot",
+     "cheese"
+    ],
+    "a": 2,
+    "ar": "جبن"
+   },
+   {
+    "q": "خبز بالإنجليزي إيه يا بطل؟",
+    "emoji": "🍞",
+    "speak": "The bread is fresh.",
+    "opts": [
+     "bread",
+     "grapes",
+     "cucumber"
+    ],
+    "a": 0,
+    "ar": "خبز"
+   },
+   {
+    "q": "علبة الطعام بالإنجليزي إيه يا بطل؟",
+    "emoji": "🍱",
+    "speak": "My lunchbox is blue.",
+    "opts": [
+     "carrot",
+     "lunchbox",
+     "sandwich"
+    ],
+    "a": 1,
+    "ar": "علبة الطعام"
+   },
+   {
+    "q": "أي جملة صحيحة يا بطل؟",
+    "emoji": "🥒",
+    "speak": "The cucumber is green.",
+    "opts": [
+     "I eat an orange.",
+     "The carrot is orange.",
+     "The cucumber is green."
+    ],
+    "a": 2,
+    "ar": "خيارة"
+   }
+  ]
+ }
+];
+const PRAISE = ["🎉 برافو يا بطل!","🌟 Great job!","🏆 ممتاز يا نجم!","🎊 Excellent!","💪 أحسنت يا بطل!","⭐ Wonderful!","🥳 رائع جدًا!","👏 Well done!"];
+let mission=0, round=0, points=0, stars=0, wrongs=0, locked=false, praiseIdx=0;
+
+// ===== الصوت: احتفال وتصفيق بـ WebAudio =====
+let AC=null;
+function audio(){ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==="suspended") AC.resume(); return AC; }
+function tone(freq,t0,dur,type,vol){
+  const ac=audio(), o=ac.createOscillator(), g=ac.createGain();
+  o.type=type||"triangle"; o.frequency.value=freq;
+  g.gain.setValueAtTime(0.0001,ac.currentTime+t0);
+  g.gain.exponentialRampToValueAtTime(vol||0.22,ac.currentTime+t0+0.03);
+  g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+t0+dur);
+  o.connect(g).connect(ac.destination); o.start(ac.currentTime+t0); o.stop(ac.currentTime+t0+dur+0.05);
+}
+function clap(t0){
+  const ac=audio(), len=ac.sampleRate*0.09, buf=ac.createBuffer(1,len,ac.sampleRate), d=buf.getChannelData(0);
+  for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
+  const src=ac.createBufferSource(); src.buffer=buf;
+  const f=ac.createBiquadFilter(); f.type="bandpass"; f.frequency.value=1800; f.Q.value=0.8;
+  const g=ac.createGain(); g.gain.value=0.5;
+  src.connect(f).connect(g).connect(ac.destination); src.start(ac.currentTime+t0);
+}
+function celebrateSound(big){
+  try{
+    [523,659,784,1047].forEach((f,i)=>tone(f,i*0.11,0.35,"triangle",0.24));
+    if(big){ [784,988,1175,1568].forEach((f,i)=>tone(f,0.45+i*0.12,0.45,"triangle",0.24)); }
+    for(let i=0;i<(big?14:7);i++) clap(0.05+i*0.13+Math.random()*0.05);
+  }catch(e){}
+}
+function trySound(){ try{ tone(392,0,0.18,"sine",0.15); tone(330,0.16,0.22,"sine",0.15); }catch(e){} }
+
+// ===== النطق الإنجليزي =====
+function speak(text){
+  try{
+    const u=new SpeechSynthesisUtterance(text); u.lang="en-US"; u.rate=0.8;
+    const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("en"));
+    if(v) u.voice=v;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }catch(e){}
+}
+function speakCurrent(){ const r=MISSIONS[mission].rounds[round]; if(r.speak) speak(r.speak); }
+
+// ===== الاحتفال البصري =====
+const COLORS=["#e53935","#fb8c00","#fdd835","#43a047","#1e88e5","#8e24aa","#ec407a"];
+function celebrate(big){
+  const box=document.getElementById("celebrate");
+  const n=big?160:80;
+  for(let i=0;i<n;i++){
+    const c=document.createElement("div"); c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=COLORS[i%COLORS.length];
+    c.style.animationDuration=(1.4+Math.random()*1.4)+"s";
+    c.style.animationDelay=(Math.random()*0.35)+"s";
+    if(i%3===0){ c.style.borderRadius="50%"; c.style.width="12px"; c.style.height="12px"; }
+    box.appendChild(c); setTimeout(()=>c.remove(),3400);
+  }
+  for(let i=0;i<(big?26:14);i++){
+    const s=document.createElement("div"); s.className="flyStar"; s.textContent="⭐";
+    s.style.left=(38+Math.random()*24)+"vw"; s.style.top=(42+Math.random()*16)+"vh";
+    s.style.setProperty("--dx",((Math.random()-0.5)*560)+"px");
+    s.style.setProperty("--dy",(-(120+Math.random()*340))+"px");
+    box.appendChild(s); setTimeout(()=>s.remove(),1700);
+  }
+  const p=document.getElementById("praise"), t=document.getElementById("praiseText");
+  t.textContent=PRAISE[praiseIdx++%PRAISE.length];
+  p.classList.remove("hidden");
+  t.style.animation="none"; void t.offsetWidth; t.style.animation="";
+  clearTimeout(celebrate._t); celebrate._t=setTimeout(()=>p.classList.add("hidden"),1900);
+  celebrateSound(big);
+}
+function addPoints(n){
+  points+=n; document.getElementById("points").textContent=points;
+  const box=document.getElementById("pointsBox");
+  box.classList.remove("jump"); void box.offsetWidth; box.classList.add("jump");
+  const plus=document.createElement("div"); plus.className="plusTen"; plus.textContent="+"+n;
+  box.appendChild(plus); setTimeout(()=>plus.remove(),1200);
+}
+
+// ===== سير اللعبة =====
+function show(id){ ["screen-start","screen-game","screen-win"].forEach(s=>document.getElementById(s).classList.toggle("hidden",s!==id)); }
+function drawProgress(){
+  const p=document.getElementById("progress"); p.innerHTML="";
+  MISSIONS.forEach((m,i)=>{ const d=document.createElement("div"); d.className="dot"+(i<mission?" done":i===mission?" now":""); p.appendChild(d); });
+  document.getElementById("starsBar").textContent="★".repeat(stars)+"☆".repeat(4-stars);
+}
+function startMission(m){ mission=m; round=0; show("screen-game"); drawProgress(); drawRound(); }
+function drawRound(){
+  wrongs=0; locked=false;
+  const M=MISSIONS[mission], r=M.rounds[round];
+  document.getElementById("missionTag").textContent=M.tag+"  ("+(round+1)+" / "+M.rounds.length+")";
+  document.getElementById("questionText").textContent=r.q;
+  document.getElementById("questionEmoji").textContent=r.emoji||"";
+  const w=document.getElementById("questionWord");
+  if(r.word){ w.textContent=r.word; w.classList.remove("hidden"); } else w.classList.add("hidden");
+  document.getElementById("speakBtn").classList.toggle("hidden",!r.speak);
+  const fb=document.getElementById("feedback"); fb.textContent=""; fb.className="feedback";
+  document.getElementById("nextBtn").classList.add("hidden");
+  const box=document.getElementById("options"); box.innerHTML="";
+  r.opts.forEach((o,i)=>{
+    const b=document.createElement("button"); b.className="opt en"; b.textContent=o;
+    b.onclick=()=>answer(i,b); box.appendChild(b);
+  });
+  window.scrollTo(0,0);
+}
+function answer(i,btn){
+  if(locked) return;
+  const r=MISSIONS[mission].rounds[round];
+  const fb=document.getElementById("feedback");
+  if(i===r.a){
+    locked=true; btn.classList.add("right");
+    celebrate(false); addPoints(10);
+    fb.className="feedback good";
+    fb.innerHTML="✅ صح يا بطل! <span class='en'>"+r.opts[r.a]+"</span> = "+r.ar;
+    if(r.speak) setTimeout(()=>speak(r.speak),650);
+    document.getElementById("nextBtn").classList.remove("hidden");
+  }else{
+    wrongs++; btn.classList.add("wrong"); trySound();
+    fb.className="feedback try";
+    fb.textContent=wrongs>=2?"💪 قربت يا بطل! بص على الاختيار اللي بيبرق وحاول تاني":"💪 حاول مرة أخرى يا بطل، أنت تقدر!";
+    if(wrongs>=2) document.querySelectorAll(".opt")[r.a].classList.add("hint");
+    setTimeout(()=>btn.classList.remove("wrong"),700);
+  }
+}
+function nextRound(){
+  const M=MISSIONS[mission];
+  if(round+1<M.rounds.length){ round++; drawRound(); return; }
+  stars++; drawProgress();
+  if(mission+1<MISSIONS.length){
+    celebrate(true);
+    mission++; round=0; drawProgress();
+    setTimeout(drawRound,900);
+  }else{
+    show("screen-win"); drawProgress();
+    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت المهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
+    celebrate(true); setTimeout(()=>celebrate(true),1400);
+    speak("Great job! You are a star!");
+  }
+}
+drawProgress();
+</script>
+</body>
+</html>
