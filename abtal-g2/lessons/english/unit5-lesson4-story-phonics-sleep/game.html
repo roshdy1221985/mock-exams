@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🐝 لعبة قصة اليوم المزدحم وصوتيات — Unit 5 · Lesson 4: A busy day story and sounds</title>
+<title>🧑‍🍳 لعبة أفعال في البيت — Unit 5 · Lesson 4: Actions at Home</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -63,16 +63,16 @@
 <div class="wrap">
   <header>
     <div class="stars" id="starsBar">☆☆☆☆</div>
-    <div>🐝 قصة اليوم المزدحم وصوتيات</div>
+    <div>🧑‍🍳 أفعال في البيت</div>
     <div class="points" id="pointsBox">⭐ <span id="points">0</span></div>
   </header>
-  <h1><span class="en">A busy day story and sounds</span></h1>
+  <h1><span class="en">Actions at Home</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — <span class="en">Unit 5 · Lesson 4</span></p>
   <div class="progress" id="progress"></div>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">🐝⭐🎉</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>النهارده هنعيش يوم كامل مع بطل صغير نشيط، من صوت المنبه الصبح لحد حكاية قبل النوم!<br>عندك 4 مهمات قصيرة، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">🧑‍🍳⭐🎉</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>أهلًا يا بطل! يلا نشوف بنعمل إيه في البيت ونساعد عيلتنا!<br>هنلعب من السهل للمتوسط للتحدي، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
     <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
   </section>
 
@@ -100,269 +100,281 @@
 // ===== بيانات المهمات =====
 const MISSIONS = [
  {
-  "tag": "المهمة 1 — كلماتي الجديدة 🐝",
+  "tag": "المستوى السهل ⭐ — كلماتي الجديدة 🧑‍🍳",
   "rounds": [
    {
-    "q": "منبه بالإنجليزي إيه يا بطل؟",
-    "emoji": "⏰",
-    "speak": "The alarm rings.",
+    "q": "يطبخ بالإنجليزي إيه يا بطل؟",
+    "emoji": "🧑‍🍳",
+    "speak": "My mother cooks dinner.",
     "opts": [
-     "school bag",
-     "alarm",
-     "play"
+     "eat",
+     "cook",
+     "read"
     ],
     "a": 1,
-    "ar": "منبه"
+    "ar": "يطبخ"
    },
    {
-    "q": "مشغول بالإنجليزي إيه يا بطل؟",
-    "emoji": "🏃",
-    "speak": "It is a busy day.",
+    "q": "ينظف بالإنجليزي إيه يا بطل؟",
+    "emoji": "🧹",
+    "speak": "I clean my room.",
     "opts": [
-     "homework",
-     "story",
-     "busy"
+     "watch",
+     "help",
+     "clean"
     ],
     "a": 2,
-    "ar": "مشغول"
+    "ar": "ينظف"
    },
    {
-    "q": "شنطة المدرسة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🎒",
-    "speak": "My school bag is ready.",
+    "q": "يأكل بالإنجليزي إيه يا بطل؟",
+    "emoji": "🍽️",
+    "speak": "We eat dinner.",
     "opts": [
-     "school bag",
-     "play",
-     "king"
+     "eat",
+     "read",
+     "sheep"
     ],
     "a": 0,
-    "ar": "شنطة المدرسة"
+    "ar": "يأكل"
    },
    {
-    "q": "واجب بالإنجليزي إيه يا بطل؟",
-    "emoji": "📚",
-    "speak": "I do my homework.",
+    "q": "يشاهد بالإنجليزي إيه يا بطل؟",
+    "emoji": "📺",
+    "speak": "I watch TV.",
     "opts": [
-     "story",
-     "homework",
-     "bus"
+     "help",
+     "watch",
+     "ship"
     ],
     "a": 1,
-    "ar": "واجب"
+    "ar": "يشاهد"
    },
    {
-    "q": "يلعب بالإنجليزي إيه يا بطل؟",
-    "emoji": "⚽",
-    "speak": "I play football.",
-    "opts": [
-     "king",
-     "sleep early",
-     "play"
-    ],
-    "a": 2,
-    "ar": "يلعب"
-   },
-   {
-    "q": "قصة بالإنجليزي إيه يا بطل؟",
+    "q": "يقرأ بالإنجليزي إيه يا بطل؟",
     "emoji": "📖",
-    "speak": "Mum reads a story.",
+    "speak": "I read a book at night.",
     "opts": [
-     "story",
-     "bus",
-     "wake up happy"
+     "sheep",
+     "fish",
+     "read"
+    ],
+    "a": 2,
+    "ar": "يقرأ"
+   },
+   {
+    "q": "يساعد بالإنجليزي إيه يا بطل؟",
+    "emoji": "🤝",
+    "speak": "I help my mother.",
+    "opts": [
+     "help",
+     "ship",
+     "brush"
     ],
     "a": 0,
-    "ar": "قصة"
+    "ar": "يساعد"
    }
   ]
  },
  {
-  "tag": "المهمة 2 — كلمة ومعنى 🔤",
+  "tag": "المستوى السهل ⭐ — كلمة ومعنى وحرف ناقص 🔤",
   "rounds": [
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "⏰",
-    "speak": "The alarm rings.",
-    "word": "alarm",
+    "emoji": "🧑‍🍳",
+    "speak": "My mother cooks dinner.",
+    "word": "cook",
     "opts": [
-     "واجب",
-     "قصة",
-     "منبه"
+     "يشاهد",
+     "يساعد",
+     "يطبخ"
     ],
     "a": 2,
-    "ar": "منبه"
+    "ar": "يطبخ"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🏃",
-    "speak": "It is a busy day.",
-    "word": "busy",
+    "emoji": "🧹",
+    "speak": "I clean my room.",
+    "word": "clean",
     "opts": [
-     "مشغول",
-     "يلعب",
-     "ملك"
+     "ينظف",
+     "يقرأ",
+     "خروف"
     ],
     "a": 0,
-    "ar": "مشغول"
+    "ar": "ينظف"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🎒",
-    "speak": "My school bag is ready.",
-    "word": "school bag",
+    "emoji": "🍽️",
+    "speak": "We eat dinner.",
+    "word": "eat",
     "opts": [
-     "قصة",
-     "شنطة المدرسة",
-     "أتوبيس"
+     "يساعد",
+     "يأكل",
+     "سفينة"
     ],
     "a": 1,
-    "ar": "شنطة المدرسة"
+    "ar": "يأكل"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "📚",
-    "speak": "I do my homework.",
-    "word": "homework",
+    "emoji": "📺",
+    "speak": "I watch TV.",
+    "word": "watch",
     "opts": [
-     "ملك",
-     "أنام مبكرًا",
-     "واجب"
+     "خروف",
+     "سمكة",
+     "يشاهد"
     ],
     "a": 2,
-    "ar": "واجب"
+    "ar": "يشاهد"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "⚽",
-    "speak": "I play football.",
-    "word": "play",
+    "q": "الحرف الناقص في كلمة خروف إيه؟",
+    "emoji": "🐑",
+    "speak": "sheep",
+    "word": "sh _ ep",
     "opts": [
-     "يلعب",
-     "أتوبيس",
-     "أستيقظ سعيدًا"
-    ],
-    "a": 0,
-    "ar": "يلعب"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "📖",
-    "speak": "Mum reads a story.",
-    "word": "story",
-    "opts": [
-     "أنام مبكرًا",
-     "قصة",
-     "منبه"
-    ],
-    "a": 1,
-    "ar": "قصة"
-   }
-  ]
- },
- {
-  "tag": "المهمة 3 — جملتي الجميلة 💬",
-  "rounds": [
-   {
-    "q": "أي كلمة تنتهي بصوت ng ومعناها صباح؟",
-    "emoji": "🌅",
-    "speak": "morning",
-    "opts": [
-     "morning",
-     "night",
-     "day"
-    ],
-    "a": 0,
-    "ar": "صباح"
-   },
-   {
-    "q": "أي كلمة تنتهي بصوت ng ومعناها يغني؟",
-    "emoji": "🎵",
-    "speak": "sing",
-    "opts": [
-     "run",
-     "sing",
-     "jump"
-    ],
-    "a": 1,
-    "ar": "يغني"
-   },
-   {
-    "q": "كلمة sun نكملها بحرف إيه؟",
-    "emoji": "☀️",
-    "speak": "sun, bus, lunch",
-    "opts": [
-     "a",
-     "o",
+     "i",
+     "e",
      "u"
     ],
-    "a": 2,
-    "ar": "شمس، أتوبيس، غداء",
-    "word": "s _ n"
+    "a": 1,
+    "ar": "خروف"
    },
    {
-    "q": "ملك بالإنجليزي إيه يا بطل؟",
-    "emoji": "👑",
-    "speak": "The king sings.",
+    "q": "الحرف الناقص في كلمة سفينة إيه؟",
+    "emoji": "🚢",
+    "speak": "ship",
+    "word": "sh _ p",
     "opts": [
-     "king",
-     "homework",
-     "story"
+     "o",
+     "a",
+     "i"
     ],
-    "a": 0,
-    "ar": "ملك"
+    "a": 2,
+    "ar": "سفينة"
    }
   ]
  },
  {
-  "tag": "المهمة 4 — أصوات وعادات ⭐",
+  "tag": "المستوى المتوسط ⭐⭐ — جملتي الجميلة 💬",
   "rounds": [
    {
-    "q": "أتوبيس بالإنجليزي إيه يا بطل؟",
-    "emoji": "🚌",
-    "speak": "I go to school by bus.",
+    "q": "نسأل «من يساعد؟» إزاي؟",
+    "emoji": "❓",
+    "speak": "Who helps at home?",
     "opts": [
-     "school bag",
-     "play",
-     "bus"
+     "Who helps at home?",
+     "What helps at home?",
+     "Where helps at home?"
     ],
-    "a": 2,
-    "ar": "أتوبيس"
+    "a": 0,
+    "ar": "من يساعد في البيت؟"
    },
    {
-    "q": "أنام مبكرًا بالإنجليزي إيه يا بطل؟",
+    "q": "أكمل: My brother ___ the dishes.",
+    "emoji": "🧼",
+    "speak": "My brother washes the dishes.",
+    "opts": [
+     "wash",
+     "washes",
+     "washing"
+    ],
+    "a": 1,
+    "ar": "أخي يغسل الأطباق"
+   },
+   {
+    "q": "رتب: early / sleep / I",
     "emoji": "😴",
     "speak": "I sleep early.",
     "opts": [
-     "sleep early",
-     "homework",
-     "story"
+     "early sleep I",
+     "sleep early I",
+     "I sleep early."
     ],
-    "a": 0,
+    "a": 2,
     "ar": "أنام مبكرًا"
    },
    {
-    "q": "أستيقظ سعيدًا بالإنجليزي إيه يا بطل؟",
-    "emoji": "🌞",
-    "speak": "I wake up happy.",
+    "q": "سمكة بالإنجليزي إيه يا بطل؟",
+    "emoji": "🐟",
+    "speak": "This is a fish.",
     "opts": [
-     "play",
-     "wake up happy",
-     "king"
+     "fish",
+     "watch",
+     "help"
     ],
-    "a": 1,
-    "ar": "أستيقظ سعيدًا"
-   },
+    "a": 0,
+    "ar": "سمكة"
+   }
+  ]
+ },
+ {
+  "tag": "مستوى التحدي ⭐⭐⭐ — صوت sh 🏆",
+  "rounds": [
    {
-    "q": "أي جملة صحيحة يا بطل؟",
-    "emoji": "📖",
-    "speak": "Mum reads a story.",
+    "q": "صوت sh — خروف بالإنجليزي إيه؟",
+    "emoji": "🐑",
+    "speak": "This is a sheep.",
     "opts": [
-     "My school bag is ready.",
-     "I play football.",
-     "Mum reads a story."
+     "eat",
+     "read",
+     "sheep"
     ],
     "a": 2,
-    "ar": "قصة"
+    "ar": "خروف"
+   },
+   {
+    "q": "صوت sh — سفينة بالإنجليزي إيه؟",
+    "emoji": "🚢",
+    "speak": "This is a ship.",
+    "opts": [
+     "ship",
+     "watch",
+     "help"
+    ],
+    "a": 0,
+    "ar": "سفينة"
+   },
+   {
+    "q": "صوت sh — سمكة بالإنجليزي إيه؟",
+    "emoji": "🐟",
+    "speak": "This is a fish.",
+    "opts": [
+     "read",
+     "fish",
+     "sheep"
+    ],
+    "a": 1,
+    "ar": "سمكة"
+   },
+   {
+    "q": "صوت sh — فرشاة بالإنجليزي إيه؟",
+    "emoji": "🪥",
+    "speak": "This is a brush.",
+    "opts": [
+     "help",
+     "ship",
+     "brush"
+    ],
+    "a": 2,
+    "ar": "فرشاة"
+   },
+   {
+    "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+    "emoji": "📖",
+    "speak": "I read a book at night.",
+    "word": "d/a/e/r",
+    "opts": [
+     "eat",
+     "help",
+     "read"
+    ],
+    "a": 2,
+    "ar": "يقرأ"
    }
   ]
  }
@@ -500,7 +512,7 @@ function nextRound(){
     setTimeout(drawRound,900);
   }else{
     show("screen-win"); drawProgress();
-    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت المهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
+    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت الـ 4 مهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
     celebrate(true); setTimeout(()=>celebrate(true),1400);
     speak("Great job! You are a star!");
   }

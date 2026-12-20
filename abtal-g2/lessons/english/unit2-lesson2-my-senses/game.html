@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>👀 لعبة حواسي الخمس — Unit 2 Lesson 2: My senses</title>
+<title>🔷 لعبة أشكال وألوان حولنا — Unit 2 · Lesson 2: Shapes and Colors Around Us</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -63,16 +63,16 @@
 <div class="wrap">
   <header>
     <div class="stars" id="starsBar">☆☆☆☆</div>
-    <div>👀 حواسي الخمس</div>
+    <div>🔷 أشكال وألوان حولنا</div>
     <div class="points" id="pointsBox">⭐ <span id="points">0</span></div>
   </header>
-  <h1><span class="en">My senses</span></h1>
+  <h1><span class="en">Shapes and Colors Around Us</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — <span class="en">Unit 2 · Lesson 2</span></p>
   <div class="progress" id="progress"></div>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">👀⭐🎉</div>
-    <p class="mission">أهلًا يا بطل الحواس! 🌟<br>هنكتشف حواسنا الخمس: بنشوف وبنسمع وبنشم وندوق ونلمس.<br>عندك 4 مهمات قصيرة، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">🔷⭐🎉</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>أهلًا يا بطل! الأشكال والألوان حوالينا في كل مكان، وهنسمع صوتين جداد!<br>هنلعب من السهل للمتوسط للتحدي، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
     <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
   </section>
 
@@ -100,252 +100,281 @@
 // ===== بيانات المهمات =====
 const MISSIONS = [
  {
-  "tag": "المهمة 1 — حواسي الخمس 👀",
+  "tag": "المستوى السهل ⭐ — كلماتي الجديدة 🔷",
   "rounds": [
    {
-    "q": "بنشوف العصافير بإيه؟",
-    "emoji": "👀🐦",
-    "speak": "I see with my eyes",
+    "q": "مثلث بالإنجليزي إيه يا بطل؟",
+    "emoji": "🔺",
+    "speak": "I see a green triangle.",
     "opts": [
-     "I hear with my ears",
-     "I see with my eyes",
-     "I smell with my nose"
+     "circle",
+     "triangle",
+     "orange"
     ],
     "a": 1,
-    "ar": "أرى بعينيّ"
+    "ar": "مثلث"
    },
    {
-    "q": "بنسمع الموسيقى بإيه؟",
-    "emoji": "👂🎵",
-    "speak": "I hear with my ears",
+    "q": "مربع بالإنجليزي إيه يا بطل؟",
+    "emoji": "🟦",
+    "speak": "I see a blue square.",
     "opts": [
-     "I hear with my ears",
-     "I taste with my tongue",
-     "I see with my eyes"
-    ],
-    "a": 0,
-    "ar": "أسمع بأذنيّ"
-   },
-   {
-    "q": "بنشم ريحة الوردة بإيه؟",
-    "emoji": "👃🌸",
-    "speak": "I smell with my nose",
-    "opts": [
-     "I touch with my hands",
-     "I see with my eyes",
-     "I smell with my nose"
+     "yellow",
+     "green",
+     "square"
     ],
     "a": 2,
-    "ar": "أشم بأنفي"
+    "ar": "مربع"
    },
    {
-    "q": "بندوق العسل بإيه؟",
-    "emoji": "👅🍯",
-    "speak": "I taste with my tongue",
+    "q": "دائرة بالإنجليزي إيه يا بطل؟",
+    "emoji": "⭕",
+    "speak": "I see a red circle.",
     "opts": [
-     "I taste with my tongue",
-     "I hear with my ears",
-     "I smell with my nose"
+     "circle",
+     "orange",
+     "dog"
     ],
     "a": 0,
-    "ar": "أتذوق بلساني"
+    "ar": "دائرة"
    },
    {
-    "q": "بنلمس الكورة الناعمة بإيه؟",
-    "emoji": "✋⚽",
-    "speak": "I touch with my hands",
+    "q": "أصفر بالإنجليزي إيه يا بطل؟",
+    "emoji": "🟡",
+    "speak": "The sun is yellow.",
     "opts": [
-     "I see with my eyes",
-     "I touch with my hands",
-     "I taste with my tongue"
+     "green",
+     "yellow",
+     "box"
     ],
     "a": 1,
-    "ar": "ألمس بيديّ"
+    "ar": "أصفر"
+   },
+   {
+    "q": "برتقالي بالإنجليزي إيه يا بطل؟",
+    "emoji": "🟠",
+    "speak": "The ball is orange.",
+    "opts": [
+     "dog",
+     "sun",
+     "orange"
+    ],
+    "a": 2,
+    "ar": "برتقالي"
+   },
+   {
+    "q": "أخضر بالإنجليزي إيه يا بطل؟",
+    "emoji": "🟢",
+    "speak": "The leaf is green.",
+    "opts": [
+     "green",
+     "box",
+     "cup"
+    ],
+    "a": 0,
+    "ar": "أخضر"
    }
   ]
  },
  {
-  "tag": "المهمة 2 — كلمة الحاسة 🔤",
+  "tag": "المستوى السهل ⭐ — كلمة ومعنى وحرف ناقص 🔤",
   "rounds": [
    {
-    "q": "فعل «أرى» بالإنجليزي إيه؟",
-    "emoji": "👀",
-    "speak": "see",
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "🔺",
+    "speak": "I see a green triangle.",
+    "word": "triangle",
     "opts": [
-     "hear",
-     "see",
-     "smell"
-    ],
-    "a": 1,
-    "ar": "أرى"
-   },
-   {
-    "q": "فعل «أسمع» بالإنجليزي إيه؟",
-    "emoji": "👂",
-    "speak": "hear",
-    "opts": [
-     "taste",
-     "touch",
-     "hear"
+     "أصفر",
+     "أخضر",
+     "مثلث"
     ],
     "a": 2,
-    "ar": "أسمع"
+    "ar": "مثلث"
    },
    {
-    "q": "فعل «أشم» بالإنجليزي إيه؟",
-    "emoji": "👃",
-    "speak": "smell",
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "🟦",
+    "speak": "I see a blue square.",
+    "word": "square",
     "opts": [
-     "smell",
-     "see",
-     "hear"
+     "مربع",
+     "برتقالي",
+     "كلب"
     ],
     "a": 0,
-    "ar": "أشم"
+    "ar": "مربع"
    },
    {
-    "q": "فعل «أتذوق» بالإنجليزي إيه؟",
-    "emoji": "👅",
-    "speak": "taste",
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "⭕",
+    "speak": "I see a red circle.",
+    "word": "circle",
     "opts": [
-     "touch",
-     "taste",
-     "smell"
+     "أخضر",
+     "دائرة",
+     "صندوق"
     ],
     "a": 1,
-    "ar": "أتذوق"
+    "ar": "دائرة"
    },
    {
-    "q": "فعل «ألمس» بالإنجليزي إيه؟",
-    "emoji": "✋",
-    "speak": "touch",
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "🟡",
+    "speak": "The sun is yellow.",
+    "word": "yellow",
     "opts": [
-     "hear",
-     "see",
-     "touch"
+     "كلب",
+     "شمس",
+     "أصفر"
     ],
     "a": 2,
-    "ar": "ألمس"
+    "ar": "أصفر"
+   },
+   {
+    "q": "الحرف الناقص في كلمة كلب إيه؟",
+    "emoji": "🐶",
+    "speak": "dog",
+    "word": "d _ g",
+    "opts": [
+     "e",
+     "o",
+     "u"
+    ],
+    "a": 1,
+    "ar": "كلب"
+   },
+   {
+    "q": "الحرف الناقص في كلمة صندوق إيه؟",
+    "emoji": "📦",
+    "speak": "box",
+    "word": "b _ x",
+    "opts": [
+     "i",
+     "a",
+     "o"
+    ],
+    "a": 2,
+    "ar": "صندوق"
    }
   ]
  },
  {
-  "tag": "المهمة 3 — مين بيشتغل؟ 🕵️",
+  "tag": "المستوى المتوسط ⭐⭐ — جملتي الجميلة 💬",
   "rounds": [
    {
-    "q": "ريحة كعكة لذيذة! أي حاسة اشتغلت؟",
-    "emoji": "🍰👃",
-    "speak": "smell",
+    "q": "نسأل عن الشكل إزاي؟",
+    "emoji": "❓",
+    "speak": "What shape is this?",
     "opts": [
-     "see",
-     "smell",
-     "hear"
-    ],
-    "a": 1,
-    "ar": "الشم"
-   },
-   {
-    "q": "صوت جرس المدرسة! أي حاسة؟",
-    "emoji": "🔔👂",
-    "speak": "hear",
-    "opts": [
-     "hear",
-     "taste",
-     "touch"
+     "What shape is this?",
+     "What color is this?",
+     "How many?"
     ],
     "a": 0,
-    "ar": "السمع"
+    "ar": "ما هذا الشكل؟"
    },
    {
-    "q": "ليمونة حامضة في بقي! أي حاسة؟",
-    "emoji": "🍋👅",
-    "speak": "taste",
+    "q": "أي جملة صحيحة؟",
+    "emoji": "⚽",
+    "speak": "This is a red ball.",
     "opts": [
-     "touch",
-     "see",
-     "taste"
-    ],
-    "a": 2,
-    "ar": "التذوق"
-   },
-   {
-    "q": "قوس قزح ملون في السما! أي حاسة؟",
-    "emoji": "🌈👀",
-    "speak": "see",
-    "opts": [
-     "smell",
-     "see",
-     "hear"
+     "This is a ball red.",
+     "This is a red ball.",
+     "Red this is ball."
     ],
     "a": 1,
-    "ar": "البصر"
+    "ar": "هذه كرة حمراء"
    },
    {
-    "q": "رمل ناعم بين صوابعي! أي حاسة؟",
-    "emoji": "🏖️✋",
-    "speak": "touch",
+    "q": "رتب: square / a / green / is / This",
+    "emoji": "📗",
+    "speak": "This is a green square.",
     "opts": [
-     "taste",
-     "hear",
-     "touch"
+     "square a green is This",
+     "green This is a square",
+     "This is a green square."
     ],
     "a": 2,
-    "ar": "اللمس"
+    "ar": "هذا مربع أخضر"
+   },
+   {
+    "q": "شمس بالإنجليزي إيه يا بطل؟",
+    "emoji": "☀️",
+    "speak": "The sun is yellow.",
+    "opts": [
+     "sun",
+     "yellow",
+     "green"
+    ],
+    "a": 0,
+    "ar": "شمس"
    }
   ]
  },
  {
-  "tag": "المهمة 4 — جملتي الجميلة 💬",
+  "tag": "مستوى التحدي ⭐⭐⭐ — صوتا o و u 🏆",
   "rounds": [
    {
-    "q": "أكمل الجملة يا بطل!",
-    "emoji": "👀",
-    "speak": "I see with my eyes",
+    "q": "صوتا o و u — كلب بالإنجليزي إيه؟",
+    "emoji": "🐶",
+    "speak": "This is a dog.",
     "opts": [
-     "ears",
-     "eyes",
-     "nose"
-    ],
-    "a": 1,
-    "ar": "أرى بعينيّ",
-    "word": "I see with my _____."
-   },
-   {
-    "q": "أكمل الجملة يا بطل!",
-    "emoji": "👂",
-    "speak": "I hear with my ears",
-    "opts": [
-     "tongue",
-     "hands",
-     "ears"
+     "circle",
+     "orange",
+     "dog"
     ],
     "a": 2,
-    "ar": "أسمع بأذنيّ",
-    "word": "I hear with my _____."
+    "ar": "كلب"
    },
    {
-    "q": "عندنا كام حاسة؟",
-    "emoji": "⭐",
-    "speak": "five senses",
+    "q": "صوتا o و u — صندوق بالإنجليزي إيه؟",
+    "emoji": "📦",
+    "speak": "This is a box.",
     "opts": [
-     "3",
-     "5",
-     "7"
+     "box",
+     "yellow",
+     "green"
     ],
-    "a": 1,
-    "ar": "خمس حواس"
+    "a": 0,
+    "ar": "صندوق"
    },
    {
-    "q": "لسانك اسمه إيه بالإنجليزي؟",
-    "emoji": "👅",
-    "speak": "tongue",
+    "q": "صوتا o و u — شمس بالإنجليزي إيه؟",
+    "emoji": "☀️",
+    "speak": "The sun is yellow.",
     "opts": [
-     "teeth",
-     "tongue",
-     "mouth"
+     "orange",
+     "sun",
+     "dog"
     ],
     "a": 1,
-    "ar": "لسان"
+    "ar": "شمس"
+   },
+   {
+    "q": "صوتا o و u — كوب بالإنجليزي إيه؟",
+    "emoji": "☕",
+    "speak": "This is a cup.",
+    "opts": [
+     "green",
+     "box",
+     "cup"
+    ],
+    "a": 2,
+    "ar": "كوب"
+   },
+   {
+    "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+    "emoji": "🟠",
+    "speak": "The ball is orange.",
+    "word": "e/g/n/a/r/o",
+    "opts": [
+     "circle",
+     "green",
+     "orange"
+    ],
+    "a": 2,
+    "ar": "برتقالي"
    }
   ]
  }
@@ -483,7 +512,7 @@ function nextRound(){
     setTimeout(drawRound,900);
   }else{
     show("screen-win"); drawProgress();
-    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت المهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
+    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت الـ 4 مهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
     celebrate(true); setTimeout(()=>celebrate(true),1400);
     speak("Great job! You are a star!");
   }

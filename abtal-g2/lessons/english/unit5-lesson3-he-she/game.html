@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>👦 لعبة هو وهي وحاجاتهم — Unit 5 · Lesson 3: He, she and their things</title>
+<title>⭐ لعبة أوضتي المفضلة — Unit 5 · Lesson 3: My Favorite Room</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -63,16 +63,16 @@
 <div class="wrap">
   <header>
     <div class="stars" id="starsBar">☆☆☆☆</div>
-    <div>👦 هو وهي وحاجاتهم</div>
+    <div>⭐ أوضتي المفضلة</div>
     <div class="points" id="pointsBox">⭐ <span id="points">0</span></div>
   </header>
-  <h1><span class="en">He, she and their things</span></h1>
+  <h1><span class="en">My Favorite Room</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — <span class="en">Unit 5 · Lesson 3</span></p>
   <div class="progress" id="progress"></div>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">👦⭐🎉</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>النهارده هنتكلم عن أخويا وأختي: هو بيعمل إيه، وهي بتعمل إيه، وحاجات مين دي!<br>عندك 4 مهمات قصيرة، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">⭐⭐🎉</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>أهلًا يا بطل! يلا نوصف أوضتنا المفضلة ونسمع صوت th في كلمات العيلة!<br>هنلعب من السهل للمتوسط للتحدي، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
     <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
   </section>
 
@@ -100,268 +100,281 @@
 // ===== بيانات المهمات =====
 const MISSIONS = [
  {
-  "tag": "المهمة 1 — كلماتي الجديدة 👦",
+  "tag": "المستوى السهل ⭐ — كلماتي الجديدة ⭐",
   "rounds": [
    {
-    "q": "هو بالإنجليزي إيه يا بطل؟",
-    "emoji": "👦",
-    "speak": "He is my brother.",
-    "opts": [
-     "gets up",
-     "he",
-     "has breakfast"
-    ],
-    "a": 1,
-    "ar": "هو"
-   },
-   {
-    "q": "هي بالإنجليزي إيه يا بطل؟",
-    "emoji": "👧",
-    "speak": "She is my sister.",
-    "opts": [
-     "goes",
-     "goes to bed",
-     "she"
-    ],
-    "a": 2,
-    "ar": "هي"
-   },
-   {
-    "q": "يستيقظ (هو/هي) بالإنجليزي إيه يا بطل؟",
+    "q": "سرير بالإنجليزي إيه يا بطل؟",
     "emoji": "🛏️",
-    "speak": "He gets up at seven.",
+    "speak": "There is a bed in my room.",
     "opts": [
-     "gets up",
-     "has breakfast",
-     "my brother's book"
-    ],
-    "a": 0,
-    "ar": "يستيقظ (هو/هي)"
-   },
-   {
-    "q": "يذهب (هو/هي) بالإنجليزي إيه يا بطل؟",
-    "emoji": "🏫",
-    "speak": "She goes to school.",
-    "opts": [
-     "goes to bed",
-     "goes",
-     "my friend's ball"
+     "lamp",
+     "bed",
+     "door"
     ],
     "a": 1,
-    "ar": "يذهب (هو/هي)"
+    "ar": "سرير"
    },
    {
-    "q": "يتناول الفطور (هو/هي) بالإنجليزي إيه يا بطل؟",
-    "emoji": "🍳",
-    "speak": "He has breakfast.",
+    "q": "طاولة بالإنجليزي إيه يا بطل؟",
+    "emoji": "🪑",
+    "speak": "There is a table in my room.",
     "opts": [
-     "my brother's book",
-     "grandma's house",
-     "has breakfast"
+     "window",
+     "cup",
+     "table"
     ],
     "a": 2,
-    "ar": "يتناول الفطور (هو/هي)"
+    "ar": "طاولة"
    },
    {
-    "q": "يذهب إلى النوم (هو/هي) بالإنجليزي إيه يا بطل؟",
-    "emoji": "🌙",
-    "speak": "She goes to bed at nine.",
+    "q": "مصباح بالإنجليزي إيه يا بطل؟",
+    "emoji": "💡",
+    "speak": "The lamp is on the table.",
     "opts": [
-     "goes to bed",
-     "my friend's ball",
-     "the cat's milk"
+     "lamp",
+     "door",
+     "mother"
     ],
     "a": 0,
-    "ar": "يذهب إلى النوم (هو/هي)"
+    "ar": "مصباح"
+   },
+   {
+    "q": "شباك بالإنجليزي إيه يا بطل؟",
+    "emoji": "🪟",
+    "speak": "There is a window.",
+    "opts": [
+     "cup",
+     "window",
+     "father"
+    ],
+    "a": 1,
+    "ar": "شباك"
+   },
+   {
+    "q": "باب بالإنجليزي إيه يا بطل؟",
+    "emoji": "🚪",
+    "speak": "There is a door.",
+    "opts": [
+     "mother",
+     "brother",
+     "door"
+    ],
+    "a": 2,
+    "ar": "باب"
+   },
+   {
+    "q": "كوب بالإنجليزي إيه يا بطل؟",
+    "emoji": "☕",
+    "speak": "There is a cup on the table.",
+    "opts": [
+     "cup",
+     "father",
+     "that"
+    ],
+    "a": 0,
+    "ar": "كوب"
    }
   ]
  },
  {
-  "tag": "المهمة 2 — كلمة ومعنى 🔤",
+  "tag": "المستوى السهل ⭐ — كلمة ومعنى وحرف ناقص 🔤",
   "rounds": [
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "👦",
-    "speak": "He is my brother.",
-    "word": "he",
-    "opts": [
-     "يذهب (هو/هي)",
-     "يذهب إلى النوم (هو/هي)",
-     "هو"
-    ],
-    "a": 2,
-    "ar": "هو"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "👧",
-    "speak": "She is my sister.",
-    "word": "she",
-    "opts": [
-     "هي",
-     "يتناول الفطور (هو/هي)",
-     "كتاب أخي"
-    ],
-    "a": 0,
-    "ar": "هي"
-   },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
     "emoji": "🛏️",
-    "speak": "He gets up at seven.",
-    "word": "gets up",
+    "speak": "There is a bed in my room.",
+    "word": "bed",
     "opts": [
-     "يذهب إلى النوم (هو/هي)",
-     "يستيقظ (هو/هي)",
-     "كرة صديقي"
-    ],
-    "a": 1,
-    "ar": "يستيقظ (هو/هي)"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🏫",
-    "speak": "She goes to school.",
-    "word": "goes",
-    "opts": [
-     "كتاب أخي",
-     "بيت تيتة",
-     "يذهب (هو/هي)"
+     "شباك",
+     "كوب",
+     "سرير"
     ],
     "a": 2,
-    "ar": "يذهب (هو/هي)"
+    "ar": "سرير"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🍳",
-    "speak": "He has breakfast.",
-    "word": "has breakfast",
+    "emoji": "🪑",
+    "speak": "There is a table in my room.",
+    "word": "table",
     "opts": [
-     "يتناول الفطور (هو/هي)",
-     "كرة صديقي",
-     "لبن القطة"
+     "طاولة",
+     "باب",
+     "أم"
     ],
     "a": 0,
-    "ar": "يتناول الفطور (هو/هي)"
+    "ar": "طاولة"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🌙",
-    "speak": "She goes to bed at nine.",
-    "word": "goes to bed",
+    "emoji": "💡",
+    "speak": "The lamp is on the table.",
+    "word": "lamp",
     "opts": [
-     "بيت تيتة",
-     "يذهب إلى النوم (هو/هي)",
-     "هو"
+     "كوب",
+     "مصباح",
+     "أب"
     ],
     "a": 1,
-    "ar": "يذهب إلى النوم (هو/هي)"
+    "ar": "مصباح"
+   },
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "🪟",
+    "speak": "There is a window.",
+    "word": "window",
+    "opts": [
+     "أم",
+     "أخ",
+     "شباك"
+    ],
+    "a": 2,
+    "ar": "شباك"
+   },
+   {
+    "q": "الحرف الناقص في كلمة أم إيه؟",
+    "emoji": "👩",
+    "speak": "mother",
+    "word": "m _ ther",
+    "opts": [
+     "e",
+     "o",
+     "u"
+    ],
+    "a": 1,
+    "ar": "أم"
+   },
+   {
+    "q": "الحرف الناقص في كلمة أب إيه؟",
+    "emoji": "👨",
+    "speak": "father",
+    "word": "f _ ther",
+    "opts": [
+     "o",
+     "e",
+     "a"
+    ],
+    "a": 2,
+    "ar": "أب"
    }
   ]
  },
  {
-  "tag": "المهمة 3 — جملتي الجميلة 💬",
+  "tag": "المستوى المتوسط ⭐⭐ — جملتي الجميلة 💬",
   "rounds": [
    {
-    "q": "هو يستيقظ الساعة سبعة، أقول إيه؟",
-    "emoji": "📕",
-    "speak": "I get up. He gets up.",
+    "q": "أكمل: There ___ a bed in my room.",
+    "emoji": "🛏️",
+    "speak": "There is a bed in my room.",
     "opts": [
-     "He get up at seven",
-     "He gets up at seven",
-     "I gets up at seven"
-    ],
-    "a": 1,
-    "ar": "أنا أستيقظ. هو يستيقظ"
-   },
-   {
-    "q": "هذه شنطة أختي، أقول إيه؟",
-    "emoji": "🎒",
-    "speak": "This is my sister's bag.",
-    "opts": [
-     "This is my sister bag",
-     "This is my sister's bag",
-     "This is bag sister"
-    ],
-    "a": 1,
-    "ar": "هذه شنطة أختي"
-   },
-   {
-    "q": "هذا قلم المعلمة، أقول إيه؟",
-    "emoji": "🖊️",
-    "speak": "This is the teacher's pen.",
-    "opts": [
-     "This is the teacher pen",
-     "This is pen teacher",
-     "This is the teacher's pen"
-    ],
-    "a": 2,
-    "ar": "هذا قلم المعلمة"
-   },
-   {
-    "q": "كتاب أخي بالإنجليزي إيه يا بطل؟",
-    "emoji": "📚",
-    "speak": "This is my brother's book.",
-    "opts": [
-     "my brother's book",
-     "goes",
-     "goes to bed"
+     "is",
+     "are",
+     "am"
     ],
     "a": 0,
-    "ar": "كتاب أخي"
+    "ar": "يوجد سرير في غرفتي"
+   },
+   {
+    "q": "أي جملة صحيحة؟",
+    "emoji": "🪑",
+    "speak": "There are two chairs.",
+    "opts": [
+     "There is two chairs.",
+     "There are two chairs.",
+     "Two chairs is there."
+    ],
+    "a": 1,
+    "ar": "يوجد كرسيان"
+   },
+   {
+    "q": "«بجانب» بالإنجليزي إيه؟",
+    "emoji": "💡",
+    "speak": "The lamp is next to the bed.",
+    "opts": [
+     "under",
+     "on",
+     "next to"
+    ],
+    "a": 2,
+    "ar": "المصباح بجانب السرير"
+   },
+   {
+    "q": "أخ بالإنجليزي إيه يا بطل؟",
+    "emoji": "👦",
+    "speak": "This is my brother.",
+    "opts": [
+     "brother",
+     "window",
+     "cup"
+    ],
+    "a": 0,
+    "ar": "أخ"
    }
   ]
  },
  {
-  "tag": "المهمة 4 — حاجات العيلة ⭐",
+  "tag": "مستوى التحدي ⭐⭐⭐ — صوت th في العيلة 🏆",
   "rounds": [
    {
-    "q": "كرة صديقي بالإنجليزي إيه يا بطل؟",
-    "emoji": "⚽",
-    "speak": "This is my friend's ball.",
+    "q": "صوت th في العيلة — أم بالإنجليزي إيه؟",
+    "emoji": "👩",
+    "speak": "This is my mother.",
     "opts": [
-     "gets up",
-     "has breakfast",
-     "my friend's ball"
+     "lamp",
+     "door",
+     "mother"
     ],
     "a": 2,
-    "ar": "كرة صديقي"
+    "ar": "أم"
    },
    {
-    "q": "بيت تيتة بالإنجليزي إيه يا بطل؟",
-    "emoji": "👵",
-    "speak": "We go to grandma's house.",
+    "q": "صوت th في العيلة — أب بالإنجليزي إيه؟",
+    "emoji": "👨",
+    "speak": "This is my father.",
     "opts": [
-     "grandma's house",
-     "goes",
-     "goes to bed"
+     "father",
+     "window",
+     "cup"
     ],
     "a": 0,
-    "ar": "بيت تيتة"
+    "ar": "أب"
    },
    {
-    "q": "لبن القطة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🐱",
-    "speak": "This is the cat's milk.",
+    "q": "صوت th في العيلة — أخ بالإنجليزي إيه؟",
+    "emoji": "👦",
+    "speak": "This is my brother.",
     "opts": [
-     "has breakfast",
-     "the cat's milk",
-     "my brother's book"
+     "door",
+     "brother",
+     "mother"
     ],
     "a": 1,
-    "ar": "لبن القطة"
+    "ar": "أخ"
    },
    {
-    "q": "أي جملة صحيحة يا بطل؟",
-    "emoji": "🌙",
-    "speak": "She goes to bed at nine.",
+    "q": "صوت th في العيلة — ذلك بالإنجليزي إيه؟",
+    "emoji": "👉",
+    "speak": "That is a door.",
     "opts": [
-     "He gets up at seven.",
-     "He has breakfast.",
-     "She goes to bed at nine."
+     "cup",
+     "father",
+     "that"
     ],
     "a": 2,
-    "ar": "يذهب إلى النوم (هو/هي)"
+    "ar": "ذلك"
+   },
+   {
+    "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+    "emoji": "🚪",
+    "speak": "There is a door.",
+    "word": "r/o/o/d",
+    "opts": [
+     "lamp",
+     "cup",
+     "door"
+    ],
+    "a": 2,
+    "ar": "باب"
    }
   ]
  }
@@ -499,7 +512,7 @@ function nextRound(){
     setTimeout(drawRound,900);
   }else{
     show("screen-win"); drawProgress();
-    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت المهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
+    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت الـ 4 مهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
     celebrate(true); setTimeout(()=>celebrate(true),1400);
     speak("Great job! You are a star!");
   }

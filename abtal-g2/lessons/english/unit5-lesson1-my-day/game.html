@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🌅 لعبة روتيني اليومي — Unit 5 · Lesson 1: My day</title>
+<title>🏠 لعبة داخل بيتي — Unit 5 · Lesson 1: Inside My Home</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -63,16 +63,16 @@
 <div class="wrap">
   <header>
     <div class="stars" id="starsBar">☆☆☆☆</div>
-    <div>🌅 روتيني اليومي</div>
+    <div>🏠 داخل بيتي</div>
     <div class="points" id="pointsBox">⭐ <span id="points">0</span></div>
   </header>
-  <h1><span class="en">My day</span></h1>
+  <h1><span class="en">Inside My Home</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — <span class="en">Unit 5 · Lesson 1</span></p>
   <div class="progress" id="progress"></div>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">🌅⭐🎉</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>الشمس طلعت وبدأ يوم جديد. يلا نمشي مع بعض في يومنا من الصبح لحد النوم بالإنجليزي!<br>عندك 4 مهمات قصيرة، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">🏠⭐🎉</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>أهلًا يا بطل! يلا ندخل البيت ونتعرف على الحاجات اللي فيه وأماكنها!<br>هنلعب من السهل للمتوسط للتحدي، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
     <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
   </section>
 
@@ -100,268 +100,281 @@
 // ===== بيانات المهمات =====
 const MISSIONS = [
  {
-  "tag": "المهمة 1 — كلماتي الجديدة 🌅",
+  "tag": "المستوى السهل ⭐ — كلماتي الجديدة 🏠",
   "rounds": [
    {
-    "q": "أستيقظ / أقوم من النوم بالإنجليزي إيه يا بطل؟",
+    "q": "طاولة بالإنجليزي إيه يا بطل؟",
+    "emoji": "🪑",
+    "speak": "This is a table.",
+    "opts": [
+     "lamp",
+     "table",
+     "plate"
+    ],
+    "a": 1,
+    "ar": "طاولة"
+   },
+   {
+    "q": "سرير بالإنجليزي إيه يا بطل؟",
     "emoji": "🛏️",
-    "speak": "I get up in the morning.",
+    "speak": "This is a bed.",
     "opts": [
-     "brush my teeth",
-     "get up",
-     "go to school"
-    ],
-    "a": 1,
-    "ar": "أستيقظ / أقوم من النوم"
-   },
-   {
-    "q": "أغسل وجهي بالإنجليزي إيه يا بطل؟",
-    "emoji": "🧼",
-    "speak": "I wash my face.",
-    "opts": [
-     "have breakfast",
-     "go to bed",
-     "wash my face"
+     "cup",
+     "door",
+     "bed"
     ],
     "a": 2,
-    "ar": "أغسل وجهي"
+    "ar": "سرير"
    },
    {
-    "q": "أنظف أسناني بالإنجليزي إيه يا بطل؟",
-    "emoji": "🪥",
-    "speak": "I brush my teeth.",
+    "q": "مصباح بالإنجليزي إيه يا بطل؟",
+    "emoji": "💡",
+    "speak": "The lamp is on the table.",
     "opts": [
-     "brush my teeth",
-     "go to school",
-     "get dressed"
+     "lamp",
+     "plate",
+     "window"
     ],
     "a": 0,
-    "ar": "أنظف أسناني"
+    "ar": "مصباح"
    },
    {
-    "q": "أتناول الفطور بالإنجليزي إيه يا بطل؟",
-    "emoji": "🍳",
-    "speak": "I have breakfast.",
+    "q": "كوب بالإنجليزي إيه يا بطل؟",
+    "emoji": "☕",
+    "speak": "This is a cup.",
     "opts": [
-     "go to bed",
-     "have breakfast",
-     "have dinner"
+     "door",
+     "cup",
+     "chair"
     ],
     "a": 1,
-    "ar": "أتناول الفطور"
+    "ar": "كوب"
    },
    {
-    "q": "أذهب إلى المدرسة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🏫",
-    "speak": "I go to school.",
-    "opts": [
-     "get dressed",
-     "read a story",
-     "go to school"
-    ],
-    "a": 2,
-    "ar": "أذهب إلى المدرسة"
-   },
-   {
-    "q": "أذهب إلى النوم بالإنجليزي إيه يا بطل؟",
-    "emoji": "🌙",
-    "speak": "I go to bed at night.",
-    "opts": [
-     "go to bed",
-     "have dinner",
-     "go home"
-    ],
-    "a": 0,
-    "ar": "أذهب إلى النوم"
-   }
-  ]
- },
- {
-  "tag": "المهمة 2 — كلمة ومعنى 🔤",
-  "rounds": [
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🛏️",
-    "speak": "I get up in the morning.",
-    "word": "get up",
-    "opts": [
-     "أتناول الفطور",
-     "أذهب إلى النوم",
-     "أستيقظ / أقوم من النوم"
-    ],
-    "a": 2,
-    "ar": "أستيقظ / أقوم من النوم"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🧼",
-    "speak": "I wash my face.",
-    "word": "wash my face",
-    "opts": [
-     "أغسل وجهي",
-     "أذهب إلى المدرسة",
-     "أرتدي ملابسي"
-    ],
-    "a": 0,
-    "ar": "أغسل وجهي"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🪥",
-    "speak": "I brush my teeth.",
-    "word": "brush my teeth",
-    "opts": [
-     "أذهب إلى النوم",
-     "أنظف أسناني",
-     "أتناول العشاء"
-    ],
-    "a": 1,
-    "ar": "أنظف أسناني"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🍳",
-    "speak": "I have breakfast.",
-    "word": "have breakfast",
-    "opts": [
-     "أرتدي ملابسي",
-     "أقرأ قصة",
-     "أتناول الفطور"
-    ],
-    "a": 2,
-    "ar": "أتناول الفطور"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🏫",
-    "speak": "I go to school.",
-    "word": "go to school",
-    "opts": [
-     "أذهب إلى المدرسة",
-     "أتناول العشاء",
-     "أعود إلى البيت"
-    ],
-    "a": 0,
-    "ar": "أذهب إلى المدرسة"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🌙",
-    "speak": "I go to bed at night.",
-    "word": "go to bed",
-    "opts": [
-     "أقرأ قصة",
-     "أذهب إلى النوم",
-     "أستيقظ / أقوم من النوم"
-    ],
-    "a": 1,
-    "ar": "أذهب إلى النوم"
-   }
-  ]
- },
- {
-  "tag": "المهمة 3 — جملتي الجميلة 💬",
-  "rounds": [
-   {
-    "q": "أتناول الغداء، أقول إيه؟",
-    "emoji": "🍱",
-    "speak": "I have lunch.",
-    "opts": [
-     "I have lunch",
-     "I have breakfast",
-     "I go to bed"
-    ],
-    "a": 0,
-    "ar": "أتناول الغداء"
-   },
-   {
-    "q": "أعمل واجبي، أقول إيه؟",
-    "emoji": "📚",
-    "speak": "I do my homework.",
-    "opts": [
-     "I do my homework",
-     "I wash my homework",
-     "I eat my homework"
-    ],
-    "a": 0,
-    "ar": "أعمل واجبي"
-   },
-   {
-    "q": "ألعب مع أصدقائي، أقول إيه؟",
-    "emoji": "⚽",
-    "speak": "I play with my friends.",
-    "opts": [
-     "I play with my friends",
-     "I sleep with my friends",
-     "I brush my friends"
-    ],
-    "a": 0,
-    "ar": "ألعب مع أصدقائي"
-   },
-   {
-    "q": "أرتدي ملابسي بالإنجليزي إيه يا بطل؟",
-    "emoji": "👕",
-    "speak": "I get dressed.",
-    "opts": [
-     "get dressed",
-     "have breakfast",
-     "go to bed"
-    ],
-    "a": 0,
-    "ar": "أرتدي ملابسي"
-   }
-  ]
- },
- {
-  "tag": "المهمة 4 — يومي الجميل ⭐",
-  "rounds": [
-   {
-    "q": "أتناول العشاء بالإنجليزي إيه يا بطل؟",
+    "q": "طبق بالإنجليزي إيه يا بطل؟",
     "emoji": "🍽️",
-    "speak": "I have dinner with my family.",
+    "speak": "This is a plate.",
     "opts": [
-     "brush my teeth",
-     "go to school",
-     "have dinner"
+     "window",
+     "TV",
+     "plate"
     ],
     "a": 2,
-    "ar": "أتناول العشاء"
+    "ar": "طبق"
    },
    {
-    "q": "أقرأ قصة بالإنجليزي إيه يا بطل؟",
-    "emoji": "📖",
-    "speak": "I read a story.",
+    "q": "باب بالإنجليزي إيه يا بطل؟",
+    "emoji": "🚪",
+    "speak": "This is a door.",
     "opts": [
-     "read a story",
-     "have breakfast",
-     "go to bed"
+     "door",
+     "chair",
+     "sofa"
     ],
     "a": 0,
-    "ar": "أقرأ قصة"
-   },
+    "ar": "باب"
+   }
+  ]
+ },
+ {
+  "tag": "المستوى السهل ⭐ — كلمة ومعنى وحرف ناقص 🔤",
+  "rounds": [
    {
-    "q": "أعود إلى البيت بالإنجليزي إيه يا بطل؟",
-    "emoji": "🏠",
-    "speak": "I go home after school.",
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "🪑",
+    "speak": "This is a table.",
+    "word": "table",
     "opts": [
-     "go to school",
-     "go home",
-     "get dressed"
-    ],
-    "a": 1,
-    "ar": "أعود إلى البيت"
-   },
-   {
-    "q": "أي جملة صحيحة يا بطل؟",
-    "emoji": "🌙",
-    "speak": "I go to bed at night.",
-    "opts": [
-     "I brush my teeth.",
-     "I go to school.",
-     "I go to bed at night."
+     "كوب",
+     "باب",
+     "طاولة"
     ],
     "a": 2,
-    "ar": "أذهب إلى النوم"
+    "ar": "طاولة"
+   },
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "🛏️",
+    "speak": "This is a bed.",
+    "word": "bed",
+    "opts": [
+     "سرير",
+     "طبق",
+     "شباك"
+    ],
+    "a": 0,
+    "ar": "سرير"
+   },
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "💡",
+    "speak": "The lamp is on the table.",
+    "word": "lamp",
+    "opts": [
+     "باب",
+     "مصباح",
+     "كرسي"
+    ],
+    "a": 1,
+    "ar": "مصباح"
+   },
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "☕",
+    "speak": "This is a cup.",
+    "word": "cup",
+    "opts": [
+     "شباك",
+     "تلفزيون",
+     "كوب"
+    ],
+    "a": 2,
+    "ar": "كوب"
+   },
+   {
+    "q": "الحرف الناقص في كلمة شباك إيه؟",
+    "emoji": "🪟",
+    "speak": "window",
+    "word": "w _ ndow",
+    "opts": [
+     "e",
+     "i",
+     "u"
+    ],
+    "a": 1,
+    "ar": "شباك"
+   },
+   {
+    "q": "الحرف الناقص في كلمة كرسي إيه؟",
+    "emoji": "🪑",
+    "speak": "chair",
+    "word": "ch _ ir",
+    "opts": [
+     "o",
+     "e",
+     "a"
+    ],
+    "a": 2,
+    "ar": "كرسي"
+   }
+  ]
+ },
+ {
+  "tag": "المستوى المتوسط ⭐⭐ — جملتي الجميلة 💬",
+  "rounds": [
+   {
+    "q": "أكمل: The lamp is ___ the table. (على)",
+    "emoji": "💡",
+    "speak": "The lamp is on the table.",
+    "opts": [
+     "on",
+     "under",
+     "next to"
+    ],
+    "a": 0,
+    "ar": "المصباح على الطاولة"
+   },
+   {
+    "q": "«تحت» بالإنجليزي إيه؟",
+    "emoji": "🐱",
+    "speak": "The cat is under the table.",
+    "opts": [
+     "on",
+     "under",
+     "in"
+    ],
+    "a": 1,
+    "ar": "القطة تحت الطاولة"
+   },
+   {
+    "q": "أكمل: The bed is ___ the bedroom.",
+    "emoji": "🛏️",
+    "speak": "The bed is in the bedroom.",
+    "opts": [
+     "on",
+     "next to",
+     "in"
+    ],
+    "a": 2,
+    "ar": "السرير في غرفة النوم"
+   },
+   {
+    "q": "تلفزيون بالإنجليزي إيه يا بطل؟",
+    "emoji": "📺",
+    "speak": "This is a TV.",
+    "opts": [
+     "TV",
+     "cup",
+     "door"
+    ],
+    "a": 0,
+    "ar": "تلفزيون"
+   }
+  ]
+ },
+ {
+  "tag": "مستوى التحدي ⭐⭐⭐ — حاجات البيت 🏆",
+  "rounds": [
+   {
+    "q": "حاجات البيت — شباك بالإنجليزي إيه؟",
+    "emoji": "🪟",
+    "speak": "This is a window.",
+    "opts": [
+     "lamp",
+     "plate",
+     "window"
+    ],
+    "a": 2,
+    "ar": "شباك"
+   },
+   {
+    "q": "حاجات البيت — كرسي بالإنجليزي إيه؟",
+    "emoji": "🪑",
+    "speak": "This is a chair.",
+    "opts": [
+     "chair",
+     "cup",
+     "door"
+    ],
+    "a": 0,
+    "ar": "كرسي"
+   },
+   {
+    "q": "حاجات البيت — تلفزيون بالإنجليزي إيه؟",
+    "emoji": "📺",
+    "speak": "This is a TV.",
+    "opts": [
+     "plate",
+     "TV",
+     "window"
+    ],
+    "a": 1,
+    "ar": "تلفزيون"
+   },
+   {
+    "q": "حاجات البيت — كنبة بالإنجليزي إيه؟",
+    "emoji": "🛋️",
+    "speak": "This is a sofa.",
+    "opts": [
+     "door",
+     "chair",
+     "sofa"
+    ],
+    "a": 2,
+    "ar": "كنبة"
+   },
+   {
+    "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+    "emoji": "🍽️",
+    "speak": "This is a plate.",
+    "word": "e/t/a/l/p",
+    "opts": [
+     "lamp",
+     "door",
+     "plate"
+    ],
+    "a": 2,
+    "ar": "طبق"
    }
   ]
  }
@@ -499,7 +512,7 @@ function nextRound(){
     setTimeout(drawRound,900);
   }else{
     show("screen-win"); drawProgress();
-    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت المهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
+    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت الـ 4 مهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
     celebrate(true); setTimeout(()=>celebrate(true),1400);
     speak("Great job! You are a star!");
   }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>📝 اختبار قصة وصوتيات وعادات صحية — Unit 2 · Lesson 4: Story, sounds and healthy habits</title>
+<title>📝 اختبار نعد معًا — Unit 2 · Lesson 4: Let's Count Together</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -21,6 +21,7 @@
   .bigbtn.blue{background:linear-gradient(180deg,#42a5f5,#1e88e5);box-shadow:0 6px 0 #1565c0}
   .bigbtn.orange{background:linear-gradient(180deg,#ffb74d,#fb8c00);box-shadow:0 6px 0 #e65100}
   .qcard{background:#fff;border-radius:26px;padding:18px 16px;box-shadow:0 6px 20px rgba(0,0,0,.13);margin-bottom:16px;position:relative}
+  .speakBtn{font-size:22px;font-weight:900;border:4px solid #ce93d8;background:#f3e5f5;color:#6a1b9a;border-radius:999px;padding:8px 22px;cursor:pointer;font-family:inherit;margin:6px 0}
   .qnum{display:inline-block;background:#1e88e5;color:#fff;font-size:19px;font-weight:800;border-radius:999px;padding:3px 16px}
   .qtext{font-size:25px;font-weight:800;line-height:1.6;margin:10px 0 4px}
   .qemoji{font-size:72px;text-align:center;line-height:1.2}
@@ -60,15 +61,15 @@
 <div id="praise" class="hidden"><span id="praiseText"></span></div>
 <div class="wrap">
   <header>
-    <div>📝 اختبار قصة وصوتيات وعادات صحية</div>
-    <div>🤖 <span class="en">Unit 2 · Lesson 4</span></div>
+    <div>📝 اختبار نعد معًا</div>
+    <div>🧮 <span class="en">Unit 2 · Lesson 4</span></div>
   </header>
-  <h1><span class="en">Story, sounds and healthy habits</span></h1>
+  <h1><span class="en">Let's Count Together</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — اختبار إلكتروني</p>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">🤖📝⭐</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 10 أسئلة قصيرة عن القصة والصوتيات والعادات الصحية.<br>اختار إجابة لكل سؤال، ولما تخلص دوس «سلّم الاختبار»<br>وهنحتفل بيك ونراجع مع بعض! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">🧮📝⭐</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 12 سؤالًا عن نعد معًا، من السهل للمتوسط للتحدي.<br>اختار إجابة لكل سؤال، ولما تخلص دوس «سلّم الاختبار»<br>وهنحتفل بيك ونراجع مع بعض! 🎉</p>
     <button class="bigbtn" onclick="startTest()">ابدأ الاختبار ▶</button>
   </section>
 
@@ -94,132 +95,181 @@
 </div>
 
 <script>
-// ===== أسئلة أصلية — كل سؤال فكرة مختلفة =====
+// ===== أسئلة أصلية متدرجة: سهل ثم متوسط ثم تحدٍّ =====
 const QUESTIONS = [
  {
-  "idea": "قصة: الروبوت يرى",
-  "emoji": "🤖👀",
-  "q": "الروبوت الصغير يقدر يشوف بعينيه الكبار! أقول إيه؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة عشرة",
+  "emoji": "🔟",
+  "q": "عشرة بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "It can see",
-   "It can smell",
-   "It can taste"
-  ],
-  "a": 0,
-  "why": "🤖 <b class='en'>It can see</b> يعني يستطيع أن يرى."
- },
- {
-  "idea": "قصة: الروبوت لا يشم",
-  "emoji": "🤖🌸",
-  "q": "الروبوت معندوش مناخير، فمقدرش يعمل إيه؟",
-  "opts": [
-   "It can smell",
-   "It can't smell",
-   "It can hear"
+   "thirty",
+   "ten",
+   "one hundred"
   ],
   "a": 1,
-  "why": "🌸 <b class='en'>It can't smell</b> يعني لا يستطيع أن يشم."
+  "speak": "Ten pencils.",
+  "why": "🔟 عشرة بالإنجليزي <b class='en'>ten</b>."
  },
  {
-  "idea": "قصة: لا لسان",
-  "emoji": "🤖🍯",
-  "q": "الروبوت مقدرش يدوق العسل لأنه معندوش إيه؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة ثلاثون",
+  "emoji": "3️⃣",
+  "q": "ثلاثون بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "eyes",
-   "ears",
-   "tongue"
-  ],
-  "a": 2,
-  "why": "👅 التذوق باللسان <b class='en'>tongue</b>."
- },
- {
-  "idea": "صوتيات sh: shoe",
-  "emoji": "👟",
-  "q": "أي كلمة فيها صوت <span class='en'>sh</span> ومعناها حذاء؟",
-  "opts": [
-   "cat",
-   "shoe",
-   "hand"
-  ],
-  "a": 1,
-  "why": "👟 حذاء <b class='en'>shoe</b> ويبدأ بصوت <b class='en'>sh</b>."
- },
- {
-  "idea": "صوتيات sh: fish",
-  "emoji": "🐟",
-  "q": "أي كلمة تنتهي بصوت <span class='en'>sh</span> ومعناها سمكة؟",
-  "opts": [
-   "bag",
-   "map",
-   "fish"
-  ],
-  "a": 2,
-  "why": "🐟 سمكة <b class='en'>fish</b> وتنتهي بصوت <b class='en'>sh</b>."
- },
- {
-  "idea": "صوتيات sh: wash",
-  "emoji": "🧼✋",
-  "q": "أغسل إيدي! أي كلمة فيها صوت <span class='en'>sh</span>؟",
-  "opts": [
-   "wash",
-   "run",
-   "jump"
+   "thirty",
+   "one hundred",
+   "cake"
   ],
   "a": 0,
-  "why": "🧼 يغسل <b class='en'>wash</b> وفيها صوت <b class='en'>sh</b>."
+  "speak": "Thirty books.",
+  "why": "3️⃣ ثلاثون بالإنجليزي <b class='en'>thirty</b>."
  },
  {
-  "idea": "صوت a: hand",
-  "emoji": "✋",
-  "q": "إيدك! نكمل الكلمة بحرف إيه؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة مائة",
+  "emoji": "💯",
+  "q": "مائة بالإنجليزي إيه يا بطل؟",
   "opts": [
+   "cake",
+   "snake",
+   "one hundred"
+  ],
+  "a": 2,
+  "speak": "One hundred!",
+  "why": "💯 مائة بالإنجليزي <b class='en'>one hundred</b>."
+ },
+ {
+  "level": "سهل ⭐",
+  "idea": "معنى twenty",
+  "emoji": "2️⃣",
+  "q": "كلمة <span class='en'>twenty</span> معناها إيه؟",
+  "opts": [
+   "عشرون",
+   "مائة",
+   "كيكة"
+  ],
+  "a": 0,
+  "speak": "Twenty students.",
+  "why": "2️⃣ <b class='en'>twenty</b> يعني عشرون."
+ },
+ {
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "🪑",
+  "q": "«يوجد أربعة كراسي» بالإنجليزي؟",
+  "opts": [
+   "There are four chairs.",
+   "There is four chairs.",
+   "Four chairs is there."
+  ],
+  "a": 0,
+  "speak": "There are four chairs.",
+  "why": "🪑 مع الجمع نقول <b class=\"en\">There are</b>."
+ },
+ {
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "📋",
+  "q": "أي جملة صحيحة؟",
+  "opts": [
+   "There are one board.",
+   "There is one board.",
+   "One board are there."
+  ],
+  "a": 1,
+  "speak": "There is one board.",
+  "why": "📋 مع المفرد نقول <b class=\"en\">There is</b>."
+ },
+ {
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "🔢",
+  "q": "العدد اللي بعد thirty بالعشرات؟",
+  "opts": [
+   "thirteen",
+   "three",
+   "forty"
+  ],
+  "a": 2,
+  "speak": "forty",
+  "why": "🔢 بالعشرات: <b class=\"en\">ten, twenty, thirty, forty</b>."
+ },
+ {
+  "level": "متوسط ⭐⭐",
+  "idea": "جملة صحيحة",
+  "emoji": "🪑",
+  "q": "أي جملة صحيحة يا بطل؟",
+  "opts": [
+   "Thirty books.",
+   "One hundred!",
+   "There are four chairs."
+  ],
+  "a": 2,
+  "speak": "There are four chairs.",
+  "why": "🪑 الجملة الصحيحة <b class='en'>There are four chairs.</b> يعني كراسي."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "صوت a الطويل",
+  "emoji": "🎂",
+  "q": "صوت a الطويل — كيكة بالإنجليزي إيه؟",
+  "opts": [
+   "cake",
+   "fifty",
+   "chairs"
+  ],
+  "a": 0,
+  "speak": "This is a cake.",
+  "why": "🎂 كيكة بالإنجليزي <b class='en'>cake</b>."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "صوت a الطويل",
+  "emoji": "🏞️",
+  "q": "صوت a الطويل — بحيرة بالإنجليزي إيه؟",
+  "opts": [
+   "one hundred",
+   "lake",
+   "cake"
+  ],
+  "a": 1,
+  "speak": "This is a lake.",
+  "why": "🏞️ بحيرة بالإنجليزي <b class='en'>lake</b>."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "حرف ناقص",
+  "emoji": "🐍",
+  "q": "الحرف الناقص في كلمة ثعبان إيه؟",
+  "word": "sn _ ke",
+  "opts": [
+   "o",
    "e",
-   "a",
-   "o"
-  ],
-  "a": 1,
-  "why": "✋ يد <b class='en'>hand</b> فيها صوت <b class='en'>a</b> القصير.",
-  "word": "h _ nd"
- },
- {
-  "idea": "صوت a: cat",
-  "emoji": "🐱",
-  "q": "قطة! نكمل الكلمة بحرف إيه؟",
-  "opts": [
-   "i",
-   "u",
    "a"
   ],
   "a": 2,
-  "why": "🐱 قطة <b class='en'>cat</b> فيها صوت <b class='en'>a</b> القصير.",
-  "word": "c _ t"
+  "speak": "snake",
+  "why": "🐍 الكلمة <b class='en'>snake</b> والحرف الناقص <b class='en'>a</b>."
  },
  {
-  "idea": "عادات صحية: غسل اليدين",
-  "emoji": "🧼✋",
-  "q": "قبل الأكل لازم أعمل إيه؟",
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "ترتيب حروف",
+  "emoji": "🍇",
+  "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+  "word": "s/e/p/a/r/g",
   "opts": [
-   "Wash my hands",
-   "Go to sleep",
-   "Brush my hair"
-  ],
-  "a": 0,
-  "why": "🧼 <b class='en'>Wash my hands</b> يعني أغسل يديّ قبل الأكل."
- },
- {
-  "idea": "عادات صحية: الأسنان",
-  "emoji": "🪥🦷",
-  "q": "قبل النوم أنظف إيه بالفرشاة؟",
-  "opts": [
-   "my hair",
-   "my teeth",
-   "my feet"
+   "twenty",
+   "grapes",
+   "fifty"
   ],
   "a": 1,
-  "why": "🦷 <b class='en'>Brush my teeth</b> يعني أنظف أسناني."
+  "speak": "I like grapes.",
+  "why": "🍇 الكلمة الصحيحة <b class='en'>grapes</b> يعني عنب."
  }
 ];
 const LETTERS=["A","B","C"];
+function speakQ(qi){try{const u=new SpeechSynthesisUtterance(QUESTIONS[qi].speak);u.lang="en-US";u.rate=0.8;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("en"));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 let answers=new Array(QUESTIONS.length).fill(-1), submitted=false;
 
 // ===== الصوت: احتفال وتصفيق بـ WebAudio =====
@@ -285,8 +335,10 @@ function startTest(){
   const box=document.getElementById("questions"); box.classList.remove("hidden"); box.innerHTML="";
   QUESTIONS.forEach((q,qi)=>{
     const card=document.createElement("section"); card.className="qcard"; card.id="q"+qi;
-    let html="<span class='qnum'>السؤال "+(qi+1)+" / "+QUESTIONS.length+"</span>";
+    let html="<span class='qnum'>السؤال "+(qi+1)+" / 10</span>";
+    html+="<span class='qnum'>"+(q.level||'')+"</span>";
     html+="<p class='qtext'>"+q.q+"</p>";
+    if(q.speak) html+="<button class='speakBtn' onclick='speakQ("+qi+")'>🔊 اسمع النطق</button>";
     if(q.emoji) html+="<div class='qemoji'>"+q.emoji+"</div>";
     if(q.word) html+="<div class='qword en'>"+q.word+"</div>";
     html+="<div class='opts'>";
@@ -330,7 +382,7 @@ function submitTest(){
                              "💪 برافو إنك كملت يا بطل! المراجعة هتخليك أقوى!";
   document.getElementById("resultText").textContent=praise;
   document.getElementById("scoreBig").innerHTML="<span class='en'>"+score+" / "+QUESTIONS.length+"</span>";
-  const stars = score===QUESTIONS.length?5 : score>=Math.ceil(QUESTIONS.length*0.8)?4 : score>=Math.ceil(QUESTIONS.length*0.6)?3 : score>=Math.ceil(QUESTIONS.length*0.4)?2 : 1;
+  const stars = score===10?5 : score>=Math.ceil(QUESTIONS.length*0.8)?4 : score>=Math.ceil(QUESTIONS.length*0.6)?3 : score>=4?2 : 1;
   document.getElementById("scoreStars").textContent="⭐".repeat(stars)+"☆".repeat(5-stars);
   window.scrollTo(0,0);
   // احتفال كامل بعد التسليم

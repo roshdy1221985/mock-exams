@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>📝 اختبار كم الساعة؟ — Unit 5 · Lesson 2: What time is it?</title>
+<title>📝 اختبار إيه اللي في بيتي؟ — Unit 5 · Lesson 2: What's in My Home?</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -21,6 +21,7 @@
   .bigbtn.blue{background:linear-gradient(180deg,#42a5f5,#1e88e5);box-shadow:0 6px 0 #1565c0}
   .bigbtn.orange{background:linear-gradient(180deg,#ffb74d,#fb8c00);box-shadow:0 6px 0 #e65100}
   .qcard{background:#fff;border-radius:26px;padding:18px 16px;box-shadow:0 6px 20px rgba(0,0,0,.13);margin-bottom:16px;position:relative}
+  .speakBtn{font-size:22px;font-weight:900;border:4px solid #ce93d8;background:#f3e5f5;color:#6a1b9a;border-radius:999px;padding:8px 22px;cursor:pointer;font-family:inherit;margin:6px 0}
   .qnum{display:inline-block;background:#1e88e5;color:#fff;font-size:19px;font-weight:800;border-radius:999px;padding:3px 16px}
   .qtext{font-size:25px;font-weight:800;line-height:1.6;margin:10px 0 4px}
   .qemoji{font-size:72px;text-align:center;line-height:1.2}
@@ -60,15 +61,15 @@
 <div id="praise" class="hidden"><span id="praiseText"></span></div>
 <div class="wrap">
   <header>
-    <div>📝 اختبار كم الساعة؟</div>
-    <div>🕐 <span class="en">Unit 5 · Lesson 2</span></div>
+    <div>📝 اختبار إيه اللي في بيتي؟</div>
+    <div>🔍 <span class="en">Unit 5 · Lesson 2</span></div>
   </header>
-  <h1><span class="en">What time is it?</span></h1>
+  <h1><span class="en">What's in My Home?</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — اختبار إلكتروني</p>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">🕐📝⭐</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 10 سؤالًا قصيرًا عن كم الساعة؟.<br>اختار إجابة لكل سؤال، ولما تخلص دوس «سلّم الاختبار»<br>وهنحتفل بيك ونراجع مع بعض! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">🔍📝⭐</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 12 سؤالًا عن إيه اللي في بيتي؟، من السهل للمتوسط للتحدي.<br>اختار إجابة لكل سؤال، ولما تخلص دوس «سلّم الاختبار»<br>وهنحتفل بيك ونراجع مع بعض! 🎉</p>
     <button class="bigbtn" onclick="startTest()">ابدأ الاختبار ▶</button>
   </section>
 
@@ -94,130 +95,181 @@
 </div>
 
 <script>
-// ===== أسئلة أصلية — كل سؤال فكرة مختلفة =====
+// ===== أسئلة أصلية متدرجة: سهل ثم متوسط ثم تحدٍّ =====
 const QUESTIONS = [
  {
-  "idea": "مفردة: الساعة الواحدة",
-  "emoji": "🕐",
-  "q": "الساعة الواحدة بالإنجليزي إيه يا بطل؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة مطبخ",
+  "emoji": "🍳",
+  "q": "مطبخ بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "three o'clock",
-   "one o'clock",
-   "eight o'clock"
+   "living room",
+   "kitchen",
+   "table"
   ],
   "a": 1,
-  "why": "🕐 الساعة الواحدة بالإنجليزي <b class='en'>one o'clock</b>."
+  "speak": "This is the kitchen.",
+  "why": "🍳 مطبخ بالإنجليزي <b class='en'>kitchen</b>."
  },
  {
-  "idea": "مفردة: الساعة الثالثة",
-  "emoji": "🕒",
-  "q": "الساعة الثالثة بالإنجليزي إيه يا بطل؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة غرفة معيشة",
+  "emoji": "🛋️",
+  "q": "غرفة معيشة بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "three o'clock",
-   "eight o'clock",
-   "morning"
+   "living room",
+   "table",
+   "dining room"
   ],
   "a": 0,
-  "why": "🕒 الساعة الثالثة بالإنجليزي <b class='en'>three o'clock</b>."
+  "speak": "This is the living room.",
+  "why": "🛋️ غرفة معيشة بالإنجليزي <b class='en'>living room</b>."
  },
  {
-  "idea": "مفردة: الساعة الثامنة",
-  "emoji": "🕗",
-  "q": "الساعة الثامنة بالإنجليزي إيه يا بطل؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة طاولة",
+  "emoji": "🪑",
+  "q": "طاولة بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "morning",
-   "evening",
-   "eight o'clock"
+   "dining room",
+   "hall",
+   "table"
   ],
   "a": 2,
-  "why": "🕗 الساعة الثامنة بالإنجليزي <b class='en'>eight o'clock</b>."
+  "speak": "There is a table.",
+  "why": "🪑 طاولة بالإنجليزي <b class='en'>table</b>."
  },
  {
-  "idea": "معنى two o'clock",
-  "emoji": "🕑",
-  "q": "كلمة <span class='en'>two o'clock</span> معناها إيه؟",
+  "level": "سهل ⭐",
+  "idea": "معنى bedroom",
+  "emoji": "🛏️",
+  "q": "كلمة <span class='en'>bedroom</span> معناها إيه؟",
   "opts": [
-   "الساعة الثانية",
-   "الساعة الثامنة",
-   "صباح"
+   "غرفة نوم",
+   "طاولة",
+   "غرفة طعام"
   ],
   "a": 0,
-  "why": "🕑 <b class='en'>two o'clock</b> يعني الساعة الثانية."
+  "speak": "This is the bedroom.",
+  "why": "🛏️ <b class='en'>bedroom</b> يعني غرفة نوم."
  },
  {
-  "idea": "معنى nine o'clock",
-  "emoji": "🕘",
-  "q": "كلمة <span class='en'>nine o'clock</span> معناها إيه؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "🛏️",
+  "q": "السرير بيكون فين؟",
   "opts": [
-   "مساء",
-   "الساعة التاسعة",
-   "الساعة الواحدة"
+   "in the bedroom",
+   "in the kitchen",
+   "in the bathroom"
+  ],
+  "a": 0,
+  "speak": "The bed is in the bedroom.",
+  "why": "🛏️ السرير في <b class=\"en\">bedroom</b>."
+ },
+ {
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "🍽️",
+  "q": "رتب: room / dining / the / in / eat / We",
+  "opts": [
+   "room dining the in eat We",
+   "We eat in the dining room.",
+   "eat We room dining in the"
   ],
   "a": 1,
-  "why": "🕘 <b class='en'>nine o'clock</b> يعني الساعة التاسعة."
+  "speak": "We eat in the dining room.",
+  "why": "🍽️ الترتيب الصح <b class=\"en\">We eat in the dining room.</b>"
  },
  {
-  "idea": "تركيب: كم الساعة؟",
-  "emoji": "❓",
-  "q": "كم الساعة؟ أقول إيه؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "🔤",
+  "q": "الحرف الناقص: kitch _ n",
   "opts": [
-   "What time is it?",
-   "Where is it?",
-   "How many is it?"
+   "a",
+   "i",
+   "e"
+  ],
+  "a": 2,
+  "speak": "kitchen",
+  "why": "🔤 كلمة <b class=\"en\">kitchen</b> فيها حرف <b class=\"en\">e</b>."
+ },
+ {
+  "level": "متوسط ⭐⭐",
+  "idea": "جملة صحيحة",
+  "emoji": "💡",
+  "q": "أي جملة صحيحة يا بطل؟",
+  "opts": [
+   "This is the living room.",
+   "There is a table.",
+   "There is a lamp."
+  ],
+  "a": 2,
+  "speak": "There is a lamp.",
+  "why": "💡 الجملة الصحيحة <b class='en'>There is a lamp.</b> يعني مصباح."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "غرف أكتر",
+  "emoji": "🍽️",
+  "q": "غرف أكتر — غرفة طعام بالإنجليزي إيه؟",
+  "opts": [
+   "dining room",
+   "bathroom",
+   "lamp"
   ],
   "a": 0,
-  "why": "❓ <b class=\"en\">What time is it?</b> يعني كم الساعة؟"
+  "speak": "This is the dining room.",
+  "why": "🍽️ غرفة طعام بالإنجليزي <b class='en'>dining room</b>."
  },
  {
-  "idea": "تركيب: الساعة السابعة",
-  "emoji": "🕖",
-  "q": "الساعة السابعة، أقول إيه؟",
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "غرف أكتر",
+  "emoji": "🌳",
+  "q": "غرف أكتر — حديقة بالإنجليزي إيه؟",
   "opts": [
-   "It is seven o'clock",
-   "I am seven o'clock",
-   "Seven is o'clock"
-  ],
-  "a": 0,
-  "why": "🕖 بنقول <b class=\"en\">It is</b> وبعدها الوقت."
- },
- {
-  "idea": "تركيب: أذهب إلى المدرسة الساعة الثامنة",
-  "emoji": "🏫",
-  "q": "أذهب إلى المدرسة الساعة الثامنة، أقول إيه؟",
-  "opts": [
-   "I go to school in eight",
-   "I go to school at eight o'clock",
-   "I go to school on eight"
+   "table",
+   "garden",
+   "dining room"
   ],
   "a": 1,
-  "why": "🏫 قبل الوقت نقول <b class=\"en\">at</b>."
+  "speak": "This is the garden.",
+  "why": "🌳 حديقة بالإنجليزي <b class='en'>garden</b>."
  },
  {
-  "idea": "مفردة: صباح",
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "حرف ناقص",
+  "emoji": "🚪",
+  "q": "الحرف الناقص في كلمة صالة إيه؟",
+  "word": "h _ ll",
+  "opts": [
+   "o",
+   "e",
+   "a"
+  ],
+  "a": 2,
+  "speak": "hall",
+  "why": "🚪 الكلمة <b class='en'>hall</b> والحرف الناقص <b class='en'>a</b>."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "ترتيب حروف",
   "emoji": "🌅",
-  "q": "صباح بالإنجليزي إيه يا بطل؟",
+  "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+  "word": "y/n/o/c/l/a/b",
   "opts": [
-   "two o'clock",
-   "morning",
-   "seven o'clock"
+   "bedroom",
+   "balcony",
+   "bathroom"
   ],
   "a": 1,
-  "why": "🌅 صباح بالإنجليزي <b class='en'>morning</b>."
- },
- {
-  "idea": "مفردة: مساء",
-  "emoji": "🌇",
-  "q": "مساء بالإنجليزي إيه يا بطل؟",
-  "opts": [
-   "evening",
-   "seven o'clock",
-   "nine o'clock"
-  ],
-  "a": 0,
-  "why": "🌇 مساء بالإنجليزي <b class='en'>evening</b>."
+  "speak": "This is the balcony.",
+  "why": "🌅 الكلمة الصحيحة <b class='en'>balcony</b> يعني بلكونة."
  }
 ];
 const LETTERS=["A","B","C"];
+function speakQ(qi){try{const u=new SpeechSynthesisUtterance(QUESTIONS[qi].speak);u.lang="en-US";u.rate=0.8;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("en"));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 let answers=new Array(QUESTIONS.length).fill(-1), submitted=false;
 
 // ===== الصوت: احتفال وتصفيق بـ WebAudio =====
@@ -283,8 +335,10 @@ function startTest(){
   const box=document.getElementById("questions"); box.classList.remove("hidden"); box.innerHTML="";
   QUESTIONS.forEach((q,qi)=>{
     const card=document.createElement("section"); card.className="qcard"; card.id="q"+qi;
-    let html="<span class='qnum'>السؤال "+(qi+1)+" / "+QUESTIONS.length+"</span>";
+    let html="<span class='qnum'>السؤال "+(qi+1)+" / 10</span>";
+    html+="<span class='qnum'>"+(q.level||'')+"</span>";
     html+="<p class='qtext'>"+q.q+"</p>";
+    if(q.speak) html+="<button class='speakBtn' onclick='speakQ("+qi+")'>🔊 اسمع النطق</button>";
     if(q.emoji) html+="<div class='qemoji'>"+q.emoji+"</div>";
     if(q.word) html+="<div class='qword en'>"+q.word+"</div>";
     html+="<div class='opts'>";
@@ -328,7 +382,7 @@ function submitTest(){
                              "💪 برافو إنك كملت يا بطل! المراجعة هتخليك أقوى!";
   document.getElementById("resultText").textContent=praise;
   document.getElementById("scoreBig").innerHTML="<span class='en'>"+score+" / "+QUESTIONS.length+"</span>";
-  const stars = score===QUESTIONS.length?5 : score>=Math.ceil(QUESTIONS.length*0.8)?4 : score>=Math.ceil(QUESTIONS.length*0.6)?3 : score>=Math.ceil(QUESTIONS.length*0.4)?2 : 1;
+  const stars = score===10?5 : score>=Math.ceil(QUESTIONS.length*0.8)?4 : score>=Math.ceil(QUESTIONS.length*0.6)?3 : score>=4?2 : 1;
   document.getElementById("scoreStars").textContent="⭐".repeat(stars)+"☆".repeat(5-stars);
   window.scrollTo(0,0);
   // احتفال كامل بعد التسليم

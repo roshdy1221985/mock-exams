@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🧍 لعبة جسمي — Unit 2 Lesson 1: My body</title>
+<title>🎨 لعبة الألوان والأشكال — Unit 2 · Lesson 1: Colors and Shapes</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -63,16 +63,16 @@
 <div class="wrap">
   <header>
     <div class="stars" id="starsBar">☆☆☆☆</div>
-    <div>🧍 جسمي</div>
+    <div>🎨 الألوان والأشكال</div>
     <div class="points" id="pointsBox">⭐ <span id="points">0</span></div>
   </header>
-  <h1><span class="en">My body</span></h1>
+  <h1><span class="en">Colors and Shapes</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — <span class="en">Unit 2 · Lesson 1</span></p>
   <div class="progress" id="progress"></div>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">🧍⭐🎉</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>النهارده هنلعب لعبة «المس جسمك» ونتعرف على أجزاء جسمنا بالإنجليزي.<br>عندك 4 مهمات قصيرة، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">🎨⭐🎉</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>أهلًا يا بطل! يلا نلون ونتعرف على الألوان والأشكال بالإنجليزي!<br>هنلعب من السهل للمتوسط للتحدي، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
     <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
   </section>
 
@@ -100,262 +100,281 @@
 // ===== بيانات المهمات =====
 const MISSIONS = [
  {
-  "tag": "المهمة 1 — وشي الجميل 😀",
+  "tag": "المستوى السهل ⭐ — كلماتي الجديدة 🎨",
   "rounds": [
    {
-    "q": "ده إيه يا بطل؟ المس راسك!",
-    "emoji": "🧒",
-    "speak": "head",
+    "q": "أحمر بالإنجليزي إيه يا بطل؟",
+    "emoji": "🔴",
+    "speak": "This is red.",
     "opts": [
-     "head",
-     "hand",
-     "leg"
-    ],
-    "a": 0,
-    "ar": "رأس"
-   },
-   {
-    "q": "وشعرك الجميل اسمه إيه؟",
-    "emoji": "💇",
-    "speak": "hair",
-    "opts": [
-     "nose",
-     "hair",
-     "mouth"
+     "green",
+     "red",
+     "circle"
     ],
     "a": 1,
-    "ar": "شعر"
+    "ar": "أحمر"
    },
    {
-    "q": "بنشوف بإيه؟",
-    "emoji": "👀",
-    "speak": "eyes",
+    "q": "أزرق بالإنجليزي إيه يا بطل؟",
+    "emoji": "🔵",
+    "speak": "This is blue.",
     "opts": [
-     "ears",
-     "teeth",
-     "eyes"
+     "orange",
+     "square",
+     "blue"
     ],
     "a": 2,
-    "ar": "عيون"
+    "ar": "أزرق"
    },
    {
-    "q": "وبنسمع بإيه؟",
-    "emoji": "👂",
-    "speak": "ears",
+    "q": "أخضر بالإنجليزي إيه يا بطل؟",
+    "emoji": "🟢",
+    "speak": "This is green.",
     "opts": [
-     "ears",
-     "eyes",
-     "arms"
+     "green",
+     "circle",
+     "yellow"
     ],
     "a": 0,
-    "ar": "آذان"
+    "ar": "أخضر"
    },
    {
-    "q": "بنشم الوردة بإيه؟",
-    "emoji": "👃🌸",
-    "speak": "nose",
+    "q": "برتقالي بالإنجليزي إيه يا بطل؟",
+    "emoji": "🟠",
+    "speak": "This is orange.",
     "opts": [
-     "mouth",
-     "nose",
-     "hair"
+     "square",
+     "orange",
+     "white"
     ],
     "a": 1,
-    "ar": "أنف"
+    "ar": "برتقالي"
    },
    {
-    "q": "وبنبتسم وناكل بإيه؟",
-    "emoji": "👄",
-    "speak": "mouth",
+    "q": "دائرة بالإنجليزي إيه يا بطل؟",
+    "emoji": "⭕",
+    "speak": "This is a circle.",
     "opts": [
-     "teeth",
-     "ears",
-     "mouth"
+     "yellow",
+     "black",
+     "circle"
     ],
     "a": 2,
-    "ar": "فم"
+    "ar": "دائرة"
+   },
+   {
+    "q": "مربع بالإنجليزي إيه يا بطل؟",
+    "emoji": "🟨",
+    "speak": "This is a square.",
+    "opts": [
+     "square",
+     "white",
+     "purple"
+    ],
+    "a": 0,
+    "ar": "مربع"
    }
   ]
  },
  {
-  "tag": "المهمة 2 — جسمي القوي 💪",
+  "tag": "المستوى السهل ⭐ — كلمة ومعنى وحرف ناقص 🔤",
   "rounds": [
    {
-    "q": "أسناننا البيضاء اسمها إيه؟",
-    "emoji": "🦷",
-    "speak": "teeth",
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "🔴",
+    "speak": "This is red.",
+    "word": "red",
     "opts": [
-     "teeth",
-     "toes",
-     "ears"
-    ],
-    "a": 0,
-    "ar": "أسنان"
-   },
-   {
-    "q": "دراعك القوي اسمه إيه؟",
-    "emoji": "💪",
-    "speak": "arm",
-    "opts": [
-     "leg",
-     "arm",
-     "head"
-    ],
-    "a": 1,
-    "ar": "ذراع"
-   },
-   {
-    "q": "وإيدك اللي بتصفق اسمها إيه؟",
-    "emoji": "✋",
-    "speak": "hand",
-    "opts": [
-     "foot",
-     "hair",
-     "hand"
+     "برتقالي",
+     "مربع",
+     "أحمر"
     ],
     "a": 2,
-    "ar": "يد"
+    "ar": "أحمر"
    },
    {
-    "q": "رجلك اللي بتجري اسمها إيه؟",
-    "emoji": "🦵",
-    "speak": "leg",
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "🔵",
+    "speak": "This is blue.",
+    "word": "blue",
     "opts": [
-     "arm",
-     "leg",
-     "nose"
+     "أزرق",
+     "دائرة",
+     "أصفر"
     ],
-    "a": 1,
-    "ar": "ساق / رجل"
+    "a": 0,
+    "ar": "أزرق"
    },
    {
-    "q": "وقدمك اللي بتلبس الحذاء اسمها إيه؟",
-    "emoji": "🦶",
-    "speak": "foot",
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "🟢",
+    "speak": "This is green.",
+    "word": "green",
     "opts": [
-     "hand",
-     "foot",
-     "mouth"
+     "مربع",
+     "أخضر",
+     "أبيض"
     ],
     "a": 1,
-    "ar": "قدم"
+    "ar": "أخضر"
    },
    {
-    "q": "قدمين اتنين مع بعض اسمهم إيه؟",
-    "emoji": "🦶🦶",
-    "speak": "feet",
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "🟠",
+    "speak": "This is orange.",
+    "word": "orange",
     "opts": [
-     "foots",
-     "feet",
-     "hands"
+     "أصفر",
+     "أسود",
+     "برتقالي"
+    ],
+    "a": 2,
+    "ar": "برتقالي"
+   },
+   {
+    "q": "الحرف الناقص في كلمة أصفر إيه؟",
+    "emoji": "🟡",
+    "speak": "yellow",
+    "word": "y _ llow",
+    "opts": [
+     "i",
+     "e",
+     "u"
     ],
     "a": 1,
-    "ar": "قدمان"
+    "ar": "أصفر"
+   },
+   {
+    "q": "الحرف الناقص في كلمة أبيض إيه؟",
+    "emoji": "⚪",
+    "speak": "white",
+    "word": "wh _ te",
+    "opts": [
+     "o",
+     "a",
+     "i"
+    ],
+    "a": 2,
+    "ar": "أبيض"
    }
   ]
  },
  {
-  "tag": "المهمة 3 — المس وقول 👉",
+  "tag": "المستوى المتوسط ⭐⭐ — جملتي الجميلة 💬",
   "rounds": [
    {
-    "q": "المس أنفك يا بطل! ده إيه؟",
-    "emoji": "👉👃",
-    "speak": "Touch your nose",
+    "q": "المثلث بالإنجليزي إيه؟",
+    "emoji": "🔺",
+    "speak": "This is a triangle.",
     "opts": [
-     "Touch your ears",
-     "Touch your nose",
-     "Touch your leg"
+     "triangle",
+     "circle",
+     "square"
+    ],
+    "a": 0,
+    "ar": "هذا مثلث"
+   },
+   {
+    "q": "نسأل عن اللون إزاي؟",
+    "emoji": "🎨",
+    "speak": "What color is this?",
+    "opts": [
+     "What is your name?",
+     "What color is this?",
+     "Where is the door?"
     ],
     "a": 1,
-    "ar": "المس أنفك"
+    "ar": "ما هذا اللون؟"
    },
    {
-    "q": "المس شعرك! ده إيه؟",
-    "emoji": "👉💇",
-    "speak": "Touch your hair",
+    "q": "«دائرة حمراء» بالإنجليزي؟",
+    "emoji": "🔴",
+    "speak": "This is a red circle.",
     "opts": [
-     "Touch your hair",
-     "Touch your teeth",
-     "Touch your foot"
-    ],
-    "a": 0,
-    "ar": "المس شعرك"
-   },
-   {
-    "q": "صفق بإيدك! إيدك اسمها إيه؟",
-    "emoji": "👏",
-    "speak": "hand",
-    "opts": [
-     "arm",
-     "head",
-     "hand"
+     "This is a blue square.",
+     "This is a green triangle.",
+     "This is a red circle."
     ],
     "a": 2,
-    "ar": "يد"
+    "ar": "هذه دائرة حمراء"
    },
    {
-    "q": "اقفز برجلك! رجلك اسمها إيه؟",
-    "emoji": "🦵⭐",
-    "speak": "leg",
+    "q": "أسود بالإنجليزي إيه يا بطل؟",
+    "emoji": "⚫",
+    "speak": "This is black.",
     "opts": [
-     "leg",
-     "ear",
-     "eye"
+     "black",
+     "orange",
+     "square"
     ],
     "a": 0,
-    "ar": "ساق / رجل"
+    "ar": "أسود"
    }
   ]
  },
  {
-  "tag": "المهمة 4 — كلمة ومعنى 🔤",
+  "tag": "مستوى التحدي ⭐⭐⭐ — ألوان أكتر 🏆",
   "rounds": [
    {
-    "q": "كلمة eyes معناها إيه؟",
-    "emoji": "👀",
-    "speak": "eyes",
+    "q": "ألوان أكتر — أصفر بالإنجليزي إيه؟",
+    "emoji": "🟡",
+    "speak": "This is yellow.",
     "opts": [
-     "آذان",
-     "عيون",
-     "أسنان"
-    ],
-    "a": 1,
-    "ar": "عيون"
-   },
-   {
-    "q": "كلمة mouth معناها إيه؟",
-    "emoji": "👄",
-    "speak": "mouth",
-    "opts": [
-     "فم",
-     "أنف",
-     "شعر"
-    ],
-    "a": 0,
-    "ar": "فم"
-   },
-   {
-    "q": "أي كلمة معناها يد؟",
-    "emoji": "✋",
-    "speak": "hand",
-    "opts": [
-     "foot",
-     "hand",
-     "head"
-    ],
-    "a": 1,
-    "ar": "يد"
-   },
-   {
-    "q": "أي كلمة معناها رأس؟",
-    "emoji": "🧒",
-    "speak": "head",
-    "opts": [
-     "hair",
-     "leg",
-     "head"
+     "green",
+     "circle",
+     "yellow"
     ],
     "a": 2,
-    "ar": "رأس"
+    "ar": "أصفر"
+   },
+   {
+    "q": "ألوان أكتر — أبيض بالإنجليزي إيه؟",
+    "emoji": "⚪",
+    "speak": "This is white.",
+    "opts": [
+     "white",
+     "orange",
+     "square"
+    ],
+    "a": 0,
+    "ar": "أبيض"
+   },
+   {
+    "q": "ألوان أكتر — أسود بالإنجليزي إيه؟",
+    "emoji": "⚫",
+    "speak": "This is black.",
+    "opts": [
+     "circle",
+     "black",
+     "yellow"
+    ],
+    "a": 1,
+    "ar": "أسود"
+   },
+   {
+    "q": "ألوان أكتر — بنفسجي بالإنجليزي إيه؟",
+    "emoji": "🟣",
+    "speak": "This is purple.",
+    "opts": [
+     "square",
+     "white",
+     "purple"
+    ],
+    "a": 2,
+    "ar": "بنفسجي"
+   },
+   {
+    "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+    "emoji": "⭕",
+    "speak": "This is a circle.",
+    "word": "e/l/c/r/i/c",
+    "opts": [
+     "green",
+     "square",
+     "circle"
+    ],
+    "a": 2,
+    "ar": "دائرة"
    }
   ]
  }
@@ -493,7 +512,7 @@ function nextRound(){
     setTimeout(drawRound,900);
   }else{
     show("screen-win"); drawProgress();
-    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت المهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
+    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت الـ 4 مهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
     celebrate(true); setTimeout(()=>celebrate(true),1400);
     speak("Great job! You are a star!");
   }

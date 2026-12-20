@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🧺 لعبة بعض من كل شيء — Unit 6 · Lesson 3: Some healthy food</title>
+<title>📍 لعبة الحاجات في بيتي فين؟ — Unit 6 · Lesson 3: Where Things Are in My House!</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -63,16 +63,16 @@
 <div class="wrap">
   <header>
     <div class="stars" id="starsBar">☆☆☆☆</div>
-    <div>🧺 بعض من كل شيء</div>
+    <div>📍 الحاجات في بيتي فين؟</div>
     <div class="points" id="pointsBox">⭐ <span id="points">0</span></div>
   </header>
-  <h1><span class="en">Some healthy food</span></h1>
+  <h1><span class="en">Where Things Are in My House!</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — <span class="en">Unit 6 · Lesson 3</span></p>
   <div class="progress" id="progress"></div>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">🧺⭐🎉</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>النهارده هنجهز سلة أكل صحية للفسحة، ونتعلم كلمة صغيرة مهمة: سم، يعني بعض!<br>عندك 4 مهمات قصيرة، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">📍⭐🎉</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>أهلًا يا بطل! يلا نقول كل حاجة مكانها فين في البيت ونسمع صوت ch!<br>هنلعب من السهل للمتوسط للتحدي، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
     <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
   </section>
 
@@ -100,268 +100,281 @@
 // ===== بيانات المهمات =====
 const MISSIONS = [
  {
-  "tag": "المهمة 1 — كلماتي الجديدة 🧺",
+  "tag": "المستوى السهل ⭐ — كلماتي الجديدة 📍",
   "rounds": [
    {
-    "q": "بعض التفاح بالإنجليزي إيه يا بطل؟",
-    "emoji": "🍎",
-    "speak": "I have some apples.",
+    "q": "مطبخ بالإنجليزي إيه يا بطل؟",
+    "emoji": "🍳",
+    "speak": "There is a kitchen in my house.",
     "opts": [
-     "some milk",
-     "some apples",
-     "some juice"
+     "table",
+     "kitchen",
+     "TV"
     ],
     "a": 1,
-    "ar": "بعض التفاح"
+    "ar": "مطبخ"
    },
    {
-    "q": "بعض العنب بالإنجليزي إيه يا بطل؟",
-    "emoji": "🍇",
-    "speak": "I have some grapes.",
+    "q": "غرفة نوم بالإنجليزي إيه يا بطل؟",
+    "emoji": "🛏️",
+    "speak": "There are two bedrooms.",
     "opts": [
-     "some bread",
-     "some water",
-     "some grapes"
+     "bed",
+     "flowers",
+     "bedroom"
     ],
     "a": 2,
-    "ar": "بعض العنب"
+    "ar": "غرفة نوم"
    },
    {
-    "q": "بعض اللبن بالإنجليزي إيه يا بطل؟",
-    "emoji": "🥛",
-    "speak": "I drink some milk.",
+    "q": "طاولة بالإنجليزي إيه يا بطل؟",
+    "emoji": "🪑",
+    "speak": "The table is in the dining room.",
     "opts": [
-     "some milk",
-     "some juice",
-     "some eggs"
+     "table",
+     "TV",
+     "chair"
     ],
     "a": 0,
-    "ar": "بعض اللبن"
+    "ar": "طاولة"
    },
    {
-    "q": "بعض الخبز بالإنجليزي إيه يا بطل؟",
-    "emoji": "🍞",
-    "speak": "I eat some bread.",
+    "q": "سرير بالإنجليزي إيه يا بطل؟",
+    "emoji": "🛏️",
+    "speak": "The bed is next to the window.",
     "opts": [
-     "some water",
-     "some bread",
-     "some carrots"
+     "flowers",
+     "bed",
+     "cheese"
     ],
     "a": 1,
-    "ar": "بعض الخبز"
+    "ar": "سرير"
    },
    {
-    "q": "بعض العصير بالإنجليزي إيه يا بطل؟",
-    "emoji": "🧃",
-    "speak": "I drink some juice.",
+    "q": "تلفزيون بالإنجليزي إيه يا بطل؟",
+    "emoji": "📺",
+    "speak": "There is a TV in the living room.",
     "opts": [
-     "some eggs",
-     "some cheese",
-     "some juice"
+     "chair",
+     "chicken",
+     "TV"
     ],
     "a": 2,
-    "ar": "بعض العصير"
+    "ar": "تلفزيون"
    },
    {
-    "q": "بعض الماء بالإنجليزي إيه يا بطل؟",
-    "emoji": "💧",
-    "speak": "I drink some water.",
+    "q": "زهور بالإنجليزي إيه يا بطل؟",
+    "emoji": "🌸",
+    "speak": "The flowers are in the garden.",
     "opts": [
-     "some water",
-     "some carrots",
-     "some strawberries"
+     "flowers",
+     "cheese",
+     "lunch"
     ],
     "a": 0,
-    "ar": "بعض الماء"
+    "ar": "زهور"
    }
   ]
  },
  {
-  "tag": "المهمة 2 — كلمة ومعنى 🔤",
+  "tag": "المستوى السهل ⭐ — كلمة ومعنى وحرف ناقص 🔤",
   "rounds": [
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🍎",
-    "speak": "I have some apples.",
-    "word": "some apples",
+    "emoji": "🍳",
+    "speak": "There is a kitchen in my house.",
+    "word": "kitchen",
     "opts": [
-     "بعض الخبز",
-     "بعض الماء",
-     "بعض التفاح"
+     "سرير",
+     "زهور",
+     "مطبخ"
     ],
     "a": 2,
-    "ar": "بعض التفاح"
+    "ar": "مطبخ"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🍇",
-    "speak": "I have some grapes.",
-    "word": "some grapes",
+    "emoji": "🛏️",
+    "speak": "There are two bedrooms.",
+    "word": "bedroom",
     "opts": [
-     "بعض العنب",
-     "بعض العصير",
-     "بعض البيض"
+     "غرفة نوم",
+     "تلفزيون",
+     "كرسي"
     ],
     "a": 0,
-    "ar": "بعض العنب"
+    "ar": "غرفة نوم"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🥛",
-    "speak": "I drink some milk.",
-    "word": "some milk",
+    "emoji": "🪑",
+    "speak": "The table is in the dining room.",
+    "word": "table",
     "opts": [
-     "بعض الماء",
-     "بعض اللبن",
-     "بعض الجزر"
+     "زهور",
+     "طاولة",
+     "جبن"
     ],
     "a": 1,
-    "ar": "بعض اللبن"
+    "ar": "طاولة"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🍞",
-    "speak": "I eat some bread.",
-    "word": "some bread",
+    "emoji": "🛏️",
+    "speak": "The bed is next to the window.",
+    "word": "bed",
     "opts": [
-     "بعض البيض",
-     "بعض الجبن",
-     "بعض الخبز"
+     "كرسي",
+     "دجاجة",
+     "سرير"
     ],
     "a": 2,
-    "ar": "بعض الخبز"
+    "ar": "سرير"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🧃",
-    "speak": "I drink some juice.",
-    "word": "some juice",
+    "q": "الحرف الناقص في كلمة كرسي إيه؟",
+    "emoji": "🪑",
+    "speak": "chair",
+    "word": "ch _ ir",
     "opts": [
-     "بعض العصير",
-     "بعض الجزر",
-     "بعض الفراولة"
-    ],
-    "a": 0,
-    "ar": "بعض العصير"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "💧",
-    "speak": "I drink some water.",
-    "word": "some water",
-    "opts": [
-     "بعض الجبن",
-     "بعض الماء",
-     "بعض التفاح"
+     "i",
+     "a",
+     "u"
     ],
     "a": 1,
-    "ar": "بعض الماء"
-   }
-  ]
- },
- {
-  "tag": "المهمة 3 — جملتي الجميلة 💬",
-  "rounds": [
-   {
-    "q": "بعض الموز، أقول إيه؟",
-    "emoji": "🍌",
-    "speak": "a banana, some bananas",
-    "opts": [
-     "a bananas",
-     "some bananas",
-     "an bananas"
-    ],
-    "a": 1,
-    "ar": "موزة واحدة، بعض الموز"
+    "ar": "كرسي"
    },
    {
-    "q": "عندي ساندويتش في علبتي، أقول إيه؟",
-    "emoji": "🥪",
-    "speak": "I have a sandwich in my lunchbox.",
-    "opts": [
-     "I have a sandwich in my lunchbox",
-     "I have some sandwich in my lunchbox",
-     "I am a sandwich"
-    ],
-    "a": 0,
-    "ar": "عندي ساندويتش في علبة طعامي"
-   },
-   {
-    "q": "برتقالة واحدة، أقول إيه؟",
-    "emoji": "🍊",
-    "speak": "an orange, some oranges",
-    "opts": [
-     "a orange",
-     "some orange",
-     "an orange"
-    ],
-    "a": 2,
-    "ar": "برتقالة واحدة، بعض البرتقال"
-   },
-   {
-    "q": "بعض البيض بالإنجليزي إيه يا بطل؟",
-    "emoji": "🥚",
-    "speak": "I have some eggs.",
-    "opts": [
-     "some eggs",
-     "some bread",
-     "some water"
-    ],
-    "a": 0,
-    "ar": "بعض البيض"
-   }
-  ]
- },
- {
-  "tag": "المهمة 4 — سلة الفسحة ⭐",
-  "rounds": [
-   {
-    "q": "بعض الجزر بالإنجليزي إيه يا بطل؟",
-    "emoji": "🥕",
-    "speak": "I eat some carrots.",
-    "opts": [
-     "some milk",
-     "some juice",
-     "some carrots"
-    ],
-    "a": 2,
-    "ar": "بعض الجزر"
-   },
-   {
-    "q": "بعض الجبن بالإنجليزي إيه يا بطل؟",
+    "q": "الحرف الناقص في كلمة جبن إيه؟",
     "emoji": "🧀",
-    "speak": "I have some cheese.",
+    "speak": "cheese",
+    "word": "ch _ ese",
     "opts": [
-     "some cheese",
-     "some bread",
-     "some water"
-    ],
-    "a": 0,
-    "ar": "بعض الجبن"
-   },
-   {
-    "q": "بعض الفراولة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🍓",
-    "speak": "I like some strawberries.",
-    "opts": [
-     "some juice",
-     "some strawberries",
-     "some eggs"
-    ],
-    "a": 1,
-    "ar": "بعض الفراولة"
-   },
-   {
-    "q": "أي جملة صحيحة يا بطل؟",
-    "emoji": "💧",
-    "speak": "I drink some water.",
-    "opts": [
-     "I drink some milk.",
-     "I drink some juice.",
-     "I drink some water."
+     "o",
+     "a",
+     "e"
     ],
     "a": 2,
-    "ar": "بعض الماء"
+    "ar": "جبن"
+   }
+  ]
+ },
+ {
+  "tag": "المستوى المتوسط ⭐⭐ — جملتي الجميلة 💬",
+  "rounds": [
+   {
+    "q": "أكمل: There ___ a kitchen in my house.",
+    "emoji": "🍳",
+    "speak": "There is a kitchen in my house.",
+    "opts": [
+     "is",
+     "are",
+     "am"
+    ],
+    "a": 0,
+    "ar": "يوجد مطبخ في بيتي"
+   },
+   {
+    "q": "أي جملة صحيحة؟",
+    "emoji": "🛏️",
+    "speak": "There are two bedrooms in my home.",
+    "opts": [
+     "There is two bedrooms.",
+     "There are two bedrooms.",
+     "Two bedrooms is there."
+    ],
+    "a": 1,
+    "ar": "يوجد غرفتا نوم في بيتي"
+   },
+   {
+    "q": "أكمل: The bed is ___ the window. (بجانب)",
+    "emoji": "🪟",
+    "speak": "The bed is next to the window.",
+    "opts": [
+     "under",
+     "on",
+     "next to"
+    ],
+    "a": 2,
+    "ar": "السرير بجانب النافذة"
+   },
+   {
+    "q": "دجاجة بالإنجليزي إيه يا بطل؟",
+    "emoji": "🐔",
+    "speak": "This is a chicken.",
+    "opts": [
+     "chicken",
+     "bed",
+     "flowers"
+    ],
+    "a": 0,
+    "ar": "دجاجة"
+   }
+  ]
+ },
+ {
+  "tag": "مستوى التحدي ⭐⭐⭐ — صوت ch 🏆",
+  "rounds": [
+   {
+    "q": "صوت ch — كرسي بالإنجليزي إيه؟",
+    "emoji": "🪑",
+    "speak": "This is a chair.",
+    "opts": [
+     "table",
+     "TV",
+     "chair"
+    ],
+    "a": 2,
+    "ar": "كرسي"
+   },
+   {
+    "q": "صوت ch — جبن بالإنجليزي إيه؟",
+    "emoji": "🧀",
+    "speak": "I like cheese.",
+    "opts": [
+     "cheese",
+     "bed",
+     "flowers"
+    ],
+    "a": 0,
+    "ar": "جبن"
+   },
+   {
+    "q": "صوت ch — دجاجة بالإنجليزي إيه؟",
+    "emoji": "🐔",
+    "speak": "This is a chicken.",
+    "opts": [
+     "TV",
+     "chicken",
+     "chair"
+    ],
+    "a": 1,
+    "ar": "دجاجة"
+   },
+   {
+    "q": "صوت ch — غداء بالإنجليزي إيه؟",
+    "emoji": "🍱",
+    "speak": "I eat lunch.",
+    "opts": [
+     "flowers",
+     "cheese",
+     "lunch"
+    ],
+    "a": 2,
+    "ar": "غداء"
+   },
+   {
+    "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+    "emoji": "📺",
+    "speak": "There is a TV in the living room.",
+    "word": "V/T",
+    "opts": [
+     "table",
+     "flowers",
+     "TV"
+    ],
+    "a": 2,
+    "ar": "تلفزيون"
    }
   ]
  }
@@ -499,7 +512,7 @@ function nextRound(){
     setTimeout(drawRound,900);
   }else{
     show("screen-win"); drawProgress();
-    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت المهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
+    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت الـ 4 مهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
     celebrate(true); setTimeout(()=>celebrate(true),1400);
     speak("Great job! You are a star!");
   }

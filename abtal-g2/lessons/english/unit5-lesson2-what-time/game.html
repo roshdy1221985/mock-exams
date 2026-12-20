@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🕐 لعبة كم الساعة؟ — Unit 5 · Lesson 2: What time is it?</title>
+<title>🔍 لعبة إيه اللي في بيتي؟ — Unit 5 · Lesson 2: What's in My Home?</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -63,16 +63,16 @@
 <div class="wrap">
   <header>
     <div class="stars" id="starsBar">☆☆☆☆</div>
-    <div>🕐 كم الساعة؟</div>
+    <div>🔍 إيه اللي في بيتي؟</div>
     <div class="points" id="pointsBox">⭐ <span id="points">0</span></div>
   </header>
-  <h1><span class="en">What time is it?</span></h1>
+  <h1><span class="en">What's in My Home?</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — <span class="en">Unit 5 · Lesson 2</span></p>
   <div class="progress" id="progress"></div>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">🕐⭐🎉</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>الساعة بتتكلم وبتقولنا كل حاجة في وقتها. يلا نتعلم نسأل كم الساعة ونجاوب بالإنجليزي!<br>عندك 4 مهمات قصيرة، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">🔍⭐🎉</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>أهلًا يا بطل! يلا نشوف إيه اللي جوه كل أوضة في البيت!<br>هنلعب من السهل للمتوسط للتحدي، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
     <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
   </section>
 
@@ -100,268 +100,281 @@
 // ===== بيانات المهمات =====
 const MISSIONS = [
  {
-  "tag": "المهمة 1 — كلماتي الجديدة 🕐",
+  "tag": "المستوى السهل ⭐ — كلماتي الجديدة 🔍",
   "rounds": [
    {
-    "q": "الساعة الواحدة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🕐",
-    "speak": "It is one o'clock.",
+    "q": "مطبخ بالإنجليزي إيه يا بطل؟",
+    "emoji": "🍳",
+    "speak": "This is the kitchen.",
     "opts": [
-     "three o'clock",
-     "one o'clock",
-     "eight o'clock"
+     "living room",
+     "kitchen",
+     "table"
     ],
     "a": 1,
-    "ar": "الساعة الواحدة"
+    "ar": "مطبخ"
    },
    {
-    "q": "الساعة الثانية بالإنجليزي إيه يا بطل؟",
-    "emoji": "🕑",
-    "speak": "It is two o'clock.",
+    "q": "غرفة نوم بالإنجليزي إيه يا بطل؟",
+    "emoji": "🛏️",
+    "speak": "This is the bedroom.",
     "opts": [
-     "seven o'clock",
-     "nine o'clock",
-     "two o'clock"
+     "bathroom",
+     "lamp",
+     "bedroom"
     ],
     "a": 2,
-    "ar": "الساعة الثانية"
+    "ar": "غرفة نوم"
    },
    {
-    "q": "الساعة الثالثة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🕒",
-    "speak": "It is three o'clock.",
+    "q": "غرفة معيشة بالإنجليزي إيه يا بطل؟",
+    "emoji": "🛋️",
+    "speak": "This is the living room.",
     "opts": [
-     "three o'clock",
-     "eight o'clock",
-     "morning"
+     "living room",
+     "table",
+     "dining room"
     ],
     "a": 0,
-    "ar": "الساعة الثالثة"
+    "ar": "غرفة معيشة"
    },
    {
-    "q": "الساعة السابعة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🕖",
-    "speak": "I get up at seven o'clock.",
+    "q": "حمام بالإنجليزي إيه يا بطل؟",
+    "emoji": "🛁",
+    "speak": "This is the bathroom.",
     "opts": [
-     "nine o'clock",
-     "seven o'clock",
-     "afternoon"
+     "lamp",
+     "bathroom",
+     "garden"
     ],
     "a": 1,
-    "ar": "الساعة السابعة"
+    "ar": "حمام"
    },
    {
-    "q": "الساعة الثامنة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🕗",
-    "speak": "School starts at eight o'clock.",
+    "q": "طاولة بالإنجليزي إيه يا بطل؟",
+    "emoji": "🪑",
+    "speak": "There is a table.",
     "opts": [
-     "morning",
-     "evening",
-     "eight o'clock"
+     "dining room",
+     "hall",
+     "table"
     ],
     "a": 2,
-    "ar": "الساعة الثامنة"
+    "ar": "طاولة"
    },
    {
-    "q": "الساعة التاسعة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🕘",
-    "speak": "I go to bed at nine o'clock.",
+    "q": "مصباح بالإنجليزي إيه يا بطل؟",
+    "emoji": "💡",
+    "speak": "There is a lamp.",
     "opts": [
-     "nine o'clock",
-     "afternoon",
-     "night"
+     "lamp",
+     "garden",
+     "balcony"
     ],
     "a": 0,
-    "ar": "الساعة التاسعة"
+    "ar": "مصباح"
    }
   ]
  },
  {
-  "tag": "المهمة 2 — كلمة ومعنى 🔤",
+  "tag": "المستوى السهل ⭐ — كلمة ومعنى وحرف ناقص 🔤",
   "rounds": [
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🕐",
-    "speak": "It is one o'clock.",
-    "word": "one o'clock",
+    "emoji": "🍳",
+    "speak": "This is the kitchen.",
+    "word": "kitchen",
     "opts": [
-     "الساعة السابعة",
-     "الساعة التاسعة",
-     "الساعة الواحدة"
+     "حمام",
+     "مصباح",
+     "مطبخ"
     ],
     "a": 2,
-    "ar": "الساعة الواحدة"
+    "ar": "مطبخ"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🕑",
-    "speak": "It is two o'clock.",
-    "word": "two o'clock",
+    "emoji": "🛏️",
+    "speak": "This is the bedroom.",
+    "word": "bedroom",
     "opts": [
-     "الساعة الثانية",
-     "الساعة الثامنة",
-     "صباح"
+     "غرفة نوم",
+     "طاولة",
+     "غرفة طعام"
     ],
     "a": 0,
-    "ar": "الساعة الثانية"
+    "ar": "غرفة نوم"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🕒",
-    "speak": "It is three o'clock.",
-    "word": "three o'clock",
+    "emoji": "🛋️",
+    "speak": "This is the living room.",
+    "word": "living room",
     "opts": [
-     "الساعة التاسعة",
-     "الساعة الثالثة",
-     "بعد الظهر"
+     "مصباح",
+     "غرفة معيشة",
+     "حديقة"
     ],
     "a": 1,
-    "ar": "الساعة الثالثة"
+    "ar": "غرفة معيشة"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🕖",
-    "speak": "I get up at seven o'clock.",
-    "word": "seven o'clock",
+    "emoji": "🛁",
+    "speak": "This is the bathroom.",
+    "word": "bathroom",
     "opts": [
-     "صباح",
-     "مساء",
-     "الساعة السابعة"
+     "غرفة طعام",
+     "صالة",
+     "حمام"
     ],
     "a": 2,
-    "ar": "الساعة السابعة"
+    "ar": "حمام"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🕗",
-    "speak": "School starts at eight o'clock.",
-    "word": "eight o'clock",
+    "q": "الحرف الناقص في كلمة غرفة طعام إيه؟",
+    "emoji": "🍽️",
+    "speak": "dining room",
+    "word": "d _ ning",
     "opts": [
-     "الساعة الثامنة",
-     "بعد الظهر",
-     "ليل"
-    ],
-    "a": 0,
-    "ar": "الساعة الثامنة"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🕘",
-    "speak": "I go to bed at nine o'clock.",
-    "word": "nine o'clock",
-    "opts": [
-     "مساء",
-     "الساعة التاسعة",
-     "الساعة الواحدة"
+     "e",
+     "i",
+     "u"
     ],
     "a": 1,
-    "ar": "الساعة التاسعة"
+    "ar": "غرفة طعام"
+   },
+   {
+    "q": "الحرف الناقص في كلمة حديقة إيه؟",
+    "emoji": "🌳",
+    "speak": "garden",
+    "word": "g _ rden",
+    "opts": [
+     "o",
+     "e",
+     "a"
+    ],
+    "a": 2,
+    "ar": "حديقة"
    }
   ]
  },
  {
-  "tag": "المهمة 3 — جملتي الجميلة 💬",
+  "tag": "المستوى المتوسط ⭐⭐ — جملتي الجميلة 💬",
   "rounds": [
    {
-    "q": "كم الساعة؟ أقول إيه؟",
-    "emoji": "❓",
-    "speak": "What time is it?",
+    "q": "السرير بيكون فين؟",
+    "emoji": "🛏️",
+    "speak": "The bed is in the bedroom.",
     "opts": [
-     "What time is it?",
-     "Where is it?",
-     "How many is it?"
+     "in the bedroom",
+     "in the kitchen",
+     "in the bathroom"
     ],
     "a": 0,
-    "ar": "كم الساعة؟"
+    "ar": "السرير في غرفة النوم"
    },
    {
-    "q": "الساعة السابعة، أقول إيه؟",
-    "emoji": "🕖",
-    "speak": "It is seven o'clock.",
+    "q": "رتب: room / dining / the / in / eat / We",
+    "emoji": "🍽️",
+    "speak": "We eat in the dining room.",
     "opts": [
-     "It is seven o'clock",
-     "I am seven o'clock",
-     "Seven is o'clock"
-    ],
-    "a": 0,
-    "ar": "الساعة السابعة"
-   },
-   {
-    "q": "أذهب إلى المدرسة الساعة الثامنة، أقول إيه؟",
-    "emoji": "🏫",
-    "speak": "I go to school at eight o'clock.",
-    "opts": [
-     "I go to school in eight",
-     "I go to school at eight o'clock",
-     "I go to school on eight"
+     "room dining the in eat We",
+     "We eat in the dining room.",
+     "eat We room dining in the"
     ],
     "a": 1,
-    "ar": "أذهب إلى المدرسة الساعة الثامنة"
+    "ar": "نأكل في غرفة الطعام"
    },
    {
-    "q": "صباح بالإنجليزي إيه يا بطل؟",
+    "q": "الحرف الناقص: kitch _ n",
+    "emoji": "🔤",
+    "speak": "kitchen",
+    "opts": [
+     "a",
+     "i",
+     "e"
+    ],
+    "a": 2,
+    "ar": "مطبخ"
+   },
+   {
+    "q": "صالة بالإنجليزي إيه يا بطل؟",
+    "emoji": "🚪",
+    "speak": "This is the hall.",
+    "opts": [
+     "hall",
+     "bathroom",
+     "lamp"
+    ],
+    "a": 0,
+    "ar": "صالة"
+   }
+  ]
+ },
+ {
+  "tag": "مستوى التحدي ⭐⭐⭐ — غرف أكتر 🏆",
+  "rounds": [
+   {
+    "q": "غرف أكتر — غرفة طعام بالإنجليزي إيه؟",
+    "emoji": "🍽️",
+    "speak": "This is the dining room.",
+    "opts": [
+     "living room",
+     "table",
+     "dining room"
+    ],
+    "a": 2,
+    "ar": "غرفة طعام"
+   },
+   {
+    "q": "غرف أكتر — حديقة بالإنجليزي إيه؟",
+    "emoji": "🌳",
+    "speak": "This is the garden.",
+    "opts": [
+     "garden",
+     "bathroom",
+     "lamp"
+    ],
+    "a": 0,
+    "ar": "حديقة"
+   },
+   {
+    "q": "غرف أكتر — صالة بالإنجليزي إيه؟",
+    "emoji": "🚪",
+    "speak": "This is the hall.",
+    "opts": [
+     "table",
+     "hall",
+     "dining room"
+    ],
+    "a": 1,
+    "ar": "صالة"
+   },
+   {
+    "q": "غرف أكتر — بلكونة بالإنجليزي إيه؟",
     "emoji": "🌅",
-    "speak": "Good morning!",
+    "speak": "This is the balcony.",
     "opts": [
-     "morning",
-     "seven o'clock",
-     "nine o'clock"
-    ],
-    "a": 0,
-    "ar": "صباح"
-   }
-  ]
- },
- {
-  "tag": "المهمة 4 — أوقات اليوم ⭐",
-  "rounds": [
-   {
-    "q": "بعد الظهر بالإنجليزي إيه يا بطل؟",
-    "emoji": "☀️",
-    "speak": "Good afternoon!",
-    "opts": [
-     "three o'clock",
-     "eight o'clock",
-     "afternoon"
+     "lamp",
+     "garden",
+     "balcony"
     ],
     "a": 2,
-    "ar": "بعد الظهر"
+    "ar": "بلكونة"
    },
    {
-    "q": "مساء بالإنجليزي إيه يا بطل؟",
-    "emoji": "🌇",
-    "speak": "Good evening!",
+    "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+    "emoji": "🪑",
+    "speak": "There is a table.",
+    "word": "e/l/b/a/t",
     "opts": [
-     "evening",
-     "seven o'clock",
-     "nine o'clock"
-    ],
-    "a": 0,
-    "ar": "مساء"
-   },
-   {
-    "q": "ليل بالإنجليزي إيه يا بطل؟",
-    "emoji": "🌃",
-    "speak": "Good night!",
-    "opts": [
-     "eight o'clock",
-     "night",
-     "morning"
-    ],
-    "a": 1,
-    "ar": "ليل"
-   },
-   {
-    "q": "أي جملة صحيحة يا بطل؟",
-    "emoji": "🕘",
-    "speak": "I go to bed at nine o'clock.",
-    "opts": [
-     "It is three o'clock.",
-     "School starts at eight o'clock.",
-     "I go to bed at nine o'clock."
+     "living room",
+     "lamp",
+     "table"
     ],
     "a": 2,
-    "ar": "الساعة التاسعة"
+    "ar": "طاولة"
    }
   ]
  }
@@ -499,7 +512,7 @@ function nextRound(){
     setTimeout(drawRound,900);
   }else{
     show("screen-win"); drawProgress();
-    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت المهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
+    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت الـ 4 مهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
     celebrate(true); setTimeout(()=>celebrate(true),1400);
     speak("Great job! You are a star!");
   }

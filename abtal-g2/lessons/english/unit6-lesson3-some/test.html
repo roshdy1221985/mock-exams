@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>📝 اختبار بعض من كل شيء — Unit 6 · Lesson 3: Some healthy food</title>
+<title>📝 اختبار الحاجات في بيتي فين؟ — Unit 6 · Lesson 3: Where Things Are in My House!</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -21,6 +21,7 @@
   .bigbtn.blue{background:linear-gradient(180deg,#42a5f5,#1e88e5);box-shadow:0 6px 0 #1565c0}
   .bigbtn.orange{background:linear-gradient(180deg,#ffb74d,#fb8c00);box-shadow:0 6px 0 #e65100}
   .qcard{background:#fff;border-radius:26px;padding:18px 16px;box-shadow:0 6px 20px rgba(0,0,0,.13);margin-bottom:16px;position:relative}
+  .speakBtn{font-size:22px;font-weight:900;border:4px solid #ce93d8;background:#f3e5f5;color:#6a1b9a;border-radius:999px;padding:8px 22px;cursor:pointer;font-family:inherit;margin:6px 0}
   .qnum{display:inline-block;background:#1e88e5;color:#fff;font-size:19px;font-weight:800;border-radius:999px;padding:3px 16px}
   .qtext{font-size:25px;font-weight:800;line-height:1.6;margin:10px 0 4px}
   .qemoji{font-size:72px;text-align:center;line-height:1.2}
@@ -60,15 +61,15 @@
 <div id="praise" class="hidden"><span id="praiseText"></span></div>
 <div class="wrap">
   <header>
-    <div>📝 اختبار بعض من كل شيء</div>
-    <div>🧺 <span class="en">Unit 6 · Lesson 3</span></div>
+    <div>📝 اختبار الحاجات في بيتي فين؟</div>
+    <div>📍 <span class="en">Unit 6 · Lesson 3</span></div>
   </header>
-  <h1><span class="en">Some healthy food</span></h1>
+  <h1><span class="en">Where Things Are in My House!</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — اختبار إلكتروني</p>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">🧺📝⭐</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 10 سؤالًا قصيرًا عن بعض من كل شيء.<br>اختار إجابة لكل سؤال، ولما تخلص دوس «سلّم الاختبار»<br>وهنحتفل بيك ونراجع مع بعض! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">📍📝⭐</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 12 سؤالًا عن الحاجات في بيتي فين؟، من السهل للمتوسط للتحدي.<br>اختار إجابة لكل سؤال، ولما تخلص دوس «سلّم الاختبار»<br>وهنحتفل بيك ونراجع مع بعض! 🎉</p>
     <button class="bigbtn" onclick="startTest()">ابدأ الاختبار ▶</button>
   </section>
 
@@ -94,130 +95,181 @@
 </div>
 
 <script>
-// ===== أسئلة أصلية — كل سؤال فكرة مختلفة =====
+// ===== أسئلة أصلية متدرجة: سهل ثم متوسط ثم تحدٍّ =====
 const QUESTIONS = [
  {
-  "idea": "مفردة: بعض التفاح",
-  "emoji": "🍎",
-  "q": "بعض التفاح بالإنجليزي إيه يا بطل؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة مطبخ",
+  "emoji": "🍳",
+  "q": "مطبخ بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "some milk",
-   "some apples",
-   "some juice"
+   "table",
+   "kitchen",
+   "TV"
   ],
   "a": 1,
-  "why": "🍎 بعض التفاح بالإنجليزي <b class='en'>some apples</b>."
+  "speak": "There is a kitchen in my house.",
+  "why": "🍳 مطبخ بالإنجليزي <b class='en'>kitchen</b>."
  },
  {
-  "idea": "مفردة: بعض اللبن",
-  "emoji": "🥛",
-  "q": "بعض اللبن بالإنجليزي إيه يا بطل؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة طاولة",
+  "emoji": "🪑",
+  "q": "طاولة بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "some milk",
-   "some juice",
-   "some eggs"
+   "table",
+   "TV",
+   "chair"
   ],
   "a": 0,
-  "why": "🥛 بعض اللبن بالإنجليزي <b class='en'>some milk</b>."
+  "speak": "The table is in the dining room.",
+  "why": "🪑 طاولة بالإنجليزي <b class='en'>table</b>."
  },
  {
-  "idea": "مفردة: بعض العصير",
-  "emoji": "🧃",
-  "q": "بعض العصير بالإنجليزي إيه يا بطل؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة تلفزيون",
+  "emoji": "📺",
+  "q": "تلفزيون بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "some eggs",
-   "some cheese",
-   "some juice"
+   "chair",
+   "chicken",
+   "TV"
   ],
   "a": 2,
-  "why": "🧃 بعض العصير بالإنجليزي <b class='en'>some juice</b>."
+  "speak": "There is a TV in the living room.",
+  "why": "📺 تلفزيون بالإنجليزي <b class='en'>TV</b>."
  },
  {
-  "idea": "معنى some grapes",
-  "emoji": "🍇",
-  "q": "كلمة <span class='en'>some grapes</span> معناها إيه؟",
+  "level": "سهل ⭐",
+  "idea": "معنى bedroom",
+  "emoji": "🛏️",
+  "q": "كلمة <span class='en'>bedroom</span> معناها إيه؟",
   "opts": [
-   "بعض العنب",
-   "بعض العصير",
-   "بعض البيض"
+   "غرفة نوم",
+   "تلفزيون",
+   "كرسي"
   ],
   "a": 0,
-  "why": "🍇 <b class='en'>some grapes</b> يعني بعض العنب."
+  "speak": "There are two bedrooms.",
+  "why": "🛏️ <b class='en'>bedroom</b> يعني غرفة نوم."
  },
  {
-  "idea": "معنى some water",
-  "emoji": "💧",
-  "q": "كلمة <span class='en'>some water</span> معناها إيه؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "🍳",
+  "q": "أكمل: There ___ a kitchen in my house.",
   "opts": [
-   "بعض الجبن",
-   "بعض الماء",
-   "بعض التفاح"
-  ],
-  "a": 1,
-  "why": "💧 <b class='en'>some water</b> يعني بعض الماء."
- },
- {
-  "idea": "تركيب: موزة واحدة، بعض الموز",
-  "emoji": "🍌",
-  "q": "بعض الموز، أقول إيه؟",
-  "opts": [
-   "a bananas",
-   "some bananas",
-   "an bananas"
-  ],
-  "a": 1,
-  "why": "🍌 مع الجمع والكميات نقول <b class=\"en\">some</b>."
- },
- {
-  "idea": "تركيب: عندي ساندويتش في علبة طعامي",
-  "emoji": "🥪",
-  "q": "عندي ساندويتش في علبتي، أقول إيه؟",
-  "opts": [
-   "I have a sandwich in my lunchbox",
-   "I have some sandwich in my lunchbox",
-   "I am a sandwich"
+   "is",
+   "are",
+   "am"
   ],
   "a": 0,
-  "why": "🥪 ساندويتش واحد نقول <b class=\"en\">a sandwich</b>."
+  "speak": "There is a kitchen in my house.",
+  "why": "🍳 مع المفرد <b class=\"en\">There is</b>."
  },
  {
-  "idea": "تركيب: برتقالة واحدة، بعض البرتقال",
-  "emoji": "🍊",
-  "q": "برتقالة واحدة، أقول إيه؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "🛏️",
+  "q": "أي جملة صحيحة؟",
   "opts": [
-   "a orange",
-   "some orange",
-   "an orange"
+   "There is two bedrooms.",
+   "There are two bedrooms.",
+   "Two bedrooms is there."
+  ],
+  "a": 1,
+  "speak": "There are two bedrooms in my home.",
+  "why": "🛏️ مع الجمع <b class=\"en\">There are</b>."
+ },
+ {
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "🪟",
+  "q": "أكمل: The bed is ___ the window. (بجانب)",
+  "opts": [
+   "under",
+   "on",
+   "next to"
   ],
   "a": 2,
-  "why": "🍊 قبل <b class=\"en\">orange</b> نقول <b class=\"en\">an</b>."
+  "speak": "The bed is next to the window.",
+  "why": "🪟 بجانب <b class=\"en\">next to</b>."
  },
  {
-  "idea": "مفردة: بعض البيض",
-  "emoji": "🥚",
-  "q": "بعض البيض بالإنجليزي إيه يا بطل؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "جملة صحيحة",
+  "emoji": "🌸",
+  "q": "أي جملة صحيحة يا بطل؟",
   "opts": [
-   "some grapes",
-   "some eggs",
-   "some bread"
+   "The table is in the dining room.",
+   "There is a TV in the living room.",
+   "The flowers are in the garden."
   ],
-  "a": 1,
-  "why": "🥚 بعض البيض بالإنجليزي <b class='en'>some eggs</b>."
+  "a": 2,
+  "speak": "The flowers are in the garden.",
+  "why": "🌸 الجملة الصحيحة <b class='en'>The flowers are in the garden.</b> يعني زهور."
  },
  {
-  "idea": "مفردة: بعض الجبن",
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "صوت ch",
+  "emoji": "🪑",
+  "q": "صوت ch — كرسي بالإنجليزي إيه؟",
+  "opts": [
+   "chair",
+   "bed",
+   "flowers"
+  ],
+  "a": 0,
+  "speak": "This is a chair.",
+  "why": "🪑 كرسي بالإنجليزي <b class='en'>chair</b>."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "صوت ch",
   "emoji": "🧀",
-  "q": "بعض الجبن بالإنجليزي إيه يا بطل؟",
+  "q": "صوت ch — جبن بالإنجليزي إيه؟",
   "opts": [
-   "some cheese",
-   "some bread",
-   "some water"
+   "TV",
+   "cheese",
+   "chair"
   ],
-  "a": 0,
-  "why": "🧀 بعض الجبن بالإنجليزي <b class='en'>some cheese</b>."
+  "a": 1,
+  "speak": "I like cheese.",
+  "why": "🧀 جبن بالإنجليزي <b class='en'>cheese</b>."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "حرف ناقص",
+  "emoji": "🐔",
+  "q": "الحرف الناقص في كلمة دجاجة إيه؟",
+  "word": "ch _ cken",
+  "opts": [
+   "o",
+   "a",
+   "i"
+  ],
+  "a": 2,
+  "speak": "chicken",
+  "why": "🐔 الكلمة <b class='en'>chicken</b> والحرف الناقص <b class='en'>i</b>."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "ترتيب حروف",
+  "emoji": "🍱",
+  "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+  "word": "h/c/n/u/l",
+  "opts": [
+   "bedroom",
+   "lunch",
+   "bed"
+  ],
+  "a": 1,
+  "speak": "I eat lunch.",
+  "why": "🍱 الكلمة الصحيحة <b class='en'>lunch</b> يعني غداء."
  }
 ];
 const LETTERS=["A","B","C"];
+function speakQ(qi){try{const u=new SpeechSynthesisUtterance(QUESTIONS[qi].speak);u.lang="en-US";u.rate=0.8;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("en"));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 let answers=new Array(QUESTIONS.length).fill(-1), submitted=false;
 
 // ===== الصوت: احتفال وتصفيق بـ WebAudio =====
@@ -283,8 +335,10 @@ function startTest(){
   const box=document.getElementById("questions"); box.classList.remove("hidden"); box.innerHTML="";
   QUESTIONS.forEach((q,qi)=>{
     const card=document.createElement("section"); card.className="qcard"; card.id="q"+qi;
-    let html="<span class='qnum'>السؤال "+(qi+1)+" / "+QUESTIONS.length+"</span>";
+    let html="<span class='qnum'>السؤال "+(qi+1)+" / 10</span>";
+    html+="<span class='qnum'>"+(q.level||'')+"</span>";
     html+="<p class='qtext'>"+q.q+"</p>";
+    if(q.speak) html+="<button class='speakBtn' onclick='speakQ("+qi+")'>🔊 اسمع النطق</button>";
     if(q.emoji) html+="<div class='qemoji'>"+q.emoji+"</div>";
     if(q.word) html+="<div class='qword en'>"+q.word+"</div>";
     html+="<div class='opts'>";
@@ -328,7 +382,7 @@ function submitTest(){
                              "💪 برافو إنك كملت يا بطل! المراجعة هتخليك أقوى!";
   document.getElementById("resultText").textContent=praise;
   document.getElementById("scoreBig").innerHTML="<span class='en'>"+score+" / "+QUESTIONS.length+"</span>";
-  const stars = score===QUESTIONS.length?5 : score>=Math.ceil(QUESTIONS.length*0.8)?4 : score>=Math.ceil(QUESTIONS.length*0.6)?3 : score>=Math.ceil(QUESTIONS.length*0.4)?2 : 1;
+  const stars = score===10?5 : score>=Math.ceil(QUESTIONS.length*0.8)?4 : score>=Math.ceil(QUESTIONS.length*0.6)?3 : score>=4?2 : 1;
   document.getElementById("scoreStars").textContent="⭐".repeat(stars)+"☆".repeat(5-stars);
   window.scrollTo(0,0);
   // احتفال كامل بعد التسليم

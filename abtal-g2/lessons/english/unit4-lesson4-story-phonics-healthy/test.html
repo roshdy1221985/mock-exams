@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>📝 اختبار قصة السباق وصوتيات — Unit 4 · Lesson 4: The race story and sounds</title>
+<title>📝 اختبار أنا وعائلتي — Unit 4 · Lesson 4: Me and My Family</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -21,6 +21,7 @@
   .bigbtn.blue{background:linear-gradient(180deg,#42a5f5,#1e88e5);box-shadow:0 6px 0 #1565c0}
   .bigbtn.orange{background:linear-gradient(180deg,#ffb74d,#fb8c00);box-shadow:0 6px 0 #e65100}
   .qcard{background:#fff;border-radius:26px;padding:18px 16px;box-shadow:0 6px 20px rgba(0,0,0,.13);margin-bottom:16px;position:relative}
+  .speakBtn{font-size:22px;font-weight:900;border:4px solid #ce93d8;background:#f3e5f5;color:#6a1b9a;border-radius:999px;padding:8px 22px;cursor:pointer;font-family:inherit;margin:6px 0}
   .qnum{display:inline-block;background:#1e88e5;color:#fff;font-size:19px;font-weight:800;border-radius:999px;padding:3px 16px}
   .qtext{font-size:25px;font-weight:800;line-height:1.6;margin:10px 0 4px}
   .qemoji{font-size:72px;text-align:center;line-height:1.2}
@@ -60,15 +61,15 @@
 <div id="praise" class="hidden"><span id="praiseText"></span></div>
 <div class="wrap">
   <header>
-    <div>📝 اختبار قصة السباق وصوتيات</div>
-    <div>🏁 <span class="en">Unit 4 · Lesson 4</span></div>
+    <div>📝 اختبار أنا وعائلتي</div>
+    <div>🏠 <span class="en">Unit 4 · Lesson 4</span></div>
   </header>
-  <h1><span class="en">The race story and sounds</span></h1>
+  <h1><span class="en">Me and My Family</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — اختبار إلكتروني</p>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">🏁📝⭐</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 10 سؤالًا قصيرًا عن قصة السباق وصوتيات.<br>اختار إجابة لكل سؤال، ولما تخلص دوس «سلّم الاختبار»<br>وهنحتفل بيك ونراجع مع بعض! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">🏠📝⭐</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 12 سؤالًا عن أنا وعائلتي، من السهل للمتوسط للتحدي.<br>اختار إجابة لكل سؤال، ولما تخلص دوس «سلّم الاختبار»<br>وهنحتفل بيك ونراجع مع بعض! 🎉</p>
     <button class="bigbtn" onclick="startTest()">ابدأ الاختبار ▶</button>
   </section>
 
@@ -94,131 +95,181 @@
 </div>
 
 <script>
-// ===== أسئلة أصلية — كل سؤال فكرة مختلفة =====
+// ===== أسئلة أصلية متدرجة: سهل ثم متوسط ثم تحدٍّ =====
 const QUESTIONS = [
  {
-  "idea": "مفردة: سباق",
-  "emoji": "🏁",
-  "q": "سباق بالإنجليزي إيه يا بطل؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة يستيقظ",
+  "emoji": "⏰",
+  "q": "يستيقظ بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "turtle",
-   "race",
-   "slow"
+   "play",
+   "wake up",
+   "brush"
   ],
   "a": 1,
-  "why": "🏁 سباق بالإنجليزي <b class='en'>race</b>."
+  "speak": "I wake up at seven.",
+  "why": "⏰ يستيقظ بالإنجليزي <b class='en'>wake up</b>."
  },
  {
-  "idea": "مفردة: سلحفاة",
-  "emoji": "🐢",
-  "q": "سلحفاة بالإنجليزي إيه يا بطل؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة يلعب",
+  "emoji": "⚽",
+  "q": "يلعب بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "turtle",
-   "slow",
-   "black"
+   "play",
+   "brush",
+   "thumb"
   ],
   "a": 0,
-  "why": "🐢 سلحفاة بالإنجليزي <b class='en'>turtle</b>."
+  "speak": "They play after school.",
+  "why": "⚽ يلعب بالإنجليزي <b class='en'>play</b>."
  },
  {
-  "idea": "مفردة: بطيء",
-  "emoji": "🐌",
-  "q": "بطيء بالإنجليزي إيه يا بطل؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة يغسل أسنانه",
+  "emoji": "🪥",
+  "q": "يغسل أسنانه بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "black",
-   "drink water",
-   "slow"
+   "thumb",
+   "thunder",
+   "brush"
   ],
   "a": 2,
-  "why": "🐌 بطيء بالإنجليزي <b class='en'>slow</b>."
+  "speak": "I brush my teeth.",
+  "why": "🪥 يغسل أسنانه بالإنجليزي <b class='en'>brush</b>."
  },
  {
-  "idea": "معنى rabbit",
-  "emoji": "🐰",
-  "q": "كلمة <span class='en'>rabbit</span> معناها إيه؟",
+  "level": "سهل ⭐",
+  "idea": "معنى eat",
+  "emoji": "🍳",
+  "q": "كلمة <span class='en'>eat</span> معناها إيه؟",
   "opts": [
-   "أرنب",
-   "بطيء",
-   "أسود"
+   "يأكل",
+   "يغسل أسنانه",
+   "إبهام"
   ],
   "a": 0,
-  "why": "🐰 <b class='en'>rabbit</b> يعني أرنب."
+  "speak": "We eat breakfast.",
+  "why": "🍳 <b class='en'>eat</b> يعني يأكل."
  },
  {
-  "idea": "معنى win",
-  "emoji": "🏆",
-  "q": "كلمة <span class='en'>win</span> معناها إيه؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "🔢",
+  "q": "رتب: seven / at / up / wake / I",
   "opts": [
-   "يشرب ماء",
-   "يفوز",
-   "سباق"
-  ],
-  "a": 1,
-  "why": "🏆 <b class='en'>win</b> يعني يفوز."
- },
- {
-  "idea": "تركيب: يركل",
-  "emoji": "🦵",
-  "q": "أي كلمة تنتهي بصوت ck ومعناها يركل؟",
-  "opts": [
-   "kick",
-   "run",
-   "jump"
+   "I wake up at seven.",
+   "seven at up wake I",
+   "wake I seven at up"
   ],
   "a": 0,
-  "why": "🦵 يركل <b class=\"en\">kick</b> تنتهي بصوت <b class=\"en\">ck</b>."
+  "speak": "I wake up at seven.",
+  "why": "🔢 الترتيب الصح <b class=\"en\">I wake up at seven.</b>"
  },
  {
-  "idea": "تركيب: بطة",
-  "emoji": "🦆",
-  "q": "أي كلمة تنتهي بصوت ck ومعناها بطة؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "👧",
+  "q": "أكمل: She ___ a book.",
   "opts": [
-   "dog",
-   "duck",
-   "cat"
+   "read",
+   "reads",
+   "reading"
   ],
   "a": 1,
-  "why": "🦆 بطة <b class=\"en\">duck</b> تنتهي بصوت <b class=\"en\">ck</b>."
+  "speak": "She reads a book.",
+  "why": "👧 مع <b class=\"en\">she</b> نزود <b class=\"en\">s</b>."
  },
  {
-  "idea": "تركيب: صندوق، كلب، ساخن",
-  "emoji": "📦",
-  "q": "كلمة box نكملها بحرف إيه؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "🔤",
+  "q": "الحرف الناقص: br _ sh",
   "opts": [
    "a",
    "e",
-   "o"
+   "u"
   ],
   "a": 2,
-  "why": "📦 <b class=\"en\">box</b> فيها صوت <b class=\"en\">o</b> القصير.",
-  "word": "b _ x"
+  "speak": "brush",
+  "why": "🔤 كلمة <b class=\"en\">brush</b> فيها حرف <b class=\"en\">u</b>."
  },
  {
-  "idea": "مفردة: أسود",
-  "emoji": "⚫",
-  "q": "أسود بالإنجليزي إيه يا بطل؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "جملة صحيحة",
+  "emoji": "😴",
+  "q": "أي جملة صحيحة يا بطل؟",
   "opts": [
-   "rabbit",
-   "black",
-   "fast"
+   "They play after school.",
+   "I brush my teeth.",
+   "We sleep at night."
   ],
-  "a": 1,
-  "why": "⚫ أسود بالإنجليزي <b class='en'>black</b>."
+  "a": 2,
+  "speak": "We sleep at night.",
+  "why": "😴 الجملة الصحيحة <b class='en'>We sleep at night.</b> يعني ينام."
  },
  {
-  "idea": "مفردة: يشرب ماء",
-  "emoji": "💧",
-  "q": "يشرب ماء بالإنجليزي إيه يا بطل؟",
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "صوت th",
+  "emoji": "👍",
+  "q": "صوت th — إبهام بالإنجليزي إيه؟",
   "opts": [
-   "drink water",
-   "fast",
-   "win"
+   "thumb",
+   "read",
+   "sleep"
   ],
   "a": 0,
-  "why": "💧 يشرب ماء بالإنجليزي <b class='en'>drink water</b>."
+  "speak": "This is my thumb.",
+  "why": "👍 إبهام بالإنجليزي <b class='en'>thumb</b>."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "صوت th",
+  "emoji": "🦷",
+  "q": "صوت th — أسنان بالإنجليزي إيه؟",
+  "opts": [
+   "brush",
+   "teeth",
+   "thumb"
+  ],
+  "a": 1,
+  "speak": "I brush my teeth.",
+  "why": "🦷 أسنان بالإنجليزي <b class='en'>teeth</b>."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "حرف ناقص",
+  "emoji": "⚡",
+  "q": "الحرف الناقص في كلمة رعد إيه؟",
+  "word": "th _ nder",
+  "opts": [
+   "i",
+   "a",
+   "u"
+  ],
+  "a": 2,
+  "speak": "thunder",
+  "why": "⚡ الكلمة <b class='en'>thunder</b> والحرف الناقص <b class='en'>u</b>."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "ترتيب حروف",
+  "emoji": "🔢",
+  "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+  "word": "h/t/a/m",
+  "opts": [
+   "eat",
+   "math",
+   "read"
+  ],
+  "a": 1,
+  "speak": "I like math.",
+  "why": "🔢 الكلمة الصحيحة <b class='en'>math</b> يعني رياضيات."
  }
 ];
 const LETTERS=["A","B","C"];
+function speakQ(qi){try{const u=new SpeechSynthesisUtterance(QUESTIONS[qi].speak);u.lang="en-US";u.rate=0.8;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("en"));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 let answers=new Array(QUESTIONS.length).fill(-1), submitted=false;
 
 // ===== الصوت: احتفال وتصفيق بـ WebAudio =====
@@ -284,8 +335,10 @@ function startTest(){
   const box=document.getElementById("questions"); box.classList.remove("hidden"); box.innerHTML="";
   QUESTIONS.forEach((q,qi)=>{
     const card=document.createElement("section"); card.className="qcard"; card.id="q"+qi;
-    let html="<span class='qnum'>السؤال "+(qi+1)+" / "+QUESTIONS.length+"</span>";
+    let html="<span class='qnum'>السؤال "+(qi+1)+" / 10</span>";
+    html+="<span class='qnum'>"+(q.level||'')+"</span>";
     html+="<p class='qtext'>"+q.q+"</p>";
+    if(q.speak) html+="<button class='speakBtn' onclick='speakQ("+qi+")'>🔊 اسمع النطق</button>";
     if(q.emoji) html+="<div class='qemoji'>"+q.emoji+"</div>";
     if(q.word) html+="<div class='qword en'>"+q.word+"</div>";
     html+="<div class='opts'>";
@@ -329,7 +382,7 @@ function submitTest(){
                              "💪 برافو إنك كملت يا بطل! المراجعة هتخليك أقوى!";
   document.getElementById("resultText").textContent=praise;
   document.getElementById("scoreBig").innerHTML="<span class='en'>"+score+" / "+QUESTIONS.length+"</span>";
-  const stars = score===QUESTIONS.length?5 : score>=Math.ceil(QUESTIONS.length*0.8)?4 : score>=Math.ceil(QUESTIONS.length*0.6)?3 : score>=Math.ceil(QUESTIONS.length*0.4)?2 : 1;
+  const stars = score===10?5 : score>=Math.ceil(QUESTIONS.length*0.8)?4 : score>=Math.ceil(QUESTIONS.length*0.6)?3 : score>=4?2 : 1;
   document.getElementById("scoreStars").textContent="⭐".repeat(stars)+"☆".repeat(5-stars);
   window.scrollTo(0,0);
   // احتفال كامل بعد التسليم

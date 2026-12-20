@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>📝 اختبار هو وهي وحاجاتهم — Unit 5 · Lesson 3: He, she and their things</title>
+<title>📝 اختبار أوضتي المفضلة — Unit 5 · Lesson 3: My Favorite Room</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -21,6 +21,7 @@
   .bigbtn.blue{background:linear-gradient(180deg,#42a5f5,#1e88e5);box-shadow:0 6px 0 #1565c0}
   .bigbtn.orange{background:linear-gradient(180deg,#ffb74d,#fb8c00);box-shadow:0 6px 0 #e65100}
   .qcard{background:#fff;border-radius:26px;padding:18px 16px;box-shadow:0 6px 20px rgba(0,0,0,.13);margin-bottom:16px;position:relative}
+  .speakBtn{font-size:22px;font-weight:900;border:4px solid #ce93d8;background:#f3e5f5;color:#6a1b9a;border-radius:999px;padding:8px 22px;cursor:pointer;font-family:inherit;margin:6px 0}
   .qnum{display:inline-block;background:#1e88e5;color:#fff;font-size:19px;font-weight:800;border-radius:999px;padding:3px 16px}
   .qtext{font-size:25px;font-weight:800;line-height:1.6;margin:10px 0 4px}
   .qemoji{font-size:72px;text-align:center;line-height:1.2}
@@ -60,15 +61,15 @@
 <div id="praise" class="hidden"><span id="praiseText"></span></div>
 <div class="wrap">
   <header>
-    <div>📝 اختبار هو وهي وحاجاتهم</div>
-    <div>👦 <span class="en">Unit 5 · Lesson 3</span></div>
+    <div>📝 اختبار أوضتي المفضلة</div>
+    <div>⭐ <span class="en">Unit 5 · Lesson 3</span></div>
   </header>
-  <h1><span class="en">He, she and their things</span></h1>
+  <h1><span class="en">My Favorite Room</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — اختبار إلكتروني</p>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">👦📝⭐</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 10 سؤالًا قصيرًا عن هو وهي وحاجاتهم.<br>اختار إجابة لكل سؤال، ولما تخلص دوس «سلّم الاختبار»<br>وهنحتفل بيك ونراجع مع بعض! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">⭐📝⭐</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 12 سؤالًا عن أوضتي المفضلة، من السهل للمتوسط للتحدي.<br>اختار إجابة لكل سؤال، ولما تخلص دوس «سلّم الاختبار»<br>وهنحتفل بيك ونراجع مع بعض! 🎉</p>
     <button class="bigbtn" onclick="startTest()">ابدأ الاختبار ▶</button>
   </section>
 
@@ -94,130 +95,181 @@
 </div>
 
 <script>
-// ===== أسئلة أصلية — كل سؤال فكرة مختلفة =====
+// ===== أسئلة أصلية متدرجة: سهل ثم متوسط ثم تحدٍّ =====
 const QUESTIONS = [
  {
-  "idea": "مفردة: هو",
-  "emoji": "👦",
-  "q": "هو بالإنجليزي إيه يا بطل؟",
-  "opts": [
-   "gets up",
-   "he",
-   "has breakfast"
-  ],
-  "a": 1,
-  "why": "👦 هو بالإنجليزي <b class='en'>he</b>."
- },
- {
-  "idea": "مفردة: يستيقظ (هو/هي)",
+  "level": "سهل ⭐",
+  "idea": "مفردة سرير",
   "emoji": "🛏️",
-  "q": "يستيقظ (هو/هي) بالإنجليزي إيه يا بطل؟",
+  "q": "سرير بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "gets up",
-   "has breakfast",
-   "my brother's book"
+   "lamp",
+   "bed",
+   "door"
   ],
-  "a": 0,
-  "why": "🛏️ يستيقظ (هو/هي) بالإنجليزي <b class='en'>gets up</b>."
+  "a": 1,
+  "speak": "There is a bed in my room.",
+  "why": "🛏️ سرير بالإنجليزي <b class='en'>bed</b>."
  },
  {
-  "idea": "مفردة: يتناول الفطور (هو/هي)",
-  "emoji": "🍳",
-  "q": "يتناول الفطور (هو/هي) بالإنجليزي إيه يا بطل؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة مصباح",
+  "emoji": "💡",
+  "q": "مصباح بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "my brother's book",
-   "grandma's house",
-   "has breakfast"
+   "lamp",
+   "door",
+   "mother"
+  ],
+  "a": 0,
+  "speak": "The lamp is on the table.",
+  "why": "💡 مصباح بالإنجليزي <b class='en'>lamp</b>."
+ },
+ {
+  "level": "سهل ⭐",
+  "idea": "مفردة باب",
+  "emoji": "🚪",
+  "q": "باب بالإنجليزي إيه يا بطل؟",
+  "opts": [
+   "mother",
+   "brother",
+   "door"
   ],
   "a": 2,
-  "why": "🍳 يتناول الفطور (هو/هي) بالإنجليزي <b class='en'>has breakfast</b>."
+  "speak": "There is a door.",
+  "why": "🚪 باب بالإنجليزي <b class='en'>door</b>."
  },
  {
-  "idea": "معنى she",
-  "emoji": "👧",
-  "q": "كلمة <span class='en'>she</span> معناها إيه؟",
+  "level": "سهل ⭐",
+  "idea": "معنى table",
+  "emoji": "🪑",
+  "q": "كلمة <span class='en'>table</span> معناها إيه؟",
   "opts": [
-   "هي",
-   "يتناول الفطور (هو/هي)",
-   "كتاب أخي"
+   "طاولة",
+   "باب",
+   "أم"
   ],
   "a": 0,
-  "why": "👧 <b class='en'>she</b> يعني هي."
+  "speak": "There is a table in my room.",
+  "why": "🪑 <b class='en'>table</b> يعني طاولة."
  },
  {
-  "idea": "معنى goes to bed",
-  "emoji": "🌙",
-  "q": "كلمة <span class='en'>goes to bed</span> معناها إيه؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "🛏️",
+  "q": "أكمل: There ___ a bed in my room.",
   "opts": [
-   "بيت تيتة",
-   "يذهب إلى النوم (هو/هي)",
-   "هو"
+   "is",
+   "are",
+   "am"
+  ],
+  "a": 0,
+  "speak": "There is a bed in my room.",
+  "why": "🛏️ مع المفرد <b class=\"en\">There is</b>."
+ },
+ {
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "🪑",
+  "q": "أي جملة صحيحة؟",
+  "opts": [
+   "There is two chairs.",
+   "There are two chairs.",
+   "Two chairs is there."
   ],
   "a": 1,
-  "why": "🌙 <b class='en'>goes to bed</b> يعني يذهب إلى النوم (هو/هي)."
+  "speak": "There are two chairs.",
+  "why": "🪑 مع الجمع <b class=\"en\">There are</b>."
  },
  {
-  "idea": "تركيب: أنا أستيقظ. هو يستيقظ",
-  "emoji": "📕",
-  "q": "هو يستيقظ الساعة سبعة، أقول إيه؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "💡",
+  "q": "«بجانب» بالإنجليزي إيه؟",
   "opts": [
-   "He get up at seven",
-   "He gets up at seven",
-   "I gets up at seven"
-  ],
-  "a": 1,
-  "why": "📕 مع <b class=\"en\">he</b> و<b class=\"en\">she</b> بنزود <b class=\"en\">s</b> على الفعل."
- },
- {
-  "idea": "تركيب: هذه شنطة أختي",
-  "emoji": "🎒",
-  "q": "هذه شنطة أختي، أقول إيه؟",
-  "opts": [
-   "This is my sister bag",
-   "This is my sister's bag",
-   "This is bag sister"
-  ],
-  "a": 1,
-  "why": "🎒 <b class=\"en\">'s</b> بعد الشخص تعني بتاعه / بتاعتها."
- },
- {
-  "idea": "تركيب: هذا قلم المعلمة",
-  "emoji": "🖊️",
-  "q": "هذا قلم المعلمة، أقول إيه؟",
-  "opts": [
-   "This is the teacher pen",
-   "This is pen teacher",
-   "This is the teacher's pen"
+   "under",
+   "on",
+   "next to"
   ],
   "a": 2,
-  "why": "🖊️ <b class=\"en\">the teacher's pen</b> يعني قلم المعلمة."
+  "speak": "The lamp is next to the bed.",
+  "why": "💡 بجانب <b class=\"en\">next to</b>."
  },
  {
-  "idea": "مفردة: كتاب أخي",
-  "emoji": "📚",
-  "q": "كتاب أخي بالإنجليزي إيه يا بطل؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "جملة صحيحة",
+  "emoji": "☕",
+  "q": "أي جملة صحيحة يا بطل؟",
   "opts": [
-   "she",
-   "my brother's book",
-   "goes"
+   "The lamp is on the table.",
+   "There is a door.",
+   "There is a cup on the table."
   ],
-  "a": 1,
-  "why": "📚 كتاب أخي بالإنجليزي <b class='en'>my brother's book</b>."
+  "a": 2,
+  "speak": "There is a cup on the table.",
+  "why": "☕ الجملة الصحيحة <b class='en'>There is a cup on the table.</b> يعني كوب."
  },
  {
-  "idea": "مفردة: بيت تيتة",
-  "emoji": "👵",
-  "q": "بيت تيتة بالإنجليزي إيه يا بطل؟",
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "صوت th في العيلة",
+  "emoji": "👩",
+  "q": "صوت th في العيلة — أم بالإنجليزي إيه؟",
   "opts": [
-   "grandma's house",
-   "goes",
-   "goes to bed"
+   "mother",
+   "window",
+   "cup"
   ],
   "a": 0,
-  "why": "👵 بيت تيتة بالإنجليزي <b class='en'>grandma's house</b>."
+  "speak": "This is my mother.",
+  "why": "👩 أم بالإنجليزي <b class='en'>mother</b>."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "صوت th في العيلة",
+  "emoji": "👨",
+  "q": "صوت th في العيلة — أب بالإنجليزي إيه؟",
+  "opts": [
+   "door",
+   "father",
+   "mother"
+  ],
+  "a": 1,
+  "speak": "This is my father.",
+  "why": "👨 أب بالإنجليزي <b class='en'>father</b>."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "حرف ناقص",
+  "emoji": "👦",
+  "q": "الحرف الناقص في كلمة أخ إيه؟",
+  "word": "br _ ther",
+  "opts": [
+   "i",
+   "a",
+   "o"
+  ],
+  "a": 2,
+  "speak": "brother",
+  "why": "👦 الكلمة <b class='en'>brother</b> والحرف الناقص <b class='en'>o</b>."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "ترتيب حروف",
+  "emoji": "👉",
+  "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+  "word": "t/a/h/t",
+  "opts": [
+   "table",
+   "that",
+   "window"
+  ],
+  "a": 1,
+  "speak": "That is a door.",
+  "why": "👉 الكلمة الصحيحة <b class='en'>that</b> يعني ذلك."
  }
 ];
 const LETTERS=["A","B","C"];
+function speakQ(qi){try{const u=new SpeechSynthesisUtterance(QUESTIONS[qi].speak);u.lang="en-US";u.rate=0.8;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("en"));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 let answers=new Array(QUESTIONS.length).fill(-1), submitted=false;
 
 // ===== الصوت: احتفال وتصفيق بـ WebAudio =====
@@ -283,8 +335,10 @@ function startTest(){
   const box=document.getElementById("questions"); box.classList.remove("hidden"); box.innerHTML="";
   QUESTIONS.forEach((q,qi)=>{
     const card=document.createElement("section"); card.className="qcard"; card.id="q"+qi;
-    let html="<span class='qnum'>السؤال "+(qi+1)+" / "+QUESTIONS.length+"</span>";
+    let html="<span class='qnum'>السؤال "+(qi+1)+" / 10</span>";
+    html+="<span class='qnum'>"+(q.level||'')+"</span>";
     html+="<p class='qtext'>"+q.q+"</p>";
+    if(q.speak) html+="<button class='speakBtn' onclick='speakQ("+qi+")'>🔊 اسمع النطق</button>";
     if(q.emoji) html+="<div class='qemoji'>"+q.emoji+"</div>";
     if(q.word) html+="<div class='qword en'>"+q.word+"</div>";
     html+="<div class='opts'>";
@@ -328,7 +382,7 @@ function submitTest(){
                              "💪 برافو إنك كملت يا بطل! المراجعة هتخليك أقوى!";
   document.getElementById("resultText").textContent=praise;
   document.getElementById("scoreBig").innerHTML="<span class='en'>"+score+" / "+QUESTIONS.length+"</span>";
-  const stars = score===QUESTIONS.length?5 : score>=Math.ceil(QUESTIONS.length*0.8)?4 : score>=Math.ceil(QUESTIONS.length*0.6)?3 : score>=Math.ceil(QUESTIONS.length*0.4)?2 : 1;
+  const stars = score===10?5 : score>=Math.ceil(QUESTIONS.length*0.8)?4 : score>=Math.ceil(QUESTIONS.length*0.6)?3 : score>=4?2 : 1;
   document.getElementById("scoreStars").textContent="⭐".repeat(stars)+"☆".repeat(5-stars);
   window.scrollTo(0,0);
   // احتفال كامل بعد التسليم

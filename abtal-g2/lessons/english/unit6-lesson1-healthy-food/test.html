@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>📝 اختبار طعام صحي لذيذ — Unit 6 · Lesson 1: Healthy food</title>
+<title>📝 اختبار بيتي — Unit 6 · Lesson 1: My Home</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -21,6 +21,7 @@
   .bigbtn.blue{background:linear-gradient(180deg,#42a5f5,#1e88e5);box-shadow:0 6px 0 #1565c0}
   .bigbtn.orange{background:linear-gradient(180deg,#ffb74d,#fb8c00);box-shadow:0 6px 0 #e65100}
   .qcard{background:#fff;border-radius:26px;padding:18px 16px;box-shadow:0 6px 20px rgba(0,0,0,.13);margin-bottom:16px;position:relative}
+  .speakBtn{font-size:22px;font-weight:900;border:4px solid #ce93d8;background:#f3e5f5;color:#6a1b9a;border-radius:999px;padding:8px 22px;cursor:pointer;font-family:inherit;margin:6px 0}
   .qnum{display:inline-block;background:#1e88e5;color:#fff;font-size:19px;font-weight:800;border-radius:999px;padding:3px 16px}
   .qtext{font-size:25px;font-weight:800;line-height:1.6;margin:10px 0 4px}
   .qemoji{font-size:72px;text-align:center;line-height:1.2}
@@ -60,15 +61,15 @@
 <div id="praise" class="hidden"><span id="praiseText"></span></div>
 <div class="wrap">
   <header>
-    <div>📝 اختبار طعام صحي لذيذ</div>
-    <div>🍎 <span class="en">Unit 6 · Lesson 1</span></div>
+    <div>📝 اختبار بيتي</div>
+    <div>🏡 <span class="en">Unit 6 · Lesson 1</span></div>
   </header>
-  <h1><span class="en">Healthy food</span></h1>
+  <h1><span class="en">My Home</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — اختبار إلكتروني</p>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">🍎📝⭐</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 10 سؤالًا قصيرًا عن طعام صحي لذيذ.<br>اختار إجابة لكل سؤال، ولما تخلص دوس «سلّم الاختبار»<br>وهنحتفل بيك ونراجع مع بعض! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">🏡📝⭐</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 12 سؤالًا عن بيتي، من السهل للمتوسط للتحدي.<br>اختار إجابة لكل سؤال، ولما تخلص دوس «سلّم الاختبار»<br>وهنحتفل بيك ونراجع مع بعض! 🎉</p>
     <button class="bigbtn" onclick="startTest()">ابدأ الاختبار ▶</button>
   </section>
 
@@ -94,130 +95,181 @@
 </div>
 
 <script>
-// ===== أسئلة أصلية — كل سؤال فكرة مختلفة =====
+// ===== أسئلة أصلية متدرجة: سهل ثم متوسط ثم تحدٍّ =====
 const QUESTIONS = [
  {
-  "idea": "مفردة: تفاحة",
-  "emoji": "🍎",
-  "q": "تفاحة بالإنجليزي إيه يا بطل؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة مطبخ",
+  "emoji": "🍳",
+  "q": "مطبخ بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "orange",
-   "apple",
-   "carrot"
+   "bedroom",
+   "kitchen",
+   "dining room"
   ],
   "a": 1,
-  "why": "🍎 تفاحة بالإنجليزي <b class='en'>apple</b>."
+  "speak": "This is the kitchen.",
+  "why": "🍳 مطبخ بالإنجليزي <b class='en'>kitchen</b>."
  },
  {
-  "idea": "مفردة: برتقالة",
-  "emoji": "🍊",
-  "q": "برتقالة بالإنجليزي إيه يا بطل؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة غرفة نوم",
+  "emoji": "🛏️",
+  "q": "غرفة نوم بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "orange",
-   "carrot",
-   "sandwich"
+   "bedroom",
+   "dining room",
+   "hall"
   ],
   "a": 0,
-  "why": "🍊 برتقالة بالإنجليزي <b class='en'>orange</b>."
+  "speak": "This is the bedroom.",
+  "why": "🛏️ غرفة نوم بالإنجليزي <b class='en'>bedroom</b>."
  },
  {
-  "idea": "مفردة: جزرة",
-  "emoji": "🥕",
-  "q": "جزرة بالإنجليزي إيه يا بطل؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة غرفة طعام",
+  "emoji": "🍽️",
+  "q": "غرفة طعام بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "sandwich",
-   "bread",
-   "carrot"
+   "hall",
+   "house",
+   "dining room"
   ],
   "a": 2,
-  "why": "🥕 جزرة بالإنجليزي <b class='en'>carrot</b>."
+  "speak": "This is the dining room.",
+  "why": "🍽️ غرفة طعام بالإنجليزي <b class='en'>dining room</b>."
  },
  {
-  "idea": "معنى banana",
-  "emoji": "🍌",
-  "q": "كلمة <span class='en'>banana</span> معناها إيه؟",
+  "level": "سهل ⭐",
+  "idea": "معنى living room",
+  "emoji": "🛋️",
+  "q": "كلمة <span class='en'>living room</span> معناها إيه؟",
   "opts": [
-   "موزة",
-   "جزرة",
-   "ساندويتش"
+   "غرفة معيشة",
+   "غرفة طعام",
+   "صالة"
   ],
   "a": 0,
-  "why": "🍌 <b class='en'>banana</b> يعني موزة."
+  "speak": "This is the living room.",
+  "why": "🛋️ <b class='en'>living room</b> يعني غرفة معيشة."
  },
  {
-  "idea": "معنى cucumber",
-  "emoji": "🥒",
-  "q": "كلمة <span class='en'>cucumber</span> معناها إيه؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "🛁",
+  "q": "بنغسل أسناننا فين؟",
   "opts": [
-   "خبز",
-   "خيارة",
-   "تفاحة"
+   "in the bathroom",
+   "in the kitchen",
+   "in the garden"
+  ],
+  "a": 0,
+  "speak": "I brush my teeth in the bathroom.",
+  "why": "🛁 في <b class=\"en\">bathroom</b>."
+ },
+ {
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "🌳",
+  "q": "أكمل: The flowers are in the ___.",
+  "opts": [
+   "bedroom",
+   "garden",
+   "hall"
   ],
   "a": 1,
-  "why": "🥒 <b class='en'>cucumber</b> يعني خيارة."
+  "speak": "The flowers are in the garden.",
+  "why": "🌳 الزهور في <b class=\"en\">garden</b>."
  },
  {
-  "idea": "تركيب: آكل بيضة",
-  "emoji": "🥚",
-  "q": "آكل بيضة، أقول إيه؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "🔤",
+  "q": "الحرف الناقص: bedr _ om",
   "opts": [
-   "I eat an egg",
-   "I eat a egg",
-   "I drink an egg"
+   "a",
+   "e",
+   "o"
+  ],
+  "a": 2,
+  "speak": "bedroom",
+  "why": "🔤 كلمة <b class=\"en\">bedroom</b> فيها حرف <b class=\"en\">o</b>."
+ },
+ {
+  "level": "متوسط ⭐⭐",
+  "idea": "جملة صحيحة",
+  "emoji": "🌳",
+  "q": "أي جملة صحيحة يا بطل؟",
+  "opts": [
+   "This is the bedroom.",
+   "This is the dining room.",
+   "This is the garden."
+  ],
+  "a": 2,
+  "speak": "This is the garden.",
+  "why": "🌳 الجملة الصحيحة <b class='en'>This is the garden.</b> يعني حديقة."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "أماكن أكتر",
+  "emoji": "🚪",
+  "q": "أماكن أكتر — صالة بالإنجليزي إيه؟",
+  "opts": [
+   "hall",
+   "bathroom",
+   "garden"
   ],
   "a": 0,
-  "why": "🥚 بيضة <b class=\"en\">egg</b> تبدأ بصوت متحرك فنقول <b class=\"en\">an egg</b>."
+  "speak": "This is the hall.",
+  "why": "🚪 صالة بالإنجليزي <b class='en'>hall</b>."
  },
  {
-  "idea": "تركيب: أشرب لبنًا",
-  "emoji": "🥛",
-  "q": "أشرب لبنًا، أقول إيه؟",
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "أماكن أكتر",
+  "emoji": "🌅",
+  "q": "أماكن أكتر — بلكونة بالإنجليزي إيه؟",
   "opts": [
-   "I eat milk",
-   "I drink milk",
-   "I drink bread"
+   "dining room",
+   "balcony",
+   "hall"
   ],
   "a": 1,
-  "why": "🥛 اللبن <b class=\"en\">milk</b> بنشربه: <b class=\"en\">drink</b>."
+  "speak": "This is the balcony.",
+  "why": "🌅 بلكونة بالإنجليزي <b class='en'>balcony</b>."
  },
  {
-  "idea": "تركيب: آكل خبزًا وجبنًا",
-  "emoji": "🍞",
-  "q": "الخبز والجبن بالإنجليزي إيه؟",
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "حرف ناقص",
+  "emoji": "🏠",
+  "q": "الحرف الناقص في كلمة بيت إيه؟",
+  "word": "h _ use",
   "opts": [
-   "bread and cheese",
-   "milk and egg",
-   "apple and banana"
+   "i",
+   "a",
+   "o"
   ],
-  "a": 0,
-  "why": "🍞 خبز <b class=\"en\">bread</b> وجبن <b class=\"en\">cheese</b>."
+  "a": 2,
+  "speak": "house",
+  "why": "🏠 الكلمة <b class='en'>house</b> والحرف الناقص <b class='en'>o</b>."
  },
  {
-  "idea": "مفردة: ساندويتش",
-  "emoji": "🥪",
-  "q": "ساندويتش بالإنجليزي إيه يا بطل؟",
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "ترتيب حروف",
+  "emoji": "🪟",
+  "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+  "word": "w/o/d/n/i/w",
   "opts": [
-   "banana",
-   "sandwich",
-   "grapes"
+   "living room",
+   "window",
+   "bathroom"
   ],
   "a": 1,
-  "why": "🥪 ساندويتش بالإنجليزي <b class='en'>sandwich</b>."
- },
- {
-  "idea": "مفردة: خبز",
-  "emoji": "🍞",
-  "q": "خبز بالإنجليزي إيه يا بطل؟",
-  "opts": [
-   "bread",
-   "grapes",
-   "cucumber"
-  ],
-  "a": 0,
-  "why": "🍞 خبز بالإنجليزي <b class='en'>bread</b>."
+  "speak": "I see a window.",
+  "why": "🪟 الكلمة الصحيحة <b class='en'>window</b> يعني شباك."
  }
 ];
 const LETTERS=["A","B","C"];
+function speakQ(qi){try{const u=new SpeechSynthesisUtterance(QUESTIONS[qi].speak);u.lang="en-US";u.rate=0.8;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("en"));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 let answers=new Array(QUESTIONS.length).fill(-1), submitted=false;
 
 // ===== الصوت: احتفال وتصفيق بـ WebAudio =====
@@ -283,8 +335,10 @@ function startTest(){
   const box=document.getElementById("questions"); box.classList.remove("hidden"); box.innerHTML="";
   QUESTIONS.forEach((q,qi)=>{
     const card=document.createElement("section"); card.className="qcard"; card.id="q"+qi;
-    let html="<span class='qnum'>السؤال "+(qi+1)+" / "+QUESTIONS.length+"</span>";
+    let html="<span class='qnum'>السؤال "+(qi+1)+" / 10</span>";
+    html+="<span class='qnum'>"+(q.level||'')+"</span>";
     html+="<p class='qtext'>"+q.q+"</p>";
+    if(q.speak) html+="<button class='speakBtn' onclick='speakQ("+qi+")'>🔊 اسمع النطق</button>";
     if(q.emoji) html+="<div class='qemoji'>"+q.emoji+"</div>";
     if(q.word) html+="<div class='qword en'>"+q.word+"</div>";
     html+="<div class='opts'>";
@@ -328,7 +382,7 @@ function submitTest(){
                              "💪 برافو إنك كملت يا بطل! المراجعة هتخليك أقوى!";
   document.getElementById("resultText").textContent=praise;
   document.getElementById("scoreBig").innerHTML="<span class='en'>"+score+" / "+QUESTIONS.length+"</span>";
-  const stars = score===QUESTIONS.length?5 : score>=Math.ceil(QUESTIONS.length*0.8)?4 : score>=Math.ceil(QUESTIONS.length*0.6)?3 : score>=Math.ceil(QUESTIONS.length*0.4)?2 : 1;
+  const stars = score===10?5 : score>=Math.ceil(QUESTIONS.length*0.8)?4 : score>=Math.ceil(QUESTIONS.length*0.6)?3 : score>=4?2 : 1;
   document.getElementById("scoreStars").textContent="⭐".repeat(stars)+"☆".repeat(5-stars);
   window.scrollTo(0,0);
   // احتفال كامل بعد التسليم

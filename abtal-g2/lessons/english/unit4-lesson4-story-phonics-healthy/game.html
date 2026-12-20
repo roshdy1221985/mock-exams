@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🏁 لعبة قصة السباق وصوتيات — Unit 4 · Lesson 4: The race story and sounds</title>
+<title>🏠 لعبة أنا وعائلتي — Unit 4 · Lesson 4: Me and My Family</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -63,16 +63,16 @@
 <div class="wrap">
   <header>
     <div class="stars" id="starsBar">☆☆☆☆</div>
-    <div>🏁 قصة السباق وصوتيات</div>
+    <div>🏠 أنا وعائلتي</div>
     <div class="points" id="pointsBox">⭐ <span id="points">0</span></div>
   </header>
-  <h1><span class="en">The race story and sounds</span></h1>
+  <h1><span class="en">Me and My Family</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — <span class="en">Unit 4 · Lesson 4</span></p>
   <div class="progress" id="progress"></div>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">🏁⭐🎉</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>النهارده في سباق كبير في الملعب، وأرنب سريع وسلحفاة صبورة. مين هيكسب؟ يلا نشوف!<br>عندك 4 مهمات قصيرة، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">🏠⭐🎉</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>أهلًا يا بطل! هنحكي عن عيلتنا ونسمع صوت th!<br>هنلعب من السهل للمتوسط للتحدي، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
     <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
   </section>
 
@@ -100,269 +100,281 @@
 // ===== بيانات المهمات =====
 const MISSIONS = [
  {
-  "tag": "المهمة 1 — كلماتي الجديدة 🏁",
+  "tag": "المستوى السهل ⭐ — كلماتي الجديدة 🏠",
   "rounds": [
    {
-    "q": "سباق بالإنجليزي إيه يا بطل؟",
-    "emoji": "🏁",
-    "speak": "This is a big race.",
+    "q": "يستيقظ بالإنجليزي إيه يا بطل؟",
+    "emoji": "⏰",
+    "speak": "I wake up at seven.",
     "opts": [
-     "turtle",
-     "race",
-     "slow"
+     "play",
+     "wake up",
+     "brush"
     ],
     "a": 1,
-    "ar": "سباق"
+    "ar": "يستيقظ"
    },
    {
-    "q": "أرنب بالإنجليزي إيه يا بطل؟",
-    "emoji": "🐰",
-    "speak": "The rabbit is fast.",
+    "q": "يأكل بالإنجليزي إيه يا بطل؟",
+    "emoji": "🍳",
+    "speak": "We eat breakfast.",
     "opts": [
-     "fast",
-     "win",
-     "rabbit"
+     "read",
+     "sleep",
+     "eat"
     ],
     "a": 2,
-    "ar": "أرنب"
+    "ar": "يأكل"
    },
    {
-    "q": "سلحفاة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🐢",
-    "speak": "The turtle is slow.",
+    "q": "يلعب بالإنجليزي إيه يا بطل؟",
+    "emoji": "⚽",
+    "speak": "They play after school.",
     "opts": [
-     "turtle",
-     "slow",
-     "black"
+     "play",
+     "brush",
+     "thumb"
     ],
     "a": 0,
-    "ar": "سلحفاة"
+    "ar": "يلعب"
    },
    {
-    "q": "سريع بالإنجليزي إيه يا بطل؟",
-    "emoji": "🐇",
-    "speak": "Run fast!",
+    "q": "يقرأ بالإنجليزي إيه يا بطل؟",
+    "emoji": "📖",
+    "speak": "She reads a book.",
     "opts": [
-     "win",
-     "fast",
-     "dog"
+     "sleep",
+     "read",
+     "teeth"
     ],
     "a": 1,
-    "ar": "سريع"
+    "ar": "يقرأ"
    },
    {
-    "q": "بطيء بالإنجليزي إيه يا بطل؟",
-    "emoji": "🐌",
-    "speak": "The snail is slow.",
+    "q": "يغسل أسنانه بالإنجليزي إيه يا بطل؟",
+    "emoji": "🪥",
+    "speak": "I brush my teeth.",
     "opts": [
-     "black",
-     "drink water",
-     "slow"
+     "thumb",
+     "thunder",
+     "brush"
     ],
     "a": 2,
-    "ar": "بطيء"
+    "ar": "يغسل أسنانه"
    },
    {
-    "q": "يفوز بالإنجليزي إيه يا بطل؟",
-    "emoji": "🏆",
-    "speak": "You win!",
+    "q": "ينام بالإنجليزي إيه يا بطل؟",
+    "emoji": "😴",
+    "speak": "We sleep at night.",
     "opts": [
-     "win",
-     "dog",
-     "good game"
+     "sleep",
+     "teeth",
+     "math"
     ],
     "a": 0,
-    "ar": "يفوز"
+    "ar": "ينام"
    }
   ]
  },
  {
-  "tag": "المهمة 2 — كلمة ومعنى 🔤",
+  "tag": "المستوى السهل ⭐ — كلمة ومعنى وحرف ناقص 🔤",
   "rounds": [
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🏁",
-    "speak": "This is a big race.",
-    "word": "race",
+    "emoji": "⏰",
+    "speak": "I wake up at seven.",
+    "word": "wake up",
     "opts": [
-     "سريع",
-     "يفوز",
-     "سباق"
+     "يقرأ",
+     "ينام",
+     "يستيقظ"
     ],
     "a": 2,
-    "ar": "سباق"
+    "ar": "يستيقظ"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🐰",
-    "speak": "The rabbit is fast.",
-    "word": "rabbit",
+    "emoji": "🍳",
+    "speak": "We eat breakfast.",
+    "word": "eat",
     "opts": [
-     "أرنب",
-     "بطيء",
-     "أسود"
+     "يأكل",
+     "يغسل أسنانه",
+     "إبهام"
     ],
     "a": 0,
-    "ar": "أرنب"
+    "ar": "يأكل"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🐢",
-    "speak": "The turtle is slow.",
-    "word": "turtle",
+    "emoji": "⚽",
+    "speak": "They play after school.",
+    "word": "play",
     "opts": [
-     "يفوز",
-     "سلحفاة",
-     "كلب"
+     "ينام",
+     "يلعب",
+     "أسنان"
     ],
     "a": 1,
-    "ar": "سلحفاة"
+    "ar": "يلعب"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🐇",
-    "speak": "Run fast!",
-    "word": "fast",
+    "emoji": "📖",
+    "speak": "She reads a book.",
+    "word": "read",
     "opts": [
-     "أسود",
-     "يشرب ماء",
-     "سريع"
+     "إبهام",
+     "رعد",
+     "يقرأ"
     ],
     "a": 2,
-    "ar": "سريع"
+    "ar": "يقرأ"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🐌",
-    "speak": "The snail is slow.",
-    "word": "slow",
+    "q": "الحرف الناقص في كلمة إبهام إيه؟",
+    "emoji": "👍",
+    "speak": "thumb",
+    "word": "th _ mb",
     "opts": [
-     "بطيء",
-     "كلب",
-     "لعبة جميلة"
-    ],
-    "a": 0,
-    "ar": "بطيء"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🏆",
-    "speak": "You win!",
-    "word": "win",
-    "opts": [
-     "يشرب ماء",
-     "يفوز",
-     "سباق"
+     "e",
+     "u",
+     "o"
     ],
     "a": 1,
-    "ar": "يفوز"
+    "ar": "إبهام"
+   },
+   {
+    "q": "الحرف الناقص في كلمة أسنان إيه؟",
+    "emoji": "🦷",
+    "speak": "teeth",
+    "word": "t _ eth",
+    "opts": [
+     "o",
+     "a",
+     "e"
+    ],
+    "a": 2,
+    "ar": "أسنان"
    }
   ]
  },
  {
-  "tag": "المهمة 3 — جملتي الجميلة 💬",
+  "tag": "المستوى المتوسط ⭐⭐ — جملتي الجميلة 💬",
   "rounds": [
    {
-    "q": "أي كلمة تنتهي بصوت ck ومعناها يركل؟",
-    "emoji": "🦵",
-    "speak": "kick",
+    "q": "رتب: seven / at / up / wake / I",
+    "emoji": "🔢",
+    "speak": "I wake up at seven.",
     "opts": [
-     "kick",
-     "run",
-     "jump"
+     "I wake up at seven.",
+     "seven at up wake I",
+     "wake I seven at up"
     ],
     "a": 0,
-    "ar": "يركل"
+    "ar": "أستيقظ في السابعة"
    },
    {
-    "q": "أي كلمة تنتهي بصوت ck ومعناها بطة؟",
-    "emoji": "🦆",
-    "speak": "duck",
+    "q": "أكمل: She ___ a book.",
+    "emoji": "👧",
+    "speak": "She reads a book.",
     "opts": [
-     "dog",
-     "duck",
-     "cat"
+     "read",
+     "reads",
+     "reading"
     ],
     "a": 1,
-    "ar": "بطة"
+    "ar": "هي تقرأ كتابًا"
    },
    {
-    "q": "كلمة box نكملها بحرف إيه؟",
-    "emoji": "📦",
-    "speak": "box, dog, hot",
+    "q": "الحرف الناقص: br _ sh",
+    "emoji": "🔤",
+    "speak": "brush",
     "opts": [
      "a",
      "e",
-     "o"
+     "u"
     ],
     "a": 2,
-    "ar": "صندوق، كلب، ساخن",
-    "word": "b _ x"
+    "ar": "يغسل أسنانه"
    },
    {
-    "q": "أسود بالإنجليزي إيه يا بطل؟",
-    "emoji": "⚫",
-    "speak": "The ball is black and white.",
+    "q": "رعد بالإنجليزي إيه يا بطل؟",
+    "emoji": "⚡",
+    "speak": "I hear thunder.",
     "opts": [
-     "black",
-     "fast",
-     "win"
+     "thunder",
+     "read",
+     "sleep"
     ],
     "a": 0,
-    "ar": "أسود"
+    "ar": "رعد"
    }
   ]
  },
  {
-  "tag": "المهمة 4 — أصوات وعادات ⭐",
+  "tag": "مستوى التحدي ⭐⭐⭐ — صوت th 🏆",
   "rounds": [
    {
-    "q": "كلب بالإنجليزي إيه يا بطل؟",
-    "emoji": "🐶",
-    "speak": "The dog can run.",
+    "q": "صوت th — إبهام بالإنجليزي إيه؟",
+    "emoji": "👍",
+    "speak": "This is my thumb.",
     "opts": [
-     "turtle",
-     "slow",
-     "dog"
+     "play",
+     "brush",
+     "thumb"
     ],
     "a": 2,
-    "ar": "كلب"
+    "ar": "إبهام"
    },
    {
-    "q": "يشرب ماء بالإنجليزي إيه يا بطل؟",
-    "emoji": "💧",
-    "speak": "Drink water when you play.",
+    "q": "صوت th — أسنان بالإنجليزي إيه؟",
+    "emoji": "🦷",
+    "speak": "I brush my teeth.",
     "opts": [
-     "drink water",
-     "fast",
-     "win"
+     "teeth",
+     "read",
+     "sleep"
     ],
     "a": 0,
-    "ar": "يشرب ماء"
+    "ar": "أسنان"
    },
    {
-    "q": "لعبة جميلة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🤝",
-    "speak": "Good game, my friend!",
+    "q": "صوت th — رعد بالإنجليزي إيه؟",
+    "emoji": "⚡",
+    "speak": "I hear thunder.",
     "opts": [
-     "slow",
-     "good game",
-     "black"
+     "brush",
+     "thunder",
+     "thumb"
     ],
     "a": 1,
-    "ar": "لعبة جميلة"
+    "ar": "رعد"
    },
    {
-    "q": "أي جملة صحيحة يا بطل؟",
-    "emoji": "🏆",
-    "speak": "You win!",
+    "q": "صوت th — رياضيات بالإنجليزي إيه؟",
+    "emoji": "🔢",
+    "speak": "I like math.",
     "opts": [
-     "The turtle is slow.",
-     "The snail is slow.",
-     "You win!"
+     "sleep",
+     "teeth",
+     "math"
     ],
     "a": 2,
-    "ar": "يفوز"
+    "ar": "رياضيات"
+   },
+   {
+    "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+    "emoji": "🪥",
+    "speak": "I brush my teeth.",
+    "word": "h/s/u/r/b",
+    "opts": [
+     "play",
+     "sleep",
+     "brush"
+    ],
+    "a": 2,
+    "ar": "يغسل أسنانه"
    }
   ]
  }
@@ -500,7 +512,7 @@ function nextRound(){
     setTimeout(drawRound,900);
   }else{
     show("screen-win"); drawProgress();
-    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت المهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
+    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت الـ 4 مهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
     celebrate(true); setTimeout(()=>celebrate(true),1400);
     speak("Great job! You are a star!");
   }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🏆 لعبة مراجعة الوحدات 4 و5 و6 — Review 2: Review 2: Units 4, 5 and 6</title>
+<title>🏆 لعبة مراجعة الوحدات 4 إلى 6 — Review 2: Review Units 4, 5, and 6</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -63,16 +63,16 @@
 <div class="wrap">
   <header>
     <div class="stars" id="starsBar">☆☆☆☆</div>
-    <div>🏆 مراجعة الوحدات 4 و5 و6</div>
+    <div>🏆 مراجعة الوحدات 4 إلى 6</div>
     <div class="points" id="pointsBox">⭐ <span id="points">0</span></div>
   </header>
-  <h1><span class="en">Review 2: Units 4, 5 and 6</span></h1>
+  <h1><span class="en">Review Units 4, 5, and 6</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — <span class="en">Review 2</span></p>
   <div class="progress" id="progress"></div>
 
   <section class="card" id="screen-start">
     <div class="bigEmoji" style="font-size:58px">🏆⭐🎉</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>رحلة مراجعة أخيرة: الرياضة ويومنا والأكل الصحي. يلا نجمع كل النجوم!<br>عندك 4 مهمات قصيرة، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <p class="mission">أهلًا يا بطل! 🌟<br>أهلًا يا بطل! يلا نراجع العيلة والبيت والغرف وكل اللي اتعلمناه!<br>هنلعب من السهل للمتوسط للتحدي، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
     <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
   </section>
 
@@ -100,268 +100,281 @@
 // ===== بيانات المهمات =====
 const MISSIONS = [
  {
-  "tag": "المهمة 1 — كلماتي الجديدة 🏆",
+  "tag": "المستوى السهل ⭐ — كلماتي الجديدة 🏆",
   "rounds": [
    {
-    "q": "كرة قدم بالإنجليزي إيه يا بطل؟",
-    "emoji": "⚽",
-    "speak": "I can play football.",
+    "q": "أم بالإنجليزي إيه يا بطل؟",
+    "emoji": "👩",
+    "speak": "This is my mother.",
     "opts": [
-     "get up",
-     "football",
-     "apple"
+     "wake up",
+     "mother",
+     "kitchen"
     ],
     "a": 1,
-    "ar": "كرة قدم"
+    "ar": "أم"
    },
    {
-    "q": "15 بالإنجليزي إيه يا بطل؟",
-    "emoji": "🔢",
-    "speak": "I have fifteen balls.",
+    "q": "أخ بالإنجليزي إيه يا بطل؟",
+    "emoji": "👦",
+    "speak": "This is my brother.",
     "opts": [
-     "eight o'clock",
-     "some milk",
-     "fifteen"
+     "bed",
+     "garden",
+     "brother"
     ],
     "a": 2,
-    "ar": "15"
+    "ar": "أخ"
    },
    {
-    "q": "أستيقظ بالإنجليزي إيه يا بطل؟",
+    "q": "يستيقظ بالإنجليزي إيه يا بطل؟",
+    "emoji": "⏰",
+    "speak": "I wake up at seven.",
+    "opts": [
+     "wake up",
+     "kitchen",
+     "thumb"
+    ],
+    "a": 0,
+    "ar": "يستيقظ"
+   },
+   {
+    "q": "سرير بالإنجليزي إيه يا بطل؟",
     "emoji": "🛏️",
-    "speak": "I get up at seven o'clock.",
+    "speak": "The bed is in the bedroom.",
     "opts": [
-     "get up",
-     "apple",
-     "my sister's bag"
-    ],
-    "a": 0,
-    "ar": "أستيقظ"
-   },
-   {
-    "q": "الساعة الثامنة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🕗",
-    "speak": "School starts at eight o'clock.",
-    "opts": [
-     "some milk",
-     "eight o'clock",
-     "I don't like sweets"
+     "garden",
+     "bed",
+     "fish"
     ],
     "a": 1,
-    "ar": "الساعة الثامنة"
+    "ar": "سرير"
    },
    {
-    "q": "تفاحة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🍎",
-    "speak": "I like apples.",
+    "q": "مطبخ بالإنجليزي إيه يا بطل؟",
+    "emoji": "🍳",
+    "speak": "There is a kitchen in my house.",
     "opts": [
-     "my sister's bag",
-     "do karate",
-     "apple"
+     "thumb",
+     "chair",
+     "kitchen"
     ],
     "a": 2,
-    "ar": "تفاحة"
+    "ar": "مطبخ"
    },
    {
-    "q": "بعض اللبن بالإنجليزي إيه يا بطل؟",
-    "emoji": "🥛",
-    "speak": "I drink some milk.",
+    "q": "حديقة بالإنجليزي إيه يا بطل؟",
+    "emoji": "🌳",
+    "speak": "I play in the garden.",
     "opts": [
-     "some milk",
-     "I don't like sweets",
-     "go to bed"
+     "garden",
+     "fish",
+     "rose"
     ],
     "a": 0,
-    "ar": "بعض اللبن"
+    "ar": "حديقة"
    }
   ]
  },
  {
-  "tag": "المهمة 2 — كلمة ومعنى 🔤",
+  "tag": "المستوى السهل ⭐ — كلمة ومعنى وحرف ناقص 🔤",
   "rounds": [
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "⚽",
-    "speak": "I can play football.",
-    "word": "football",
+    "emoji": "👩",
+    "speak": "This is my mother.",
+    "word": "mother",
     "opts": [
-     "الساعة الثامنة",
-     "بعض اللبن",
-     "كرة قدم"
+     "سرير",
+     "حديقة",
+     "أم"
     ],
     "a": 2,
-    "ar": "كرة قدم"
+    "ar": "أم"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🔢",
-    "speak": "I have fifteen balls.",
-    "word": "fifteen",
+    "emoji": "👦",
+    "speak": "This is my brother.",
+    "word": "brother",
     "opts": [
-     "15",
-     "تفاحة",
-     "شنطة أختي"
+     "أخ",
+     "مطبخ",
+     "إبهام"
     ],
     "a": 0,
-    "ar": "15"
+    "ar": "أخ"
+   },
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "⏰",
+    "speak": "I wake up at seven.",
+    "word": "wake up",
+    "opts": [
+     "حديقة",
+     "يستيقظ",
+     "سمكة"
+    ],
+    "a": 1,
+    "ar": "يستيقظ"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
     "emoji": "🛏️",
-    "speak": "I get up at seven o'clock.",
-    "word": "get up",
+    "speak": "The bed is in the bedroom.",
+    "word": "bed",
     "opts": [
-     "بعض اللبن",
-     "أستيقظ",
-     "لا أحب الحلويات"
-    ],
-    "a": 1,
-    "ar": "أستيقظ"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🕗",
-    "speak": "School starts at eight o'clock.",
-    "word": "eight o'clock",
-    "opts": [
-     "شنطة أختي",
-     "يلعب كاراتيه",
-     "الساعة الثامنة"
+     "إبهام",
+     "كرسي",
+     "سرير"
     ],
     "a": 2,
-    "ar": "الساعة الثامنة"
+    "ar": "سرير"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🍎",
-    "speak": "I like apples.",
-    "word": "apple",
+    "q": "الحرف الناقص في كلمة إبهام إيه؟",
+    "emoji": "👍",
+    "speak": "thumb",
+    "word": "th _ mb",
     "opts": [
-     "تفاحة",
-     "لا أحب الحلويات",
-     "أذهب إلى النوم"
-    ],
-    "a": 0,
-    "ar": "تفاحة"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🥛",
-    "speak": "I drink some milk.",
-    "word": "some milk",
-    "opts": [
-     "يلعب كاراتيه",
-     "بعض اللبن",
-     "كرة قدم"
+     "e",
+     "u",
+     "o"
     ],
     "a": 1,
-    "ar": "بعض اللبن"
+    "ar": "إبهام"
+   },
+   {
+    "q": "الحرف الناقص في كلمة سمكة إيه؟",
+    "emoji": "🐟",
+    "speak": "fish",
+    "word": "f _ sh",
+    "opts": [
+     "o",
+     "a",
+     "i"
+    ],
+    "a": 2,
+    "ar": "سمكة"
    }
   ]
  },
  {
-  "tag": "المهمة 3 — جملتي الجميلة 💬",
+  "tag": "المستوى المتوسط ⭐⭐ — جملتي الجميلة 💬",
   "rounds": [
    {
-    "q": "هل تستطيع أن تعوم؟ أقول إيه؟",
-    "emoji": "🏊",
-    "speak": "Can you swim? Yes, I can.",
+    "q": "نسأل «من هذا؟» إزاي؟",
+    "emoji": "❓",
+    "speak": "Who is this?",
     "opts": [
-     "Can you swim?",
-     "Do you swim like?",
-     "Where you swim?"
+     "Who is this?",
+     "What is this?",
+     "Where is this?"
     ],
     "a": 0,
-    "ar": "هل تستطيع أن تعوم؟ نعم أستطيع"
+    "ar": "من هذا؟"
    },
    {
-    "q": "هي تذهب إلى المدرسة، أقول إيه؟",
-    "emoji": "👧",
-    "speak": "She goes to school at eight.",
+    "q": "أكمل: The lamp is ___ the table.",
+    "emoji": "💡",
+    "speak": "The lamp is on the table.",
     "opts": [
-     "She go to school",
-     "She goes to school",
-     "I goes to school"
+     "under",
+     "on",
+     "next to"
     ],
     "a": 1,
-    "ar": "هي تذهب إلى المدرسة الساعة الثامنة"
+    "ar": "المصباح على الطاولة"
    },
    {
-    "q": "هل تحب الموز؟ أقول إيه؟",
-    "emoji": "🍌",
-    "speak": "Do you like bananas? Yes, I do.",
+    "q": "أي جملة صحيحة؟",
+    "emoji": "🛏️",
+    "speak": "There is a bed in the bedroom.",
     "opts": [
-     "Can you bananas?",
-     "Do you like bananas?",
-     "Where bananas?"
+     "There are a bed.",
+     "A bed there are.",
+     "There is a bed in the bedroom."
     ],
-    "a": 1,
-    "ar": "هل تحب الموز؟ نعم أحبه"
+    "a": 2,
+    "ar": "يوجد سرير في غرفة النوم"
    },
    {
-    "q": "شنطة أختي بالإنجليزي إيه يا بطل؟",
-    "emoji": "🎒",
-    "speak": "This is my sister's bag.",
+    "q": "كرسي بالإنجليزي إيه يا بطل؟",
+    "emoji": "🪑",
+    "speak": "This is a chair.",
     "opts": [
-     "my sister's bag",
-     "eight o'clock",
-     "some milk"
+     "chair",
+     "bed",
+     "garden"
     ],
     "a": 0,
-    "ar": "شنطة أختي"
+    "ar": "كرسي"
    }
   ]
  },
  {
-  "tag": "المهمة 4 — نجوم المراجعة ⭐",
+  "tag": "مستوى التحدي ⭐⭐⭐ — أصوات المراجعة 🏆",
   "rounds": [
    {
-    "q": "لا أحب الحلويات بالإنجليزي إيه يا بطل؟",
-    "emoji": "🍬",
-    "speak": "I don't like sweets.",
+    "q": "أصوات المراجعة — إبهام بالإنجليزي إيه؟",
+    "emoji": "👍",
+    "speak": "This is my thumb.",
     "opts": [
-     "get up",
-     "apple",
-     "I don't like sweets"
+     "wake up",
+     "kitchen",
+     "thumb"
     ],
     "a": 2,
-    "ar": "لا أحب الحلويات"
+    "ar": "إبهام"
    },
    {
-    "q": "يلعب كاراتيه بالإنجليزي إيه يا بطل؟",
-    "emoji": "🥋",
-    "speak": "I do karate.",
+    "q": "أصوات المراجعة — سمكة بالإنجليزي إيه؟",
+    "emoji": "🐟",
+    "speak": "This is a fish.",
     "opts": [
-     "do karate",
-     "eight o'clock",
-     "some milk"
+     "fish",
+     "bed",
+     "garden"
     ],
     "a": 0,
-    "ar": "يلعب كاراتيه"
+    "ar": "سمكة"
    },
    {
-    "q": "أذهب إلى النوم بالإنجليزي إيه يا بطل؟",
-    "emoji": "🌙",
-    "speak": "I go to bed at nine.",
+    "q": "أصوات المراجعة — كرسي بالإنجليزي إيه؟",
+    "emoji": "🪑",
+    "speak": "This is a chair.",
     "opts": [
-     "apple",
-     "go to bed",
-     "my sister's bag"
+     "kitchen",
+     "chair",
+     "thumb"
     ],
     "a": 1,
-    "ar": "أذهب إلى النوم"
+    "ar": "كرسي"
    },
    {
-    "q": "أي جملة صحيحة يا بطل؟",
-    "emoji": "🥛",
-    "speak": "I drink some milk.",
+    "q": "أصوات المراجعة — وردة بالإنجليزي إيه؟",
+    "emoji": "🌹",
+    "speak": "This is a rose.",
     "opts": [
-     "I get up at seven o'clock.",
-     "I like apples.",
-     "I drink some milk."
+     "garden",
+     "fish",
+     "rose"
     ],
     "a": 2,
-    "ar": "بعض اللبن"
+    "ar": "وردة"
+   },
+   {
+    "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+    "emoji": "🍳",
+    "speak": "There is a kitchen in my house.",
+    "word": "n/e/h/c/t/i/k",
+    "opts": [
+     "wake up",
+     "garden",
+     "kitchen"
+    ],
+    "a": 2,
+    "ar": "مطبخ"
    }
   ]
  }
@@ -499,7 +512,7 @@ function nextRound(){
     setTimeout(drawRound,900);
   }else{
     show("screen-win"); drawProgress();
-    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت المهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
+    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت الـ 4 مهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
     celebrate(true); setTimeout(()=>celebrate(true),1400);
     speak("Great job! You are a star!");
   }

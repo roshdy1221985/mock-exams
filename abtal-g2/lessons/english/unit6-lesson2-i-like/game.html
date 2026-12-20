@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>😋 لعبة أنا أحب ولا أحب — Unit 6 · Lesson 2: I like, I don't like</title>
+<title>💬 لعبة نتكلم عن بيتنا — Unit 6 · Lesson 2: Let's Talk about Our Home!</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -63,16 +63,16 @@
 <div class="wrap">
   <header>
     <div class="stars" id="starsBar">☆☆☆☆</div>
-    <div>😋 أنا أحب ولا أحب</div>
+    <div>💬 نتكلم عن بيتنا</div>
     <div class="points" id="pointsBox">⭐ <span id="points">0</span></div>
   </header>
-  <h1><span class="en">I like, I don't like</span></h1>
+  <h1><span class="en">Let's Talk about Our Home!</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — <span class="en">Unit 6 · Lesson 2</span></p>
   <div class="progress" id="progress"></div>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">😋⭐🎉</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>كل واحد فينا بيحب أكلات وميحبش أكلات تانية. يلا نتعلم نقول أنا بحب وأنا مبحبش بالإنجليزي!<br>عندك 4 مهمات قصيرة، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">💬⭐🎉</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>أهلًا يا بطل! يلا نقول بنعمل إيه في كل غرفة من غرف البيت!<br>هنلعب من السهل للمتوسط للتحدي، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
     <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
   </section>
 
@@ -100,268 +100,281 @@
 // ===== بيانات المهمات =====
 const MISSIONS = [
  {
-  "tag": "المهمة 1 — كلماتي الجديدة 😋",
+  "tag": "المستوى السهل ⭐ — كلماتي الجديدة 💬",
   "rounds": [
    {
-    "q": "أحب التفاح بالإنجليزي إيه يا بطل؟",
-    "emoji": "🍎",
-    "speak": "I like apples.",
+    "q": "يطبخ بالإنجليزي إيه يا بطل؟",
+    "emoji": "🍳",
+    "speak": "We cook in the kitchen.",
     "opts": [
-     "I don't like sweets",
-     "I like apples",
-     "I don't like chips"
+     "watch TV",
+     "cook",
+     "brush my teeth"
     ],
     "a": 1,
-    "ar": "أحب التفاح"
+    "ar": "يطبخ"
    },
    {
-    "q": "أحب الموز بالإنجليزي إيه يا بطل؟",
-    "emoji": "🍌",
-    "speak": "I like bananas.",
+    "q": "يأكل بالإنجليزي إيه يا بطل؟",
+    "emoji": "🍽️",
+    "speak": "I eat in the dining room.",
     "opts": [
-     "I like carrots",
-     "I like grapes",
-     "I like bananas"
+     "sleep",
+     "play",
+     "eat"
     ],
     "a": 2,
-    "ar": "أحب الموز"
+    "ar": "يأكل"
    },
    {
-    "q": "لا أحب الحلويات بالإنجليزي إيه يا بطل؟",
-    "emoji": "🍬",
-    "speak": "I don't like sweets.",
+    "q": "يشاهد التلفزيون بالإنجليزي إيه يا بطل؟",
+    "emoji": "📺",
+    "speak": "We watch TV in the living room.",
     "opts": [
-     "I don't like sweets",
-     "I don't like chips",
-     "yummy"
+     "watch TV",
+     "brush my teeth",
+     "kitchen"
     ],
     "a": 0,
-    "ar": "لا أحب الحلويات"
+    "ar": "يشاهد التلفزيون"
    },
    {
-    "q": "أحب الجزر بالإنجليزي إيه يا بطل؟",
-    "emoji": "🥕",
-    "speak": "I like carrots.",
+    "q": "ينام بالإنجليزي إيه يا بطل؟",
+    "emoji": "😴",
+    "speak": "I sleep in the bedroom.",
     "opts": [
-     "I like grapes",
-     "I like carrots",
-     "healthy"
+     "play",
+     "sleep",
+     "bathroom"
     ],
     "a": 1,
-    "ar": "أحب الجزر"
+    "ar": "ينام"
    },
    {
-    "q": "لا أحب الشيبسي بالإنجليزي إيه يا بطل؟",
-    "emoji": "🍟",
-    "speak": "I don't like chips.",
+    "q": "أغسل أسناني بالإنجليزي إيه يا بطل؟",
+    "emoji": "🪥",
+    "speak": "I brush my teeth in the bathroom.",
     "opts": [
-     "yummy",
-     "sweets",
-     "I don't like chips"
+     "kitchen",
+     "balcony",
+     "brush my teeth"
     ],
     "a": 2,
-    "ar": "لا أحب الشيبسي"
+    "ar": "أغسل أسناني"
    },
    {
-    "q": "أحب العنب بالإنجليزي إيه يا بطل؟",
-    "emoji": "🍇",
-    "speak": "I like grapes.",
+    "q": "يلعب بالإنجليزي إيه يا بطل؟",
+    "emoji": "🌳",
+    "speak": "I play in the garden.",
     "opts": [
-     "I like grapes",
-     "healthy",
-     "me too"
+     "play",
+     "bathroom",
+     "hall"
     ],
     "a": 0,
-    "ar": "أحب العنب"
+    "ar": "يلعب"
    }
   ]
  },
  {
-  "tag": "المهمة 2 — كلمة ومعنى 🔤",
+  "tag": "المستوى السهل ⭐ — كلمة ومعنى وحرف ناقص 🔤",
   "rounds": [
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🍎",
-    "speak": "I like apples.",
-    "word": "I like apples",
+    "emoji": "🍳",
+    "speak": "We cook in the kitchen.",
+    "word": "cook",
     "opts": [
-     "أحب الجزر",
-     "أحب العنب",
-     "أحب التفاح"
+     "ينام",
+     "يلعب",
+     "يطبخ"
     ],
     "a": 2,
-    "ar": "أحب التفاح"
+    "ar": "يطبخ"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🍌",
-    "speak": "I like bananas.",
-    "word": "I like bananas",
+    "emoji": "🍽️",
+    "speak": "I eat in the dining room.",
+    "word": "eat",
     "opts": [
-     "أحب الموز",
-     "لا أحب الشيبسي",
-     "لذيذ"
+     "يأكل",
+     "أغسل أسناني",
+     "مطبخ"
     ],
     "a": 0,
-    "ar": "أحب الموز"
+    "ar": "يأكل"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🍬",
-    "speak": "I don't like sweets.",
-    "word": "I don't like sweets",
+    "emoji": "📺",
+    "speak": "We watch TV in the living room.",
+    "word": "watch TV",
     "opts": [
-     "أحب العنب",
-     "لا أحب الحلويات",
-     "صحي"
+     "يلعب",
+     "يشاهد التلفزيون",
+     "حمام"
     ],
     "a": 1,
-    "ar": "لا أحب الحلويات"
+    "ar": "يشاهد التلفزيون"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🥕",
-    "speak": "I like carrots.",
-    "word": "I like carrots",
+    "emoji": "😴",
+    "speak": "I sleep in the bedroom.",
+    "word": "sleep",
     "opts": [
-     "لذيذ",
-     "حلويات",
-     "أحب الجزر"
+     "مطبخ",
+     "بلكونة",
+     "ينام"
     ],
     "a": 2,
-    "ar": "أحب الجزر"
+    "ar": "ينام"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🍟",
-    "speak": "I don't like chips.",
-    "word": "I don't like chips",
+    "q": "الحرف الناقص في كلمة مطبخ إيه؟",
+    "emoji": "🧑‍🍳",
+    "speak": "kitchen",
+    "word": "k _ tchen",
     "opts": [
-     "لا أحب الشيبسي",
-     "صحي",
-     "وأنا أيضًا"
-    ],
-    "a": 0,
-    "ar": "لا أحب الشيبسي"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🍇",
-    "speak": "I like grapes.",
-    "word": "I like grapes",
-    "opts": [
-     "حلويات",
-     "أحب العنب",
-     "أحب التفاح"
+     "e",
+     "i",
+     "u"
     ],
     "a": 1,
-    "ar": "أحب العنب"
+    "ar": "مطبخ"
+   },
+   {
+    "q": "الحرف الناقص في كلمة حمام إيه؟",
+    "emoji": "🛁",
+    "speak": "bathroom",
+    "word": "b _ throom",
+    "opts": [
+     "o",
+     "e",
+     "a"
+    ],
+    "a": 2,
+    "ar": "حمام"
    }
   ]
  },
  {
-  "tag": "المهمة 3 — جملتي الجميلة 💬",
+  "tag": "المستوى المتوسط ⭐⭐ — جملتي الجميلة 💬",
   "rounds": [
    {
-    "q": "هل تحب الموز؟ أقول إيه؟",
+    "q": "نسأل «أين تأكل؟» إزاي؟",
     "emoji": "❓",
-    "speak": "Do you like bananas?",
+    "speak": "Where do you eat?",
     "opts": [
-     "Do you like bananas?",
-     "Are you bananas?",
-     "Can you bananas?"
+     "Where do you eat?",
+     "What do you eat?",
+     "Who do you eat?"
     ],
     "a": 0,
-    "ar": "هل تحب الموز؟"
+    "ar": "أين تأكل؟"
    },
    {
-    "q": "نعم أحبه، أقول إيه؟",
-    "emoji": "✅",
-    "speak": "Yes, I do.",
+    "q": "بنتفرج على التلفزيون فين؟",
+    "emoji": "📺",
+    "speak": "We watch TV in the living room.",
     "opts": [
-     "No, I don't",
-     "Yes, I do",
-     "Yes, I can"
+     "in the bathroom",
+     "in the living room",
+     "in the kitchen"
     ],
     "a": 1,
-    "ar": "نعم، أحبه"
+    "ar": "نشاهد التلفزيون في غرفة المعيشة"
    },
    {
-    "q": "لا، لا أحبه، أقول إيه؟",
-    "emoji": "🚫",
-    "speak": "No, I don't.",
+    "q": "رتب: bedroom / my / in / sleep / I",
+    "emoji": "🛏️",
+    "speak": "I sleep in my bedroom at night.",
     "opts": [
-     "Yes, I do",
-     "No, I don't",
-     "Me too"
+     "bedroom my in sleep I",
+     "sleep I in my bedroom",
+     "I sleep in my bedroom."
     ],
-    "a": 1,
-    "ar": "لا، لا أحبه"
+    "a": 2,
+    "ar": "أنام في غرفة نومي ليلًا"
    },
    {
-    "q": "لذيذ بالإنجليزي إيه يا بطل؟",
-    "emoji": "😋",
-    "speak": "This apple is yummy!",
+    "q": "بلكونة بالإنجليزي إيه يا بطل؟",
+    "emoji": "🌅",
+    "speak": "I sit in the balcony.",
     "opts": [
-     "yummy",
-     "I like carrots",
-     "I like grapes"
+     "balcony",
+     "sleep",
+     "play"
     ],
     "a": 0,
-    "ar": "لذيذ"
+    "ar": "بلكونة"
    }
   ]
  },
  {
-  "tag": "المهمة 4 — ذوقي الجميل ⭐",
+  "tag": "مستوى التحدي ⭐⭐⭐ — أنشطة الغرف 🏆",
   "rounds": [
    {
-    "q": "صحي بالإنجليزي إيه يا بطل؟",
-    "emoji": "💪",
-    "speak": "Fruit is healthy.",
+    "q": "أنشطة الغرف — مطبخ بالإنجليزي إيه؟",
+    "emoji": "🧑‍🍳",
+    "speak": "Mom cooks in the kitchen.",
     "opts": [
-     "I don't like sweets",
-     "I don't like chips",
-     "healthy"
+     "watch TV",
+     "brush my teeth",
+     "kitchen"
     ],
     "a": 2,
-    "ar": "صحي"
+    "ar": "مطبخ"
    },
    {
-    "q": "حلويات بالإنجليزي إيه يا بطل؟",
-    "emoji": "🍭",
-    "speak": "Too many sweets hurt my teeth.",
+    "q": "أنشطة الغرف — حمام بالإنجليزي إيه؟",
+    "emoji": "🛁",
+    "speak": "I wash in the bathroom.",
     "opts": [
-     "sweets",
-     "I like carrots",
-     "I like grapes"
+     "bathroom",
+     "sleep",
+     "play"
     ],
     "a": 0,
-    "ar": "حلويات"
+    "ar": "حمام"
    },
    {
-    "q": "وأنا أيضًا بالإنجليزي إيه يا بطل؟",
-    "emoji": "🙋",
-    "speak": "I like apples. Me too!",
+    "q": "أنشطة الغرف — بلكونة بالإنجليزي إيه؟",
+    "emoji": "🌅",
+    "speak": "I sit in the balcony.",
     "opts": [
-     "I don't like chips",
-     "me too",
-     "yummy"
+     "brush my teeth",
+     "balcony",
+     "kitchen"
     ],
     "a": 1,
-    "ar": "وأنا أيضًا"
+    "ar": "بلكونة"
    },
    {
-    "q": "أي جملة صحيحة يا بطل؟",
-    "emoji": "🍇",
-    "speak": "I like grapes.",
+    "q": "أنشطة الغرف — صالة بالإنجليزي إيه؟",
+    "emoji": "🚪",
+    "speak": "The hall is big.",
     "opts": [
-     "I don't like sweets.",
-     "I don't like chips.",
-     "I like grapes."
+     "play",
+     "bathroom",
+     "hall"
     ],
     "a": 2,
-    "ar": "أحب العنب"
+    "ar": "صالة"
+   },
+   {
+    "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+    "emoji": "🪥",
+    "speak": "I brush my teeth in the bathroom.",
+    "word": "h/t/e/e/t/y/m/h/s/u/r/b",
+    "opts": [
+     "watch TV",
+     "play",
+     "brush my teeth"
+    ],
+    "a": 2,
+    "ar": "أغسل أسناني"
    }
   ]
  }
@@ -499,7 +512,7 @@ function nextRound(){
     setTimeout(drawRound,900);
   }else{
     show("screen-win"); drawProgress();
-    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت المهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
+    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت الـ 4 مهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
     celebrate(true); setTimeout(()=>celebrate(true),1400);
     speak("Great job! You are a star!");
   }

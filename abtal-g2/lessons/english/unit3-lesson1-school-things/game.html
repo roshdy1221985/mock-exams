@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🎒 لعبة أدواتي المدرسية — Unit 3 · Lesson 1: My school things</title>
+<title>🎬 لعبة أفعال الفصل — Unit 3 · Lesson 1: Classroom Actions</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -63,16 +63,16 @@
 <div class="wrap">
   <header>
     <div class="stars" id="starsBar">☆☆☆☆</div>
-    <div>🎒 أدواتي المدرسية</div>
+    <div>🎬 أفعال الفصل</div>
     <div class="points" id="pointsBox">⭐ <span id="points">0</span></div>
   </header>
-  <h1><span class="en">My school things</span></h1>
+  <h1><span class="en">Classroom Actions</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — <span class="en">Unit 3 · Lesson 1</span></p>
   <div class="progress" id="progress"></div>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">🎒⭐🎉</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>النهارده هنفتح الشنطة ونتعرف على أدواتنا المدرسية بالإنجليزي. جاهز؟ يلا بينا!<br>عندك 4 مهمات قصيرة، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">🎬⭐🎉</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>أهلًا يا بطل! يلا نتحرك ونتعلم أفعال الفصل بالإنجليزي!<br>هنلعب من السهل للمتوسط للتحدي، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
     <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
   </section>
 
@@ -100,268 +100,281 @@
 // ===== بيانات المهمات =====
 const MISSIONS = [
  {
-  "tag": "المهمة 1 — كلماتي الجديدة 🎒",
+  "tag": "المستوى السهل ⭐ — كلماتي الجديدة 🎬",
   "rounds": [
    {
-    "q": "كتاب بالإنجليزي إيه يا بطل؟",
-    "emoji": "📕",
-    "speak": "This is my book.",
+    "q": "يقرأ بالإنجليزي إيه يا بطل؟",
+    "emoji": "📖",
+    "speak": "I read a book.",
     "opts": [
-     "pen",
-     "book",
-     "rubber"
+     "draw",
+     "read",
+     "sit"
     ],
     "a": 1,
-    "ar": "كتاب"
+    "ar": "يقرأ"
    },
    {
-    "q": "قلم رصاص بالإنجليزي إيه يا بطل؟",
-    "emoji": "✏️",
-    "speak": "I write with a pencil.",
+    "q": "يكتب بالإنجليزي إيه يا بطل؟",
+    "emoji": "✍️",
+    "speak": "I write in my notebook.",
     "opts": [
-     "ruler",
-     "bag",
-     "pencil"
+     "clean",
+     "stand",
+     "write"
     ],
     "a": 2,
-    "ar": "قلم رصاص"
+    "ar": "يكتب"
    },
    {
-    "q": "قلم جاف بالإنجليزي إيه يا بطل؟",
-    "emoji": "🖊️",
-    "speak": "This is a blue pen.",
+    "q": "يرسم بالإنجليزي إيه يا بطل؟",
+    "emoji": "🎨",
+    "speak": "I draw a picture.",
     "opts": [
-     "pen",
-     "rubber",
-     "scissors"
+     "draw",
+     "sit",
+     "sing"
     ],
     "a": 0,
-    "ar": "قلم جاف"
+    "ar": "يرسم"
    },
    {
-    "q": "مسطرة بالإنجليزي إيه يا بطل؟",
-    "emoji": "📏",
-    "speak": "The ruler is long.",
+    "q": "ينظف بالإنجليزي إيه يا بطل؟",
+    "emoji": "🧹",
+    "speak": "I clean my desk.",
     "opts": [
-     "bag",
-     "ruler",
-     "glue"
+     "stand",
+     "clean",
+     "play"
     ],
     "a": 1,
-    "ar": "مسطرة"
+    "ar": "ينظف"
    },
    {
-    "q": "ممحاة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🧽",
-    "speak": "I have a rubber.",
+    "q": "يجلس بالإنجليزي إيه يا بطل؟",
+    "emoji": "🪑",
+    "speak": "I sit on my chair.",
     "opts": [
-     "scissors",
-     "paper",
-     "rubber"
+     "sing",
+     "color",
+     "sit"
     ],
     "a": 2,
-    "ar": "ممحاة"
+    "ar": "يجلس"
    },
    {
-    "q": "شنطة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🎒",
-    "speak": "My bag is red.",
+    "q": "يقف بالإنجليزي إيه يا بطل؟",
+    "emoji": "🧍",
+    "speak": "I stand up.",
     "opts": [
-     "bag",
-     "glue",
-     "crayon"
+     "stand",
+     "play",
+     "open"
     ],
     "a": 0,
-    "ar": "شنطة"
+    "ar": "يقف"
    }
   ]
  },
  {
-  "tag": "المهمة 2 — كلمة ومعنى 🔤",
+  "tag": "المستوى السهل ⭐ — كلمة ومعنى وحرف ناقص 🔤",
   "rounds": [
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "📕",
-    "speak": "This is my book.",
-    "word": "book",
+    "emoji": "📖",
+    "speak": "I read a book.",
+    "word": "read",
     "opts": [
-     "مسطرة",
-     "شنطة",
-     "كتاب"
+     "ينظف",
+     "يقف",
+     "يقرأ"
     ],
     "a": 2,
-    "ar": "كتاب"
+    "ar": "يقرأ"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "✏️",
-    "speak": "I write with a pencil.",
-    "word": "pencil",
+    "emoji": "✍️",
+    "speak": "I write in my notebook.",
+    "word": "write",
     "opts": [
-     "قلم رصاص",
-     "ممحاة",
-     "مقص"
+     "يكتب",
+     "يجلس",
+     "يغني"
     ],
     "a": 0,
-    "ar": "قلم رصاص"
+    "ar": "يكتب"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🖊️",
-    "speak": "This is a blue pen.",
-    "word": "pen",
+    "emoji": "🎨",
+    "speak": "I draw a picture.",
+    "word": "draw",
     "opts": [
-     "شنطة",
-     "قلم جاف",
-     "صمغ"
+     "يقف",
+     "يرسم",
+     "يلعب"
     ],
     "a": 1,
-    "ar": "قلم جاف"
+    "ar": "يرسم"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "📏",
-    "speak": "The ruler is long.",
-    "word": "ruler",
+    "emoji": "🧹",
+    "speak": "I clean my desk.",
+    "word": "clean",
     "opts": [
-     "مقص",
-     "ورقة",
-     "مسطرة"
+     "يغني",
+     "يلون",
+     "ينظف"
     ],
     "a": 2,
-    "ar": "مسطرة"
+    "ar": "ينظف"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🧽",
-    "speak": "I have a rubber.",
-    "word": "rubber",
+    "q": "الحرف الناقص في كلمة يغني إيه؟",
+    "emoji": "🎵",
+    "speak": "sing",
+    "word": "s _ ng",
     "opts": [
-     "ممحاة",
-     "صمغ",
-     "قلم تلوين"
-    ],
-    "a": 0,
-    "ar": "ممحاة"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🎒",
-    "speak": "My bag is red.",
-    "word": "bag",
-    "opts": [
-     "ورقة",
-     "شنطة",
-     "كتاب"
+     "e",
+     "i",
+     "u"
     ],
     "a": 1,
-    "ar": "شنطة"
+    "ar": "يغني"
+   },
+   {
+    "q": "الحرف الناقص في كلمة يلعب إيه؟",
+    "emoji": "⚽",
+    "speak": "play",
+    "word": "pl _ y",
+    "opts": [
+     "o",
+     "e",
+     "a"
+    ],
+    "a": 2,
+    "ar": "يلعب"
    }
   ]
  },
  {
-  "tag": "المهمة 3 — جملتي الجميلة 💬",
+  "tag": "المستوى المتوسط ⭐⭐ — جملتي الجميلة 💬",
   "rounds": [
    {
-    "q": "المقلمة بالإنجليزي إيه؟",
-    "emoji": "👝",
-    "speak": "This is my pencil case.",
+    "q": "«ألعب مع أصدقائي» بالإنجليزي؟",
+    "emoji": "⚽",
+    "speak": "I play with my friends.",
     "opts": [
-     "pencil case",
-     "school bag",
-     "notebook"
+     "I play with my friends.",
+     "I read with my friends.",
+     "I sit with my friends."
     ],
     "a": 0,
-    "ar": "هذه مقلمتي"
+    "ar": "ألعب مع أصدقائي"
    },
    {
-    "q": "أقلام التلوين بالإنجليزي إيه؟",
+    "q": "ألون بالإنجليزي إيه؟",
     "emoji": "🖍️",
-    "speak": "I have crayons.",
+    "speak": "I color a picture.",
     "opts": [
-     "pens",
-     "crayons",
-     "rulers"
+     "clean",
+     "color",
+     "stand"
     ],
     "a": 1,
-    "ar": "عندي أقلام تلوين"
+    "ar": "ألون صورة"
    },
    {
-    "q": "الكراسة بالإنجليزي إيه؟",
-    "emoji": "📓",
-    "speak": "This is my notebook.",
+    "q": "أي جملة صحيحة؟",
+    "emoji": "🎵",
+    "speak": "I sing a song.",
     "opts": [
-     "book",
-     "bag",
-     "notebook"
+     "I sing my desk.",
+     "I clean a song.",
+     "I sing a song."
     ],
     "a": 2,
-    "ar": "هذه كراستي"
+    "ar": "أغني أغنية"
    },
    {
-    "q": "مقص بالإنجليزي إيه يا بطل؟",
-    "emoji": "✂️",
-    "speak": "I cut with scissors.",
+    "q": "يلون بالإنجليزي إيه يا بطل؟",
+    "emoji": "🖍️",
+    "speak": "I color.",
     "opts": [
-     "scissors",
-     "ruler",
-     "bag"
+     "color",
+     "clean",
+     "stand"
     ],
     "a": 0,
-    "ar": "مقص"
+    "ar": "يلون"
    }
   ]
  },
  {
-  "tag": "المهمة 4 — في شنطتي ⭐",
+  "tag": "مستوى التحدي ⭐⭐⭐ — أفعال أكتر 🏆",
   "rounds": [
    {
-    "q": "صمغ بالإنجليزي إيه يا بطل؟",
-    "emoji": "🧴",
-    "speak": "I stick with glue.",
+    "q": "أفعال أكتر — يغني بالإنجليزي إيه؟",
+    "emoji": "🎵",
+    "speak": "I sing.",
     "opts": [
-     "pen",
-     "rubber",
-     "glue"
+     "draw",
+     "sit",
+     "sing"
     ],
     "a": 2,
-    "ar": "صمغ"
+    "ar": "يغني"
    },
    {
-    "q": "ورقة بالإنجليزي إيه يا بطل؟",
-    "emoji": "📄",
-    "speak": "This is white paper.",
+    "q": "أفعال أكتر — يلعب بالإنجليزي إيه؟",
+    "emoji": "⚽",
+    "speak": "I play.",
     "opts": [
-     "paper",
-     "ruler",
-     "bag"
+     "play",
+     "clean",
+     "stand"
     ],
     "a": 0,
-    "ar": "ورقة"
+    "ar": "يلعب"
    },
    {
-    "q": "قلم تلوين بالإنجليزي إيه يا بطل؟",
+    "q": "أفعال أكتر — يلون بالإنجليزي إيه؟",
     "emoji": "🖍️",
-    "speak": "The crayon is green.",
+    "speak": "I color.",
     "opts": [
-     "rubber",
-     "crayon",
-     "scissors"
+     "sit",
+     "color",
+     "sing"
     ],
     "a": 1,
-    "ar": "قلم تلوين"
+    "ar": "يلون"
    },
    {
-    "q": "أي جملة صحيحة يا بطل؟",
-    "emoji": "🎒",
-    "speak": "My bag is red.",
+    "q": "أفعال أكتر — يفتح بالإنجليزي إيه؟",
+    "emoji": "🚪",
+    "speak": "Open the door.",
     "opts": [
-     "This is a blue pen.",
-     "I have a rubber.",
-     "My bag is red."
+     "stand",
+     "play",
+     "open"
     ],
     "a": 2,
-    "ar": "شنطة"
+    "ar": "يفتح"
+   },
+   {
+    "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+    "emoji": "🪑",
+    "speak": "I sit on my chair.",
+    "word": "t/i/s",
+    "opts": [
+     "draw",
+     "stand",
+     "sit"
+    ],
+    "a": 2,
+    "ar": "يجلس"
    }
   ]
  }
@@ -499,7 +512,7 @@ function nextRound(){
     setTimeout(drawRound,900);
   }else{
     show("screen-win"); drawProgress();
-    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت المهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
+    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت الـ 4 مهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
     celebrate(true); setTimeout(()=>celebrate(true),1400);
     speak("Great job! You are a star!");
   }

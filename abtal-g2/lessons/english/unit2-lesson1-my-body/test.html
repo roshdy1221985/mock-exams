@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>📝 اختبار جسمي — Unit 2 · Lesson 1: My body</title>
+<title>📝 اختبار الألوان والأشكال — Unit 2 · Lesson 1: Colors and Shapes</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -21,6 +21,7 @@
   .bigbtn.blue{background:linear-gradient(180deg,#42a5f5,#1e88e5);box-shadow:0 6px 0 #1565c0}
   .bigbtn.orange{background:linear-gradient(180deg,#ffb74d,#fb8c00);box-shadow:0 6px 0 #e65100}
   .qcard{background:#fff;border-radius:26px;padding:18px 16px;box-shadow:0 6px 20px rgba(0,0,0,.13);margin-bottom:16px;position:relative}
+  .speakBtn{font-size:22px;font-weight:900;border:4px solid #ce93d8;background:#f3e5f5;color:#6a1b9a;border-radius:999px;padding:8px 22px;cursor:pointer;font-family:inherit;margin:6px 0}
   .qnum{display:inline-block;background:#1e88e5;color:#fff;font-size:19px;font-weight:800;border-radius:999px;padding:3px 16px}
   .qtext{font-size:25px;font-weight:800;line-height:1.6;margin:10px 0 4px}
   .qemoji{font-size:72px;text-align:center;line-height:1.2}
@@ -60,15 +61,15 @@
 <div id="praise" class="hidden"><span id="praiseText"></span></div>
 <div class="wrap">
   <header>
-    <div>📝 اختبار جسمي</div>
-    <div>🧍 <span class="en">Unit 2 · Lesson 1</span></div>
+    <div>📝 اختبار الألوان والأشكال</div>
+    <div>🎨 <span class="en">Unit 2 · Lesson 1</span></div>
   </header>
-  <h1><span class="en">My body</span></h1>
+  <h1><span class="en">Colors and Shapes</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — اختبار إلكتروني</p>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">🧍📝⭐</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 10 أسئلة قصيرة عن أجزاء الجسم.<br>اختار إجابة لكل سؤال، ولما تخلص دوس «سلّم الاختبار»<br>وهنحتفل بيك ونراجع مع بعض! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">🎨📝⭐</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 12 سؤالًا عن الألوان والأشكال، من السهل للمتوسط للتحدي.<br>اختار إجابة لكل سؤال، ولما تخلص دوس «سلّم الاختبار»<br>وهنحتفل بيك ونراجع مع بعض! 🎉</p>
     <button class="bigbtn" onclick="startTest()">ابدأ الاختبار ▶</button>
   </section>
 
@@ -94,130 +95,181 @@
 </div>
 
 <script>
-// ===== أسئلة أصلية — كل سؤال فكرة مختلفة =====
+// ===== أسئلة أصلية متدرجة: سهل ثم متوسط ثم تحدٍّ =====
 const QUESTIONS = [
  {
-  "idea": "مفردة: رأس",
-  "emoji": "🧒",
-  "q": "ده إيه يا بطل؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة أحمر",
+  "emoji": "🔴",
+  "q": "أحمر بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "hand",
-   "head",
-   "leg"
+   "green",
+   "red",
+   "circle"
   ],
   "a": 1,
-  "why": "🧒 رأس بالإنجليزي <b class='en'>head</b>، وشعر <b class='en'>hair</b>."
+  "speak": "This is red.",
+  "why": "🔴 أحمر بالإنجليزي <b class='en'>red</b>."
  },
  {
-  "idea": "مفردة: عيون",
-  "emoji": "👀",
-  "q": "بنشوف بإيه؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة أخضر",
+  "emoji": "🟢",
+  "q": "أخضر بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "ears",
-   "eyes",
-   "teeth"
-  ],
-  "a": 1,
-  "why": "👀 عيون بالإنجليزي <b class='en'>eyes</b>، وآذان <b class='en'>ears</b>."
- },
- {
-  "idea": "مفردة: أنف",
-  "emoji": "👃🌸",
-  "q": "بنشم الوردة بإيه؟",
-  "opts": [
-   "nose",
-   "mouth",
-   "hair"
+   "green",
+   "circle",
+   "yellow"
   ],
   "a": 0,
-  "why": "👃 أنف بالإنجليزي <b class='en'>nose</b>."
+  "speak": "This is green.",
+  "why": "🟢 أخضر بالإنجليزي <b class='en'>green</b>."
  },
  {
-  "idea": "مفردة: أسنان",
-  "emoji": "🦷",
-  "q": "أسناننا البيضاء اسمها إيه؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة دائرة",
+  "emoji": "⭕",
+  "q": "دائرة بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "toes",
-   "ears",
-   "teeth"
+   "yellow",
+   "black",
+   "circle"
   ],
   "a": 2,
-  "why": "🦷 أسنان بالإنجليزي <b class='en'>teeth</b>."
+  "speak": "This is a circle.",
+  "why": "⭕ دائرة بالإنجليزي <b class='en'>circle</b>."
  },
  {
-  "idea": "مفردة: يد",
-  "emoji": "✋",
-  "q": "إيدك اللي بتصفق اسمها إيه؟",
+  "level": "سهل ⭐",
+  "idea": "معنى blue",
+  "emoji": "🔵",
+  "q": "كلمة <span class='en'>blue</span> معناها إيه؟",
   "opts": [
-   "foot",
-   "hand",
-   "arm"
-  ],
-  "a": 1,
-  "why": "✋ يد بالإنجليزي <b class='en'>hand</b>، وذراع <b class='en'>arm</b>."
- },
- {
-  "idea": "مفردة: قدم/قدمان",
-  "emoji": "🦶🦶",
-  "q": "قدمين اتنين مع بعض اسمهم إيه؟",
-  "opts": [
-   "foots",
-   "feet",
-   "hands"
-  ],
-  "a": 1,
-  "why": "🦶 قدم واحدة <b class='en'>foot</b>، وقدمان <b class='en'>feet</b>."
- },
- {
-  "idea": "أمر: المس أنفك",
-  "emoji": "👉👃",
-  "q": "جملة «المس أنفك» بالإنجليزي إيه؟",
-  "opts": [
-   "Touch your ears",
-   "Touch your leg",
-   "Touch your nose"
-  ],
-  "a": 2,
-  "why": "👃 <b class='en'>Touch your nose</b> يعني المس أنفك."
- },
- {
-  "idea": "معنى كلمة mouth",
-  "emoji": "👄",
-  "q": "كلمة <span class='en'>mouth</span> معناها إيه؟",
-  "opts": [
-   "فم",
-   "شعر",
-   "ساق"
+   "أزرق",
+   "دائرة",
+   "أصفر"
   ],
   "a": 0,
-  "why": "👄 <b class='en'>mouth</b> يعني فم."
+  "speak": "This is blue.",
+  "why": "🔵 <b class='en'>blue</b> يعني أزرق."
  },
  {
-  "idea": "مفردة: شعر",
-  "emoji": "💇",
-  "q": "شعرك الجميل اسمه إيه؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "🔺",
+  "q": "المثلث بالإنجليزي إيه؟",
   "opts": [
-   "hair",
-   "head",
-   "nose"
+   "triangle",
+   "circle",
+   "square"
   ],
   "a": 0,
-  "why": "💇 شعر بالإنجليزي <b class='en'>hair</b>."
+  "speak": "This is a triangle.",
+  "why": "🔺 مثلث <b class=\"en\">triangle</b>."
  },
  {
-  "idea": "مفردة: ساق",
-  "emoji": "🦵",
-  "q": "رجلك اللي بتجري وبتقفز اسمها إيه؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "🎨",
+  "q": "نسأل عن اللون إزاي؟",
   "opts": [
-   "arm",
-   "ear",
-   "leg"
+   "What is your name?",
+   "What color is this?",
+   "Where is the door?"
+  ],
+  "a": 1,
+  "speak": "What color is this?",
+  "why": "🎨 <b class=\"en\">What color is this?</b> يعني ما هذا اللون؟"
+ },
+ {
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "🔴",
+  "q": "«دائرة حمراء» بالإنجليزي؟",
+  "opts": [
+   "This is a blue square.",
+   "This is a green triangle.",
+   "This is a red circle."
   ],
   "a": 2,
-  "why": "🦵 ساق بالإنجليزي <b class='en'>leg</b>."
+  "speak": "This is a red circle.",
+  "why": "🔴 اللون قبل الشكل: <b class=\"en\">red circle</b>."
+ },
+ {
+  "level": "متوسط ⭐⭐",
+  "idea": "جملة صحيحة",
+  "emoji": "🟨",
+  "q": "أي جملة صحيحة يا بطل؟",
+  "opts": [
+   "This is green.",
+   "This is a circle.",
+   "This is a square."
+  ],
+  "a": 2,
+  "speak": "This is a square.",
+  "why": "🟨 الجملة الصحيحة <b class='en'>This is a square.</b> يعني مربع."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "ألوان أكتر",
+  "emoji": "🟡",
+  "q": "ألوان أكتر — أصفر بالإنجليزي إيه؟",
+  "opts": [
+   "yellow",
+   "orange",
+   "square"
+  ],
+  "a": 0,
+  "speak": "This is yellow.",
+  "why": "🟡 أصفر بالإنجليزي <b class='en'>yellow</b>."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "ألوان أكتر",
+  "emoji": "⚪",
+  "q": "ألوان أكتر — أبيض بالإنجليزي إيه؟",
+  "opts": [
+   "circle",
+   "white",
+   "yellow"
+  ],
+  "a": 1,
+  "speak": "This is white.",
+  "why": "⚪ أبيض بالإنجليزي <b class='en'>white</b>."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "حرف ناقص",
+  "emoji": "⚫",
+  "q": "الحرف الناقص في كلمة أسود إيه؟",
+  "word": "bl _ ck",
+  "opts": [
+   "o",
+   "e",
+   "a"
+  ],
+  "a": 2,
+  "speak": "black",
+  "why": "⚫ الكلمة <b class='en'>black</b> والحرف الناقص <b class='en'>a</b>."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "ترتيب حروف",
+  "emoji": "🟣",
+  "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+  "word": "e/l/p/r/u/p",
+  "opts": [
+   "blue",
+   "purple",
+   "orange"
+  ],
+  "a": 1,
+  "speak": "This is purple.",
+  "why": "🟣 الكلمة الصحيحة <b class='en'>purple</b> يعني بنفسجي."
  }
 ];
 const LETTERS=["A","B","C"];
+function speakQ(qi){try{const u=new SpeechSynthesisUtterance(QUESTIONS[qi].speak);u.lang="en-US";u.rate=0.8;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("en"));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 let answers=new Array(QUESTIONS.length).fill(-1), submitted=false;
 
 // ===== الصوت: احتفال وتصفيق بـ WebAudio =====
@@ -283,8 +335,10 @@ function startTest(){
   const box=document.getElementById("questions"); box.classList.remove("hidden"); box.innerHTML="";
   QUESTIONS.forEach((q,qi)=>{
     const card=document.createElement("section"); card.className="qcard"; card.id="q"+qi;
-    let html="<span class='qnum'>السؤال "+(qi+1)+" / "+QUESTIONS.length+"</span>";
+    let html="<span class='qnum'>السؤال "+(qi+1)+" / 10</span>";
+    html+="<span class='qnum'>"+(q.level||'')+"</span>";
     html+="<p class='qtext'>"+q.q+"</p>";
+    if(q.speak) html+="<button class='speakBtn' onclick='speakQ("+qi+")'>🔊 اسمع النطق</button>";
     if(q.emoji) html+="<div class='qemoji'>"+q.emoji+"</div>";
     if(q.word) html+="<div class='qword en'>"+q.word+"</div>";
     html+="<div class='opts'>";
@@ -328,7 +382,7 @@ function submitTest(){
                              "💪 برافو إنك كملت يا بطل! المراجعة هتخليك أقوى!";
   document.getElementById("resultText").textContent=praise;
   document.getElementById("scoreBig").innerHTML="<span class='en'>"+score+" / "+QUESTIONS.length+"</span>";
-  const stars = score===QUESTIONS.length?5 : score>=Math.ceil(QUESTIONS.length*0.8)?4 : score>=Math.ceil(QUESTIONS.length*0.6)?3 : score>=Math.ceil(QUESTIONS.length*0.4)?2 : 1;
+  const stars = score===10?5 : score>=Math.ceil(QUESTIONS.length*0.8)?4 : score>=Math.ceil(QUESTIONS.length*0.6)?3 : score>=4?2 : 1;
   document.getElementById("scoreStars").textContent="⭐".repeat(stars)+"☆".repeat(5-stars);
   window.scrollTo(0,0);
   // احتفال كامل بعد التسليم

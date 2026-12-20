@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>📝 اختبار أعداد الأبطال — Unit 4 · Lesson 2: Numbers 11 to 20</title>
+<title>📝 اختبار كل شيء عني — Unit 4 · Lesson 2: All About Me</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -21,6 +21,7 @@
   .bigbtn.blue{background:linear-gradient(180deg,#42a5f5,#1e88e5);box-shadow:0 6px 0 #1565c0}
   .bigbtn.orange{background:linear-gradient(180deg,#ffb74d,#fb8c00);box-shadow:0 6px 0 #e65100}
   .qcard{background:#fff;border-radius:26px;padding:18px 16px;box-shadow:0 6px 20px rgba(0,0,0,.13);margin-bottom:16px;position:relative}
+  .speakBtn{font-size:22px;font-weight:900;border:4px solid #ce93d8;background:#f3e5f5;color:#6a1b9a;border-radius:999px;padding:8px 22px;cursor:pointer;font-family:inherit;margin:6px 0}
   .qnum{display:inline-block;background:#1e88e5;color:#fff;font-size:19px;font-weight:800;border-radius:999px;padding:3px 16px}
   .qtext{font-size:25px;font-weight:800;line-height:1.6;margin:10px 0 4px}
   .qemoji{font-size:72px;text-align:center;line-height:1.2}
@@ -60,15 +61,15 @@
 <div id="praise" class="hidden"><span id="praiseText"></span></div>
 <div class="wrap">
   <header>
-    <div>📝 اختبار أعداد الأبطال</div>
-    <div>🔢 <span class="en">Unit 4 · Lesson 2</span></div>
+    <div>📝 اختبار كل شيء عني</div>
+    <div>😊 <span class="en">Unit 4 · Lesson 2</span></div>
   </header>
-  <h1><span class="en">Numbers 11 to 20</span></h1>
+  <h1><span class="en">All About Me</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — اختبار إلكتروني</p>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">🔢📝⭐</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 10 سؤالًا قصيرًا عن أعداد الأبطال.<br>اختار إجابة لكل سؤال، ولما تخلص دوس «سلّم الاختبار»<br>وهنحتفل بيك ونراجع مع بعض! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">😊📝⭐</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 12 سؤالًا عن كل شيء عني، من السهل للمتوسط للتحدي.<br>اختار إجابة لكل سؤال، ولما تخلص دوس «سلّم الاختبار»<br>وهنحتفل بيك ونراجع مع بعض! 🎉</p>
     <button class="bigbtn" onclick="startTest()">ابدأ الاختبار ▶</button>
   </section>
 
@@ -94,130 +95,181 @@
 </div>
 
 <script>
-// ===== أسئلة أصلية — كل سؤال فكرة مختلفة =====
+// ===== أسئلة أصلية متدرجة: سهل ثم متوسط ثم تحدٍّ =====
 const QUESTIONS = [
  {
-  "idea": "مفردة: 11",
-  "emoji": "1️⃣",
-  "q": "11 بالإنجليزي إيه يا بطل؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة أم",
+  "emoji": "👩",
+  "q": "أم بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "thirteen",
-   "eleven",
-   "seventeen"
+   "sister",
+   "mother",
+   "grandmother"
   ],
   "a": 1,
-  "why": "1️⃣ 11 بالإنجليزي <b class='en'>eleven</b>."
+  "speak": "My mother is kind.",
+  "why": "👩 أم بالإنجليزي <b class='en'>mother</b>."
  },
  {
-  "idea": "مفردة: 13",
-  "emoji": "3️⃣",
-  "q": "13 بالإنجليزي إيه يا بطل؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة أخت",
+  "emoji": "👧",
+  "q": "أخت بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "thirteen",
-   "seventeen",
-   "fourteen"
+   "sister",
+   "grandmother",
+   "nose"
   ],
   "a": 0,
-  "why": "3️⃣ 13 بالإنجليزي <b class='en'>thirteen</b>."
+  "speak": "My sister is happy.",
+  "why": "👧 أخت بالإنجليزي <b class='en'>sister</b>."
  },
  {
-  "idea": "مفردة: 17",
-  "emoji": "7️⃣",
-  "q": "17 بالإنجليزي إيه يا بطل؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة جدة",
+  "emoji": "👵",
+  "q": "جدة بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "fourteen",
-   "eighteen",
-   "seventeen"
+   "nose",
+   "glue",
+   "grandmother"
   ],
   "a": 2,
-  "why": "7️⃣ 17 بالإنجليزي <b class='en'>seventeen</b>."
+  "speak": "My grandmother is kind.",
+  "why": "👵 جدة بالإنجليزي <b class='en'>grandmother</b>."
  },
  {
-  "idea": "معنى twelve",
-  "emoji": "2️⃣",
-  "q": "كلمة <span class='en'>twelve</span> معناها إيه؟",
+  "level": "سهل ⭐",
+  "idea": "معنى father",
+  "emoji": "👨",
+  "q": "كلمة <span class='en'>father</span> معناها إيه؟",
   "opts": [
-   "12",
-   "17",
-   "14"
+   "أب",
+   "جدة",
+   "أنف"
   ],
   "a": 0,
-  "why": "2️⃣ <b class='en'>twelve</b> يعني 12."
+  "speak": "My father is tall.",
+  "why": "👨 <b class='en'>father</b> يعني أب."
  },
  {
-  "idea": "معنى nineteen",
-  "emoji": "9️⃣",
-  "q": "كلمة <span class='en'>nineteen</span> معناها إيه؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "😊",
+  "q": "أي جملة صحيحة؟",
   "opts": [
-   "18",
-   "19",
-   "11"
-  ],
-  "a": 1,
-  "why": "9️⃣ <b class='en'>nineteen</b> يعني 19."
- },
- {
-  "idea": "تركيب: 20",
-  "emoji": "🔢",
-  "q": "العدد 20 بالإنجليزي إيه؟",
-  "opts": [
-   "twelve",
-   "twenty",
-   "two"
-  ],
-  "a": 1,
-  "why": "🔢 <b class=\"en\">20</b> يعني <b class=\"en\">twenty</b>، و<b class=\"en\">12</b> يعني <b class=\"en\">twelve</b>."
- },
- {
-  "idea": "تركيب: كم كرة؟",
-  "emoji": "⚽",
-  "q": "كم كرة؟ أقول إيه؟",
-  "opts": [
-   "How many balls?",
-   "How old balls?",
-   "Where balls?"
+   "My grandmother is kind.",
+   "Kind is my grandmother.",
+   "My grandmother kind is."
   ],
   "a": 0,
-  "why": "⚽ <b class=\"en\">How many</b> يعني كم للعدد."
+  "speak": "My grandmother is kind.",
+  "why": "😊 <b class=\"en\">My grandmother is kind.</b>"
  },
  {
-  "idea": "تركيب: عندي 14 كرة",
-  "emoji": "🏀",
-  "q": "عندي 14 كرة، أقول إيه؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "👉",
+  "q": "أكمل: This is ___ sister. (أختك)",
   "opts": [
-   "I have forty balls",
-   "I have fourteen balls",
-   "I have four balls"
+   "my",
+   "your",
+   "a"
   ],
   "a": 1,
-  "why": "🏀 <b class=\"en\">14</b> يعني <b class=\"en\">fourteen</b>."
+  "speak": "This is your sister.",
+  "why": "👉 أختك <b class=\"en\">your sister</b>."
  },
  {
-  "idea": "مفردة: 14",
-  "emoji": "4️⃣",
-  "q": "14 بالإنجليزي إيه يا بطل؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "🔤",
+  "q": "الحرف الناقص: moth _ r",
   "opts": [
-   "twelve",
-   "fourteen",
-   "fifteen"
+   "a",
+   "i",
+   "e"
   ],
-  "a": 1,
-  "why": "4️⃣ 14 بالإنجليزي <b class='en'>fourteen</b>."
+  "a": 2,
+  "speak": "mother",
+  "why": "🔤 كلمة <b class=\"en\">mother</b> فيها حرف <b class=\"en\">e</b>."
  },
  {
-  "idea": "مفردة: 18",
-  "emoji": "8️⃣",
-  "q": "18 بالإنجليزي إيه يا بطل؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "جملة صحيحة",
+  "emoji": "👴",
+  "q": "أي جملة صحيحة يا بطل؟",
   "opts": [
-   "eighteen",
-   "fifteen",
-   "nineteen"
+   "My sister is happy.",
+   "My grandmother is kind.",
+   "My grandfather is tall."
+  ],
+  "a": 2,
+  "speak": "My grandfather is tall.",
+  "why": "👴 الجملة الصحيحة <b class='en'>My grandfather is tall.</b> يعني جد."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "صوتا o و u الطويلان",
+  "emoji": "👃",
+  "q": "صوتا o و u الطويلان — أنف بالإنجليزي إيه؟",
+  "opts": [
+   "nose",
+   "brother",
+   "grandfather"
   ],
   "a": 0,
-  "why": "8️⃣ 18 بالإنجليزي <b class='en'>eighteen</b>."
+  "speak": "This is my nose.",
+  "why": "👃 أنف بالإنجليزي <b class='en'>nose</b>."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "صوتا o و u الطويلان",
+  "emoji": "🌹",
+  "q": "صوتا o و u الطويلان — وردة بالإنجليزي إيه؟",
+  "opts": [
+   "grandmother",
+   "rose",
+   "nose"
+  ],
+  "a": 1,
+  "speak": "This is a rose.",
+  "why": "🌹 وردة بالإنجليزي <b class='en'>rose</b>."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "حرف ناقص",
+  "emoji": "🧴",
+  "q": "الحرف الناقص في كلمة صمغ إيه؟",
+  "word": "gl _ e",
+  "opts": [
+   "i",
+   "a",
+   "u"
+  ],
+  "a": 2,
+  "speak": "glue",
+  "why": "🧴 الكلمة <b class='en'>glue</b> والحرف الناقص <b class='en'>u</b>."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "ترتيب حروف",
+  "emoji": "🧊",
+  "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+  "word": "e/b/u/c",
+  "opts": [
+   "father",
+   "cube",
+   "brother"
+  ],
+  "a": 1,
+  "speak": "This is a cube.",
+  "why": "🧊 الكلمة الصحيحة <b class='en'>cube</b> يعني مكعب."
  }
 ];
 const LETTERS=["A","B","C"];
+function speakQ(qi){try{const u=new SpeechSynthesisUtterance(QUESTIONS[qi].speak);u.lang="en-US";u.rate=0.8;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("en"));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 let answers=new Array(QUESTIONS.length).fill(-1), submitted=false;
 
 // ===== الصوت: احتفال وتصفيق بـ WebAudio =====
@@ -283,8 +335,10 @@ function startTest(){
   const box=document.getElementById("questions"); box.classList.remove("hidden"); box.innerHTML="";
   QUESTIONS.forEach((q,qi)=>{
     const card=document.createElement("section"); card.className="qcard"; card.id="q"+qi;
-    let html="<span class='qnum'>السؤال "+(qi+1)+" / "+QUESTIONS.length+"</span>";
+    let html="<span class='qnum'>السؤال "+(qi+1)+" / 10</span>";
+    html+="<span class='qnum'>"+(q.level||'')+"</span>";
     html+="<p class='qtext'>"+q.q+"</p>";
+    if(q.speak) html+="<button class='speakBtn' onclick='speakQ("+qi+")'>🔊 اسمع النطق</button>";
     if(q.emoji) html+="<div class='qemoji'>"+q.emoji+"</div>";
     if(q.word) html+="<div class='qword en'>"+q.word+"</div>";
     html+="<div class='opts'>";
@@ -328,7 +382,7 @@ function submitTest(){
                              "💪 برافو إنك كملت يا بطل! المراجعة هتخليك أقوى!";
   document.getElementById("resultText").textContent=praise;
   document.getElementById("scoreBig").innerHTML="<span class='en'>"+score+" / "+QUESTIONS.length+"</span>";
-  const stars = score===QUESTIONS.length?5 : score>=Math.ceil(QUESTIONS.length*0.8)?4 : score>=Math.ceil(QUESTIONS.length*0.6)?3 : score>=Math.ceil(QUESTIONS.length*0.4)?2 : 1;
+  const stars = score===10?5 : score>=Math.ceil(QUESTIONS.length*0.8)?4 : score>=Math.ceil(QUESTIONS.length*0.6)?3 : score>=4?2 : 1;
   document.getElementById("scoreStars").textContent="⭐".repeat(stars)+"☆".repeat(5-stars);
   window.scrollTo(0,0);
   // احتفال كامل بعد التسليم

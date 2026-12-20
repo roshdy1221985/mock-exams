@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>📝 اختبار رياضاتي المفضلة — Unit 4 · Lesson 1: Sports I love</title>
+<title>📝 اختبار عائلتي — Unit 4 · Lesson 1: My Family</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -21,6 +21,7 @@
   .bigbtn.blue{background:linear-gradient(180deg,#42a5f5,#1e88e5);box-shadow:0 6px 0 #1565c0}
   .bigbtn.orange{background:linear-gradient(180deg,#ffb74d,#fb8c00);box-shadow:0 6px 0 #e65100}
   .qcard{background:#fff;border-radius:26px;padding:18px 16px;box-shadow:0 6px 20px rgba(0,0,0,.13);margin-bottom:16px;position:relative}
+  .speakBtn{font-size:22px;font-weight:900;border:4px solid #ce93d8;background:#f3e5f5;color:#6a1b9a;border-radius:999px;padding:8px 22px;cursor:pointer;font-family:inherit;margin:6px 0}
   .qnum{display:inline-block;background:#1e88e5;color:#fff;font-size:19px;font-weight:800;border-radius:999px;padding:3px 16px}
   .qtext{font-size:25px;font-weight:800;line-height:1.6;margin:10px 0 4px}
   .qemoji{font-size:72px;text-align:center;line-height:1.2}
@@ -60,15 +61,15 @@
 <div id="praise" class="hidden"><span id="praiseText"></span></div>
 <div class="wrap">
   <header>
-    <div>📝 اختبار رياضاتي المفضلة</div>
-    <div>⚽ <span class="en">Unit 4 · Lesson 1</span></div>
+    <div>📝 اختبار عائلتي</div>
+    <div>👨‍👩‍👧‍👦 <span class="en">Unit 4 · Lesson 1</span></div>
   </header>
-  <h1><span class="en">Sports I love</span></h1>
+  <h1><span class="en">My Family</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — اختبار إلكتروني</p>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">⚽📝⭐</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 10 سؤالًا قصيرًا عن رياضاتي المفضلة.<br>اختار إجابة لكل سؤال، ولما تخلص دوس «سلّم الاختبار»<br>وهنحتفل بيك ونراجع مع بعض! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">👨‍👩‍👧‍👦📝⭐</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 12 سؤالًا عن عائلتي، من السهل للمتوسط للتحدي.<br>اختار إجابة لكل سؤال، ولما تخلص دوس «سلّم الاختبار»<br>وهنحتفل بيك ونراجع مع بعض! 🎉</p>
     <button class="bigbtn" onclick="startTest()">ابدأ الاختبار ▶</button>
   </section>
 
@@ -94,130 +95,181 @@
 </div>
 
 <script>
-// ===== أسئلة أصلية — كل سؤال فكرة مختلفة =====
+// ===== أسئلة أصلية متدرجة: سهل ثم متوسط ثم تحدٍّ =====
 const QUESTIONS = [
  {
-  "idea": "مفردة: كرة قدم",
-  "emoji": "⚽",
-  "q": "كرة قدم بالإنجليزي إيه يا بطل؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة أم",
+  "emoji": "👩",
+  "q": "أم بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "tennis",
-   "football",
-   "running"
+   "sister",
+   "mother",
+   "grandmother"
   ],
   "a": 1,
-  "why": "⚽ كرة قدم بالإنجليزي <b class='en'>football</b>."
+  "speak": "This is my mother.",
+  "why": "👩 أم بالإنجليزي <b class='en'>mother</b>."
  },
  {
-  "idea": "مفردة: تنس",
-  "emoji": "🎾",
-  "q": "تنس بالإنجليزي إيه يا بطل؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة أخت",
+  "emoji": "👧",
+  "q": "أخت بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "tennis",
-   "running",
-   "ball"
+   "sister",
+   "grandmother",
+   "mom"
   ],
   "a": 0,
-  "why": "🎾 تنس بالإنجليزي <b class='en'>tennis</b>."
+  "speak": "This is my sister.",
+  "why": "👧 أخت بالإنجليزي <b class='en'>sister</b>."
  },
  {
-  "idea": "مفردة: جري",
-  "emoji": "🏃",
-  "q": "جري بالإنجليزي إيه يا بطل؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة جدة",
+  "emoji": "👵",
+  "q": "جدة بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "ball",
-   "playground",
-   "running"
+   "mom",
+   "baby",
+   "grandmother"
   ],
   "a": 2,
-  "why": "🏃 جري بالإنجليزي <b class='en'>running</b>."
+  "speak": "This is my grandmother.",
+  "why": "👵 جدة بالإنجليزي <b class='en'>grandmother</b>."
  },
  {
-  "idea": "معنى basketball",
-  "emoji": "🏀",
-  "q": "كلمة <span class='en'>basketball</span> معناها إيه؟",
+  "level": "سهل ⭐",
+  "idea": "معنى father",
+  "emoji": "👨",
+  "q": "كلمة <span class='en'>father</span> معناها إيه؟",
   "opts": [
-   "كرة سلة",
-   "جري",
-   "كرة"
+   "أب",
+   "جدة",
+   "طفل صغير"
   ],
   "a": 0,
-  "why": "🏀 <b class='en'>basketball</b> يعني كرة سلة."
+  "speak": "This is my father.",
+  "why": "👨 <b class='en'>father</b> يعني أب."
  },
  {
-  "idea": "معنى cycling",
-  "emoji": "🚴",
-  "q": "كلمة <span class='en'>cycling</span> معناها إيه؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "❓",
+  "q": "نسأل «من هذا؟» إزاي؟",
   "opts": [
-   "ملعب",
-   "ركوب الدراجة",
-   "كرة قدم"
-  ],
-  "a": 1,
-  "why": "🚴 <b class='en'>cycling</b> يعني ركوب الدراجة."
- },
- {
-  "idea": "تركيب: ألعب كاراتيه",
-  "emoji": "🥋",
-  "q": "ألعب كاراتيه، أقول إيه؟",
-  "opts": [
-   "I play karate",
-   "I do karate",
-   "I karate"
-  ],
-  "a": 1,
-  "why": "🥋 مع الكاراتيه نقول <b class=\"en\">do karate</b>."
- },
- {
-  "idea": "تركيب: ألعب جمباز",
-  "emoji": "🤸",
-  "q": "الجمباز بالإنجليزي إيه؟",
-  "opts": [
-   "gymnastics",
-   "football",
-   "tennis"
+   "Who is this?",
+   "What is this?",
+   "Where is this?"
   ],
   "a": 0,
-  "why": "🤸 جمباز <b class=\"en\">gymnastics</b>."
+  "speak": "Who is this?",
+  "why": "❓ <b class=\"en\">Who is this?</b> يعني من هذا؟"
  },
  {
-  "idea": "تركيب: ما رياضتك المفضلة؟",
-  "emoji": "🏆",
-  "q": "ما رياضتك المفضلة؟ أقول إيه؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "🎒",
+  "q": "«هذه شنطتك» بالإنجليزي؟",
   "opts": [
-   "Where is your sport?",
-   "What is your favourite sport?",
-   "How old are you?"
+   "This is my bag.",
+   "This is your bag.",
+   "This is bag your."
   ],
   "a": 1,
-  "why": "🏆 <b class=\"en\">favourite sport</b> يعني الرياضة المفضلة."
+  "speak": "This is your bag.",
+  "why": "🎒 بتاعتك <b class=\"en\">your</b>."
  },
  {
-  "idea": "مفردة: كرة",
-  "emoji": "⚽",
-  "q": "كرة بالإنجليزي إيه يا بطل؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "👩",
+  "q": "كلمة mom معناها إيه؟",
   "opts": [
-   "basketball",
-   "ball",
-   "swimming"
+   "أخت",
+   "جدة",
+   "أم"
   ],
-  "a": 1,
-  "why": "⚽ كرة بالإنجليزي <b class='en'>ball</b>."
+  "a": 2,
+  "speak": "This is my mom.",
+  "why": "👩 <b class=\"en\">mom</b> يعني أم."
  },
  {
-  "idea": "مفردة: ملعب",
-  "emoji": "🏟️",
-  "q": "ملعب بالإنجليزي إيه يا بطل؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "جملة صحيحة",
+  "emoji": "👴",
+  "q": "أي جملة صحيحة يا بطل؟",
   "opts": [
-   "playground",
-   "swimming",
-   "cycling"
+   "This is my sister.",
+   "This is my grandmother.",
+   "This is my grandfather."
+  ],
+  "a": 2,
+  "speak": "This is my grandfather.",
+  "why": "👴 الجملة الصحيحة <b class='en'>This is my grandfather.</b> يعني جد."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "عيلتي أكتر",
+  "emoji": "👩",
+  "q": "عيلتي أكتر — أم بالإنجليزي إيه؟",
+  "opts": [
+   "mom",
+   "brother",
+   "grandfather"
   ],
   "a": 0,
-  "why": "🏟️ ملعب بالإنجليزي <b class='en'>playground</b>."
+  "speak": "I love my mom.",
+  "why": "👩 أم بالإنجليزي <b class='en'>mom</b>."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "عيلتي أكتر",
+  "emoji": "👨",
+  "q": "عيلتي أكتر — أب بالإنجليزي إيه؟",
+  "opts": [
+   "grandmother",
+   "dad",
+   "mom"
+  ],
+  "a": 1,
+  "speak": "I love my dad.",
+  "why": "👨 أب بالإنجليزي <b class='en'>dad</b>."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "حرف ناقص",
+  "emoji": "👶",
+  "q": "الحرف الناقص في كلمة طفل صغير إيه؟",
+  "word": "b _ by",
+  "opts": [
+   "o",
+   "e",
+   "a"
+  ],
+  "a": 2,
+  "speak": "baby",
+  "why": "👶 الكلمة <b class='en'>baby</b> والحرف الناقص <b class='en'>a</b>."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "ترتيب حروف",
+  "emoji": "❤️",
+  "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+  "word": "y/l/i/m/a/f",
+  "opts": [
+   "father",
+   "family",
+   "brother"
+  ],
+  "a": 1,
+  "speak": "I love my family.",
+  "why": "❤️ الكلمة الصحيحة <b class='en'>family</b> يعني عائلة."
  }
 ];
 const LETTERS=["A","B","C"];
+function speakQ(qi){try{const u=new SpeechSynthesisUtterance(QUESTIONS[qi].speak);u.lang="en-US";u.rate=0.8;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("en"));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 let answers=new Array(QUESTIONS.length).fill(-1), submitted=false;
 
 // ===== الصوت: احتفال وتصفيق بـ WebAudio =====
@@ -283,8 +335,10 @@ function startTest(){
   const box=document.getElementById("questions"); box.classList.remove("hidden"); box.innerHTML="";
   QUESTIONS.forEach((q,qi)=>{
     const card=document.createElement("section"); card.className="qcard"; card.id="q"+qi;
-    let html="<span class='qnum'>السؤال "+(qi+1)+" / "+QUESTIONS.length+"</span>";
+    let html="<span class='qnum'>السؤال "+(qi+1)+" / 10</span>";
+    html+="<span class='qnum'>"+(q.level||'')+"</span>";
     html+="<p class='qtext'>"+q.q+"</p>";
+    if(q.speak) html+="<button class='speakBtn' onclick='speakQ("+qi+")'>🔊 اسمع النطق</button>";
     if(q.emoji) html+="<div class='qemoji'>"+q.emoji+"</div>";
     if(q.word) html+="<div class='qword en'>"+q.word+"</div>";
     html+="<div class='opts'>";
@@ -328,7 +382,7 @@ function submitTest(){
                              "💪 برافو إنك كملت يا بطل! المراجعة هتخليك أقوى!";
   document.getElementById("resultText").textContent=praise;
   document.getElementById("scoreBig").innerHTML="<span class='en'>"+score+" / "+QUESTIONS.length+"</span>";
-  const stars = score===QUESTIONS.length?5 : score>=Math.ceil(QUESTIONS.length*0.8)?4 : score>=Math.ceil(QUESTIONS.length*0.6)?3 : score>=Math.ceil(QUESTIONS.length*0.4)?2 : 1;
+  const stars = score===10?5 : score>=Math.ceil(QUESTIONS.length*0.8)?4 : score>=Math.ceil(QUESTIONS.length*0.6)?3 : score>=4?2 : 1;
   document.getElementById("scoreStars").textContent="⭐".repeat(stars)+"☆".repeat(5-stars);
   window.scrollTo(0,0);
   // احتفال كامل بعد التسليم

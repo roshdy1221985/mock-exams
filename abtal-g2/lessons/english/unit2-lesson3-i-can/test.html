@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>📝 اختبار أنا أقدر — Unit 2 · Lesson 3: I can</title>
+<title>📝 اختبار الأعداد والعد — Unit 2 · Lesson 3: Numbers and Counting</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -21,6 +21,7 @@
   .bigbtn.blue{background:linear-gradient(180deg,#42a5f5,#1e88e5);box-shadow:0 6px 0 #1565c0}
   .bigbtn.orange{background:linear-gradient(180deg,#ffb74d,#fb8c00);box-shadow:0 6px 0 #e65100}
   .qcard{background:#fff;border-radius:26px;padding:18px 16px;box-shadow:0 6px 20px rgba(0,0,0,.13);margin-bottom:16px;position:relative}
+  .speakBtn{font-size:22px;font-weight:900;border:4px solid #ce93d8;background:#f3e5f5;color:#6a1b9a;border-radius:999px;padding:8px 22px;cursor:pointer;font-family:inherit;margin:6px 0}
   .qnum{display:inline-block;background:#1e88e5;color:#fff;font-size:19px;font-weight:800;border-radius:999px;padding:3px 16px}
   .qtext{font-size:25px;font-weight:800;line-height:1.6;margin:10px 0 4px}
   .qemoji{font-size:72px;text-align:center;line-height:1.2}
@@ -60,15 +61,15 @@
 <div id="praise" class="hidden"><span id="praiseText"></span></div>
 <div class="wrap">
   <header>
-    <div>📝 اختبار أنا أقدر</div>
-    <div>💪 <span class="en">Unit 2 · Lesson 3</span></div>
+    <div>📝 اختبار الأعداد والعد</div>
+    <div>🔢 <span class="en">Unit 2 · Lesson 3</span></div>
   </header>
-  <h1><span class="en">I can</span></h1>
+  <h1><span class="en">Numbers and Counting</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — اختبار إلكتروني</p>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">💪📝⭐</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 10 أسئلة قصيرة عن can وcan't وa وan وtoo.<br>اختار إجابة لكل سؤال، ولما تخلص دوس «سلّم الاختبار»<br>وهنحتفل بيك ونراجع مع بعض! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">🔢📝⭐</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 12 سؤالًا عن الأعداد والعد، من السهل للمتوسط للتحدي.<br>اختار إجابة لكل سؤال، ولما تخلص دوس «سلّم الاختبار»<br>وهنحتفل بيك ونراجع مع بعض! 🎉</p>
     <button class="bigbtn" onclick="startTest()">ابدأ الاختبار ▶</button>
   </section>
 
@@ -94,130 +95,181 @@
 </div>
 
 <script>
-// ===== أسئلة أصلية — كل سؤال فكرة مختلفة =====
+// ===== أسئلة أصلية متدرجة: سهل ثم متوسط ثم تحدٍّ =====
 const QUESTIONS = [
  {
-  "idea": "can مع القفز",
-  "emoji": "🦘",
-  "q": "أقدر أقفز عالي! أقول إيه؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة واحد",
+  "emoji": "1️⃣",
+  "q": "واحد بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "I can jump",
-   "I can't jump",
-   "I can swim"
+   "three",
+   "one",
+   "five"
+  ],
+  "a": 1,
+  "speak": "I have one book.",
+  "why": "1️⃣ واحد بالإنجليزي <b class='en'>one</b>."
+ },
+ {
+  "level": "سهل ⭐",
+  "idea": "مفردة ثلاثة",
+  "emoji": "3️⃣",
+  "q": "ثلاثة بالإنجليزي إيه يا بطل؟",
+  "opts": [
+   "three",
+   "five",
+   "six"
   ],
   "a": 0,
-  "why": "🦘 <b class='en'>I can jump</b> يعني أقدر أقفز."
+  "speak": "I have three pencils.",
+  "why": "3️⃣ ثلاثة بالإنجليزي <b class='en'>three</b>."
  },
  {
-  "idea": "can't مع الطيران",
-  "emoji": "🐦",
-  "q": "أنا مقدرش أطير زي العصفورة! أقول إيه؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة خمسة",
+  "emoji": "5️⃣",
+  "q": "خمسة بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "I can fly",
-   "I can't fly",
-   "I can clap"
-  ],
-  "a": 1,
-  "why": "🐦 <b class='en'>I can't fly</b> يعني لا أستطيع أن أطير."
- },
- {
-  "idea": "can مع التصفيق",
-  "emoji": "👏",
-  "q": "أقدر أصفق بإيدي! أقول إيه؟",
-  "opts": [
-   "I can sing",
-   "I can clap",
-   "I can run"
-  ],
-  "a": 1,
-  "why": "👏 <b class='en'>I can clap</b> يعني أقدر أصفق."
- },
- {
-  "idea": "معنى جملة سباحة",
-  "emoji": "🏊",
-  "q": "جملة <span class='en'>I can swim</span> معناها إيه؟",
-  "opts": [
-   "أقدر أجري",
-   "أقدر أعوم",
-   "مقدرش أعوم"
-  ],
-  "a": 1,
-  "why": "🏊 <b class='en'>swim</b> يعني يعوم."
- },
- {
-  "idea": "an قبل eye",
-  "emoji": "👁️",
-  "q": "عين واحدة! نختار إيه؟",
-  "opts": [
-   "a eye",
-   "an eye"
-  ],
-  "a": 1,
-  "why": "👁️ كلمة <b class='en'>eye</b> تبدأ بصوت متحرك، فنقول <b class='en'>an eye</b>.",
-  "word": "_____ eye"
- },
- {
-  "idea": "a قبل nose",
-  "emoji": "👃",
-  "q": "أنف واحد! نختار إيه؟",
-  "opts": [
-   "an nose",
-   "a nose"
-  ],
-  "a": 1,
-  "why": "👃 كلمة <b class='en'>nose</b> لا تبدأ بصوت متحرك، فنقول <b class='en'>a nose</b>.",
-  "word": "_____ nose"
- },
- {
-  "idea": "an قبل arm",
-  "emoji": "💪",
-  "q": "دراع واحد! نختار إيه؟",
-  "opts": [
-   "an arm",
-   "a arm"
-  ],
-  "a": 0,
-  "why": "💪 كلمة <b class='en'>arm</b> تبدأ بصوت متحرك، فنقول <b class='en'>an arm</b>.",
-  "word": "_____ arm"
- },
- {
-  "idea": "too في جملة",
-  "emoji": "🦘🙋",
-  "q": "صاحبك يقدر يقفز، وأنت كمان تقدر! تقول إيه؟",
-  "opts": [
-   "I can jump too",
-   "I can't jump",
-   "I can swim"
-  ],
-  "a": 0,
-  "why": "🙋 <b class='en'>too</b> في آخر الجملة يعني أيضًا / كمان."
- },
- {
-  "idea": "Me too",
-  "emoji": "🙋⭐",
-  "q": "«وأنا كمان!» بالإنجليزي القصيرة إيه؟",
-  "opts": [
-   "I can",
-   "Me too",
-   "Good evening"
-  ],
-  "a": 1,
-  "why": "⭐ <b class='en'>Me too</b> يعني وأنا أيضًا."
- },
- {
-  "idea": "can't معنى",
-  "emoji": "🚫",
-  "q": "كلمة <span class='en'>can't</span> معناها إيه؟",
-  "opts": [
-   "أقدر",
-   "أيضًا",
-   "لا أستطيع"
+   "six",
+   "eight",
+   "five"
   ],
   "a": 2,
-  "why": "🚫 <b class='en'>can</b> يعني أقدر، و<b class='en'>can't</b> يعني لا أستطيع."
+  "speak": "I have five crayons.",
+  "why": "5️⃣ خمسة بالإنجليزي <b class='en'>five</b>."
+ },
+ {
+  "level": "سهل ⭐",
+  "idea": "معنى two",
+  "emoji": "2️⃣",
+  "q": "كلمة <span class='en'>two</span> معناها إيه؟",
+  "opts": [
+   "اثنان",
+   "خمسة",
+   "ستة"
+  ],
+  "a": 0,
+  "speak": "I have two pens.",
+  "why": "2️⃣ <b class='en'>two</b> يعني اثنان."
+ },
+ {
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "❓",
+  "q": "نسأل عن العدد إزاي؟",
+  "opts": [
+   "How many pencils do you have?",
+   "What color is this?",
+   "Where is the bag?"
+  ],
+  "a": 0,
+  "speak": "How many pencils do you have?",
+  "why": "❓ <b class=\"en\">How many...?</b> يعني كم...؟"
+ },
+ {
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "✏️",
+  "q": "أي جملة صحيحة؟",
+  "opts": [
+   "I have two pencil.",
+   "I have two pencils.",
+   "I have one pencils."
+  ],
+  "a": 1,
+  "speak": "I have two pencils.",
+  "why": "✏️ مع العدد أكتر من واحد نزود <b class=\"en\">s</b>."
+ },
+ {
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "📚",
+  "q": "«عندي ثلاثة كتب» بالإنجليزي؟",
+  "opts": [
+   "I have three book.",
+   "I am three books.",
+   "I have three books."
+  ],
+  "a": 2,
+  "speak": "I have three books.",
+  "why": "📚 <b class=\"en\">I have three books.</b>"
+ },
+ {
+  "level": "متوسط ⭐⭐",
+  "idea": "جملة صحيحة",
+  "emoji": "🔟",
+  "q": "أي جملة صحيحة يا بطل؟",
+  "opts": [
+   "I have three pencils.",
+   "I have five crayons.",
+   "I see ten students."
+  ],
+  "a": 2,
+  "speak": "I see ten students.",
+  "why": "🔟 الجملة الصحيحة <b class='en'>I see ten students.</b> يعني عشرة."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "أعداد أكتر",
+  "emoji": "6️⃣",
+  "q": "أعداد أكتر — ستة بالإنجليزي إيه؟",
+  "opts": [
+   "six",
+   "four",
+   "ten"
+  ],
+  "a": 0,
+  "speak": "I see six bags.",
+  "why": "6️⃣ ستة بالإنجليزي <b class='en'>six</b>."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "أعداد أكتر",
+  "emoji": "7️⃣",
+  "q": "أعداد أكتر — سبعة بالإنجليزي إيه؟",
+  "opts": [
+   "five",
+   "seven",
+   "six"
+  ],
+  "a": 1,
+  "speak": "Seven days!",
+  "why": "7️⃣ سبعة بالإنجليزي <b class='en'>seven</b>."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "حرف ناقص",
+  "emoji": "8️⃣",
+  "q": "الحرف الناقص في كلمة ثمانية إيه؟",
+  "word": "e _ ght",
+  "opts": [
+   "o",
+   "a",
+   "i"
+  ],
+  "a": 2,
+  "speak": "eight",
+  "why": "8️⃣ الكلمة <b class='en'>eight</b> والحرف الناقص <b class='en'>i</b>."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "ترتيب حروف",
+  "emoji": "9️⃣",
+  "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+  "word": "e/n/i/n",
+  "opts": [
+   "two",
+   "nine",
+   "four"
+  ],
+  "a": 1,
+  "speak": "Nine, ten!",
+  "why": "9️⃣ الكلمة الصحيحة <b class='en'>nine</b> يعني تسعة."
  }
 ];
 const LETTERS=["A","B","C"];
+function speakQ(qi){try{const u=new SpeechSynthesisUtterance(QUESTIONS[qi].speak);u.lang="en-US";u.rate=0.8;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("en"));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 let answers=new Array(QUESTIONS.length).fill(-1), submitted=false;
 
 // ===== الصوت: احتفال وتصفيق بـ WebAudio =====
@@ -283,8 +335,10 @@ function startTest(){
   const box=document.getElementById("questions"); box.classList.remove("hidden"); box.innerHTML="";
   QUESTIONS.forEach((q,qi)=>{
     const card=document.createElement("section"); card.className="qcard"; card.id="q"+qi;
-    let html="<span class='qnum'>السؤال "+(qi+1)+" / "+QUESTIONS.length+"</span>";
+    let html="<span class='qnum'>السؤال "+(qi+1)+" / 10</span>";
+    html+="<span class='qnum'>"+(q.level||'')+"</span>";
     html+="<p class='qtext'>"+q.q+"</p>";
+    if(q.speak) html+="<button class='speakBtn' onclick='speakQ("+qi+")'>🔊 اسمع النطق</button>";
     if(q.emoji) html+="<div class='qemoji'>"+q.emoji+"</div>";
     if(q.word) html+="<div class='qword en'>"+q.word+"</div>";
     html+="<div class='opts'>";
@@ -328,7 +382,7 @@ function submitTest(){
                              "💪 برافو إنك كملت يا بطل! المراجعة هتخليك أقوى!";
   document.getElementById("resultText").textContent=praise;
   document.getElementById("scoreBig").innerHTML="<span class='en'>"+score+" / "+QUESTIONS.length+"</span>";
-  const stars = score===QUESTIONS.length?5 : score>=Math.ceil(QUESTIONS.length*0.8)?4 : score>=Math.ceil(QUESTIONS.length*0.6)?3 : score>=Math.ceil(QUESTIONS.length*0.4)?2 : 1;
+  const stars = score===10?5 : score>=Math.ceil(QUESTIONS.length*0.8)?4 : score>=Math.ceil(QUESTIONS.length*0.6)?3 : score>=4?2 : 1;
   document.getElementById("scoreStars").textContent="⭐".repeat(stars)+"☆".repeat(5-stars);
   window.scrollTo(0,0);
   // احتفال كامل بعد التسليم

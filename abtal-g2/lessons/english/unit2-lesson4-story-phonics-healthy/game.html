@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🤖 لعبة قصة وصوتيات وعادات صحية — Unit 2 Lesson 4: Story, sounds and healthy habits</title>
+<title>🧮 لعبة نعد معًا — Unit 2 · Lesson 4: Let's Count Together</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -63,16 +63,16 @@
 <div class="wrap">
   <header>
     <div class="stars" id="starsBar">☆☆☆☆</div>
-    <div>🤖 قصة وصوتيات وعادات صحية</div>
+    <div>🧮 نعد معًا</div>
     <div class="points" id="pointsBox">⭐ <span id="points">0</span></div>
   </header>
-  <h1><span class="en">Story, sounds and healthy habits</span></h1>
+  <h1><span class="en">Let's Count Together</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — <span class="en">Unit 2 · Lesson 4</span></p>
   <div class="progress" id="progress"></div>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">🤖⭐🎉</div>
-    <p class="mission">أهلًا يا بطل القصص! 🌟<br>هنقابل الروبوت الصغير، ونتعلم صوت sh وصوت a القصير، وعادات صحية لجسمنا.<br>عندك 4 مهمات قصيرة، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">🧮⭐🎉</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>أهلًا يا بطل! هنعد بالعشرات لحد 100 ونسمع صوت a الطويل!<br>هنلعب من السهل للمتوسط للتحدي، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
     <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
   </section>
 
@@ -100,230 +100,281 @@
 // ===== بيانات المهمات =====
 const MISSIONS = [
  {
-  "tag": "المهمة 1 — قصة الروبوت 🤖",
+  "tag": "المستوى السهل ⭐ — كلماتي الجديدة 🧮",
   "rounds": [
    {
-    "q": "الروبوت الصغير يقدر يشوف بعينيه الكبار! أقول إيه؟",
-    "emoji": "🤖👀",
-    "speak": "It can see",
+    "q": "عشرة بالإنجليزي إيه يا بطل؟",
+    "emoji": "🔟",
+    "speak": "Ten pencils.",
     "opts": [
-     "It can see",
-     "It can smell",
-     "It can taste"
-    ],
-    "a": 0,
-    "ar": "يستطيع أن يرى"
-   },
-   {
-    "q": "الروبوت معندوش مناخير، فمقدرش يعمل إيه؟",
-    "emoji": "🤖🌸",
-    "speak": "It can't smell",
-    "opts": [
-     "It can smell",
-     "It can't smell",
-     "It can hear"
+     "thirty",
+     "ten",
+     "one hundred"
     ],
     "a": 1,
-    "ar": "لا يستطيع أن يشم"
+    "ar": "عشرة"
    },
    {
-    "q": "الروبوت سمع الموسيقى ورقص! هو يقدر يعمل إيه؟",
-    "emoji": "🤖🎵",
-    "speak": "It can dance",
+    "q": "عشرون بالإنجليزي إيه يا بطل؟",
+    "emoji": "2️⃣",
+    "speak": "Twenty students.",
     "opts": [
-     "It can swim",
-     "It can taste",
-     "It can dance"
+     "fifty",
+     "chairs",
+     "twenty"
     ],
     "a": 2,
-    "ar": "يستطيع أن يرقص"
+    "ar": "عشرون"
    },
    {
-    "q": "الروبوت مقدرش يدوق العسل لأنه معندوش إيه؟",
-    "emoji": "🤖🍯",
-    "speak": "tongue",
+    "q": "ثلاثون بالإنجليزي إيه يا بطل؟",
+    "emoji": "3️⃣",
+    "speak": "Thirty books.",
     "opts": [
-     "eyes",
-     "tongue",
-     "ears"
-    ],
-    "a": 1,
-    "ar": "لسان"
-   },
-   {
-    "q": "في آخر القصة اتعلمنا إن حواسنا إيه؟",
-    "emoji": "⭐",
-    "speak": "a gift",
-    "opts": [
-     "a gift",
-     "a shoe",
-     "a bag"
+     "thirty",
+     "one hundred",
+     "cake"
     ],
     "a": 0,
-    "ar": "هدية جميلة"
+    "ar": "ثلاثون"
+   },
+   {
+    "q": "خمسون بالإنجليزي إيه يا بطل؟",
+    "emoji": "5️⃣",
+    "speak": "Fifty crayons.",
+    "opts": [
+     "chairs",
+     "fifty",
+     "lake"
+    ],
+    "a": 1,
+    "ar": "خمسون"
+   },
+   {
+    "q": "مائة بالإنجليزي إيه يا بطل؟",
+    "emoji": "💯",
+    "speak": "One hundred!",
+    "opts": [
+     "cake",
+     "snake",
+     "one hundred"
+    ],
+    "a": 2,
+    "ar": "مائة"
+   },
+   {
+    "q": "كراسي بالإنجليزي إيه يا بطل؟",
+    "emoji": "🪑",
+    "speak": "There are four chairs.",
+    "opts": [
+     "chairs",
+     "lake",
+     "grapes"
+    ],
+    "a": 0,
+    "ar": "كراسي"
    }
   ]
  },
  {
-  "tag": "المهمة 2 — صوت sh 🔊",
+  "tag": "المستوى السهل ⭐ — كلمة ومعنى وحرف ناقص 🔤",
   "rounds": [
    {
-    "q": "أي كلمة فيها صوت sh ومعناها حذاء؟",
-    "emoji": "👟",
-    "speak": "shoe",
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "🔟",
+    "speak": "Ten pencils.",
+    "word": "ten",
     "opts": [
-     "cat",
-     "shoe",
-     "hand"
+     "خمسون",
+     "كراسي",
+     "عشرة"
     ],
-    "a": 1,
-    "ar": "حذاء"
+    "a": 2,
+    "ar": "عشرة"
    },
    {
-    "q": "أي كلمة فيها صوت sh ومعناها سمكة؟",
-    "emoji": "🐟",
-    "speak": "fish",
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "2️⃣",
+    "speak": "Twenty students.",
+    "word": "twenty",
     "opts": [
-     "fish",
-     "bag",
-     "map"
+     "عشرون",
+     "مائة",
+     "كيكة"
     ],
     "a": 0,
-    "ar": "سمكة"
+    "ar": "عشرون"
    },
    {
-    "q": "أغسل إيدي! أي كلمة فيها صوت sh؟",
-    "emoji": "🧼✋",
-    "speak": "wash",
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "3️⃣",
+    "speak": "Thirty books.",
+    "word": "thirty",
     "opts": [
-     "run",
-     "wash",
-     "jump"
+     "كراسي",
+     "ثلاثون",
+     "بحيرة"
     ],
     "a": 1,
-    "ar": "يغسل"
+    "ar": "ثلاثون"
    },
    {
-    "q": "كتفك اسمه إيه وفيه صوت sh؟",
-    "emoji": "🧍",
-    "speak": "shoulder",
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "5️⃣",
+    "speak": "Fifty crayons.",
+    "word": "fifty",
     "opts": [
-     "shoulder",
-     "leg",
-     "nose"
+     "كيكة",
+     "ثعبان",
+     "خمسون"
     ],
-    "a": 0,
-    "ar": "كتف"
-   }
-  ]
- },
- {
-  "tag": "المهمة 3 — صوت a القصير 🍎",
-  "rounds": [
-   {
-    "q": "إيدك! نكمل الكلمة بحرف إيه؟",
-    "emoji": "✋",
-    "speak": "hand",
-    "opts": [
-     "e",
-     "a",
-     "o"
-    ],
-    "a": 1,
-    "ar": "صوت a القصير",
-    "word": "h _ nd"
+    "a": 2,
+    "ar": "خمسون"
    },
    {
-    "q": "قطة! نكمل الكلمة بحرف إيه؟",
-    "emoji": "🐱",
-    "speak": "cat",
+    "q": "الحرف الناقص في كلمة كيكة إيه؟",
+    "emoji": "🎂",
+    "speak": "cake",
+    "word": "c _ ke",
     "opts": [
-     "a",
      "i",
+     "a",
      "u"
     ],
-    "a": 0,
-    "ar": "صوت a القصير",
-    "word": "c _ t"
+    "a": 1,
+    "ar": "كيكة"
    },
    {
-    "q": "شنطة! نكمل الكلمة بحرف إيه؟",
-    "emoji": "🎒",
-    "speak": "bag",
+    "q": "الحرف الناقص في كلمة بحيرة إيه؟",
+    "emoji": "🏞️",
+    "speak": "lake",
+    "word": "l _ ke",
     "opts": [
      "o",
      "e",
      "a"
     ],
     "a": 2,
-    "ar": "صوت a القصير",
-    "word": "b _ g"
-   },
-   {
-    "q": "خريطة! نكمل الكلمة بحرف إيه؟",
-    "emoji": "🗺️",
-    "speak": "map",
-    "opts": [
-     "i",
-     "a",
-     "e"
-    ],
-    "a": 1,
-    "ar": "صوت a القصير",
-    "word": "m _ p"
+    "ar": "بحيرة"
    }
   ]
  },
  {
-  "tag": "المهمة 4 — جسمي الصحي 🍎",
+  "tag": "المستوى المتوسط ⭐⭐ — جملتي الجميلة 💬",
   "rounds": [
    {
-    "q": "قبل الأكل لازم أعمل إيه؟",
-    "emoji": "🧼✋",
-    "speak": "Wash my hands",
+    "q": "«يوجد أربعة كراسي» بالإنجليزي؟",
+    "emoji": "🪑",
+    "speak": "There are four chairs.",
     "opts": [
-     "Wash my hands",
-     "Brush my teeth",
-     "Go to sleep"
+     "There are four chairs.",
+     "There is four chairs.",
+     "Four chairs is there."
     ],
     "a": 0,
-    "ar": "أغسل يديّ"
+    "ar": "يوجد أربعة كراسي"
    },
    {
-    "q": "قبل النوم أغسل إيه بالفرشاة؟",
-    "emoji": "🪥🦷",
-    "speak": "Brush my teeth",
+    "q": "أي جملة صحيحة؟",
+    "emoji": "📋",
+    "speak": "There is one board.",
     "opts": [
-     "Wash my hands",
-     "Brush my teeth",
-     "Eat an apple"
+     "There are one board.",
+     "There is one board.",
+     "One board are there."
     ],
     "a": 1,
-    "ar": "أنظف أسناني"
+    "ar": "يوجد سبورة واحدة"
    },
    {
-    "q": "أي أكل صحي لجسمي؟",
-    "emoji": "🍎",
-    "speak": "an apple",
+    "q": "العدد اللي بعد thirty بالعشرات؟",
+    "emoji": "🔢",
+    "speak": "forty",
     "opts": [
-     "an apple",
-     "sweets only",
-     "no food"
+     "thirteen",
+     "three",
+     "forty"
     ],
-    "a": 0,
-    "ar": "تفاحة"
+    "a": 2,
+    "ar": "أربعون"
    },
    {
-    "q": "جسمي بيبقى قوي لما أعمل إيه كل يوم؟",
-    "emoji": "🏃⭐",
-    "speak": "exercise and sleep well",
+    "q": "ثعبان بالإنجليزي إيه يا بطل؟",
+    "emoji": "🐍",
+    "speak": "This is a snake.",
     "opts": [
-     "exercise and sleep well",
-     "never move",
-     "never sleep"
+     "snake",
+     "fifty",
+     "chairs"
     ],
     "a": 0,
-    "ar": "أتحرك وأنام جيدًا"
+    "ar": "ثعبان"
+   }
+  ]
+ },
+ {
+  "tag": "مستوى التحدي ⭐⭐⭐ — صوت a الطويل 🏆",
+  "rounds": [
+   {
+    "q": "صوت a الطويل — كيكة بالإنجليزي إيه؟",
+    "emoji": "🎂",
+    "speak": "This is a cake.",
+    "opts": [
+     "thirty",
+     "one hundred",
+     "cake"
+    ],
+    "a": 2,
+    "ar": "كيكة"
+   },
+   {
+    "q": "صوت a الطويل — بحيرة بالإنجليزي إيه؟",
+    "emoji": "🏞️",
+    "speak": "This is a lake.",
+    "opts": [
+     "lake",
+     "fifty",
+     "chairs"
+    ],
+    "a": 0,
+    "ar": "بحيرة"
+   },
+   {
+    "q": "صوت a الطويل — ثعبان بالإنجليزي إيه؟",
+    "emoji": "🐍",
+    "speak": "This is a snake.",
+    "opts": [
+     "one hundred",
+     "snake",
+     "cake"
+    ],
+    "a": 1,
+    "ar": "ثعبان"
+   },
+   {
+    "q": "صوت a الطويل — عنب بالإنجليزي إيه؟",
+    "emoji": "🍇",
+    "speak": "I like grapes.",
+    "opts": [
+     "chairs",
+     "lake",
+     "grapes"
+    ],
+    "a": 2,
+    "ar": "عنب"
+   },
+   {
+    "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+    "emoji": "💯",
+    "speak": "One hundred!",
+    "word": "d/e/r/d/n/u/h/e/n/o",
+    "opts": [
+     "thirty",
+     "chairs",
+     "one hundred"
+    ],
+    "a": 2,
+    "ar": "مائة"
    }
   ]
  }
@@ -461,7 +512,7 @@ function nextRound(){
     setTimeout(drawRound,900);
   }else{
     show("screen-win"); drawProgress();
-    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت المهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
+    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت الـ 4 مهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
     celebrate(true); setTimeout(()=>celebrate(true),1400);
     speak("Great job! You are a star!");
   }

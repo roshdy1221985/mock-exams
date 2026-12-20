@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>📝 اختبار أنا أحب ولا أحب — Unit 6 · Lesson 2: I like, I don't like</title>
+<title>📝 اختبار نتكلم عن بيتنا — Unit 6 · Lesson 2: Let's Talk about Our Home!</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -21,6 +21,7 @@
   .bigbtn.blue{background:linear-gradient(180deg,#42a5f5,#1e88e5);box-shadow:0 6px 0 #1565c0}
   .bigbtn.orange{background:linear-gradient(180deg,#ffb74d,#fb8c00);box-shadow:0 6px 0 #e65100}
   .qcard{background:#fff;border-radius:26px;padding:18px 16px;box-shadow:0 6px 20px rgba(0,0,0,.13);margin-bottom:16px;position:relative}
+  .speakBtn{font-size:22px;font-weight:900;border:4px solid #ce93d8;background:#f3e5f5;color:#6a1b9a;border-radius:999px;padding:8px 22px;cursor:pointer;font-family:inherit;margin:6px 0}
   .qnum{display:inline-block;background:#1e88e5;color:#fff;font-size:19px;font-weight:800;border-radius:999px;padding:3px 16px}
   .qtext{font-size:25px;font-weight:800;line-height:1.6;margin:10px 0 4px}
   .qemoji{font-size:72px;text-align:center;line-height:1.2}
@@ -60,15 +61,15 @@
 <div id="praise" class="hidden"><span id="praiseText"></span></div>
 <div class="wrap">
   <header>
-    <div>📝 اختبار أنا أحب ولا أحب</div>
-    <div>😋 <span class="en">Unit 6 · Lesson 2</span></div>
+    <div>📝 اختبار نتكلم عن بيتنا</div>
+    <div>💬 <span class="en">Unit 6 · Lesson 2</span></div>
   </header>
-  <h1><span class="en">I like, I don't like</span></h1>
+  <h1><span class="en">Let's Talk about Our Home!</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — اختبار إلكتروني</p>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">😋📝⭐</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 10 سؤالًا قصيرًا عن أنا أحب ولا أحب.<br>اختار إجابة لكل سؤال، ولما تخلص دوس «سلّم الاختبار»<br>وهنحتفل بيك ونراجع مع بعض! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">💬📝⭐</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 12 سؤالًا عن نتكلم عن بيتنا، من السهل للمتوسط للتحدي.<br>اختار إجابة لكل سؤال، ولما تخلص دوس «سلّم الاختبار»<br>وهنحتفل بيك ونراجع مع بعض! 🎉</p>
     <button class="bigbtn" onclick="startTest()">ابدأ الاختبار ▶</button>
   </section>
 
@@ -94,130 +95,181 @@
 </div>
 
 <script>
-// ===== أسئلة أصلية — كل سؤال فكرة مختلفة =====
+// ===== أسئلة أصلية متدرجة: سهل ثم متوسط ثم تحدٍّ =====
 const QUESTIONS = [
  {
-  "idea": "مفردة: أحب التفاح",
-  "emoji": "🍎",
-  "q": "أحب التفاح بالإنجليزي إيه يا بطل؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة يطبخ",
+  "emoji": "🍳",
+  "q": "يطبخ بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "I don't like sweets",
-   "I like apples",
-   "I don't like chips"
+   "watch TV",
+   "cook",
+   "brush my teeth"
   ],
   "a": 1,
-  "why": "🍎 أحب التفاح بالإنجليزي <b class='en'>I like apples</b>."
+  "speak": "We cook in the kitchen.",
+  "why": "🍳 يطبخ بالإنجليزي <b class='en'>cook</b>."
  },
  {
-  "idea": "مفردة: لا أحب الحلويات",
-  "emoji": "🍬",
-  "q": "لا أحب الحلويات بالإنجليزي إيه يا بطل؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة يشاهد التلفزيون",
+  "emoji": "📺",
+  "q": "يشاهد التلفزيون بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "I don't like sweets",
-   "I don't like chips",
-   "yummy"
+   "watch TV",
+   "brush my teeth",
+   "kitchen"
   ],
   "a": 0,
-  "why": "🍬 لا أحب الحلويات بالإنجليزي <b class='en'>I don't like sweets</b>."
+  "speak": "We watch TV in the living room.",
+  "why": "📺 يشاهد التلفزيون بالإنجليزي <b class='en'>watch TV</b>."
  },
  {
-  "idea": "مفردة: لا أحب الشيبسي",
-  "emoji": "🍟",
-  "q": "لا أحب الشيبسي بالإنجليزي إيه يا بطل؟",
+  "level": "سهل ⭐",
+  "idea": "مفردة أغسل أسناني",
+  "emoji": "🪥",
+  "q": "أغسل أسناني بالإنجليزي إيه يا بطل؟",
   "opts": [
-   "yummy",
-   "sweets",
-   "I don't like chips"
+   "kitchen",
+   "balcony",
+   "brush my teeth"
   ],
   "a": 2,
-  "why": "🍟 لا أحب الشيبسي بالإنجليزي <b class='en'>I don't like chips</b>."
+  "speak": "I brush my teeth in the bathroom.",
+  "why": "🪥 أغسل أسناني بالإنجليزي <b class='en'>brush my teeth</b>."
  },
  {
-  "idea": "معنى I like bananas",
-  "emoji": "🍌",
-  "q": "كلمة <span class='en'>I like bananas</span> معناها إيه؟",
+  "level": "سهل ⭐",
+  "idea": "معنى eat",
+  "emoji": "🍽️",
+  "q": "كلمة <span class='en'>eat</span> معناها إيه؟",
   "opts": [
-   "أحب الموز",
-   "لا أحب الشيبسي",
-   "لذيذ"
+   "يأكل",
+   "أغسل أسناني",
+   "مطبخ"
   ],
   "a": 0,
-  "why": "🍌 <b class='en'>I like bananas</b> يعني أحب الموز."
+  "speak": "I eat in the dining room.",
+  "why": "🍽️ <b class='en'>eat</b> يعني يأكل."
  },
  {
-  "idea": "معنى I like grapes",
-  "emoji": "🍇",
-  "q": "كلمة <span class='en'>I like grapes</span> معناها إيه؟",
-  "opts": [
-   "حلويات",
-   "أحب العنب",
-   "أحب التفاح"
-  ],
-  "a": 1,
-  "why": "🍇 <b class='en'>I like grapes</b> يعني أحب العنب."
- },
- {
-  "idea": "تركيب: هل تحب الموز؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
   "emoji": "❓",
-  "q": "هل تحب الموز؟ أقول إيه؟",
+  "q": "نسأل «أين تأكل؟» إزاي؟",
   "opts": [
-   "Do you like bananas?",
-   "Are you bananas?",
-   "Can you bananas?"
+   "Where do you eat?",
+   "What do you eat?",
+   "Who do you eat?"
   ],
   "a": 0,
-  "why": "❓ السؤال بـ<b class=\"en\">Do you like</b> يعني هل تحب."
+  "speak": "Where do you eat?",
+  "why": "❓ <b class=\"en\">Where do you eat?</b>"
  },
  {
-  "idea": "تركيب: نعم، أحبه",
-  "emoji": "✅",
-  "q": "نعم أحبه، أقول إيه؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "📺",
+  "q": "بنتفرج على التلفزيون فين؟",
   "opts": [
-   "No, I don't",
-   "Yes, I do",
-   "Yes, I can"
+   "in the bathroom",
+   "in the living room",
+   "in the kitchen"
   ],
   "a": 1,
-  "why": "✅ <b class=\"en\">Yes, I do</b> يعني نعم أحبه."
+  "speak": "We watch TV in the living room.",
+  "why": "📺 في <b class=\"en\">living room</b>."
  },
  {
-  "idea": "تركيب: لا، لا أحبه",
-  "emoji": "🚫",
-  "q": "لا، لا أحبه، أقول إيه؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "تركيب",
+  "emoji": "🛏️",
+  "q": "رتب: bedroom / my / in / sleep / I",
   "opts": [
-   "Yes, I do",
-   "No, I don't",
-   "Me too"
+   "bedroom my in sleep I",
+   "sleep I in my bedroom",
+   "I sleep in my bedroom."
   ],
-  "a": 1,
-  "why": "🚫 <b class=\"en\">No, I don't</b> يعني لا، لا أحبه."
+  "a": 2,
+  "speak": "I sleep in my bedroom at night.",
+  "why": "🛏️ الترتيب الصح <b class=\"en\">I sleep in my bedroom.</b>"
  },
  {
-  "idea": "مفردة: لذيذ",
-  "emoji": "😋",
-  "q": "لذيذ بالإنجليزي إيه يا بطل؟",
+  "level": "متوسط ⭐⭐",
+  "idea": "جملة صحيحة",
+  "emoji": "🌳",
+  "q": "أي جملة صحيحة يا بطل؟",
   "opts": [
-   "I like bananas",
-   "yummy",
-   "I like carrots"
+   "We watch TV in the living room.",
+   "I brush my teeth in the bathroom.",
+   "I play in the garden."
   ],
-  "a": 1,
-  "why": "😋 لذيذ بالإنجليزي <b class='en'>yummy</b>."
+  "a": 2,
+  "speak": "I play in the garden.",
+  "why": "🌳 الجملة الصحيحة <b class='en'>I play in the garden.</b> يعني يلعب."
  },
  {
-  "idea": "مفردة: حلويات",
-  "emoji": "🍭",
-  "q": "حلويات بالإنجليزي إيه يا بطل؟",
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "أنشطة الغرف",
+  "emoji": "🧑‍🍳",
+  "q": "أنشطة الغرف — مطبخ بالإنجليزي إيه؟",
   "opts": [
-   "sweets",
-   "I like carrots",
-   "I like grapes"
+   "kitchen",
+   "sleep",
+   "play"
   ],
   "a": 0,
-  "why": "🍭 حلويات بالإنجليزي <b class='en'>sweets</b>."
+  "speak": "Mom cooks in the kitchen.",
+  "why": "🧑‍🍳 مطبخ بالإنجليزي <b class='en'>kitchen</b>."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "أنشطة الغرف",
+  "emoji": "🛁",
+  "q": "أنشطة الغرف — حمام بالإنجليزي إيه؟",
+  "opts": [
+   "brush my teeth",
+   "bathroom",
+   "kitchen"
+  ],
+  "a": 1,
+  "speak": "I wash in the bathroom.",
+  "why": "🛁 حمام بالإنجليزي <b class='en'>bathroom</b>."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "حرف ناقص",
+  "emoji": "🌅",
+  "q": "الحرف الناقص في كلمة بلكونة إيه؟",
+  "word": "b _ lcony",
+  "opts": [
+   "o",
+   "e",
+   "a"
+  ],
+  "a": 2,
+  "speak": "balcony",
+  "why": "🌅 الكلمة <b class='en'>balcony</b> والحرف الناقص <b class='en'>a</b>."
+ },
+ {
+  "level": "تحدٍّ ⭐⭐⭐",
+  "idea": "ترتيب حروف",
+  "emoji": "🚪",
+  "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+  "word": "l/l/a/h",
+  "opts": [
+   "eat",
+   "hall",
+   "sleep"
+  ],
+  "a": 1,
+  "speak": "The hall is big.",
+  "why": "🚪 الكلمة الصحيحة <b class='en'>hall</b> يعني صالة."
  }
 ];
 const LETTERS=["A","B","C"];
+function speakQ(qi){try{const u=new SpeechSynthesisUtterance(QUESTIONS[qi].speak);u.lang="en-US";u.rate=0.8;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("en"));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 let answers=new Array(QUESTIONS.length).fill(-1), submitted=false;
 
 // ===== الصوت: احتفال وتصفيق بـ WebAudio =====
@@ -283,8 +335,10 @@ function startTest(){
   const box=document.getElementById("questions"); box.classList.remove("hidden"); box.innerHTML="";
   QUESTIONS.forEach((q,qi)=>{
     const card=document.createElement("section"); card.className="qcard"; card.id="q"+qi;
-    let html="<span class='qnum'>السؤال "+(qi+1)+" / "+QUESTIONS.length+"</span>";
+    let html="<span class='qnum'>السؤال "+(qi+1)+" / 10</span>";
+    html+="<span class='qnum'>"+(q.level||'')+"</span>";
     html+="<p class='qtext'>"+q.q+"</p>";
+    if(q.speak) html+="<button class='speakBtn' onclick='speakQ("+qi+")'>🔊 اسمع النطق</button>";
     if(q.emoji) html+="<div class='qemoji'>"+q.emoji+"</div>";
     if(q.word) html+="<div class='qword en'>"+q.word+"</div>";
     html+="<div class='opts'>";
@@ -328,7 +382,7 @@ function submitTest(){
                              "💪 برافو إنك كملت يا بطل! المراجعة هتخليك أقوى!";
   document.getElementById("resultText").textContent=praise;
   document.getElementById("scoreBig").innerHTML="<span class='en'>"+score+" / "+QUESTIONS.length+"</span>";
-  const stars = score===QUESTIONS.length?5 : score>=Math.ceil(QUESTIONS.length*0.8)?4 : score>=Math.ceil(QUESTIONS.length*0.6)?3 : score>=Math.ceil(QUESTIONS.length*0.4)?2 : 1;
+  const stars = score===10?5 : score>=Math.ceil(QUESTIONS.length*0.8)?4 : score>=Math.ceil(QUESTIONS.length*0.6)?3 : score>=4?2 : 1;
   document.getElementById("scoreStars").textContent="⭐".repeat(stars)+"☆".repeat(5-stars);
   window.scrollTo(0,0);
   // احتفال كامل بعد التسليم

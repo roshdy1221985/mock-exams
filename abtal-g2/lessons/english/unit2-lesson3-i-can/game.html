@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>💪 لعبة أنا أقدر — Unit 2 Lesson 3: I can</title>
+<title>🔢 لعبة الأعداد والعد — Unit 2 · Lesson 3: Numbers and Counting</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -63,16 +63,16 @@
 <div class="wrap">
   <header>
     <div class="stars" id="starsBar">☆☆☆☆</div>
-    <div>💪 أنا أقدر</div>
+    <div>🔢 الأعداد والعد</div>
     <div class="points" id="pointsBox">⭐ <span id="points">0</span></div>
   </header>
-  <h1><span class="en">I can</span></h1>
+  <h1><span class="en">Numbers and Counting</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — <span class="en">Unit 2 · Lesson 3</span></p>
   <div class="progress" id="progress"></div>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">💪⭐🎉</div>
-    <p class="mission">أهلًا يا بطل القدرات! 🌟<br>هنتعلم نقول «أنا أقدر» و«أنا مقدرش»، وكمان a وan وكلمة too.<br>عندك 4 مهمات قصيرة، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">🔢⭐🎉</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>أهلًا يا بطل! يلا نعد من 1 لحد 10 بالإنجليزي ونعرف عندنا كام حاجة!<br>هنلعب من السهل للمتوسط للتحدي، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
     <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
   </section>
 
@@ -100,262 +100,281 @@
 // ===== بيانات المهمات =====
 const MISSIONS = [
  {
-  "tag": "المهمة 1 — أنا أقدر 💪",
+  "tag": "المستوى السهل ⭐ — كلماتي الجديدة 🔢",
   "rounds": [
    {
-    "q": "أقدر أقفز عالي! أقول إيه؟",
-    "emoji": "🦘",
-    "speak": "I can jump",
+    "q": "واحد بالإنجليزي إيه يا بطل؟",
+    "emoji": "1️⃣",
+    "speak": "I have one book.",
     "opts": [
-     "I can jump",
-     "I can't jump",
-     "I can swim"
-    ],
-    "a": 0,
-    "ar": "أقدر أقفز"
-   },
-   {
-    "q": "أقدر أجري بسرعة! أقول إيه؟",
-    "emoji": "🏃",
-    "speak": "I can run",
-    "opts": [
-     "I can dance",
-     "I can run",
-     "I can't run"
+     "three",
+     "one",
+     "five"
     ],
     "a": 1,
-    "ar": "أقدر أجري"
+    "ar": "واحد"
    },
    {
-    "q": "أقدر أصفق بإيدي! أقول إيه؟",
-    "emoji": "👏",
-    "speak": "I can clap",
+    "q": "اثنان بالإنجليزي إيه يا بطل؟",
+    "emoji": "2️⃣",
+    "speak": "I have two pens.",
     "opts": [
-     "I can sing",
-     "I can fly",
-     "I can clap"
+     "four",
+     "ten",
+     "two"
     ],
     "a": 2,
-    "ar": "أقدر أصفق"
+    "ar": "اثنان"
    },
    {
-    "q": "أقدر أرقص! أقول إيه؟",
-    "emoji": "💃🎵",
-    "speak": "I can dance",
+    "q": "ثلاثة بالإنجليزي إيه يا بطل؟",
+    "emoji": "3️⃣",
+    "speak": "I have three pencils.",
     "opts": [
-     "I can dance",
-     "I can swim",
-     "I can jump"
+     "three",
+     "five",
+     "six"
     ],
     "a": 0,
-    "ar": "أقدر أرقص"
+    "ar": "ثلاثة"
    },
    {
-    "q": "أقدر أعوم في المية! أقول إيه؟",
-    "emoji": "🏊",
-    "speak": "I can swim",
+    "q": "أربعة بالإنجليزي إيه يا بطل؟",
+    "emoji": "4️⃣",
+    "speak": "I see four chairs.",
     "opts": [
-     "I can run",
-     "I can't swim",
-     "I can swim"
-    ],
-    "a": 2,
-    "ar": "أقدر أعوم"
-   },
-   {
-    "q": "أقدر أغني! أقول إيه؟",
-    "emoji": "🎤",
-    "speak": "I can sing",
-    "opts": [
-     "I can clap",
-     "I can sing",
-     "I can dance"
+     "ten",
+     "four",
+     "seven"
     ],
     "a": 1,
-    "ar": "أقدر أغني"
+    "ar": "أربعة"
+   },
+   {
+    "q": "خمسة بالإنجليزي إيه يا بطل؟",
+    "emoji": "5️⃣",
+    "speak": "I have five crayons.",
+    "opts": [
+     "six",
+     "eight",
+     "five"
+    ],
+    "a": 2,
+    "ar": "خمسة"
+   },
+   {
+    "q": "عشرة بالإنجليزي إيه يا بطل؟",
+    "emoji": "🔟",
+    "speak": "I see ten students.",
+    "opts": [
+     "ten",
+     "seven",
+     "nine"
+    ],
+    "a": 0,
+    "ar": "عشرة"
    }
   ]
  },
  {
-  "tag": "المهمة 2 — أنا مقدرش 🚫",
+  "tag": "المستوى السهل ⭐ — كلمة ومعنى وحرف ناقص 🔤",
   "rounds": [
    {
-    "q": "أنا مقدرش أطير زي العصفورة! أقول إيه؟",
-    "emoji": "🐦",
-    "speak": "I can't fly",
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "1️⃣",
+    "speak": "I have one book.",
+    "word": "one",
     "opts": [
-     "I can fly",
-     "I can't fly",
-     "I can jump"
-    ],
-    "a": 1,
-    "ar": "لا أستطيع أن أطير"
-   },
-   {
-    "q": "السمكة تقدر تعوم، بس مقدرش تجري!",
-    "emoji": "🐟",
-    "speak": "It can't run",
-    "opts": [
-     "It can run",
-     "It can't run",
-     "It can dance"
-    ],
-    "a": 1,
-    "ar": "لا تستطيع أن تجري"
-   },
-   {
-    "q": "أي جملة معناها «أقدر أقفز»؟",
-    "emoji": "🦘",
-    "speak": "I can jump",
-    "opts": [
-     "I can't jump",
-     "I can swim",
-     "I can jump"
+     "أربعة",
+     "عشرة",
+     "واحد"
     ],
     "a": 2,
-    "ar": "أقدر أقفز"
+    "ar": "واحد"
    },
    {
-    "q": "أي جملة معناها «مقدرش أعوم»؟",
-    "emoji": "🏊",
-    "speak": "I can't swim",
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "2️⃣",
+    "speak": "I have two pens.",
+    "word": "two",
     "opts": [
-     "I can swim",
-     "I can't swim",
-     "I can sing"
+     "اثنان",
+     "خمسة",
+     "ستة"
+    ],
+    "a": 0,
+    "ar": "اثنان"
+   },
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "3️⃣",
+    "speak": "I have three pencils.",
+    "word": "three",
+    "opts": [
+     "عشرة",
+     "ثلاثة",
+     "سبعة"
     ],
     "a": 1,
-    "ar": "لا أستطيع أن أعوم"
+    "ar": "ثلاثة"
+   },
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "4️⃣",
+    "speak": "I see four chairs.",
+    "word": "four",
+    "opts": [
+     "ستة",
+     "ثمانية",
+     "أربعة"
+    ],
+    "a": 2,
+    "ar": "أربعة"
+   },
+   {
+    "q": "الحرف الناقص في كلمة ستة إيه؟",
+    "emoji": "6️⃣",
+    "speak": "six",
+    "word": "s _ x",
+    "opts": [
+     "e",
+     "i",
+     "u"
+    ],
+    "a": 1,
+    "ar": "ستة"
+   },
+   {
+    "q": "الحرف الناقص في كلمة سبعة إيه؟",
+    "emoji": "7️⃣",
+    "speak": "seven",
+    "word": "s _ ven",
+    "opts": [
+     "o",
+     "a",
+     "e"
+    ],
+    "a": 2,
+    "ar": "سبعة"
    }
   ]
  },
  {
-  "tag": "المهمة 3 — a ولا an؟ 🔤",
+  "tag": "المستوى المتوسط ⭐⭐ — جملتي الجميلة 💬",
   "rounds": [
    {
-    "q": "عين واحدة! نختار إيه؟",
-    "emoji": "👁️",
-    "speak": "an eye",
+    "q": "نسأل عن العدد إزاي؟",
+    "emoji": "❓",
+    "speak": "How many pencils do you have?",
     "opts": [
-     "a eye",
-     "an eye"
-    ],
-    "a": 1,
-    "ar": "عين واحدة",
-    "word": "_____ eye"
-   },
-   {
-    "q": "أنف واحد! نختار إيه؟",
-    "emoji": "👃",
-    "speak": "a nose",
-    "opts": [
-     "a nose",
-     "an nose"
+     "How many pencils do you have?",
+     "What color is this?",
+     "Where is the bag?"
     ],
     "a": 0,
-    "ar": "أنف واحد",
-    "word": "_____ nose"
+    "ar": "كم قلم رصاص عندك؟"
    },
    {
-    "q": "ودن واحدة! نختار إيه؟",
-    "emoji": "👂",
-    "speak": "an ear",
+    "q": "أي جملة صحيحة؟",
+    "emoji": "✏️",
+    "speak": "I have two pencils.",
     "opts": [
-     "a ear",
-     "an ear"
+     "I have two pencil.",
+     "I have two pencils.",
+     "I have one pencils."
     ],
     "a": 1,
-    "ar": "أذن واحدة",
-    "word": "_____ ear"
+    "ar": "عندي قلمان"
    },
    {
-    "q": "إيد واحدة! نختار إيه؟",
-    "emoji": "✋",
-    "speak": "a hand",
+    "q": "«عندي ثلاثة كتب» بالإنجليزي؟",
+    "emoji": "📚",
+    "speak": "I have three books.",
     "opts": [
-     "an hand",
-     "a hand"
+     "I have three book.",
+     "I am three books.",
+     "I have three books."
     ],
-    "a": 1,
-    "ar": "يد واحدة",
-    "word": "_____ hand"
+    "a": 2,
+    "ar": "عندي ثلاثة كتب"
    },
    {
-    "q": "دراع واحد! نختار إيه؟",
-    "emoji": "💪",
-    "speak": "an arm",
+    "q": "ثمانية بالإنجليزي إيه يا بطل؟",
+    "emoji": "8️⃣",
+    "speak": "I have eight crayons.",
     "opts": [
-     "an arm",
-     "a arm"
-    ],
-    "a": 0,
-    "ar": "ذراع واحد",
-    "word": "_____ arm"
-   },
-   {
-    "q": "رجل واحدة! نختار إيه؟",
-    "emoji": "🦵",
-    "speak": "a leg",
-    "opts": [
-     "a leg",
-     "an leg"
+     "eight",
+     "four",
+     "ten"
     ],
     "a": 0,
-    "ar": "ساق واحدة",
-    "word": "_____ leg"
+    "ar": "ثمانية"
    }
   ]
  },
  {
-  "tag": "المهمة 4 — وأنا كمان! 🙋",
+  "tag": "مستوى التحدي ⭐⭐⭐ — أعداد أكتر 🏆",
   "rounds": [
    {
-    "q": "صاحبك قال: I can jump. وأنت كمان تقدر! تقول إيه؟",
-    "emoji": "🦘🙋",
-    "speak": "I can jump too",
+    "q": "أعداد أكتر — ستة بالإنجليزي إيه؟",
+    "emoji": "6️⃣",
+    "speak": "I see six bags.",
     "opts": [
-     "I can jump too",
-     "I can't jump",
-     "I can swim"
+     "three",
+     "five",
+     "six"
     ],
-    "a": 0,
-    "ar": "أنا أقدر أقفز أيضًا"
+    "a": 2,
+    "ar": "ستة"
    },
    {
-    "q": "كلمة too معناها إيه؟",
-    "emoji": "🙋",
-    "speak": "too",
+    "q": "أعداد أكتر — سبعة بالإنجليزي إيه؟",
+    "emoji": "7️⃣",
+    "speak": "Seven days!",
     "opts": [
-     "أيضًا / كمان",
-     "لا",
-     "جدًا بعيد"
+     "seven",
+     "four",
+     "ten"
     ],
     "a": 0,
-    "ar": "أيضًا / كمان"
+    "ar": "سبعة"
    },
    {
-    "q": "«وأنا كمان!» بالإنجليزي القصيرة إيه؟",
-    "emoji": "🙋⭐",
-    "speak": "Me too",
+    "q": "أعداد أكتر — ثمانية بالإنجليزي إيه؟",
+    "emoji": "8️⃣",
+    "speak": "I have eight crayons.",
     "opts": [
-     "Me too",
-     "I can",
-     "Good morning"
-    ],
-    "a": 0,
-    "ar": "وأنا أيضًا"
-   },
-   {
-    "q": "صاحبتك قالت: I can dance. وأنت كمان!",
-    "emoji": "💃🙋",
-    "speak": "I can dance too",
-    "opts": [
-     "I can't dance",
-     "I can dance too",
-     "I can run"
+     "five",
+     "eight",
+     "six"
     ],
     "a": 1,
-    "ar": "أنا أقدر أرقص أيضًا"
+    "ar": "ثمانية"
+   },
+   {
+    "q": "أعداد أكتر — تسعة بالإنجليزي إيه؟",
+    "emoji": "9️⃣",
+    "speak": "Nine, ten!",
+    "opts": [
+     "ten",
+     "seven",
+     "nine"
+    ],
+    "a": 2,
+    "ar": "تسعة"
+   },
+   {
+    "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+    "emoji": "5️⃣",
+    "speak": "I have five crayons.",
+    "word": "e/v/i/f",
+    "opts": [
+     "three",
+     "ten",
+     "five"
+    ],
+    "a": 2,
+    "ar": "خمسة"
    }
   ]
  }
@@ -493,7 +512,7 @@ function nextRound(){
     setTimeout(drawRound,900);
   }else{
     show("screen-win"); drawProgress();
-    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت المهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
+    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت الـ 4 مهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
     celebrate(true); setTimeout(()=>celebrate(true),1400);
     speak("Great job! You are a star!");
   }

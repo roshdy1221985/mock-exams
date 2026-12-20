@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>💪 لعبة هل تستطيع أن تلعب؟ — Unit 4 · Lesson 3: Can you play?</title>
+<title>🌅 لعبة حياتي في البيت — Unit 4 · Lesson 3: My Life at Home</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -63,16 +63,16 @@
 <div class="wrap">
   <header>
     <div class="stars" id="starsBar">☆☆☆☆</div>
-    <div>💪 هل تستطيع أن تلعب؟</div>
+    <div>🌅 حياتي في البيت</div>
     <div class="points" id="pointsBox">⭐ <span id="points">0</span></div>
   </header>
-  <h1><span class="en">Can you play?</span></h1>
+  <h1><span class="en">My Life at Home</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — <span class="en">Unit 4 · Lesson 3</span></p>
   <div class="progress" id="progress"></div>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">💪⭐🎉</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>النهارده هنسأل أصحابنا: تقدر تلعب إيه؟ ونجاوب بنعم أقدر أو لا مقدرش!<br>عندك 4 مهمات قصيرة، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">🌅⭐🎉</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>أهلًا يا بطل! يلا نحكي عن يومنا في البيت من الصبح لليل!<br>هنلعب من السهل للمتوسط للتحدي، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
     <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
   </section>
 
@@ -100,268 +100,281 @@
 // ===== بيانات المهمات =====
 const MISSIONS = [
  {
-  "tag": "المهمة 1 — كلماتي الجديدة 💪",
+  "tag": "المستوى السهل ⭐ — كلماتي الجديدة 🌅",
   "rounds": [
    {
-    "q": "يلعب كرة قدم بالإنجليزي إيه يا بطل؟",
+    "q": "يستيقظ بالإنجليزي إيه يا بطل؟",
+    "emoji": "⏰",
+    "speak": "I wake up at seven.",
+    "opts": [
+     "brush",
+     "wake up",
+     "read"
+    ],
+    "a": 1,
+    "ar": "يستيقظ"
+   },
+   {
+    "q": "يأكل بالإنجليزي إيه يا بطل؟",
+    "emoji": "🍳",
+    "speak": "I eat breakfast.",
+    "opts": [
+     "play",
+     "sleep",
+     "eat"
+    ],
+    "a": 2,
+    "ar": "يأكل"
+   },
+   {
+    "q": "يغسل أسنانه بالإنجليزي إيه يا بطل؟",
+    "emoji": "🪥",
+    "speak": "I brush my teeth.",
+    "opts": [
+     "brush",
+     "read",
+     "wash"
+    ],
+    "a": 0,
+    "ar": "يغسل أسنانه"
+   },
+   {
+    "q": "يلعب بالإنجليزي إيه يا بطل؟",
     "emoji": "⚽",
-    "speak": "I can play football.",
+    "speak": "I play after school.",
     "opts": [
-     "ride a bike",
-     "play football",
-     "play tennis"
+     "sleep",
+     "play",
+     "walk"
     ],
     "a": 1,
-    "ar": "يلعب كرة قدم"
+    "ar": "يلعب"
    },
    {
-    "q": "يعوم بالإنجليزي إيه يا بطل؟",
-    "emoji": "🏊",
-    "speak": "I can swim.",
+    "q": "يقرأ بالإنجليزي إيه يا بطل؟",
+    "emoji": "📖",
+    "speak": "I read a book.",
     "opts": [
-     "run fast",
-     "jump high",
-     "swim"
+     "wash",
+     "at night",
+     "read"
     ],
     "a": 2,
-    "ar": "يعوم"
+    "ar": "يقرأ"
    },
    {
-    "q": "يركب دراجة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🚴",
-    "speak": "I can ride a bike.",
+    "q": "ينام بالإنجليزي إيه يا بطل؟",
+    "emoji": "😴",
+    "speak": "I sleep at night.",
     "opts": [
-     "ride a bike",
-     "play tennis",
-     "do karate"
+     "sleep",
+     "walk",
+     "breakfast"
     ],
     "a": 0,
-    "ar": "يركب دراجة"
-   },
-   {
-    "q": "يجري بسرعة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🏃",
-    "speak": "I can run fast.",
-    "opts": [
-     "jump high",
-     "run fast",
-     "throw the ball"
-    ],
-    "a": 1,
-    "ar": "يجري بسرعة"
-   },
-   {
-    "q": "يلعب تنس بالإنجليزي إيه يا بطل؟",
-    "emoji": "🎾",
-    "speak": "I can play tennis.",
-    "opts": [
-     "do karate",
-     "kick the ball",
-     "play tennis"
-    ],
-    "a": 2,
-    "ar": "يلعب تنس"
-   },
-   {
-    "q": "يقفز عاليًا بالإنجليزي إيه يا بطل؟",
-    "emoji": "🤸",
-    "speak": "I can jump high.",
-    "opts": [
-     "jump high",
-     "throw the ball",
-     "me too"
-    ],
-    "a": 0,
-    "ar": "يقفز عاليًا"
+    "ar": "ينام"
    }
   ]
  },
  {
-  "tag": "المهمة 2 — كلمة ومعنى 🔤",
+  "tag": "المستوى السهل ⭐ — كلمة ومعنى وحرف ناقص 🔤",
   "rounds": [
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "⏰",
+    "speak": "I wake up at seven.",
+    "word": "wake up",
+    "opts": [
+     "يلعب",
+     "ينام",
+     "يستيقظ"
+    ],
+    "a": 2,
+    "ar": "يستيقظ"
+   },
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "🍳",
+    "speak": "I eat breakfast.",
+    "word": "eat",
+    "opts": [
+     "يأكل",
+     "يقرأ",
+     "يغسل"
+    ],
+    "a": 0,
+    "ar": "يأكل"
+   },
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "🪥",
+    "speak": "I brush my teeth.",
+    "word": "brush",
+    "opts": [
+     "ينام",
+     "يغسل أسنانه",
+     "يمشي"
+    ],
+    "a": 1,
+    "ar": "يغسل أسنانه"
+   },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
     "emoji": "⚽",
-    "speak": "I can play football.",
-    "word": "play football",
+    "speak": "I play after school.",
+    "word": "play",
     "opts": [
-     "يجري بسرعة",
-     "يقفز عاليًا",
-     "يلعب كرة قدم"
+     "يغسل",
+     "في الليل",
+     "يلعب"
     ],
     "a": 2,
-    "ar": "يلعب كرة قدم"
+    "ar": "يلعب"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🏊",
-    "speak": "I can swim.",
-    "word": "swim",
+    "q": "الحرف الناقص في كلمة يغسل إيه؟",
+    "emoji": "🧼",
+    "speak": "wash",
+    "word": "w _ sh",
     "opts": [
-     "يعوم",
-     "يلعب تنس",
-     "يلعب كاراتيه"
-    ],
-    "a": 0,
-    "ar": "يعوم"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🚴",
-    "speak": "I can ride a bike.",
-    "word": "ride a bike",
-    "opts": [
-     "يقفز عاليًا",
-     "يركب دراجة",
-     "يرمي الكرة"
+     "i",
+     "a",
+     "u"
     ],
     "a": 1,
-    "ar": "يركب دراجة"
+    "ar": "يغسل"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🏃",
-    "speak": "I can run fast.",
-    "word": "run fast",
+    "q": "الحرف الناقص في كلمة يمشي إيه؟",
+    "emoji": "🚶",
+    "speak": "walk",
+    "word": "w _ lk",
     "opts": [
-     "يلعب كاراتيه",
-     "يركل الكرة",
-     "يجري بسرعة"
+     "o",
+     "e",
+     "a"
     ],
     "a": 2,
-    "ar": "يجري بسرعة"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🎾",
-    "speak": "I can play tennis.",
-    "word": "play tennis",
-    "opts": [
-     "يلعب تنس",
-     "يرمي الكرة",
-     "وأنا أيضًا"
-    ],
-    "a": 0,
-    "ar": "يلعب تنس"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🤸",
-    "speak": "I can jump high.",
-    "word": "jump high",
-    "opts": [
-     "يركل الكرة",
-     "يقفز عاليًا",
-     "يلعب كرة قدم"
-    ],
-    "a": 1,
-    "ar": "يقفز عاليًا"
+    "ar": "يمشي"
    }
   ]
  },
  {
-  "tag": "المهمة 3 — جملتي الجميلة 💬",
+  "tag": "المستوى المتوسط ⭐⭐ — جملتي الجميلة 💬",
   "rounds": [
    {
-    "q": "هل تستطيع أن تعوم؟ أقول إيه؟",
-    "emoji": "❓",
-    "speak": "Can you swim?",
+    "q": "«في الصباح» بالإنجليزي؟",
+    "emoji": "🌅",
+    "speak": "I eat breakfast in the morning.",
     "opts": [
-     "Can you swim?",
-     "You can swim?",
-     "Swim you can?"
+     "in the morning",
+     "at night",
+     "after school"
     ],
     "a": 0,
-    "ar": "هل تستطيع أن تعوم؟"
+    "ar": "آكل الفطور في الصباح"
    },
    {
-    "q": "نعم أستطيع، أقول إيه؟",
-    "emoji": "✅",
-    "speak": "Yes, I can.",
+    "q": "أي جملة صحيحة؟",
+    "emoji": "👦",
+    "speak": "He eats breakfast.",
     "opts": [
-     "No, I can't",
-     "Yes, I can",
-     "Yes, I am"
+     "He eat breakfast.",
+     "He eats breakfast.",
+     "He eating breakfast."
     ],
     "a": 1,
-    "ar": "نعم، أستطيع"
+    "ar": "هو يأكل الفطور"
    },
    {
-    "q": "لا، لا أستطيع، أقول إيه؟",
-    "emoji": "🚫",
-    "speak": "No, I can't.",
+    "q": "«بعد المدرسة» بالإنجليزي؟",
+    "emoji": "🎒",
+    "speak": "I play after school.",
     "opts": [
-     "Yes, I can",
-     "No, I can't",
-     "Me too"
+     "in the morning",
+     "at night",
+     "after school"
     ],
-    "a": 1,
-    "ar": "لا، لا أستطيع"
+    "a": 2,
+    "ar": "ألعب بعد المدرسة"
    },
    {
-    "q": "يلعب كاراتيه بالإنجليزي إيه يا بطل؟",
-    "emoji": "🥋",
-    "speak": "Can you do karate?",
+    "q": "في الليل بالإنجليزي إيه يا بطل؟",
+    "emoji": "🌙",
+    "speak": "I sleep at night.",
     "opts": [
-     "do karate",
-     "run fast",
-     "jump high"
+     "at night",
+     "play",
+     "sleep"
     ],
     "a": 0,
-    "ar": "يلعب كاراتيه"
+    "ar": "في الليل"
    }
   ]
  },
  {
-  "tag": "المهمة 4 — قدرات الأبطال ⭐",
+  "tag": "مستوى التحدي ⭐⭐⭐ — روتيني 🏆",
   "rounds": [
    {
-    "q": "يرمي الكرة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🏀",
-    "speak": "I can throw the ball.",
+    "q": "روتيني — يغسل بالإنجليزي إيه؟",
+    "emoji": "🧼",
+    "speak": "I wash my face.",
     "opts": [
-     "ride a bike",
-     "play tennis",
-     "throw the ball"
+     "brush",
+     "read",
+     "wash"
     ],
     "a": 2,
-    "ar": "يرمي الكرة"
+    "ar": "يغسل"
    },
    {
-    "q": "يركل الكرة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🦵",
-    "speak": "Kick the ball!",
+    "q": "روتيني — يمشي بالإنجليزي إيه؟",
+    "emoji": "🚶",
+    "speak": "I walk to school.",
     "opts": [
-     "kick the ball",
-     "run fast",
-     "jump high"
+     "walk",
+     "play",
+     "sleep"
     ],
     "a": 0,
-    "ar": "يركل الكرة"
+    "ar": "يمشي"
    },
    {
-    "q": "وأنا أيضًا بالإنجليزي إيه يا بطل؟",
-    "emoji": "🙋",
-    "speak": "I can swim too. Me too!",
+    "q": "روتيني — في الليل بالإنجليزي إيه؟",
+    "emoji": "🌙",
+    "speak": "I sleep at night.",
     "opts": [
-     "play tennis",
-     "me too",
-     "do karate"
+     "read",
+     "at night",
+     "wash"
     ],
     "a": 1,
-    "ar": "وأنا أيضًا"
+    "ar": "في الليل"
    },
    {
-    "q": "أي جملة صحيحة يا بطل؟",
-    "emoji": "🤸",
-    "speak": "I can jump high.",
+    "q": "روتيني — فطور بالإنجليزي إيه؟",
+    "emoji": "🍽️",
+    "speak": "I eat breakfast.",
     "opts": [
-     "I can ride a bike.",
-     "I can play tennis.",
-     "I can jump high."
+     "sleep",
+     "walk",
+     "breakfast"
     ],
     "a": 2,
-    "ar": "يقفز عاليًا"
+    "ar": "فطور"
+   },
+   {
+    "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+    "emoji": "📖",
+    "speak": "I read a book.",
+    "word": "d/a/e/r",
+    "opts": [
+     "brush",
+     "sleep",
+     "read"
+    ],
+    "a": 2,
+    "ar": "يقرأ"
    }
   ]
  }
@@ -499,7 +512,7 @@ function nextRound(){
     setTimeout(drawRound,900);
   }else{
     show("screen-win"); drawProgress();
-    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت المهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
+    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت الـ 4 مهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
     celebrate(true); setTimeout(()=>celebrate(true),1400);
     speak("Great job! You are a star!");
   }

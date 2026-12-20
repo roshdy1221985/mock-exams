@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>⚽ لعبة رياضاتي المفضلة — Unit 4 · Lesson 1: Sports I love</title>
+<title>👨‍👩‍👧‍👦 لعبة عائلتي — Unit 4 · Lesson 1: My Family</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -63,16 +63,16 @@
 <div class="wrap">
   <header>
     <div class="stars" id="starsBar">☆☆☆☆</div>
-    <div>⚽ رياضاتي المفضلة</div>
+    <div>👨‍👩‍👧‍👦 عائلتي</div>
     <div class="points" id="pointsBox">⭐ <span id="points">0</span></div>
   </header>
-  <h1><span class="en">Sports I love</span></h1>
+  <h1><span class="en">My Family</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — <span class="en">Unit 4 · Lesson 1</span></p>
   <div class="progress" id="progress"></div>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">⚽⭐🎉</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>النهارده هنروح الملعب ونتعرف على رياضات جميلة بالإنجليزي. البس حذاءك ويلا بينا!<br>عندك 4 مهمات قصيرة، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">👨‍👩‍👧‍👦⭐🎉</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>أهلًا يا بطل! يلا نتعرف على عيلتنا الجميلة بالإنجليزي!<br>هنلعب من السهل للمتوسط للتحدي، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
     <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
   </section>
 
@@ -100,268 +100,281 @@
 // ===== بيانات المهمات =====
 const MISSIONS = [
  {
-  "tag": "المهمة 1 — كلماتي الجديدة ⚽",
+  "tag": "المستوى السهل ⭐ — كلماتي الجديدة 👨‍👩‍👧‍👦",
   "rounds": [
    {
-    "q": "كرة قدم بالإنجليزي إيه يا بطل؟",
-    "emoji": "⚽",
-    "speak": "I play football.",
+    "q": "أم بالإنجليزي إيه يا بطل؟",
+    "emoji": "👩",
+    "speak": "This is my mother.",
     "opts": [
-     "tennis",
-     "football",
-     "running"
+     "sister",
+     "mother",
+     "grandmother"
     ],
     "a": 1,
-    "ar": "كرة قدم"
+    "ar": "أم"
    },
    {
-    "q": "كرة سلة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🏀",
-    "speak": "I play basketball.",
+    "q": "أب بالإنجليزي إيه يا بطل؟",
+    "emoji": "👨",
+    "speak": "This is my father.",
     "opts": [
-     "swimming",
-     "cycling",
-     "basketball"
+     "brother",
+     "grandfather",
+     "father"
     ],
     "a": 2,
-    "ar": "كرة سلة"
+    "ar": "أب"
    },
    {
-    "q": "تنس بالإنجليزي إيه يا بطل؟",
-    "emoji": "🎾",
-    "speak": "I play tennis.",
+    "q": "أخت بالإنجليزي إيه يا بطل؟",
+    "emoji": "👧",
+    "speak": "This is my sister.",
     "opts": [
-     "tennis",
-     "running",
-     "ball"
+     "sister",
+     "grandmother",
+     "mom"
     ],
     "a": 0,
-    "ar": "تنس"
+    "ar": "أخت"
    },
    {
-    "q": "سباحة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🏊",
-    "speak": "I like swimming.",
+    "q": "أخ بالإنجليزي إيه يا بطل؟",
+    "emoji": "👦",
+    "speak": "This is my brother.",
     "opts": [
-     "cycling",
-     "swimming",
-     "shoes"
+     "grandfather",
+     "brother",
+     "dad"
     ],
     "a": 1,
-    "ar": "سباحة"
+    "ar": "أخ"
    },
    {
-    "q": "جري بالإنجليزي إيه يا بطل؟",
-    "emoji": "🏃",
-    "speak": "Running is fun.",
+    "q": "جدة بالإنجليزي إيه يا بطل؟",
+    "emoji": "👵",
+    "speak": "This is my grandmother.",
     "opts": [
-     "ball",
-     "playground",
-     "running"
+     "mom",
+     "baby",
+     "grandmother"
     ],
     "a": 2,
-    "ar": "جري"
+    "ar": "جدة"
    },
    {
-    "q": "ركوب الدراجة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🚴",
-    "speak": "I like cycling.",
+    "q": "جد بالإنجليزي إيه يا بطل؟",
+    "emoji": "👴",
+    "speak": "This is my grandfather.",
     "opts": [
-     "cycling",
-     "shoes",
-     "water"
+     "grandfather",
+     "dad",
+     "family"
     ],
     "a": 0,
-    "ar": "ركوب الدراجة"
+    "ar": "جد"
    }
   ]
  },
  {
-  "tag": "المهمة 2 — كلمة ومعنى 🔤",
+  "tag": "المستوى السهل ⭐ — كلمة ومعنى وحرف ناقص 🔤",
   "rounds": [
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "⚽",
-    "speak": "I play football.",
-    "word": "football",
+    "emoji": "👩",
+    "speak": "This is my mother.",
+    "word": "mother",
     "opts": [
-     "سباحة",
-     "ركوب الدراجة",
-     "كرة قدم"
+     "أخ",
+     "جد",
+     "أم"
     ],
     "a": 2,
-    "ar": "كرة قدم"
+    "ar": "أم"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🏀",
-    "speak": "I play basketball.",
-    "word": "basketball",
+    "emoji": "👨",
+    "speak": "This is my father.",
+    "word": "father",
     "opts": [
-     "كرة سلة",
-     "جري",
-     "كرة"
+     "أب",
+     "جدة",
+     "طفل صغير"
     ],
     "a": 0,
-    "ar": "كرة سلة"
+    "ar": "أب"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🎾",
-    "speak": "I play tennis.",
-    "word": "tennis",
+    "emoji": "👧",
+    "speak": "This is my sister.",
+    "word": "sister",
     "opts": [
-     "ركوب الدراجة",
-     "تنس",
-     "حذاء رياضي"
+     "جد",
+     "أخت",
+     "عائلة"
     ],
     "a": 1,
-    "ar": "تنس"
+    "ar": "أخت"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🏊",
-    "speak": "I like swimming.",
-    "word": "swimming",
+    "emoji": "👦",
+    "speak": "This is my brother.",
+    "word": "brother",
     "opts": [
-     "كرة",
-     "ملعب",
-     "سباحة"
+     "طفل صغير",
+     "أم",
+     "أخ"
     ],
     "a": 2,
-    "ar": "سباحة"
+    "ar": "أخ"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🏃",
-    "speak": "Running is fun.",
-    "word": "running",
+    "q": "الحرف الناقص في كلمة أم إيه؟",
+    "emoji": "👩",
+    "speak": "mom",
+    "word": "m _ m",
     "opts": [
-     "جري",
-     "حذاء رياضي",
-     "ماء"
-    ],
-    "a": 0,
-    "ar": "جري"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🚴",
-    "speak": "I like cycling.",
-    "word": "cycling",
-    "opts": [
-     "ملعب",
-     "ركوب الدراجة",
-     "كرة قدم"
+     "e",
+     "o",
+     "u"
     ],
     "a": 1,
-    "ar": "ركوب الدراجة"
+    "ar": "أم"
+   },
+   {
+    "q": "الحرف الناقص في كلمة أب إيه؟",
+    "emoji": "👨",
+    "speak": "dad",
+    "word": "d _ d",
+    "opts": [
+     "o",
+     "e",
+     "a"
+    ],
+    "a": 2,
+    "ar": "أب"
    }
   ]
  },
  {
-  "tag": "المهمة 3 — جملتي الجميلة 💬",
+  "tag": "المستوى المتوسط ⭐⭐ — جملتي الجميلة 💬",
   "rounds": [
    {
-    "q": "ألعب كاراتيه، أقول إيه؟",
-    "emoji": "🥋",
-    "speak": "I do karate.",
+    "q": "نسأل «من هذا؟» إزاي؟",
+    "emoji": "❓",
+    "speak": "Who is this?",
     "opts": [
-     "I play karate",
-     "I do karate",
-     "I karate"
-    ],
-    "a": 1,
-    "ar": "ألعب كاراتيه"
-   },
-   {
-    "q": "الجمباز بالإنجليزي إيه؟",
-    "emoji": "🤸",
-    "speak": "I do gymnastics.",
-    "opts": [
-     "gymnastics",
-     "football",
-     "tennis"
+     "Who is this?",
+     "What is this?",
+     "Where is this?"
     ],
     "a": 0,
-    "ar": "ألعب جمباز"
+    "ar": "من هذا؟"
    },
    {
-    "q": "ما رياضتك المفضلة؟ أقول إيه؟",
-    "emoji": "🏆",
-    "speak": "What is your favourite sport?",
+    "q": "«هذه شنطتك» بالإنجليزي؟",
+    "emoji": "🎒",
+    "speak": "This is your bag.",
     "opts": [
-     "Where is your sport?",
-     "What is your favourite sport?",
-     "How old are you?"
+     "This is my bag.",
+     "This is your bag.",
+     "This is bag your."
     ],
     "a": 1,
-    "ar": "ما رياضتك المفضلة؟"
+    "ar": "هذه شنطتك"
    },
    {
-    "q": "كرة بالإنجليزي إيه يا بطل؟",
-    "emoji": "⚽",
-    "speak": "Kick the ball.",
+    "q": "كلمة mom معناها إيه؟",
+    "emoji": "👩",
+    "speak": "This is my mom.",
     "opts": [
-     "ball",
-     "swimming",
-     "cycling"
+     "أخت",
+     "جدة",
+     "أم"
+    ],
+    "a": 2,
+    "ar": "هذه أمي"
+   },
+   {
+    "q": "طفل صغير بالإنجليزي إيه يا بطل؟",
+    "emoji": "👶",
+    "speak": "This is a baby.",
+    "opts": [
+     "baby",
+     "brother",
+     "grandfather"
     ],
     "a": 0,
-    "ar": "كرة"
+    "ar": "طفل صغير"
    }
   ]
  },
  {
-  "tag": "المهمة 4 — في الملعب ⭐",
+  "tag": "مستوى التحدي ⭐⭐⭐ — عيلتي أكتر 🏆",
   "rounds": [
    {
-    "q": "حذاء رياضي بالإنجليزي إيه يا بطل؟",
-    "emoji": "👟",
-    "speak": "I have sports shoes.",
+    "q": "عيلتي أكتر — أم بالإنجليزي إيه؟",
+    "emoji": "👩",
+    "speak": "I love my mom.",
     "opts": [
-     "tennis",
-     "running",
-     "shoes"
+     "sister",
+     "grandmother",
+     "mom"
     ],
     "a": 2,
-    "ar": "حذاء رياضي"
+    "ar": "أم"
    },
    {
-    "q": "ملعب بالإنجليزي إيه يا بطل؟",
-    "emoji": "🏟️",
-    "speak": "We play in the playground.",
+    "q": "عيلتي أكتر — أب بالإنجليزي إيه؟",
+    "emoji": "👨",
+    "speak": "I love my dad.",
     "opts": [
-     "playground",
-     "swimming",
-     "cycling"
+     "dad",
+     "brother",
+     "grandfather"
     ],
     "a": 0,
-    "ar": "ملعب"
+    "ar": "أب"
    },
    {
-    "q": "ماء بالإنجليزي إيه يا بطل؟",
-    "emoji": "💧",
-    "speak": "Drink water.",
+    "q": "عيلتي أكتر — طفل صغير بالإنجليزي إيه؟",
+    "emoji": "👶",
+    "speak": "This is a baby.",
     "opts": [
-     "running",
-     "water",
-     "ball"
+     "grandmother",
+     "baby",
+     "mom"
     ],
     "a": 1,
-    "ar": "ماء"
+    "ar": "طفل صغير"
    },
    {
-    "q": "أي جملة صحيحة يا بطل؟",
-    "emoji": "🚴",
-    "speak": "I like cycling.",
+    "q": "عيلتي أكتر — عائلة بالإنجليزي إيه؟",
+    "emoji": "❤️",
+    "speak": "I love my family.",
     "opts": [
-     "I play tennis.",
-     "Running is fun.",
-     "I like cycling."
+     "grandfather",
+     "dad",
+     "family"
     ],
     "a": 2,
-    "ar": "ركوب الدراجة"
+    "ar": "عائلة"
+   },
+   {
+    "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+    "emoji": "👵",
+    "speak": "This is my grandmother.",
+    "word": "r/e/h/t/o/m/d/n/a/r/g",
+    "opts": [
+     "sister",
+     "grandfather",
+     "grandmother"
+    ],
+    "a": 2,
+    "ar": "جدة"
    }
   ]
  }
@@ -499,7 +512,7 @@ function nextRound(){
     setTimeout(drawRound,900);
   }else{
     show("screen-win"); drawProgress();
-    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت المهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
+    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت الـ 4 مهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
     celebrate(true); setTimeout(()=>celebrate(true),1400);
     speak("Great job! You are a star!");
   }

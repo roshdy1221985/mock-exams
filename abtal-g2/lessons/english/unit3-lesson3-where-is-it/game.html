@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>📦 لعبة أين هي؟ — Unit 3 · Lesson 3: Where is it?</title>
+<title>🏫 لعبة كل شيء عن فصلنا — Unit 3 · Lesson 3: All About Our Classroom</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -63,16 +63,16 @@
 <div class="wrap">
   <header>
     <div class="stars" id="starsBar">☆☆☆☆</div>
-    <div>📦 أين هي؟</div>
+    <div>🏫 كل شيء عن فصلنا</div>
     <div class="points" id="pointsBox">⭐ <span id="points">0</span></div>
   </header>
-  <h1><span class="en">Where is it?</span></h1>
+  <h1><span class="en">All About Our Classroom</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — <span class="en">Unit 3 · Lesson 3</span></p>
   <div class="progress" id="progress"></div>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">📦⭐🎉</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>القلم اختفى، وهنلعب لعبة الاستغماية ونتعلم كلمات المكان بالإنجليزي: جوه وفوق وتحت وجنب!<br>عندك 4 مهمات قصيرة، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">🏫⭐🎉</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>أهلًا يا بطل! هنقرأ ونكتب عن فصلنا ونسمع أول صوت في كل كلمة!<br>هنلعب من السهل للمتوسط للتحدي، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
     <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
   </section>
 
@@ -100,268 +100,281 @@
 // ===== بيانات المهمات =====
 const MISSIONS = [
  {
-  "tag": "المهمة 1 — كلماتي الجديدة 📦",
+  "tag": "المستوى السهل ⭐ — كلماتي الجديدة 🏫",
   "rounds": [
    {
-    "q": "صندوق بالإنجليزي إيه يا بطل؟",
-    "emoji": "📦",
-    "speak": "This is a box.",
+    "q": "يقرأ بالإنجليزي إيه يا بطل؟",
+    "emoji": "📖",
+    "speak": "I read my book.",
     "opts": [
-     "on",
-     "box",
-     "next to"
+     "draw",
+     "read",
+     "play"
     ],
     "a": 1,
-    "ar": "صندوق"
+    "ar": "يقرأ"
    },
    {
-    "q": "داخل / في بالإنجليزي إيه يا بطل؟",
-    "emoji": "🍎",
-    "speak": "The apple is in the box.",
+    "q": "يكتب بالإنجليزي إيه يا بطل؟",
+    "emoji": "✍️",
+    "speak": "I write in my notebook.",
     "opts": [
-     "under",
-     "behind",
-     "in"
+     "clean",
+     "sing",
+     "write"
     ],
     "a": 2,
-    "ar": "داخل / في"
+    "ar": "يكتب"
    },
    {
-    "q": "على / فوق بالإنجليزي إيه يا بطل؟",
-    "emoji": "📕",
-    "speak": "The book is on the desk.",
+    "q": "يرسم بالإنجليزي إيه يا بطل؟",
+    "emoji": "🎨",
+    "speak": "I draw a picture.",
     "opts": [
-     "on",
-     "next to",
-     "in front of"
+     "draw",
+     "play",
+     "door"
     ],
     "a": 0,
-    "ar": "على / فوق"
+    "ar": "يرسم"
    },
    {
-    "q": "تحت بالإنجليزي إيه يا بطل؟",
-    "emoji": "🐱",
-    "speak": "The cat is under the chair.",
+    "q": "ينظف بالإنجليزي إيه يا بطل؟",
+    "emoji": "🧹",
+    "speak": "I clean my desk.",
     "opts": [
-     "behind",
-     "under",
-     "between"
+     "sing",
+     "clean",
+     "classroom"
     ],
     "a": 1,
-    "ar": "تحت"
+    "ar": "ينظف"
    },
    {
-    "q": "بجوار / جنب بالإنجليزي إيه يا بطل؟",
-    "emoji": "🎒",
-    "speak": "The bag is next to the door.",
-    "opts": [
-     "in front of",
-     "house",
-     "next to"
-    ],
-    "a": 2,
-    "ar": "بجوار / جنب"
-   },
-   {
-    "q": "خلف / وراء بالإنجليزي إيه يا بطل؟",
-    "emoji": "🌳",
-    "speak": "The ball is behind the tree.",
-    "opts": [
-     "behind",
-     "between",
-     "ball"
-    ],
-    "a": 0,
-    "ar": "خلف / وراء"
-   }
-  ]
- },
- {
-  "tag": "المهمة 2 — كلمة ومعنى 🔤",
-  "rounds": [
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "📦",
-    "speak": "This is a box.",
-    "word": "box",
-    "opts": [
-     "تحت",
-     "خلف / وراء",
-     "صندوق"
-    ],
-    "a": 2,
-    "ar": "صندوق"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🍎",
-    "speak": "The apple is in the box.",
-    "word": "in",
-    "opts": [
-     "داخل / في",
-     "بجوار / جنب",
-     "أمام"
-    ],
-    "a": 0,
-    "ar": "داخل / في"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "📕",
-    "speak": "The book is on the desk.",
-    "word": "on",
-    "opts": [
-     "خلف / وراء",
-     "على / فوق",
-     "بين"
-    ],
-    "a": 1,
-    "ar": "على / فوق"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🐱",
-    "speak": "The cat is under the chair.",
-    "word": "under",
-    "opts": [
-     "أمام",
-     "بيت",
-     "تحت"
-    ],
-    "a": 2,
-    "ar": "تحت"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🎒",
-    "speak": "The bag is next to the door.",
-    "word": "next to",
-    "opts": [
-     "بجوار / جنب",
-     "بين",
-     "كرة"
-    ],
-    "a": 0,
-    "ar": "بجوار / جنب"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🌳",
-    "speak": "The ball is behind the tree.",
-    "word": "behind",
-    "opts": [
-     "بيت",
-     "خلف / وراء",
-     "صندوق"
-    ],
-    "a": 1,
-    "ar": "خلف / وراء"
-   }
-  ]
- },
- {
-  "tag": "المهمة 3 — جملتي الجميلة 💬",
-  "rounds": [
-   {
-    "q": "أين القلم؟ أقول إيه؟",
-    "emoji": "✏️",
-    "speak": "Where is the pencil?",
-    "opts": [
-     "Where is the pencil?",
-     "What is the pencil?",
-     "Who is the pencil?"
-    ],
-    "a": 0,
-    "ar": "أين القلم؟"
-   },
-   {
-    "q": "القلم داخل الشنطة، أقول إيه؟",
-    "emoji": "🎒",
-    "speak": "It is in the bag.",
-    "opts": [
-     "It is on the bag",
-     "It is in the bag",
-     "It is under the bag"
-    ],
-    "a": 1,
-    "ar": "إنه داخل الشنطة"
-   },
-   {
-    "q": "المسطرة على المكتب، أقول إيه؟",
-    "emoji": "📏",
-    "speak": "The ruler is on the desk.",
-    "opts": [
-     "The ruler is under the desk",
-     "The ruler is in the desk",
-     "The ruler is on the desk"
-    ],
-    "a": 2,
-    "ar": "المسطرة على المكتب"
-   },
-   {
-    "q": "أمام بالإنجليزي إيه يا بطل؟",
-    "emoji": "🐶",
-    "speak": "The dog is in front of the house.",
-    "opts": [
-     "in front of",
-     "under",
-     "behind"
-    ],
-    "a": 0,
-    "ar": "أمام"
-   }
-  ]
- },
- {
-  "tag": "المهمة 4 — أماكن أكتر ⭐",
-  "rounds": [
-   {
-    "q": "بين بالإنجليزي إيه يا بطل؟",
-    "emoji": "🧸",
-    "speak": "The teddy is between the books.",
-    "opts": [
-     "on",
-     "next to",
-     "between"
-    ],
-    "a": 2,
-    "ar": "بين"
-   },
-   {
-    "q": "بيت بالإنجليزي إيه يا بطل؟",
-    "emoji": "🏠",
-    "speak": "This is my house.",
-    "opts": [
-     "house",
-     "under",
-     "behind"
-    ],
-    "a": 0,
-    "ar": "بيت"
-   },
-   {
-    "q": "كرة بالإنجليزي إيه يا بطل؟",
+    "q": "يلعب بالإنجليزي إيه يا بطل؟",
     "emoji": "⚽",
-    "speak": "The ball is under the table.",
+    "speak": "I play with my friends.",
     "opts": [
-     "next to",
-     "ball",
-     "in front of"
-    ],
-    "a": 1,
-    "ar": "كرة"
-   },
-   {
-    "q": "أي جملة صحيحة يا بطل؟",
-    "emoji": "🌳",
-    "speak": "The ball is behind the tree.",
-    "opts": [
-     "The book is on the desk.",
-     "The bag is next to the door.",
-     "The ball is behind the tree."
+     "door",
+     "read",
+     "play"
     ],
     "a": 2,
-    "ar": "خلف / وراء"
+    "ar": "يلعب"
+   },
+   {
+    "q": "يغني بالإنجليزي إيه يا بطل؟",
+    "emoji": "🎵",
+    "speak": "I sing in class.",
+    "opts": [
+     "sing",
+     "classroom",
+     "write"
+    ],
+    "a": 0,
+    "ar": "يغني"
+   }
+  ]
+ },
+ {
+  "tag": "المستوى السهل ⭐ — كلمة ومعنى وحرف ناقص 🔤",
+  "rounds": [
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "📖",
+    "speak": "I read my book.",
+    "word": "read",
+    "opts": [
+     "ينظف",
+     "يغني",
+     "يقرأ"
+    ],
+    "a": 2,
+    "ar": "يقرأ"
+   },
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "✍️",
+    "speak": "I write in my notebook.",
+    "word": "write",
+    "opts": [
+     "يكتب",
+     "يلعب",
+     "باب"
+    ],
+    "a": 0,
+    "ar": "يكتب"
+   },
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "🎨",
+    "speak": "I draw a picture.",
+    "word": "draw",
+    "opts": [
+     "يغني",
+     "يرسم",
+     "فصل"
+    ],
+    "a": 1,
+    "ar": "يرسم"
+   },
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "🧹",
+    "speak": "I clean my desk.",
+    "word": "clean",
+    "opts": [
+     "باب",
+     "يقرأ",
+     "ينظف"
+    ],
+    "a": 2,
+    "ar": "ينظف"
+   },
+   {
+    "q": "الحرف الناقص في كلمة يرسم إيه؟",
+    "emoji": "🎨",
+    "speak": "draw",
+    "word": "dr _ w",
+    "opts": [
+     "i",
+     "a",
+     "u"
+    ],
+    "a": 1,
+    "ar": "يرسم"
+   },
+   {
+    "q": "الحرف الناقص في كلمة باب إيه؟",
+    "emoji": "🚪",
+    "speak": "door",
+    "word": "d _ or",
+    "opts": [
+     "i",
+     "a",
+     "o"
+    ],
+    "a": 2,
+    "ar": "باب"
+   }
+  ]
+ },
+ {
+  "tag": "المستوى المتوسط ⭐⭐ — جملتي الجميلة 💬",
+  "rounds": [
+   {
+    "q": "أكمل: I ___ on my chair.",
+    "emoji": "🪑",
+    "speak": "I sit on my chair.",
+    "opts": [
+     "sit",
+     "read",
+     "draw"
+    ],
+    "a": 0,
+    "ar": "أجلس على كرسيي"
+   },
+   {
+    "q": "أي كلمة تبدأ بنفس صوت sit؟",
+    "emoji": "🔤",
+    "speak": "sit",
+    "opts": [
+     "cat",
+     "sun",
+     "dog"
+    ],
+    "a": 1,
+    "ar": "يجلس"
+   },
+   {
+    "q": "أي كلمة تبدأ بنفس صوت clap؟",
+    "emoji": "👏",
+    "speak": "clap",
+    "opts": [
+     "fish",
+     "sun",
+     "cat"
+    ],
+    "a": 2,
+    "ar": "يصفق"
+   },
+   {
+    "q": "ينظف بالإنجليزي إيه يا بطل؟",
+    "emoji": "🧹",
+    "speak": "Clean your desk.",
+    "opts": [
+     "clean",
+     "play",
+     "door"
+    ],
+    "a": 0,
+    "ar": "ينظف"
+   }
+  ]
+ },
+ {
+  "tag": "مستوى التحدي ⭐⭐⭐ — أصوات الحروف الأولى 🏆",
+  "rounds": [
+   {
+    "q": "أصوات الحروف الأولى — يرسم بالإنجليزي إيه؟",
+    "emoji": "🎨",
+    "speak": "Draw a star.",
+    "opts": [
+     "clean",
+     "sing",
+     "draw"
+    ],
+    "a": 2,
+    "ar": "يرسم"
+   },
+   {
+    "q": "أصوات الحروف الأولى — باب بالإنجليزي إيه؟",
+    "emoji": "🚪",
+    "speak": "Open the door.",
+    "opts": [
+     "door",
+     "clean",
+     "sing"
+    ],
+    "a": 0,
+    "ar": "باب"
+   },
+   {
+    "q": "أصوات الحروف الأولى — ينظف بالإنجليزي إيه؟",
+    "emoji": "🧹",
+    "speak": "Clean your desk.",
+    "opts": [
+     "sing",
+     "clean",
+     "classroom"
+    ],
+    "a": 1,
+    "ar": "ينظف"
+   },
+   {
+    "q": "أصوات الحروف الأولى — فصل بالإنجليزي إيه؟",
+    "emoji": "📋",
+    "speak": "This is my classroom.",
+    "opts": [
+     "sing",
+     "read",
+     "classroom"
+    ],
+    "a": 2,
+    "ar": "فصل"
+   },
+   {
+    "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+    "emoji": "⚽",
+    "speak": "I play with my friends.",
+    "word": "y/a/l/p",
+    "opts": [
+     "draw",
+     "sing",
+     "play"
+    ],
+    "a": 2,
+    "ar": "يلعب"
    }
   ]
  }
@@ -499,7 +512,7 @@ function nextRound(){
     setTimeout(drawRound,900);
   }else{
     show("screen-win"); drawProgress();
-    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت المهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
+    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت الـ 4 مهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
     celebrate(true); setTimeout(()=>celebrate(true),1400);
     speak("Great job! You are a star!");
   }

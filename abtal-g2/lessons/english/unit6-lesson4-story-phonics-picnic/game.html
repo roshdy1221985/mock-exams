@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🧺 لعبة قصة النزهة وصوتيات — Unit 6 · Lesson 4: The picnic story and sounds</title>
+<title>📚 لعبة أقرأ وأكتب عن بيتي — Unit 6 · Lesson 4: I Can Read and Write about My Home!</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -63,16 +63,16 @@
 <div class="wrap">
   <header>
     <div class="stars" id="starsBar">☆☆☆☆</div>
-    <div>🧺 قصة النزهة وصوتيات</div>
+    <div>📚 أقرأ وأكتب عن بيتي</div>
     <div class="points" id="pointsBox">⭐ <span id="points">0</span></div>
   </header>
-  <h1><span class="en">The picnic story and sounds</span></h1>
+  <h1><span class="en">I Can Read and Write about My Home!</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — <span class="en">Unit 6 · Lesson 4</span></p>
   <div class="progress" id="progress"></div>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">🧺⭐🎉</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>النهارده هنروح نزهة جميلة في الحديقة مع الأصحاب، ونشارك أكلنا الصحي مع بعض!<br>عندك 4 مهمات قصيرة، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">📚⭐🎉</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>أهلًا يا بطل! يلا نقرأ ونكتب جمل جميلة عن بيتنا!<br>هنلعب من السهل للمتوسط للتحدي، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
     <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
   </section>
 
@@ -100,268 +100,281 @@
 // ===== بيانات المهمات =====
 const MISSIONS = [
  {
-  "tag": "المهمة 1 — كلماتي الجديدة 🧺",
+  "tag": "المستوى السهل ⭐ — كلماتي الجديدة 📚",
   "rounds": [
    {
-    "q": "نزهة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🧺",
-    "speak": "We have a picnic.",
+    "q": "مطبخ بالإنجليزي إيه يا بطل؟",
+    "emoji": "🍳",
+    "speak": "The kitchen is big.",
     "opts": [
-     "share",
-     "picnic",
-     "yummy"
+     "bedroom",
+     "kitchen",
+     "dining room"
     ],
     "a": 1,
-    "ar": "نزهة"
+    "ar": "مطبخ"
+   },
+   {
+    "q": "غرفة معيشة بالإنجليزي إيه يا بطل؟",
+    "emoji": "🛋️",
+    "speak": "The living room has a TV.",
+    "opts": [
+     "bathroom",
+     "garden",
+     "living room"
+    ],
+    "a": 2,
+    "ar": "غرفة معيشة"
+   },
+   {
+    "q": "غرفة نوم بالإنجليزي إيه يا بطل؟",
+    "emoji": "🛏️",
+    "speak": "My bedroom is nice.",
+    "opts": [
+     "bedroom",
+     "dining room",
+     "hall"
+    ],
+    "a": 0,
+    "ar": "غرفة نوم"
+   },
+   {
+    "q": "حمام بالإنجليزي إيه يا بطل؟",
+    "emoji": "🛁",
+    "speak": "I wash my face in the bathroom.",
+    "opts": [
+     "garden",
+     "bathroom",
+     "balcony"
+    ],
+    "a": 1,
+    "ar": "حمام"
+   },
+   {
+    "q": "غرفة طعام بالإنجليزي إيه يا بطل؟",
+    "emoji": "🍽️",
+    "speak": "We eat in the dining room.",
+    "opts": [
+     "hall",
+     "cheese",
+     "dining room"
+    ],
+    "a": 2,
+    "ar": "غرفة طعام"
    },
    {
     "q": "حديقة بالإنجليزي إيه يا بطل؟",
     "emoji": "🌳",
-    "speak": "The park is green.",
+    "speak": "I play in the garden.",
     "opts": [
-     "sandwich",
-     "happy",
-     "park"
+     "garden",
+     "balcony",
+     "beach"
     ],
-    "a": 2,
+    "a": 0,
     "ar": "حديقة"
-   },
-   {
-    "q": "يشارك بالإنجليزي إيه يا بطل؟",
-    "emoji": "🤲",
-    "speak": "I share my food.",
-    "opts": [
-     "share",
-     "yummy",
-     "sweet"
-    ],
-    "a": 0,
-    "ar": "يشارك"
-   },
-   {
-    "q": "ساندويتش بالإنجليزي إيه يا بطل؟",
-    "emoji": "🥪",
-    "speak": "I share my sandwich.",
-    "opts": [
-     "happy",
-     "sandwich",
-     "wash the fruit"
-    ],
-    "a": 1,
-    "ar": "ساندويتش"
-   },
-   {
-    "q": "لذيذ بالإنجليزي إيه يا بطل؟",
-    "emoji": "😋",
-    "speak": "The food is yummy.",
-    "opts": [
-     "sweet",
-     "drink water",
-     "yummy"
-    ],
-    "a": 2,
-    "ar": "لذيذ"
-   },
-   {
-    "q": "سعيد بالإنجليزي إيه يا بطل؟",
-    "emoji": "😀",
-    "speak": "We are happy.",
-    "opts": [
-     "happy",
-     "wash the fruit",
-     "tidy the park"
-    ],
-    "a": 0,
-    "ar": "سعيد"
    }
   ]
  },
  {
-  "tag": "المهمة 2 — كلمة ومعنى 🔤",
+  "tag": "المستوى السهل ⭐ — كلمة ومعنى وحرف ناقص 🔤",
   "rounds": [
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🧺",
-    "speak": "We have a picnic.",
-    "word": "picnic",
+    "emoji": "🍳",
+    "speak": "The kitchen is big.",
+    "word": "kitchen",
     "opts": [
-     "ساندويتش",
-     "سعيد",
-     "نزهة"
+     "حمام",
+     "حديقة",
+     "مطبخ"
     ],
     "a": 2,
-    "ar": "نزهة"
+    "ar": "مطبخ"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🌳",
-    "speak": "The park is green.",
-    "word": "park",
+    "emoji": "🛋️",
+    "speak": "The living room has a TV.",
+    "word": "living room",
+    "opts": [
+     "غرفة معيشة",
+     "غرفة طعام",
+     "صالة"
+    ],
+    "a": 0,
+    "ar": "غرفة معيشة"
+   },
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "🛏️",
+    "speak": "My bedroom is nice.",
+    "word": "bedroom",
     "opts": [
      "حديقة",
-     "لذيذ",
-     "حلو"
-    ],
-    "a": 0,
-    "ar": "حديقة"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🤲",
-    "speak": "I share my food.",
-    "word": "share",
-    "opts": [
-     "سعيد",
-     "يشارك",
-     "أغسل الفاكهة"
+     "غرفة نوم",
+     "بلكونة"
     ],
     "a": 1,
-    "ar": "يشارك"
+    "ar": "غرفة نوم"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🥪",
-    "speak": "I share my sandwich.",
-    "word": "sandwich",
+    "emoji": "🛁",
+    "speak": "I wash my face in the bathroom.",
+    "word": "bathroom",
     "opts": [
-     "حلو",
-     "أشرب الماء",
-     "ساندويتش"
+     "صالة",
+     "جبن",
+     "حمام"
     ],
     "a": 2,
-    "ar": "ساندويتش"
+    "ar": "حمام"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "😋",
-    "speak": "The food is yummy.",
-    "word": "yummy",
+    "q": "الحرف الناقص في كلمة صالة إيه؟",
+    "emoji": "🚪",
+    "speak": "hall",
+    "word": "h _ ll",
     "opts": [
-     "لذيذ",
-     "أغسل الفاكهة",
-     "أنظف الحديقة"
-    ],
-    "a": 0,
-    "ar": "لذيذ"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "😀",
-    "speak": "We are happy.",
-    "word": "happy",
-    "opts": [
-     "أشرب الماء",
-     "سعيد",
-     "نزهة"
+     "i",
+     "a",
+     "u"
     ],
     "a": 1,
-    "ar": "سعيد"
+    "ar": "صالة"
+   },
+   {
+    "q": "الحرف الناقص في كلمة بلكونة إيه؟",
+    "emoji": "🌅",
+    "speak": "balcony",
+    "word": "b _ lcony",
+    "opts": [
+     "o",
+     "e",
+     "a"
+    ],
+    "a": 2,
+    "ar": "بلكونة"
    }
   ]
  },
  {
-  "tag": "المهمة 3 — جملتي الجميلة 💬",
+  "tag": "المستوى المتوسط ⭐⭐ — جملتي الجميلة 💬",
   "rounds": [
    {
-    "q": "أي كلمة فيها صوت ee ومعناها جبن؟",
+    "q": "أي جملة مكتوبة صح؟",
+    "emoji": "🏠",
+    "speak": "The kitchen is big.",
+    "opts": [
+     "The kitchen is big.",
+     "Big kitchen the is.",
+     "Kitchen big is the."
+    ],
+    "a": 0,
+    "ar": "المطبخ كبير"
+   },
+   {
+    "q": "أكمل: The living room ___ a TV.",
+    "emoji": "📺",
+    "speak": "The living room has a TV.",
+    "opts": [
+     "is",
+     "has",
+     "are"
+    ],
+    "a": 1,
+    "ar": "غرفة المعيشة بها تلفزيون"
+   },
+   {
+    "q": "رتب: kitchen / the / in / cups / are / There",
+    "emoji": "☕",
+    "speak": "There are cups in the kitchen.",
+    "opts": [
+     "kitchen the in cups are There",
+     "cups There are in the kitchen",
+     "There are cups in the kitchen."
+    ],
+    "a": 2,
+    "ar": "يوجد أكواب في المطبخ"
+   },
+   {
+    "q": "جبن بالإنجليزي إيه يا بطل؟",
     "emoji": "🧀",
-    "speak": "cheese",
+    "speak": "Cheese is in the kitchen.",
     "opts": [
      "cheese",
-     "bread",
-     "milk"
+     "bathroom",
+     "garden"
     ],
     "a": 0,
     "ar": "جبن"
-   },
-   {
-    "q": "أي كلمة فيها صوت ee ومعناها نحلة؟",
-    "emoji": "🐝",
-    "speak": "bee",
-    "opts": [
-     "bird",
-     "bee",
-     "cat"
-    ],
-    "a": 1,
-    "ar": "نحلة"
-   },
-   {
-    "q": "أي كلمة فيها صوت ee ومعناها أخضر؟",
-    "emoji": "🌳",
-    "speak": "tree, green",
-    "opts": [
-     "red",
-     "blue",
-     "green"
-    ],
-    "a": 2,
-    "ar": "شجرة، أخضر"
-   },
-   {
-    "q": "حلو بالإنجليزي إيه يا بطل؟",
-    "emoji": "🍬",
-    "speak": "The grapes are sweet.",
-    "opts": [
-     "sweet",
-     "sandwich",
-     "happy"
-    ],
-    "a": 0,
-    "ar": "حلو"
    }
   ]
  },
  {
-  "tag": "المهمة 4 — أصوات وعادات ⭐",
+  "tag": "مستوى التحدي ⭐⭐⭐ — كلمات البيت 🏆",
   "rounds": [
    {
-    "q": "أغسل الفاكهة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🧼",
-    "speak": "Wash the fruit first.",
+    "q": "كلمات البيت — صالة بالإنجليزي إيه؟",
+    "emoji": "🚪",
+    "speak": "The hall is clean.",
     "opts": [
-     "share",
-     "yummy",
-     "wash the fruit"
+     "bedroom",
+     "dining room",
+     "hall"
     ],
     "a": 2,
-    "ar": "أغسل الفاكهة"
+    "ar": "صالة"
    },
    {
-    "q": "أشرب الماء بالإنجليزي إيه يا بطل؟",
-    "emoji": "💧",
-    "speak": "Drink water every day.",
+    "q": "كلمات البيت — بلكونة بالإنجليزي إيه؟",
+    "emoji": "🌅",
+    "speak": "I sit in the balcony.",
     "opts": [
-     "drink water",
-     "sandwich",
-     "happy"
+     "balcony",
+     "bathroom",
+     "garden"
     ],
     "a": 0,
-    "ar": "أشرب الماء"
+    "ar": "بلكونة"
    },
    {
-    "q": "أنظف الحديقة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🗑️",
-    "speak": "We tidy the park.",
+    "q": "كلمات البيت — جبن بالإنجليزي إيه؟",
+    "emoji": "🧀",
+    "speak": "Cheese is in the kitchen.",
     "opts": [
-     "yummy",
-     "tidy the park",
-     "sweet"
+     "dining room",
+     "cheese",
+     "hall"
     ],
     "a": 1,
-    "ar": "أنظف الحديقة"
+    "ar": "جبن"
    },
    {
-    "q": "أي جملة صحيحة يا بطل؟",
-    "emoji": "😀",
-    "speak": "We are happy.",
+    "q": "كلمات البيت — شاطئ بالإنجليزي إيه؟",
+    "emoji": "🏖️",
+    "speak": "I like the beach.",
     "opts": [
-     "I share my food.",
-     "The food is yummy.",
-     "We are happy."
+     "garden",
+     "balcony",
+     "beach"
     ],
     "a": 2,
-    "ar": "سعيد"
+    "ar": "شاطئ"
+   },
+   {
+    "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+    "emoji": "🍽️",
+    "speak": "We eat in the dining room.",
+    "word": "m/o/o/r/g/n/i/n/i/d",
+    "opts": [
+     "bedroom",
+     "garden",
+     "dining room"
+    ],
+    "a": 2,
+    "ar": "غرفة طعام"
    }
   ]
  }
@@ -499,7 +512,7 @@ function nextRound(){
     setTimeout(drawRound,900);
   }else{
     show("screen-win"); drawProgress();
-    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت المهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
+    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت الـ 4 مهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
     celebrate(true); setTimeout(()=>celebrate(true),1400);
     speak("Great job! You are a star!");
   }

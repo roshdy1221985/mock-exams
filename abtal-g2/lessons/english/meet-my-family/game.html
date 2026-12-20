@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🏠 لعبة عائلتي — Unit 1: Meet my family</title>
+<title>👋 لعبة تحيات الفصل — Unit 1 · Lesson 1: Classroom Greetings</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -63,16 +63,16 @@
 <div class="wrap">
   <header>
     <div class="stars" id="starsBar">☆☆☆☆</div>
-    <div>🏠 عائلتي</div>
+    <div>👋 تحيات الفصل</div>
     <div class="points" id="pointsBox">⭐ <span id="points">0</span></div>
   </header>
-  <h1><span class="en">Meet my family</span></h1>
-  <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — <span class="en">Unit 1</span></p>
+  <h1><span class="en">Classroom Greetings</span></h1>
+  <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — <span class="en">Unit 1 · Lesson 1</span></p>
   <div class="progress" id="progress"></div>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">🏠👨👩👧👦</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>هنزور بيت عيلة جميلة ونتعرف عليهم بالإنجليزي.<br>عندك 4 مهمات قصيرة، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">👋⭐🎉</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>أهلًا يا بطل! أول يوم في الفصل، يلا نتعلم نحيي بعض ونعرف نفسنا بالإنجليزي!<br>هنلعب من السهل للمتوسط للتحدي، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
     <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
   </section>
 
@@ -99,33 +99,285 @@
 <script>
 // ===== بيانات المهمات =====
 const MISSIONS = [
-  { tag:"المهمة 1 — مين ده؟ 👨👩👧👦", rounds:[
-    {q:"مين ده يا بطل؟ 👴", emoji:"👴", speak:"grandpa", opts:["grandpa","grandma","sister"], a:0, ar:"جدو"},
-    {q:"ومين دي؟ 👵", emoji:"👵", speak:"grandma", opts:["brother","grandma","cousin"], a:1, ar:"تيتة"},
-    {q:"مين ده؟ 👦", emoji:"👦⚽", speak:"brother", opts:["sister","parents","brother"], a:2, ar:"أخ"},
-    {q:"ومين دي؟ 👧", emoji:"👧🎨", speak:"sister", opts:["sister","grandpa","brother"], a:0, ar:"أخت"},
-    {q:"بابا وماما مع بعض اسمهم إيه؟", emoji:"👨👩", speak:"parents", opts:["cousin","parents","grandma"], a:1, ar:"الوالدين"},
-    {q:"ابن عمي اللي بيلعب معايا اسمه إيه؟", emoji:"🧒🎈", speak:"cousin", opts:["brother","grandpa","cousin"], a:2, ar:"ابن العم / ابن الخال"},
-  ]},
-  { tag:"المهمة 2 — نقول إيه؟ 🌅", rounds:[
-    {q:"الشمس طلعت وبقى الصبح 🌅 نقول إيه؟", emoji:"🌅🐦", speak:"Good morning", opts:["Good evening","Good morning","Good afternoon"], a:1, ar:"صباح الخير"},
-    {q:"الشمس في نص السما وبعد الضهر ☀️ نقول إيه؟", emoji:"☀️🍽️", speak:"Good afternoon", opts:["Good afternoon","Good morning","Good evening"], a:0, ar:"طاب يومك (بعد الظهر)"},
-    {q:"الشمس غابت وبقى المغرب 🌇 نقول إيه؟", emoji:"🌇🌙", speak:"Good evening", opts:["Good morning","Good afternoon","Good evening"], a:2, ar:"مساء الخير"},
-    {q:"قابلت تيتة الصبح بدري 👵🌅 تقول لها إيه؟", emoji:"👵🌅", speak:"Good morning", opts:["Good evening","Good morning","Good afternoon"], a:1, ar:"صباح الخير"},
-  ]},
-  { tag:"المهمة 3 — واحد ولا كتير؟ 👀", rounds:[
-    {q:"شخص واحد بس! نكمل الجملة بإيه؟", emoji:"👦", word:"_____ my brother.", speak:"This is my brother", opts:["This is","These are"], a:0, ar:"شخص واحد = This is"},
-    {q:"اتنين مع بعض! نكمل الجملة بإيه؟", emoji:"👨👩", word:"_____ my parents.", speak:"These are my parents", opts:["This is","These are"], a:1, ar:"أكتر من واحد = These are"},
-    {q:"تيتة لوحدها 👵 نكمل بإيه؟", emoji:"👵", word:"_____ my grandma.", speak:"This is my grandma", opts:["These are","This is"], a:1, ar:"شخص واحد = This is"},
-    {q:"جدو وتيتة مع بعض 👴👵 نكمل بإيه؟", emoji:"👴👵", word:"_____ my grandpa and grandma.", speak:"These are my grandpa and grandma", opts:["This is","These are"], a:1, ar:"أكتر من واحد = These are"},
-  ]},
-  { tag:"المهمة 4 — لعبة الأصوات 🔊", rounds:[
-    {q:"أي كلمة تبدأ بصوت ch؟ 🪑", emoji:"🪑", speak:"chair", opts:["chair","fish","milk"], a:0, ar:"كرسي"},
-    {q:"أي كلمة تبدأ بصوت ch؟ 🧀", emoji:"🧀", speak:"cheese", opts:["big","cheese","sister"], a:1, ar:"جبنة"},
-    {q:"سمكة 🐟 نكمل الكلمة بحرف إيه؟", emoji:"🐟", word:"f _ sh", speak:"fish", opts:["a","o","i"], a:2, ar:"صوت i القصير"},
-    {q:"كبير 🐘 نكمل الكلمة بحرف إيه؟", emoji:"🐘", word:"b _ g", speak:"big", opts:["i","a","e"], a:0, ar:"صوت i القصير"},
-    {q:"أي كلمة تبدأ بصوت ch؟ 🐔", emoji:"🐔", speak:"chicken", opts:["milk","chicken","fish"], a:1, ar:"دجاجة"},
-  ]},
+ {
+  "tag": "المستوى السهل ⭐ — كلماتي الجديدة 👋",
+  "rounds": [
+   {
+    "q": "مرحبًا بالإنجليزي إيه يا بطل؟",
+    "emoji": "👋",
+    "speak": "Hello!",
+    "opts": [
+     "teacher",
+     "hello",
+     "chair"
+    ],
+    "a": 1,
+    "ar": "مرحبًا"
+   },
+   {
+    "q": "صباح الخير بالإنجليزي إيه يا بطل؟",
+    "emoji": "🌅",
+    "speak": "Good morning!",
+    "opts": [
+     "student",
+     "desk",
+     "good morning"
+    ],
+    "a": 2,
+    "ar": "صباح الخير"
+   },
+   {
+    "q": "معلمة بالإنجليزي إيه يا بطل؟",
+    "emoji": "👩‍🏫",
+    "speak": "This is my teacher.",
+    "opts": [
+     "teacher",
+     "chair",
+     "goodbye"
+    ],
+    "a": 0,
+    "ar": "معلمة"
+   },
+   {
+    "q": "طالب بالإنجليزي إيه يا بطل؟",
+    "emoji": "🧒",
+    "speak": "I am a student.",
+    "opts": [
+     "desk",
+     "student",
+     "thank you"
+    ],
+    "a": 1,
+    "ar": "طالب"
+   },
+   {
+    "q": "كرسي بالإنجليزي إيه يا بطل؟",
+    "emoji": "🪑",
+    "speak": "This is a chair.",
+    "opts": [
+     "goodbye",
+     "good afternoon",
+     "chair"
+    ],
+    "a": 2,
+    "ar": "كرسي"
+   },
+   {
+    "q": "مكتب بالإنجليزي إيه يا بطل؟",
+    "emoji": "🗄️",
+    "speak": "That is a desk.",
+    "opts": [
+     "desk",
+     "thank you",
+     "I am happy"
+    ],
+    "a": 0,
+    "ar": "مكتب"
+   }
+  ]
+ },
+ {
+  "tag": "المستوى السهل ⭐ — كلمة ومعنى وحرف ناقص 🔤",
+  "rounds": [
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "👋",
+    "speak": "Hello!",
+    "word": "hello",
+    "opts": [
+     "طالب",
+     "مكتب",
+     "مرحبًا"
+    ],
+    "a": 2,
+    "ar": "مرحبًا"
+   },
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "🌅",
+    "speak": "Good morning!",
+    "word": "good morning",
+    "opts": [
+     "صباح الخير",
+     "كرسي",
+     "مع السلامة"
+    ],
+    "a": 0,
+    "ar": "صباح الخير"
+   },
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "👩‍🏫",
+    "speak": "This is my teacher.",
+    "word": "teacher",
+    "opts": [
+     "مكتب",
+     "معلمة",
+     "شكرًا"
+    ],
+    "a": 1,
+    "ar": "معلمة"
+   },
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "🧒",
+    "speak": "I am a student.",
+    "word": "student",
+    "opts": [
+     "مع السلامة",
+     "نهارك سعيد",
+     "طالب"
+    ],
+    "a": 2,
+    "ar": "طالب"
+   },
+   {
+    "q": "الحرف الناقص في كلمة مع السلامة إيه؟",
+    "emoji": "👋",
+    "speak": "goodbye",
+    "word": "g _ odbye",
+    "opts": [
+     "e",
+     "o",
+     "u"
+    ],
+    "a": 1,
+    "ar": "مع السلامة"
+   },
+   {
+    "q": "الحرف الناقص في كلمة شكرًا إيه؟",
+    "emoji": "🙏",
+    "speak": "thank you",
+    "word": "th _ nk",
+    "opts": [
+     "o",
+     "e",
+     "a"
+    ],
+    "a": 2,
+    "ar": "شكرًا"
+   }
+  ]
+ },
+ {
+  "tag": "المستوى المتوسط ⭐⭐ — جملتي الجميلة 💬",
+  "rounds": [
+   {
+    "q": "نسأل عن الاسم إزاي؟",
+    "emoji": "🙋",
+    "speak": "What is your name?",
+    "opts": [
+     "What is your name?",
+     "Goodbye!",
+     "This is a desk."
+    ],
+    "a": 0,
+    "ar": "ما اسمك؟"
+   },
+   {
+    "q": "نقول «اسمي» إزاي؟",
+    "emoji": "😊",
+    "speak": "My name is...",
+    "opts": [
+     "Good morning",
+     "My name is...",
+     "May I sit down?"
+    ],
+    "a": 1,
+    "ar": "اسمي..."
+   },
+   {
+    "q": "نستأذن نقعد إزاي؟",
+    "emoji": "🪑",
+    "speak": "May I sit down?",
+    "opts": [
+     "Goodbye!",
+     "Hello!",
+     "May I sit down?"
+    ],
+    "a": 2,
+    "ar": "هل يمكنني الجلوس؟"
+   },
+   {
+    "q": "نهارك سعيد بالإنجليزي إيه يا بطل؟",
+    "emoji": "🌆",
+    "speak": "Good afternoon!",
+    "opts": [
+     "good afternoon",
+     "student",
+     "desk"
+    ],
+    "a": 0,
+    "ar": "نهارك سعيد"
+   }
+  ]
+ },
+ {
+  "tag": "مستوى التحدي ⭐⭐⭐ — كلمات التحية 🏆",
+  "rounds": [
+   {
+    "q": "كلمات التحية — مع السلامة بالإنجليزي إيه؟",
+    "emoji": "👋",
+    "speak": "Goodbye!",
+    "opts": [
+     "teacher",
+     "chair",
+     "goodbye"
+    ],
+    "a": 2,
+    "ar": "مع السلامة"
+   },
+   {
+    "q": "كلمات التحية — شكرًا بالإنجليزي إيه؟",
+    "emoji": "🙏",
+    "speak": "Thank you!",
+    "opts": [
+     "thank you",
+     "student",
+     "desk"
+    ],
+    "a": 0,
+    "ar": "شكرًا"
+   },
+   {
+    "q": "كلمات التحية — نهارك سعيد بالإنجليزي إيه؟",
+    "emoji": "🌆",
+    "speak": "Good afternoon!",
+    "opts": [
+     "chair",
+     "good afternoon",
+     "goodbye"
+    ],
+    "a": 1,
+    "ar": "نهارك سعيد"
+   },
+   {
+    "q": "كلمات التحية — أنا سعيد بالإنجليزي إيه؟",
+    "emoji": "😀",
+    "speak": "I am happy.",
+    "opts": [
+     "desk",
+     "thank you",
+     "I am happy"
+    ],
+    "a": 2,
+    "ar": "أنا سعيد"
+   },
+   {
+    "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+    "emoji": "🪑",
+    "speak": "This is a chair.",
+    "word": "r/i/a/h/c",
+    "opts": [
+     "teacher",
+     "desk",
+     "chair"
+    ],
+    "a": 2,
+    "ar": "كرسي"
+   }
+  ]
+ }
 ];
 const PRAISE = ["🎉 برافو يا بطل!","🌟 Great job!","🏆 ممتاز يا نجم!","🎊 Excellent!","💪 أحسنت يا بطل!","⭐ Wonderful!","🥳 رائع جدًا!","👏 Well done!"];
 let mission=0, round=0, points=0, stars=0, wrongs=0, locked=false, praiseIdx=0;

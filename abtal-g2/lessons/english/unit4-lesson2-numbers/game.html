@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🔢 لعبة أعداد الأبطال — Unit 4 · Lesson 2: Numbers 11 to 20</title>
+<title>😊 لعبة كل شيء عني — Unit 4 · Lesson 2: All About Me</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -63,16 +63,16 @@
 <div class="wrap">
   <header>
     <div class="stars" id="starsBar">☆☆☆☆</div>
-    <div>🔢 أعداد الأبطال</div>
+    <div>😊 كل شيء عني</div>
     <div class="points" id="pointsBox">⭐ <span id="points">0</span></div>
   </header>
-  <h1><span class="en">Numbers 11 to 20</span></h1>
+  <h1><span class="en">All About Me</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — <span class="en">Unit 4 · Lesson 2</span></p>
   <div class="progress" id="progress"></div>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">🔢⭐🎉</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>في الملعب بنعد اللاعبين والأجوان. النهارده هنتعلم الأعداد من 11 لحد 20 بالإنجليزي!<br>عندك 4 مهمات قصيرة، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">😊⭐🎉</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>أهلًا يا بطل! هنوصف عيلتنا ونسمع صوت o الطويل وصوت u الطويل!<br>هنلعب من السهل للمتوسط للتحدي، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
     <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
   </section>
 
@@ -100,268 +100,281 @@
 // ===== بيانات المهمات =====
 const MISSIONS = [
  {
-  "tag": "المهمة 1 — كلماتي الجديدة 🔢",
+  "tag": "المستوى السهل ⭐ — كلماتي الجديدة 😊",
   "rounds": [
    {
-    "q": "11 بالإنجليزي إيه يا بطل؟",
-    "emoji": "1️⃣",
-    "speak": "I have eleven balls.",
+    "q": "أم بالإنجليزي إيه يا بطل؟",
+    "emoji": "👩",
+    "speak": "My mother is kind.",
     "opts": [
-     "thirteen",
-     "eleven",
-     "seventeen"
+     "sister",
+     "mother",
+     "grandmother"
     ],
     "a": 1,
-    "ar": "11"
+    "ar": "أم"
    },
    {
-    "q": "12 بالإنجليزي إيه يا بطل؟",
-    "emoji": "2️⃣",
-    "speak": "Twelve players are here.",
+    "q": "أب بالإنجليزي إيه يا بطل؟",
+    "emoji": "👨",
+    "speak": "My father is tall.",
     "opts": [
-     "fifteen",
-     "nineteen",
-     "twelve"
+     "brother",
+     "grandfather",
+     "father"
     ],
     "a": 2,
-    "ar": "12"
+    "ar": "أب"
    },
    {
-    "q": "13 بالإنجليزي إيه يا بطل؟",
-    "emoji": "3️⃣",
-    "speak": "Thirteen is a number.",
+    "q": "أخت بالإنجليزي إيه يا بطل؟",
+    "emoji": "👧",
+    "speak": "My sister is happy.",
     "opts": [
-     "thirteen",
-     "seventeen",
-     "fourteen"
+     "sister",
+     "grandmother",
+     "nose"
     ],
     "a": 0,
-    "ar": "13"
+    "ar": "أخت"
    },
    {
-    "q": "15 بالإنجليزي إيه يا بطل؟",
-    "emoji": "5️⃣",
-    "speak": "Fifteen goals!",
+    "q": "أخ بالإنجليزي إيه يا بطل؟",
+    "emoji": "👦",
+    "speak": "My brother is funny.",
     "opts": [
-     "nineteen",
-     "fifteen",
-     "sixteen"
+     "grandfather",
+     "brother",
+     "rose"
     ],
     "a": 1,
-    "ar": "15"
+    "ar": "أخ"
    },
    {
-    "q": "17 بالإنجليزي إيه يا بطل؟",
-    "emoji": "7️⃣",
-    "speak": "Seventeen children play.",
+    "q": "جدة بالإنجليزي إيه يا بطل؟",
+    "emoji": "👵",
+    "speak": "My grandmother is kind.",
     "opts": [
-     "fourteen",
-     "eighteen",
-     "seventeen"
+     "nose",
+     "glue",
+     "grandmother"
     ],
     "a": 2,
-    "ar": "17"
+    "ar": "جدة"
    },
    {
-    "q": "19 بالإنجليزي إيه يا بطل؟",
-    "emoji": "9️⃣",
-    "speak": "Nineteen is before twenty.",
+    "q": "جد بالإنجليزي إيه يا بطل؟",
+    "emoji": "👴",
+    "speak": "My grandfather is tall.",
     "opts": [
-     "nineteen",
-     "sixteen",
-     "ten"
+     "grandfather",
+     "rose",
+     "cube"
     ],
     "a": 0,
-    "ar": "19"
+    "ar": "جد"
    }
   ]
  },
  {
-  "tag": "المهمة 2 — كلمة ومعنى 🔤",
+  "tag": "المستوى السهل ⭐ — كلمة ومعنى وحرف ناقص 🔤",
   "rounds": [
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "1️⃣",
-    "speak": "I have eleven balls.",
-    "word": "eleven",
+    "emoji": "👩",
+    "speak": "My mother is kind.",
+    "word": "mother",
     "opts": [
-     "15",
-     "19",
-     "11"
+     "أخ",
+     "جد",
+     "أم"
     ],
     "a": 2,
-    "ar": "11"
+    "ar": "أم"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "2️⃣",
-    "speak": "Twelve players are here.",
-    "word": "twelve",
+    "emoji": "👨",
+    "speak": "My father is tall.",
+    "word": "father",
     "opts": [
-     "12",
-     "17",
-     "14"
+     "أب",
+     "جدة",
+     "أنف"
     ],
     "a": 0,
-    "ar": "12"
+    "ar": "أب"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "3️⃣",
-    "speak": "Thirteen is a number.",
-    "word": "thirteen",
+    "emoji": "👧",
+    "speak": "My sister is happy.",
+    "word": "sister",
     "opts": [
-     "19",
-     "13",
-     "16"
+     "جد",
+     "أخت",
+     "وردة"
     ],
     "a": 1,
-    "ar": "13"
+    "ar": "أخت"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "5️⃣",
-    "speak": "Fifteen goals!",
-    "word": "fifteen",
+    "emoji": "👦",
+    "speak": "My brother is funny.",
+    "word": "brother",
     "opts": [
-     "14",
-     "18",
-     "15"
+     "أنف",
+     "صمغ",
+     "أخ"
     ],
     "a": 2,
-    "ar": "15"
+    "ar": "أخ"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "7️⃣",
-    "speak": "Seventeen children play.",
-    "word": "seventeen",
+    "q": "الحرف الناقص في كلمة أنف إيه؟",
+    "emoji": "👃",
+    "speak": "nose",
+    "word": "n _ se",
     "opts": [
-     "17",
-     "16",
-     "10"
-    ],
-    "a": 0,
-    "ar": "17"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "9️⃣",
-    "speak": "Nineteen is before twenty.",
-    "word": "nineteen",
-    "opts": [
-     "18",
-     "19",
-     "11"
+     "e",
+     "o",
+     "u"
     ],
     "a": 1,
-    "ar": "19"
+    "ar": "أنف"
+   },
+   {
+    "q": "الحرف الناقص في كلمة وردة إيه؟",
+    "emoji": "🌹",
+    "speak": "rose",
+    "word": "r _ se",
+    "opts": [
+     "i",
+     "a",
+     "o"
+    ],
+    "a": 2,
+    "ar": "وردة"
    }
   ]
  },
  {
-  "tag": "المهمة 3 — جملتي الجميلة 💬",
+  "tag": "المستوى المتوسط ⭐⭐ — جملتي الجميلة 💬",
   "rounds": [
    {
-    "q": "العدد 20 بالإنجليزي إيه؟",
-    "emoji": "🔢",
-    "speak": "twenty",
+    "q": "أي جملة صحيحة؟",
+    "emoji": "😊",
+    "speak": "My grandmother is kind.",
     "opts": [
-     "twelve",
-     "twenty",
-     "two"
-    ],
-    "a": 1,
-    "ar": "20"
-   },
-   {
-    "q": "كم كرة؟ أقول إيه؟",
-    "emoji": "⚽",
-    "speak": "How many balls?",
-    "opts": [
-     "How many balls?",
-     "How old balls?",
-     "Where balls?"
+     "My grandmother is kind.",
+     "Kind is my grandmother.",
+     "My grandmother kind is."
     ],
     "a": 0,
-    "ar": "كم كرة؟"
+    "ar": "جدتي طيبة"
    },
    {
-    "q": "عندي 14 كرة، أقول إيه؟",
-    "emoji": "🏀",
-    "speak": "I have fourteen balls.",
+    "q": "أكمل: This is ___ sister. (أختك)",
+    "emoji": "👉",
+    "speak": "This is your sister.",
     "opts": [
-     "I have forty balls",
-     "I have fourteen balls",
-     "I have four balls"
+     "my",
+     "your",
+     "a"
     ],
     "a": 1,
-    "ar": "عندي 14 كرة"
+    "ar": "هذه أختك"
    },
    {
-    "q": "14 بالإنجليزي إيه يا بطل؟",
-    "emoji": "4️⃣",
-    "speak": "Fourteen players.",
+    "q": "الحرف الناقص: moth _ r",
+    "emoji": "🔤",
+    "speak": "mother",
     "opts": [
-     "fourteen",
-     "fifteen",
-     "nineteen"
+     "a",
+     "i",
+     "e"
+    ],
+    "a": 2,
+    "ar": "أم"
+   },
+   {
+    "q": "صمغ بالإنجليزي إيه يا بطل؟",
+    "emoji": "🧴",
+    "speak": "This is glue.",
+    "opts": [
+     "glue",
+     "brother",
+     "grandfather"
     ],
     "a": 0,
-    "ar": "14"
+    "ar": "صمغ"
    }
   ]
  },
  {
-  "tag": "المهمة 4 — عد معايا ⭐",
+  "tag": "مستوى التحدي ⭐⭐⭐ — صوتا o و u الطويلان 🏆",
   "rounds": [
    {
-    "q": "16 بالإنجليزي إيه يا بطل؟",
-    "emoji": "6️⃣",
-    "speak": "Sixteen shoes.",
+    "q": "صوتا o و u الطويلان — أنف بالإنجليزي إيه؟",
+    "emoji": "👃",
+    "speak": "This is my nose.",
     "opts": [
-     "thirteen",
-     "seventeen",
-     "sixteen"
+     "sister",
+     "grandmother",
+     "nose"
     ],
     "a": 2,
-    "ar": "16"
+    "ar": "أنف"
    },
    {
-    "q": "18 بالإنجليزي إيه يا بطل؟",
-    "emoji": "8️⃣",
-    "speak": "Eighteen goals.",
+    "q": "صوتا o و u الطويلان — وردة بالإنجليزي إيه؟",
+    "emoji": "🌹",
+    "speak": "This is a rose.",
     "opts": [
-     "eighteen",
-     "fifteen",
-     "nineteen"
+     "rose",
+     "brother",
+     "grandfather"
     ],
     "a": 0,
-    "ar": "18"
+    "ar": "وردة"
    },
    {
-    "q": "10 بالإنجليزي إيه يا بطل؟",
-    "emoji": "🔟",
-    "speak": "Ten, eleven, twelve!",
+    "q": "صوتا o و u الطويلان — صمغ بالإنجليزي إيه؟",
+    "emoji": "🧴",
+    "speak": "This is glue.",
     "opts": [
-     "seventeen",
-     "ten",
-     "fourteen"
+     "grandmother",
+     "glue",
+     "nose"
     ],
     "a": 1,
-    "ar": "10"
+    "ar": "صمغ"
    },
    {
-    "q": "أي جملة صحيحة يا بطل؟",
-    "emoji": "9️⃣",
-    "speak": "Nineteen is before twenty.",
+    "q": "صوتا o و u الطويلان — مكعب بالإنجليزي إيه؟",
+    "emoji": "🧊",
+    "speak": "This is a cube.",
     "opts": [
-     "Thirteen is a number.",
-     "Seventeen children play.",
-     "Nineteen is before twenty."
+     "grandfather",
+     "rose",
+     "cube"
     ],
     "a": 2,
-    "ar": "19"
+    "ar": "مكعب"
+   },
+   {
+    "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+    "emoji": "👵",
+    "speak": "My grandmother is kind.",
+    "word": "r/e/h/t/o/m/d/n/a/r/g",
+    "opts": [
+     "sister",
+     "grandfather",
+     "grandmother"
+    ],
+    "a": 2,
+    "ar": "جدة"
    }
   ]
  }
@@ -499,7 +512,7 @@ function nextRound(){
     setTimeout(drawRound,900);
   }else{
     show("screen-win"); drawProgress();
-    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت المهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
+    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت الـ 4 مهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
     celebrate(true); setTimeout(()=>celebrate(true),1400);
     speak("Great job! You are a star!");
   }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🌟 لعبة مراجعة الوحدات 1 و2 و3 — Review 1: Review 1: Units 1, 2 and 3</title>
+<title>🌟 لعبة مراجعة الوحدات 1 إلى 3 — Review 1: Review Units 1, 2, and 3</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -63,16 +63,16 @@
 <div class="wrap">
   <header>
     <div class="stars" id="starsBar">☆☆☆☆</div>
-    <div>🌟 مراجعة الوحدات 1 و2 و3</div>
+    <div>🌟 مراجعة الوحدات 1 إلى 3</div>
     <div class="points" id="pointsBox">⭐ <span id="points">0</span></div>
   </header>
-  <h1><span class="en">Review 1: Units 1, 2 and 3</span></h1>
+  <h1><span class="en">Review Units 1, 2, and 3</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — <span class="en">Review 1</span></p>
   <div class="progress" id="progress"></div>
 
   <section class="card" id="screen-start">
     <div class="bigEmoji" style="font-size:58px">🌟⭐🎉</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>النهارده هنعمل رحلة مراجعة جميلة: العيلة والجسم والمدرسة. يلا نجمع النجوم!<br>عندك 4 مهمات قصيرة، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <p class="mission">أهلًا يا بطل! 🌟<br>أهلًا يا بطل! يلا نراجع التحيات والألوان والأشكال والأعداد وأفعال الفصل!<br>هنلعب من السهل للمتوسط للتحدي، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
     <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
   </section>
 
@@ -100,268 +100,281 @@
 // ===== بيانات المهمات =====
 const MISSIONS = [
  {
-  "tag": "المهمة 1 — كلماتي الجديدة 🌟",
+  "tag": "المستوى السهل ⭐ — كلماتي الجديدة 🌟",
   "rounds": [
    {
-    "q": "تيتة بالإنجليزي إيه يا بطل؟",
-    "emoji": "👵",
-    "speak": "This is my grandma.",
+    "q": "مرحبًا بالإنجليزي إيه يا بطل؟",
+    "emoji": "👋",
+    "speak": "Hello!",
     "opts": [
-     "hear",
-     "grandma",
-     "bag"
+     "red",
+     "hello",
+     "three"
     ],
     "a": 1,
-    "ar": "تيتة"
-   },
-   {
-    "q": "عيون بالإنجليزي إيه يا بطل؟",
-    "emoji": "👀",
-    "speak": "I see with my eyes.",
-    "opts": [
-     "jump",
-     "ruler",
-     "eyes"
-    ],
-    "a": 2,
-    "ar": "عيون"
-   },
-   {
-    "q": "أسمع بالإنجليزي إيه يا بطل؟",
-    "emoji": "👂",
-    "speak": "I hear with my ears.",
-    "opts": [
-     "hear",
-     "bag",
-     "an eye"
-    ],
-    "a": 0,
-    "ar": "أسمع"
-   },
-   {
-    "q": "أقفز بالإنجليزي إيه يا بطل؟",
-    "emoji": "🦘",
-    "speak": "I can jump.",
-    "opts": [
-     "ruler",
-     "jump",
-     "chair"
-    ],
-    "a": 1,
-    "ar": "أقفز"
+    "ar": "مرحبًا"
    },
    {
     "q": "شنطة بالإنجليزي إيه يا بطل؟",
     "emoji": "🎒",
-    "speak": "I have a bag.",
+    "speak": "This is my bag.",
     "opts": [
-     "an eye",
-     "Good morning",
+     "circle",
+     "read",
      "bag"
     ],
     "a": 2,
     "ar": "شنطة"
    },
    {
-    "q": "مسطرة بالإنجليزي إيه يا بطل؟",
-    "emoji": "📏",
-    "speak": "The ruler is on the desk.",
+    "q": "أحمر بالإنجليزي إيه يا بطل؟",
+    "emoji": "🔴",
+    "speak": "This is a red circle.",
     "opts": [
-     "ruler",
-     "chair",
-     "Wash my hands"
+     "red",
+     "three",
+     "cat"
     ],
     "a": 0,
-    "ar": "مسطرة"
+    "ar": "أحمر"
+   },
+   {
+    "q": "دائرة بالإنجليزي إيه يا بطل؟",
+    "emoji": "⭕",
+    "speak": "This is a circle.",
+    "opts": [
+     "read",
+     "circle",
+     "pen"
+    ],
+    "a": 1,
+    "ar": "دائرة"
+   },
+   {
+    "q": "ثلاثة بالإنجليزي إيه يا بطل؟",
+    "emoji": "3️⃣",
+    "speak": "I have three pencils.",
+    "opts": [
+     "cat",
+     "dog",
+     "three"
+    ],
+    "a": 2,
+    "ar": "ثلاثة"
+   },
+   {
+    "q": "يقرأ بالإنجليزي إيه يا بطل؟",
+    "emoji": "📖",
+    "speak": "I read a book.",
+    "opts": [
+     "read",
+     "pen",
+     "cake"
+    ],
+    "a": 0,
+    "ar": "يقرأ"
    }
   ]
  },
  {
-  "tag": "المهمة 2 — كلمة ومعنى 🔤",
+  "tag": "المستوى السهل ⭐ — كلمة ومعنى وحرف ناقص 🔤",
   "rounds": [
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "👵",
-    "speak": "This is my grandma.",
-    "word": "grandma",
+    "emoji": "👋",
+    "speak": "Hello!",
+    "word": "hello",
     "opts": [
-     "أقفز",
-     "مسطرة",
-     "تيتة"
+     "دائرة",
+     "يقرأ",
+     "مرحبًا"
     ],
     "a": 2,
-    "ar": "تيتة"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "👀",
-    "speak": "I see with my eyes.",
-    "word": "eyes",
-    "opts": [
-     "عيون",
-     "شنطة",
-     "عين واحدة"
-    ],
-    "a": 0,
-    "ar": "عيون"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "👂",
-    "speak": "I hear with my ears.",
-    "word": "hear",
-    "opts": [
-     "مسطرة",
-     "أسمع",
-     "كرسي"
-    ],
-    "a": 1,
-    "ar": "أسمع"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🦘",
-    "speak": "I can jump.",
-    "word": "jump",
-    "opts": [
-     "عين واحدة",
-     "صباح الخير",
-     "أقفز"
-    ],
-    "a": 2,
-    "ar": "أقفز"
+    "ar": "مرحبًا"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
     "emoji": "🎒",
-    "speak": "I have a bag.",
+    "speak": "This is my bag.",
     "word": "bag",
     "opts": [
      "شنطة",
-     "كرسي",
-     "أغسل يديّ"
+     "ثلاثة",
+     "قطة"
     ],
     "a": 0,
     "ar": "شنطة"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "📏",
-    "speak": "The ruler is on the desk.",
-    "word": "ruler",
+    "emoji": "🔴",
+    "speak": "This is a red circle.",
+    "word": "red",
     "opts": [
-     "صباح الخير",
-     "مسطرة",
-     "تيتة"
+     "يقرأ",
+     "أحمر",
+     "قلم جاف"
     ],
     "a": 1,
-    "ar": "مسطرة"
+    "ar": "أحمر"
+   },
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "⭕",
+    "speak": "This is a circle.",
+    "word": "circle",
+    "opts": [
+     "قطة",
+     "كلب",
+     "دائرة"
+    ],
+    "a": 2,
+    "ar": "دائرة"
+   },
+   {
+    "q": "الحرف الناقص في كلمة قطة إيه؟",
+    "emoji": "🐱",
+    "speak": "cat",
+    "word": "c _ t",
+    "opts": [
+     "i",
+     "a",
+     "u"
+    ],
+    "a": 1,
+    "ar": "قطة"
+   },
+   {
+    "q": "الحرف الناقص في كلمة قلم جاف إيه؟",
+    "emoji": "🖊️",
+    "speak": "pen",
+    "word": "p _ n",
+    "opts": [
+     "o",
+     "a",
+     "e"
+    ],
+    "a": 2,
+    "ar": "قلم جاف"
    }
   ]
  },
  {
-  "tag": "المهمة 3 — جملتي الجميلة 💬",
+  "tag": "المستوى المتوسط ⭐⭐ — جملتي الجميلة 💬",
   "rounds": [
    {
-    "q": "بابا وماما مع بعض، أقول إيه؟",
-    "emoji": "👨‍👩‍👧",
-    "speak": "These are my parents.",
+    "q": "نسأل عن الاسم إزاي؟",
+    "emoji": "❓",
+    "speak": "What is your name?",
     "opts": [
-     "This is my parents",
-     "These are my parents",
-     "I have my parents"
-    ],
-    "a": 1,
-    "ar": "هؤلاء والداي"
-   },
-   {
-    "q": "مقدرش أطير، أقول إيه؟",
-    "emoji": "🐦",
-    "speak": "I can't fly.",
-    "opts": [
-     "I can fly",
-     "I can't fly",
-     "I can jump"
-    ],
-    "a": 1,
-    "ar": "لا أستطيع أن أطير"
-   },
-   {
-    "q": "عندي قلم في الشنطة، أقول إيه؟",
-    "emoji": "✏️",
-    "speak": "I have a pencil in my bag.",
-    "opts": [
-     "I have a pencil in my bag",
-     "She has a pencil on my bag",
-     "I can a pencil in my bag"
+     "What is your name?",
+     "What color is this?",
+     "How many?"
     ],
     "a": 0,
-    "ar": "عندي قلم رصاص في شنطتي"
+    "ar": "ما اسمك؟"
    },
    {
-    "q": "عين واحدة بالإنجليزي إيه يا بطل؟",
-    "emoji": "👁️",
-    "speak": "an eye, a nose",
+    "q": "«مربع أزرق» بالإنجليزي؟",
+    "emoji": "🎨",
+    "speak": "This is a blue square.",
     "opts": [
-     "an eye",
-     "jump",
-     "ruler"
+     "This is a square blue.",
+     "This is a blue square.",
+     "Blue this square is."
+    ],
+    "a": 1,
+    "ar": "هذا مربع أزرق"
+   },
+   {
+    "q": "«ارفع يدك» بالإنجليزي؟",
+    "emoji": "🙋",
+    "speak": "Raise your hand.",
+    "opts": [
+     "Sit down.",
+     "Close your book.",
+     "Raise your hand."
+    ],
+    "a": 2,
+    "ar": "ارفع يدك"
+   },
+   {
+    "q": "كلب بالإنجليزي إيه يا بطل؟",
+    "emoji": "🐶",
+    "speak": "This is a dog.",
+    "opts": [
+     "dog",
+     "circle",
+     "read"
     ],
     "a": 0,
-    "ar": "عين واحدة"
+    "ar": "كلب"
    }
   ]
  },
  {
-  "tag": "المهمة 4 — نجوم المراجعة ⭐",
+  "tag": "مستوى التحدي ⭐⭐⭐ — أصوات المراجعة 🏆",
   "rounds": [
    {
-    "q": "كرسي بالإنجليزي إيه يا بطل؟",
-    "emoji": "🪑",
-    "speak": "The cat is under the chair.",
+    "q": "أصوات المراجعة — قطة بالإنجليزي إيه؟",
+    "emoji": "🐱",
+    "speak": "This is a cat.",
     "opts": [
-     "hear",
-     "bag",
-     "chair"
+     "red",
+     "three",
+     "cat"
     ],
     "a": 2,
-    "ar": "كرسي"
+    "ar": "قطة"
    },
    {
-    "q": "صباح الخير بالإنجليزي إيه يا بطل؟",
-    "emoji": "🌅",
-    "speak": "Good morning, teacher!",
+    "q": "أصوات المراجعة — قلم جاف بالإنجليزي إيه؟",
+    "emoji": "🖊️",
+    "speak": "This is a pen.",
     "opts": [
-     "Good morning",
-     "jump",
-     "ruler"
+     "pen",
+     "circle",
+     "read"
     ],
     "a": 0,
-    "ar": "صباح الخير"
+    "ar": "قلم جاف"
    },
    {
-    "q": "أغسل يديّ بالإنجليزي إيه يا بطل؟",
-    "emoji": "🧼",
-    "speak": "Wash my hands before eating.",
+    "q": "أصوات المراجعة — كلب بالإنجليزي إيه؟",
+    "emoji": "🐶",
+    "speak": "This is a dog.",
     "opts": [
-     "bag",
-     "Wash my hands",
-     "an eye"
+     "three",
+     "dog",
+     "cat"
     ],
     "a": 1,
-    "ar": "أغسل يديّ"
+    "ar": "كلب"
    },
    {
-    "q": "أي جملة صحيحة يا بطل؟",
-    "emoji": "📏",
-    "speak": "The ruler is on the desk.",
+    "q": "أصوات المراجعة — كيكة بالإنجليزي إيه؟",
+    "emoji": "🎂",
+    "speak": "This is a cake.",
     "opts": [
-     "I hear with my ears.",
-     "I have a bag.",
-     "The ruler is on the desk."
+     "read",
+     "pen",
+     "cake"
     ],
     "a": 2,
-    "ar": "مسطرة"
+    "ar": "كيكة"
+   },
+   {
+    "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+    "emoji": "3️⃣",
+    "speak": "I have three pencils.",
+    "word": "e/e/r/h/t",
+    "opts": [
+     "red",
+     "read",
+     "three"
+    ],
+    "a": 2,
+    "ar": "ثلاثة"
    }
   ]
  }
@@ -499,7 +512,7 @@ function nextRound(){
     setTimeout(drawRound,900);
   }else{
     show("screen-win"); drawProgress();
-    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت المهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
+    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت الـ 4 مهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
     celebrate(true); setTimeout(()=>celebrate(true),1400);
     speak("Great job! You are a star!");
   }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🏫 لعبة في فصلي — Unit 3 · Lesson 2: In my classroom</title>
+<title>🙋 لعبة روتين فصلنا — Unit 3 · Lesson 2: Let's Talk about Class Routines</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -63,16 +63,16 @@
 <div class="wrap">
   <header>
     <div class="stars" id="starsBar">☆☆☆☆</div>
-    <div>🏫 في فصلي</div>
+    <div>🙋 روتين فصلنا</div>
     <div class="points" id="pointsBox">⭐ <span id="points">0</span></div>
   </header>
-  <h1><span class="en">In my classroom</span></h1>
+  <h1><span class="en">Let's Talk about Class Routines</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — <span class="en">Unit 3 · Lesson 2</span></p>
   <div class="progress" id="progress"></div>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">🏫⭐🎉</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>وصلنا المدرسة ودخلنا الفصل. يلا نشوف إيه حوالينا ونتعلم نقول عندي بالإنجليزي!<br>عندك 4 مهمات قصيرة، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">🙋⭐🎉</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>أهلًا يا بطل! يلا نتعلم كلام الروتين في الفصل وننفذ الأوامر!<br>هنلعب من السهل للمتوسط للتحدي، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
     <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
   </section>
 
@@ -100,268 +100,281 @@
 // ===== بيانات المهمات =====
 const MISSIONS = [
  {
-  "tag": "المهمة 1 — كلماتي الجديدة 🏫",
+  "tag": "المستوى السهل ⭐ — كلماتي الجديدة 🙋",
   "rounds": [
    {
-    "q": "مدرسة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🏫",
-    "speak": "I go to school.",
+    "q": "قف بالإنجليزي إيه يا بطل؟",
+    "emoji": "🧍",
+    "speak": "Stand up, please.",
     "opts": [
-     "door",
-     "school",
-     "clock"
+     "open your book",
+     "stand up",
+     "raise your hand"
     ],
     "a": 1,
-    "ar": "مدرسة"
+    "ar": "قف"
    },
    {
-    "q": "كرسي بالإنجليزي إيه يا بطل؟",
+    "q": "اجلس بالإنجليزي إيه يا بطل؟",
     "emoji": "🪑",
-    "speak": "Sit on the chair.",
+    "speak": "Sit down, please.",
     "opts": [
-     "window",
-     "map",
-     "chair"
+     "close your book",
+     "clap",
+     "sit down"
     ],
     "a": 2,
-    "ar": "كرسي"
+    "ar": "اجلس"
    },
    {
-    "q": "باب بالإنجليزي إيه يا بطل؟",
-    "emoji": "🚪",
-    "speak": "Open the door.",
+    "q": "افتح كتابك بالإنجليزي إيه يا بطل؟",
+    "emoji": "📖",
+    "speak": "Open your book.",
     "opts": [
-     "door",
-     "clock",
-     "board"
+     "open your book",
+     "raise your hand",
+     "open the door"
     ],
     "a": 0,
-    "ar": "باب"
+    "ar": "افتح كتابك"
    },
    {
-    "q": "شباك بالإنجليزي إيه يا بطل؟",
-    "emoji": "🪟",
-    "speak": "Look out of the window.",
-    "opts": [
-     "map",
-     "window",
-     "teacher"
-    ],
-    "a": 1,
-    "ar": "شباك"
-   },
-   {
-    "q": "ساعة حائط بالإنجليزي إيه يا بطل؟",
-    "emoji": "🕐",
-    "speak": "The clock is round.",
-    "opts": [
-     "board",
-     "friend",
-     "clock"
-    ],
-    "a": 2,
-    "ar": "ساعة حائط"
-   },
-   {
-    "q": "خريطة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🗺️",
-    "speak": "This is a map.",
-    "opts": [
-     "map",
-     "teacher",
-     "desk"
-    ],
-    "a": 0,
-    "ar": "خريطة"
-   }
-  ]
- },
- {
-  "tag": "المهمة 2 — كلمة ومعنى 🔤",
-  "rounds": [
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🏫",
-    "speak": "I go to school.",
-    "word": "school",
-    "opts": [
-     "شباك",
-     "خريطة",
-     "مدرسة"
-    ],
-    "a": 2,
-    "ar": "مدرسة"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🪑",
-    "speak": "Sit on the chair.",
-    "word": "chair",
-    "opts": [
-     "كرسي",
-     "ساعة حائط",
-     "سبورة"
-    ],
-    "a": 0,
-    "ar": "كرسي"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🚪",
-    "speak": "Open the door.",
-    "word": "door",
-    "opts": [
-     "خريطة",
-     "باب",
-     "معلمة"
-    ],
-    "a": 1,
-    "ar": "باب"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🪟",
-    "speak": "Look out of the window.",
-    "word": "window",
-    "opts": [
-     "سبورة",
-     "صديق",
-     "شباك"
-    ],
-    "a": 2,
-    "ar": "شباك"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🕐",
-    "speak": "The clock is round.",
-    "word": "clock",
-    "opts": [
-     "ساعة حائط",
-     "معلمة",
-     "مكتب / درج"
-    ],
-    "a": 0,
-    "ar": "ساعة حائط"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🗺️",
-    "speak": "This is a map.",
-    "word": "map",
-    "opts": [
-     "صديق",
-     "خريطة",
-     "مدرسة"
-    ],
-    "a": 1,
-    "ar": "خريطة"
-   }
-  ]
- },
- {
-  "tag": "المهمة 3 — جملتي الجميلة 💬",
-  "rounds": [
-   {
-    "q": "عندي قلم رصاص، أقول إيه؟",
-    "emoji": "✏️",
-    "speak": "I have a pencil.",
-    "opts": [
-     "I have a pencil",
-     "I am a pencil",
-     "I can pencil"
-    ],
-    "a": 0,
-    "ar": "عندي قلم رصاص"
-   },
-   {
-    "q": "عندها كتاب، أقول إيه؟",
+    "q": "اقفل كتابك بالإنجليزي إيه يا بطل؟",
     "emoji": "📕",
-    "speak": "She has a book.",
+    "speak": "Close your book.",
     "opts": [
-     "She have a book",
-     "She has a book",
-     "She is book"
+     "clap",
+     "close your book",
+     "close the window"
     ],
     "a": 1,
-    "ar": "عندها كتاب"
+    "ar": "اقفل كتابك"
    },
    {
-    "q": "عنده شنطة حمراء، أقول إيه؟",
-    "emoji": "🎒",
-    "speak": "He has a red bag.",
+    "q": "ارفع يدك بالإنجليزي إيه يا بطل؟",
+    "emoji": "🙋",
+    "speak": "Raise your hand.",
     "opts": [
-     "He have a red bag",
-     "He has a red bag",
-     "I has a red bag"
+     "open the door",
+     "listen",
+     "raise your hand"
+    ],
+    "a": 2,
+    "ar": "ارفع يدك"
+   },
+   {
+    "q": "صفق بالإنجليزي إيه يا بطل؟",
+    "emoji": "👏",
+    "speak": "Clap your hands!",
+    "opts": [
+     "clap",
+     "close the window",
+     "look"
+    ],
+    "a": 0,
+    "ar": "صفق"
+   }
+  ]
+ },
+ {
+  "tag": "المستوى السهل ⭐ — كلمة ومعنى وحرف ناقص 🔤",
+  "rounds": [
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "🧍",
+    "speak": "Stand up, please.",
+    "word": "stand up",
+    "opts": [
+     "اقفل كتابك",
+     "صفق",
+     "قف"
+    ],
+    "a": 2,
+    "ar": "قف"
+   },
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "🪑",
+    "speak": "Sit down, please.",
+    "word": "sit down",
+    "opts": [
+     "اجلس",
+     "ارفع يدك",
+     "افتح الباب"
+    ],
+    "a": 0,
+    "ar": "اجلس"
+   },
+   {
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "📖",
+    "speak": "Open your book.",
+    "word": "open your book",
+    "opts": [
+     "صفق",
+     "افتح كتابك",
+     "اقفل الشباك"
     ],
     "a": 1,
-    "ar": "عنده شنطة حمراء"
+    "ar": "افتح كتابك"
    },
    {
-    "q": "سبورة بالإنجليزي إيه يا بطل؟",
-    "emoji": "⬛",
+    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "emoji": "📕",
+    "speak": "Close your book.",
+    "word": "close your book",
+    "opts": [
+     "افتح الباب",
+     "استمع",
+     "اقفل كتابك"
+    ],
+    "a": 2,
+    "ar": "اقفل كتابك"
+   },
+   {
+    "q": "الحرف الناقص في كلمة افتح الباب إيه؟",
+    "emoji": "🚪",
+    "speak": "open the door",
+    "word": "op _ n",
+    "opts": [
+     "i",
+     "e",
+     "u"
+    ],
+    "a": 1,
+    "ar": "افتح الباب"
+   },
+   {
+    "q": "الحرف الناقص في كلمة اقفل الشباك إيه؟",
+    "emoji": "🪟",
+    "speak": "close the window",
+    "word": "cl _ se",
+    "opts": [
+     "i",
+     "a",
+     "o"
+    ],
+    "a": 2,
+    "ar": "اقفل الشباك"
+   }
+  ]
+ },
+ {
+  "tag": "المستوى المتوسط ⭐⭐ — جملتي الجميلة 💬",
+  "rounds": [
+   {
+    "q": "نسأل «ماذا تفعل؟» إزاي؟",
+    "emoji": "❓",
+    "speak": "What do you do in the classroom?",
+    "opts": [
+     "What do you do?",
+     "What color is this?",
+     "How many?"
+    ],
+    "a": 0,
+    "ar": "ماذا تفعل في الفصل؟"
+   },
+   {
+    "q": "رتب: name / my / write / I",
+    "emoji": "✍️",
+    "speak": "I write my name.",
+    "opts": [
+     "name my write I",
+     "I write my name.",
+     "write I my name"
+    ],
+    "a": 1,
+    "ar": "أكتب اسمي"
+   },
+   {
+    "q": "«ارسم دائرة» بالإنجليزي؟",
+    "emoji": "⭕",
+    "speak": "Draw a circle.",
+    "opts": [
+     "Close a circle.",
+     "Sit a circle.",
+     "Draw a circle."
+    ],
+    "a": 2,
+    "ar": "ارسم دائرة"
+   },
+   {
+    "q": "استمع بالإنجليزي إيه يا بطل؟",
+    "emoji": "👂",
+    "speak": "Listen, please.",
+    "opts": [
+     "listen",
+     "close your book",
+     "clap"
+    ],
+    "a": 0,
+    "ar": "استمع"
+   }
+  ]
+ },
+ {
+  "tag": "مستوى التحدي ⭐⭐⭐ — أوامر الفصل 🏆",
+  "rounds": [
+   {
+    "q": "أوامر الفصل — افتح الباب بالإنجليزي إيه؟",
+    "emoji": "🚪",
+    "speak": "Open the door.",
+    "opts": [
+     "open your book",
+     "raise your hand",
+     "open the door"
+    ],
+    "a": 2,
+    "ar": "افتح الباب"
+   },
+   {
+    "q": "أوامر الفصل — اقفل الشباك بالإنجليزي إيه؟",
+    "emoji": "🪟",
+    "speak": "Close the window.",
+    "opts": [
+     "close the window",
+     "close your book",
+     "clap"
+    ],
+    "a": 0,
+    "ar": "اقفل الشباك"
+   },
+   {
+    "q": "أوامر الفصل — استمع بالإنجليزي إيه؟",
+    "emoji": "👂",
+    "speak": "Listen, please.",
+    "opts": [
+     "raise your hand",
+     "listen",
+     "open the door"
+    ],
+    "a": 1,
+    "ar": "استمع"
+   },
+   {
+    "q": "أوامر الفصل — انظر بالإنجليزي إيه؟",
+    "emoji": "👀",
     "speak": "Look at the board.",
     "opts": [
-     "board",
-     "window",
-     "map"
-    ],
-    "a": 0,
-    "ar": "سبورة"
-   }
-  ]
- },
- {
-  "tag": "المهمة 4 — كلمات الفصل ⭐",
-  "rounds": [
-   {
-    "q": "معلمة بالإنجليزي إيه يا بطل؟",
-    "emoji": "👩",
-    "speak": "My teacher is kind.",
-    "opts": [
-     "door",
-     "clock",
-     "teacher"
+     "clap",
+     "close the window",
+     "look"
     ],
     "a": 2,
-    "ar": "معلمة"
+    "ar": "انظر"
    },
    {
-    "q": "صديق بالإنجليزي إيه يا بطل؟",
-    "emoji": "🧑",
-    "speak": "This is my friend.",
+    "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+    "emoji": "🙋",
+    "speak": "Raise your hand.",
+    "word": "d/n/a/h/r/u/o/y/e/s/i/a/r",
     "opts": [
-     "friend",
-     "window",
-     "map"
-    ],
-    "a": 0,
-    "ar": "صديق"
-   },
-   {
-    "q": "مكتب / درج بالإنجليزي إيه يا بطل؟",
-    "emoji": "📚",
-    "speak": "My book is on the desk.",
-    "opts": [
-     "clock",
-     "desk",
-     "board"
-    ],
-    "a": 1,
-    "ar": "مكتب / درج"
-   },
-   {
-    "q": "أي جملة صحيحة يا بطل؟",
-    "emoji": "🗺️",
-    "speak": "This is a map.",
-    "opts": [
-     "Open the door.",
-     "The clock is round.",
-     "This is a map."
+     "open your book",
+     "clap",
+     "raise your hand"
     ],
     "a": 2,
-    "ar": "خريطة"
+    "ar": "ارفع يدك"
    }
   ]
  }
@@ -499,7 +512,7 @@ function nextRound(){
     setTimeout(drawRound,900);
   }else{
     show("screen-win"); drawProgress();
-    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت المهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
+    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت الـ 4 مهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
     celebrate(true); setTimeout(()=>celebrate(true),1400);
     speak("Great job! You are a star!");
   }

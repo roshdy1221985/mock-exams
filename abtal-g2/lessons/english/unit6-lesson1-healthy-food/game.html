@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🍎 لعبة طعام صحي لذيذ — Unit 6 · Lesson 1: Healthy food</title>
+<title>🏡 لعبة بيتي — Unit 6 · Lesson 1: My Home</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -63,16 +63,16 @@
 <div class="wrap">
   <header>
     <div class="stars" id="starsBar">☆☆☆☆</div>
-    <div>🍎 طعام صحي لذيذ</div>
+    <div>🏡 بيتي</div>
     <div class="points" id="pointsBox">⭐ <span id="points">0</span></div>
   </header>
-  <h1><span class="en">Healthy food</span></h1>
+  <h1><span class="en">My Home</span></h1>
   <p class="sub">لغة إنجليزية — الصف الثاني الابتدائي — <span class="en">Unit 6 · Lesson 1</span></p>
   <div class="progress" id="progress"></div>
 
   <section class="card" id="screen-start">
-    <div class="bigEmoji" style="font-size:58px">🍎⭐🎉</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>النهارده هنفتح علبة الأكل ونتعرف على أكل صحي لذيذ بيخلينا أقوياء ونشيطين!<br>عندك 4 مهمات قصيرة، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <div class="bigEmoji" style="font-size:58px">🏡⭐🎉</div>
+    <p class="mission">أهلًا يا بطل! 🌟<br>أهلًا يا بطل! يلا نزور كل غرف البيت ونتعرف عليها بالإنجليزي!<br>هنلعب من السهل للمتوسط للتحدي، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
     <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
   </section>
 
@@ -100,268 +100,281 @@
 // ===== بيانات المهمات =====
 const MISSIONS = [
  {
-  "tag": "المهمة 1 — كلماتي الجديدة 🍎",
+  "tag": "المستوى السهل ⭐ — كلماتي الجديدة 🏡",
   "rounds": [
    {
-    "q": "تفاحة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🍎",
-    "speak": "An apple a day is healthy.",
+    "q": "مطبخ بالإنجليزي إيه يا بطل؟",
+    "emoji": "🍳",
+    "speak": "This is the kitchen.",
     "opts": [
-     "orange",
-     "apple",
-     "carrot"
+     "bedroom",
+     "kitchen",
+     "dining room"
     ],
     "a": 1,
-    "ar": "تفاحة"
+    "ar": "مطبخ"
    },
    {
-    "q": "موزة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🍌",
-    "speak": "The banana is yellow.",
+    "q": "غرفة معيشة بالإنجليزي إيه يا بطل؟",
+    "emoji": "🛋️",
+    "speak": "This is the living room.",
     "opts": [
-     "grapes",
-     "cucumber",
-     "banana"
+     "bathroom",
+     "garden",
+     "living room"
     ],
     "a": 2,
-    "ar": "موزة"
+    "ar": "غرفة معيشة"
    },
    {
-    "q": "برتقالة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🍊",
-    "speak": "I eat an orange.",
+    "q": "غرفة نوم بالإنجليزي إيه يا بطل؟",
+    "emoji": "🛏️",
+    "speak": "This is the bedroom.",
     "opts": [
-     "orange",
-     "carrot",
-     "sandwich"
+     "bedroom",
+     "dining room",
+     "hall"
     ],
     "a": 0,
-    "ar": "برتقالة"
+    "ar": "غرفة نوم"
    },
    {
-    "q": "عنب بالإنجليزي إيه يا بطل؟",
-    "emoji": "🍇",
-    "speak": "The grapes are sweet.",
+    "q": "حمام بالإنجليزي إيه يا بطل؟",
+    "emoji": "🛁",
+    "speak": "This is the bathroom.",
     "opts": [
-     "cucumber",
-     "grapes",
-     "cheese"
+     "garden",
+     "bathroom",
+     "balcony"
     ],
     "a": 1,
-    "ar": "عنب"
+    "ar": "حمام"
    },
    {
-    "q": "جزرة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🥕",
-    "speak": "The carrot is orange.",
+    "q": "غرفة طعام بالإنجليزي إيه يا بطل؟",
+    "emoji": "🍽️",
+    "speak": "This is the dining room.",
     "opts": [
-     "sandwich",
-     "bread",
-     "carrot"
+     "hall",
+     "house",
+     "dining room"
     ],
     "a": 2,
-    "ar": "جزرة"
+    "ar": "غرفة طعام"
    },
    {
-    "q": "خيارة بالإنجليزي إيه يا بطل؟",
-    "emoji": "🥒",
-    "speak": "The cucumber is green.",
+    "q": "حديقة بالإنجليزي إيه يا بطل؟",
+    "emoji": "🌳",
+    "speak": "This is the garden.",
     "opts": [
-     "cucumber",
-     "cheese",
-     "lunchbox"
+     "garden",
+     "balcony",
+     "window"
     ],
     "a": 0,
-    "ar": "خيارة"
+    "ar": "حديقة"
    }
   ]
  },
  {
-  "tag": "المهمة 2 — كلمة ومعنى 🔤",
+  "tag": "المستوى السهل ⭐ — كلمة ومعنى وحرف ناقص 🔤",
   "rounds": [
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🍎",
-    "speak": "An apple a day is healthy.",
-    "word": "apple",
+    "emoji": "🍳",
+    "speak": "This is the kitchen.",
+    "word": "kitchen",
     "opts": [
-     "عنب",
-     "خيارة",
-     "تفاحة"
+     "حمام",
+     "حديقة",
+     "مطبخ"
     ],
     "a": 2,
-    "ar": "تفاحة"
+    "ar": "مطبخ"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🍌",
-    "speak": "The banana is yellow.",
-    "word": "banana",
+    "emoji": "🛋️",
+    "speak": "This is the living room.",
+    "word": "living room",
     "opts": [
-     "موزة",
-     "جزرة",
-     "ساندويتش"
+     "غرفة معيشة",
+     "غرفة طعام",
+     "صالة"
     ],
     "a": 0,
-    "ar": "موزة"
+    "ar": "غرفة معيشة"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🍊",
-    "speak": "I eat an orange.",
-    "word": "orange",
+    "emoji": "🛏️",
+    "speak": "This is the bedroom.",
+    "word": "bedroom",
     "opts": [
-     "خيارة",
-     "برتقالة",
-     "جبن"
+     "حديقة",
+     "غرفة نوم",
+     "بلكونة"
     ],
     "a": 1,
-    "ar": "برتقالة"
+    "ar": "غرفة نوم"
    },
    {
     "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🍇",
-    "speak": "The grapes are sweet.",
-    "word": "grapes",
+    "emoji": "🛁",
+    "speak": "This is the bathroom.",
+    "word": "bathroom",
     "opts": [
-     "ساندويتش",
-     "خبز",
-     "عنب"
+     "صالة",
+     "بيت",
+     "حمام"
     ],
     "a": 2,
-    "ar": "عنب"
+    "ar": "حمام"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🥕",
-    "speak": "The carrot is orange.",
-    "word": "carrot",
+    "q": "الحرف الناقص في كلمة صالة إيه؟",
+    "emoji": "🚪",
+    "speak": "hall",
+    "word": "h _ ll",
     "opts": [
-     "جزرة",
-     "جبن",
-     "علبة الطعام"
-    ],
-    "a": 0,
-    "ar": "جزرة"
-   },
-   {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
-    "emoji": "🥒",
-    "speak": "The cucumber is green.",
-    "word": "cucumber",
-    "opts": [
-     "خبز",
-     "خيارة",
-     "تفاحة"
+     "i",
+     "a",
+     "u"
     ],
     "a": 1,
-    "ar": "خيارة"
+    "ar": "صالة"
+   },
+   {
+    "q": "الحرف الناقص في كلمة بلكونة إيه؟",
+    "emoji": "🌅",
+    "speak": "balcony",
+    "word": "b _ lcony",
+    "opts": [
+     "o",
+     "e",
+     "a"
+    ],
+    "a": 2,
+    "ar": "بلكونة"
    }
   ]
  },
  {
-  "tag": "المهمة 3 — جملتي الجميلة 💬",
+  "tag": "المستوى المتوسط ⭐⭐ — جملتي الجميلة 💬",
   "rounds": [
    {
-    "q": "آكل بيضة، أقول إيه؟",
-    "emoji": "🥚",
-    "speak": "I eat an egg.",
+    "q": "بنغسل أسناننا فين؟",
+    "emoji": "🛁",
+    "speak": "I brush my teeth in the bathroom.",
     "opts": [
-     "I eat an egg",
-     "I eat a egg",
-     "I drink an egg"
+     "in the bathroom",
+     "in the kitchen",
+     "in the garden"
     ],
     "a": 0,
-    "ar": "آكل بيضة"
+    "ar": "أغسل أسناني في الحمام"
    },
    {
-    "q": "أشرب لبنًا، أقول إيه؟",
-    "emoji": "🥛",
-    "speak": "I drink milk.",
+    "q": "أكمل: The flowers are in the ___.",
+    "emoji": "🌳",
+    "speak": "The flowers are in the garden.",
     "opts": [
-     "I eat milk",
-     "I drink milk",
-     "I drink bread"
+     "bedroom",
+     "garden",
+     "hall"
     ],
     "a": 1,
-    "ar": "أشرب لبنًا"
+    "ar": "الزهور في الحديقة"
    },
    {
-    "q": "الخبز والجبن بالإنجليزي إيه؟",
-    "emoji": "🍞",
-    "speak": "I eat bread and cheese.",
+    "q": "الحرف الناقص: bedr _ om",
+    "emoji": "🔤",
+    "speak": "bedroom",
     "opts": [
-     "bread and cheese",
-     "milk and egg",
-     "apple and banana"
+     "a",
+     "e",
+     "o"
     ],
-    "a": 0,
-    "ar": "آكل خبزًا وجبنًا"
+    "a": 2,
+    "ar": "غرفة نوم"
    },
    {
-    "q": "ساندويتش بالإنجليزي إيه يا بطل؟",
-    "emoji": "🥪",
-    "speak": "This is my sandwich.",
+    "q": "بيت بالإنجليزي إيه يا بطل؟",
+    "emoji": "🏠",
+    "speak": "This is my house.",
     "opts": [
-     "sandwich",
-     "grapes",
-     "cucumber"
+     "house",
+     "bathroom",
+     "garden"
     ],
     "a": 0,
-    "ar": "ساندويتش"
+    "ar": "بيت"
    }
   ]
  },
  {
-  "tag": "المهمة 4 — في علبة أكلي ⭐",
+  "tag": "مستوى التحدي ⭐⭐⭐ — أماكن أكتر 🏆",
   "rounds": [
    {
-    "q": "جبن بالإنجليزي إيه يا بطل؟",
-    "emoji": "🧀",
-    "speak": "I like cheese.",
+    "q": "أماكن أكتر — صالة بالإنجليزي إيه؟",
+    "emoji": "🚪",
+    "speak": "This is the hall.",
     "opts": [
-     "orange",
-     "carrot",
-     "cheese"
+     "bedroom",
+     "dining room",
+     "hall"
     ],
     "a": 2,
-    "ar": "جبن"
+    "ar": "صالة"
    },
    {
-    "q": "خبز بالإنجليزي إيه يا بطل؟",
-    "emoji": "🍞",
-    "speak": "The bread is fresh.",
+    "q": "أماكن أكتر — بلكونة بالإنجليزي إيه؟",
+    "emoji": "🌅",
+    "speak": "This is the balcony.",
     "opts": [
-     "bread",
-     "grapes",
-     "cucumber"
+     "balcony",
+     "bathroom",
+     "garden"
     ],
     "a": 0,
-    "ar": "خبز"
+    "ar": "بلكونة"
    },
    {
-    "q": "علبة الطعام بالإنجليزي إيه يا بطل؟",
-    "emoji": "🍱",
-    "speak": "My lunchbox is blue.",
+    "q": "أماكن أكتر — بيت بالإنجليزي إيه؟",
+    "emoji": "🏠",
+    "speak": "This is my house.",
     "opts": [
-     "carrot",
-     "lunchbox",
-     "sandwich"
+     "dining room",
+     "house",
+     "hall"
     ],
     "a": 1,
-    "ar": "علبة الطعام"
+    "ar": "بيت"
    },
    {
-    "q": "أي جملة صحيحة يا بطل؟",
-    "emoji": "🥒",
-    "speak": "The cucumber is green.",
+    "q": "أماكن أكتر — شباك بالإنجليزي إيه؟",
+    "emoji": "🪟",
+    "speak": "I see a window.",
     "opts": [
-     "I eat an orange.",
-     "The carrot is orange.",
-     "The cucumber is green."
+     "garden",
+     "balcony",
+     "window"
     ],
     "a": 2,
-    "ar": "خيارة"
+    "ar": "شباك"
+   },
+   {
+    "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+    "emoji": "🍽️",
+    "speak": "This is the dining room.",
+    "word": "m/o/o/r/g/n/i/n/i/d",
+    "opts": [
+     "bedroom",
+     "garden",
+     "dining room"
+    ],
+    "a": 2,
+    "ar": "غرفة طعام"
    }
   ]
  }
@@ -499,7 +512,7 @@ function nextRound(){
     setTimeout(drawRound,900);
   }else{
     show("screen-win"); drawProgress();
-    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت المهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
+    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت الـ 4 مهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
     celebrate(true); setTimeout(()=>celebrate(true),1400);
     speak("Great job! You are a star!");
   }
