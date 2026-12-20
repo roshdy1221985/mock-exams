@@ -1,221 +1,135 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>لعبة القطة والكلب — اللغة العربية — الصف الثاني الابتدائي</title>
-<style>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لعبة القطة والكلب — اللغة العربية — الصف الثاني الابتدائي</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
 .wrap{max-width:560px;margin:0 auto;padding:14px 14px 30px}
-header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:22px;font-weight:800}
-.points{background:#fff3e0;border:3px solid #ffb74d;border-radius:999px;padding:2px 16px;display:inline-block}
+header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:20px;font-weight:800}
+.points{background:#fff3e0;border:3px solid #ffb74d;border-radius:999px;padding:2px 16px}
 .points.jump{animation:jump .7s ease}
-@keyframes jump{0%{transform:scale(1)}35%{transform:scale(1.45) rotate(-4deg)}70%{transform:scale(1.2) rotate(3deg)}100%{transform:scale(1)}}
-h1{font-size:36px;text-align:center;margin:16px 0 4px;color:#1565c0}
-.sub{text-align:center;font-size:20px;margin:0 0 14px;color:#455a64;font-weight:700}
-.card{background:#fff;border-radius:26px;padding:20px 16px;box-shadow:0 6px 20px rgba(0,0,0,.13);margin-bottom:16px;position:relative;overflow:hidden}
-.levelTag{display:inline-block;background:#7e57c2;color:#fff;font-size:19px;font-weight:800;border-radius:999px;padding:4px 18px}
-.center{text-align:center}
-.mission{font-size:27px;font-weight:800;text-align:center;line-height:1.65;margin:12px 0 8px}
-.hero{font-size:72px;text-align:center;line-height:1.15}
-.scene{font-size:64px;text-align:center;letter-spacing:6px;background:#fff8e1;border:4px dashed #ffb74d;border-radius:22px;padding:18px 8px;margin:10px 0;line-height:1.3}
-.listen{display:block;margin:6px auto 2px;font-family:inherit;font-size:24px;font-weight:900;padding:14px 26px;border:4px solid #42a5f5;border-radius:999px;background:#e3f2fd;color:#0d47a1;cursor:pointer;min-height:64px}
+@keyframes jump{0%{transform:scale(1)}35%{transform:scale(1.4) rotate(-4deg)}100%{transform:scale(1)}}
+h1{font-size:34px;text-align:center;margin:16px 0 4px;color:#1565c0}
+.sub{text-align:center;font-size:19px;margin:0 0 14px;color:#455a64;font-weight:700}
+.card{background:#fff;border-radius:26px;padding:20px 16px;box-shadow:0 6px 20px rgba(0,0,0,.13);margin-bottom:16px}
+.levelTag{display:inline-block;color:#fff;font-size:19px;font-weight:800;border-radius:999px;padding:5px 18px}
+.lv1{background:#43a047}.lv2{background:#fb8c00}.lv3{background:#8e24aa}
+.qnum{display:inline-block;background:#1565c0;color:#fff;font-size:18px;font-weight:800;border-radius:999px;padding:5px 16px}
+.scene{font-size:56px;text-align:center;background:#fff8e1;border:4px dashed #ffb74d;border-radius:22px;padding:14px 8px;margin:12px 0;line-height:1.35}
+.q{font-size:27px;font-weight:800;text-align:center;line-height:1.65;margin:8px 0}
+.passage{font-size:24px;font-weight:700;line-height:1.9;text-align:right;background:#f1f8e9;border:3px solid #aed581;border-radius:20px;padding:14px 16px}
+.vocab{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.vocab span{background:#e3f2fd;border:2px solid #90caf9;border-radius:999px;padding:5px 14px;font-size:19px;font-weight:800;color:#0d47a1}
 .opts{display:flex;flex-direction:column;gap:12px;margin-top:14px}
-.opt{font-family:inherit;font-size:29px;font-weight:900;padding:18px 12px;border:4px solid #90caf9;border-radius:22px;background:#e3f2fd;color:#0d47a1;cursor:pointer;min-height:76px;transition:transform .12s;line-height:1.5}
-.opt:active{transform:scale(.96)}
+.opt{font-family:inherit;font-size:26px;font-weight:900;padding:16px 14px;border:4px solid #90caf9;border-radius:22px;background:#e3f2fd;color:#0d47a1;cursor:pointer;min-height:76px;text-align:right;display:flex;align-items:center;gap:12px;width:100%}
+.opt:active{transform:scale(.98)}
 .opt.good{background:#c8e6c9;border-color:#43a047;color:#1b5e20}
-.opt.soft{background:#fff3e0;border-color:#ffb74d;color:#e65100;animation:shake .45s ease}
+.opt.soft{background:#ffecb3;border-color:#ffb300;animation:shake .45s}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
-.tiles{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:14px}
-.tile{font-family:inherit;font-size:34px;font-weight:900;padding:16px 20px;border:4px solid #ce93d8;border-radius:20px;background:#f3e5f5;color:#4a148c;cursor:pointer;min-width:92px;min-height:78px;line-height:1.45}
-.tile.long{font-size:24px;min-width:150px}
-.tile.used{background:#c8e6c9;border-color:#43a047;color:#1b5e20;opacity:.75}
-.tile.soft{animation:shake .45s ease;background:#fff3e0;border-color:#ffb74d}
-.built{font-size:30px;font-weight:900;text-align:center;min-height:58px;color:#2e7d32;line-height:1.6}
-.feedback{min-height:52px;text-align:center;font-size:25px;font-weight:900;line-height:1.5;margin-top:12px;color:#455a64}
-.bigbtn{display:block;width:100%;font-size:27px;font-weight:900;padding:18px;border:none;border-radius:22px;background:linear-gradient(180deg,#66bb6a,#43a047);color:#fff;cursor:pointer;box-shadow:0 6px 0 #2e7d32;margin-top:14px;font-family:inherit;min-height:72px}
-.bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #2e7d32}
-.progress{height:18px;background:#eceff1;border-radius:999px;overflow:hidden;margin:8px 0 4px}
-.progress>div{height:100%;background:linear-gradient(90deg,#ffb300,#fb8c00);border-radius:999px;transition:width .5s ease;width:0}
-footer{text-align:center;font-size:19px;font-weight:800;color:#546e7a;padding:8px}
-#praise{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:60;pointer-events:none}
-#praise .box{background:rgba(255,255,255,.96);border:6px solid #ffb300;border-radius:34px;padding:26px 34px;font-size:44px;font-weight:900;color:#e65100;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.28);animation:pop .55s ease;max-width:92vw;line-height:1.4}
-@keyframes pop{0%{transform:scale(.4) rotate(-5deg);opacity:0}60%{transform:scale(1.12) rotate(2deg);opacity:1}100%{transform:scale(1)}}
-.confetti{position:fixed;top:-20px;z-index:55;pointer-events:none;border-radius:3px;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(112vh) rotate(720deg)}}
-.flystar{position:fixed;z-index:56;pointer-events:none;font-size:42px;color:#ffb300;text-shadow:0 2px 6px rgba(0,0,0,.25);animation:fly 1.25s ease-out forwards}
-@keyframes fly{0%{transform:translate(0,0) scale(.5) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.5) rotate(260deg);opacity:0}}
+.letter{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:#1565c0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px}
+.bigbtn{font-family:inherit;font-size:27px;font-weight:900;padding:18px;border:none;border-radius:22px;background:#43a047;color:#fff;cursor:pointer;min-height:80px;width:100%;margin-top:14px}
+.listenbtn{font-family:inherit;font-size:23px;font-weight:900;padding:14px;border:4px solid #7e57c2;border-radius:20px;background:#ede7f6;color:#4527a0;cursor:pointer;min-height:70px;width:100%;margin-top:12px}
+.navrow{display:flex;gap:12px;margin-top:14px}
+.navbtn{flex:1;font-family:inherit;font-size:23px;font-weight:900;padding:16px;border:4px solid #90caf9;border-radius:20px;background:#fff;color:#1565c0;cursor:pointer;min-height:74px}
+.progress{height:18px;background:#eceff1;border-radius:999px;overflow:hidden;margin:10px 0 14px}
+.progress>div{height:100%;background:linear-gradient(90deg,#42a5f5,#1565c0);border-radius:999px;transition:width .4s;width:0}
+.feedback{font-size:24px;font-weight:900;text-align:center;min-height:40px;margin-top:12px;color:#2e7d32;line-height:1.6}
 .hidden{display:none!important}
-.trophy{font-size:96px;text-align:center;line-height:1.2}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header><span>⭐ <span id="stars">0</span></span><span class="points" id="pointsBox">النقاط <span id="points">0</span></span></header>
-<h1>🐱 القطة والكلب</h1>
-<p class="sub">اللغة العربية — الصف الثاني الابتدائي — الوحدة الأولى: المعاملة الطيبة</p>
+footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10px}
+.confetti{position:fixed;top:-20px;z-index:60;pointer-events:none;animation:fall linear forwards;border-radius:3px}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.flystar{position:fixed;z-index:61;pointer-events:none;font-size:44px;color:#fdd835;text-shadow:0 2px 6px rgba(0,0,0,.3);animation:fly 1.3s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(1.7) rotate(160deg);opacity:0}}
+#praise{position:fixed;inset:0;z-index:62;display:none;align-items:center;justify-content:center;pointer-events:none}
+#praiseBox{background:rgba(255,255,255,.95);border:5px solid #fdd835;border-radius:28px;padding:22px 34px;font-size:36px;font-weight:900;color:#e65100;box-shadow:0 10px 30px rgba(0,0,0,.25);text-align:center}
+.review{border-radius:20px;padding:14px 16px;margin:12px 0;font-size:22px;font-weight:700;line-height:1.7}
+.review.ok{background:#e8f5e9;border:3px solid #66bb6a}
+.review.no{background:#fff3e0;border:3px solid #ffb74d}
+.why{color:#455a64;font-size:20px}
+.ministars{font-size:24px}
+.score{font-size:30px;font-weight:900;text-align:center;line-height:1.7}
+.stars{font-size:34px;text-align:center;color:#f9a825;letter-spacing:3px;word-break:break-all}
+</style></head>
+<body><div class="wrap">
+<header><span>📚 اللغة العربية</span><span class="points" id="pointsBox">⭐ <span id="points">0</span></span></header>
+<h1>🐱 لعبة القطة والكلب</h1>
+<p class="sub">الوحدة الأولى: المعاملة الطيبة — اقرأ مع الأسرة — من الأسهل إلى الأصعب</p>
+<div class="card" id="introCard">
+<div class="scene">🐱</div>
+<p class="q">اقرأ قصة «القطة والكلب» مع أسرتك وبعدين العب</p>
+<div class="passage">في يوم من الأيام قابل الكلب القطة عند النهر، وقال لها: سأنقل الماء من النهر إلى بيتي غدًا، لكن الدلو سيكون ثقيلًا، هل يمكنك مساعدتي يا قطة؟ قالت القطة بفرح: طبعًا، وسأكون هنا غدًا لأساعدك. وفي اليوم التالي قال الكلب بحزن: أين القطة؟ لقد قالت لي إنها ستأتي اليوم. تذكرت القطة وعدها للكلب وقالت بحزن: أوه! لقد نسيت موعدي مع الكلب! ثم ذهبت إليه وقالت: أنا آسفة، لقد تأخرت، لكني هنا الآن لأساعدك. قال الكلب: شكرًا لك، بمساعدتك الآن الدلو ليس ثقيلًا، أنت صديقة رائعة. قالت القطة: بالتعاون نجعل كل عمل أسهل.</div>
+<div class="vocab"><span>الدلو = وعاء الماء</span><span>ثقيل عكس خفيف</span><span>وعد = اتفاق على عمل</span><span>تأخرت عكس أسرعت</span><span>التعاون = المساعدة معًا</span></div>
+<button class="listenbtn" id="listenBtn">🔊 اسمع نص الدرس يا بطل</button>
+<button class="bigbtn" id="startBtn">يلا نلعب 🎮</button>
+</div>
+<div class="card hidden" id="gameCard">
+<span class="levelTag lv1" id="levelTag"></span> <span class="qnum" id="qnum"></span>
 <div class="progress"><div id="bar"></div></div>
-<div class="card" id="gameCard">
-  <div class="center"><span class="levelTag" id="tag"></span></div>
-  <div class="hero" id="hero"></div>
-  <div class="mission" id="mission"></div>
-  <div class="scene" id="scene"></div>
-  <button class="listen hidden" id="listenBtn">🔊 اسمع يا بطل</button>
-  <div class="built" id="built"></div>
-  <div id="area"></div>
-  <div class="feedback" id="feedback"></div>
-  <button class="bigbtn hidden" id="nextBtn">المهمة التالية ◀</button>
+<div class="scene" id="scene"></div>
+<p class="q" id="qtext"></p>
+<div class="opts" id="opts"></div>
+<div class="feedback" id="feedback"></div>
+<button class="bigbtn hidden" id="nextBtn">كمّل يا بطل ◀</button>
 </div>
 <div class="card hidden" id="endCard">
-  <div class="trophy">🏆</div>
-  <div class="mission">برافو يا بطل! خلّصت كل المهمات 🎉</div>
-  <div class="mission" id="endText"></div>
-  <button class="bigbtn" onclick="location.reload()">العب من جديد 🔁</button>
+<div class="scene">🏆🎉⭐</div>
+<p class="score" id="endText"></p>
+<button class="bigbtn" onclick="location.reload()">العب من جديد 🔁</button>
 </div>
-<footer>إعداد أ. رشدي سيد</footer>
-</div>
-<div id="praise"><div class="box" id="praiseBox"></div></div>
+<footer>إعداد أ. رشدي سيد</footer></div>
+<div id="praise"><div id="praiseBox"></div></div>
 <script>
-
 const PRAISES=["برافو يا بطل! 🎉","رائع جدًا! ⭐","أحسنت يا نجم! 🌟","ممتاز! كمل كده 💪","يا سلام عليك! 🎊","عبقري! 🏅","صح الصح! 🎈"];
-let praiseIdx=0, audioCtx=null;
-function sound(){
-  try{
-    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
-    const t=audioCtx.currentTime;
-    [523,659,784,1047].forEach((f,i)=>{
-      const o=audioCtx.createOscillator(),g=audioCtx.createGain();
-      o.type="triangle";o.frequency.value=f;
-      g.gain.setValueAtTime(.0001,t+i*.11);
-      g.gain.exponentialRampToValueAtTime(.28,t+i*.11+.03);
-      gainFix(g,t,i);o.connect(g).connect(audioCtx.destination);o.start(t+i*.11);o.stop(t+i*.11+.4);
-    });
-    for(let i=0;i<14;i++){
-      const len=audioCtx.sampleRate*.05, buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate), ch=buf.getChannelData(0);
-      for(let j=0;j<len;j++) ch[j]=(Math.random()*2-1)*(1-j/len);
-      const src=audioCtx.createBufferSource();src.buffer=buf;
-      const bp=audioCtx.createBiquadFilter();bp.type="bandpass";bp.frequency.value=1600;
-      const g=audioCtx.createGain();g.gain.value=.16;
-      src.connect(bp).connect(g).connect(audioCtx.destination);
-      src.start(t+.05+i*.085+Math.random()*.03);
-    }
-  }catch(e){}
-}
-function gainFix(g,t,i){g.gain.exponentialRampToValueAtTime(.0001,t+i*.11+.34);}
-function celebrate(big){
-  sound();
-  const colors=["#e53935","#fb8c00","#fdd835","#43a047","#1e88e5","#8e24aa","#ec407a"];
-  const n=big?160:80;
-  for(let i=0;i<n;i++){
-    const c=document.createElement("div");c.className="confetti";
-    const s=7+Math.random()*9;
-    c.style.cssText=`left:${Math.random()*100}vw;width:${s}px;height:${s*1.6}px;background:${colors[i%colors.length]};animation-duration:${1.4+Math.random()*1.4}s;animation-delay:${Math.random()*.35}s`;
-    document.body.appendChild(c);setTimeout(()=>c.remove(),3600);
-  }
-  for(let i=0;i<(big?26:14);i++){
-    const st=document.createElement("div");st.className="flystar";st.textContent="★";
-    st.style.left=(15+Math.random()*70)+"vw";st.style.top=(35+Math.random()*35)+"vh";
-    st.style.setProperty("--dx",(Math.random()*340-170)+"px");
-    st.style.setProperty("--dy",(-140-Math.random()*260)+"px");
-    document.body.appendChild(st);setTimeout(()=>st.remove(),1400);
-  }
-  const p=document.getElementById("praise"),b=document.getElementById("praiseBox");
-  if(p&&b){b.textContent=PRAISES[praiseIdx++%PRAISES.length];p.style.display="flex";
-  setTimeout(()=>{p.style.display="none"},big?2400:2000);}
-  const pb=document.getElementById("pointsBox");
-  if(pb){pb.classList.remove("jump");void pb.offsetWidth;pb.classList.add("jump");}
-}
-function speak(txt){
-  try{const u=new SpeechSynthesisUtterance(txt);u.lang="ar-EG";u.rate=.88;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
-}
+let praiseIdx=0,audioCtx=null;
+function sound(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const t=audioCtx.currentTime;
+[523,659,784,1047].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="triangle";o.frequency.value=f;
+g.gain.setValueAtTime(.0001,t+i*.11);g.gain.exponentialRampToValueAtTime(.28,t+i*.11+.03);
+g.gain.exponentialRampToValueAtTime(.0001,t+i*.11+.34);o.connect(g).connect(audioCtx.destination);o.start(t+i*.11);o.stop(t+i*.11+.4);});}catch(e){}}
+function celebrate(big){sound();const colors=["#e53935","#fb8c00","#fdd835","#43a047","#1e88e5","#8e24aa","#ec407a"];
+const n=big?150:75;for(let i=0;i<n;i++){const c=document.createElement("div");c.className="confetti";const s=7+Math.random()*9;
+c.style.cssText=`left:${Math.random()*100}vw;width:${s}px;height:${s*1.6}px;background:${colors[i%colors.length]};animation-duration:${1.4+Math.random()*1.4}s;animation-delay:${Math.random()*.3}s`;
+document.body.appendChild(c);setTimeout(()=>c.remove(),3600);}
+for(let i=0;i<(big?24:13);i++){const st=document.createElement("div");st.className="flystar";st.textContent="★";
+st.style.left=(15+Math.random()*70)+"vw";st.style.top=(35+Math.random()*35)+"vh";
+st.style.setProperty("--dx",(Math.random()*340-170)+"px");st.style.setProperty("--dy",(-140-Math.random()*260)+"px");
+document.body.appendChild(st);setTimeout(()=>st.remove(),1400);}
+const p=document.getElementById("praise"),b=document.getElementById("praiseBox");
+if(p&&b){b.textContent=PRAISES[praiseIdx++%PRAISES.length];p.style.display="flex";setTimeout(()=>{p.style.display="none"},big?2400:1900);}
+const pb=document.getElementById("pointsBox");if(pb){pb.classList.remove("jump");void pb.offsetWidth;pb.classList.add("jump");}}
+function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="ar-EG";u.rate=.86;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+const LEVELS=["المستوى 1: سهل 🌱","المستوى 2: متوسط ⭐","المستوى 3: تحدٍّ 🏆"];
 
-const MISSIONS=[{"name": "اسمع وافتكر", "hero": "👂", "rounds": [{"type": "choice", "scene": "🐱⚽🌳", "q": "اسمع القصة، وبعدين جاوب: الكرة وقفت فين؟", "opts": ["تحت الشجرة الكبيرة.", "في البيت.", "في المدرسة."], "a": 0, "why": "تدحرجت الكرة ووقفت تحت الشجرة الكبيرة.", "listen": "كانت القطة الصغيرة تلعب بالكرة في الحديقة، فتدحرجت الكرة بعيدًا ووقفت تحت الشجرة الكبيرة. جاء الكلب الطيب وقال: من فضلك، دعيني أساعدك، ودفع الكرة بأنفه بهدوء حتى وصلت إلى القطة، فقالت: شكرًا يا صديقي. وفي اليوم التالي نزل المطر، فنادت القطة الكلب: تعال تحت مظلتي، المظلة تسعنا معًا. وبعد المطر سدت بركة ماء كبيرة الطريق، فوضعت القطة ألواح الخشب، وعبرا معًا خطوة خطوة بأمان. ومن يومها صارا صديقين لا يفترقان."}, {"type": "choice", "scene": "🐶⚽", "q": "الكلب ساعد القطة إزاي؟", "opts": ["أخد الكرة وهرب.", "دفع الكرة بأنفه بهدوء حتى وصلت إليها.", "نام تحت الشجرة."], "a": 1, "why": "دفع الكرة بأنفه بهدوء، فقالت القطة: شكرًا يا صديقي.", "listen": "كانت القطة الصغيرة تلعب بالكرة في الحديقة، فتدحرجت الكرة بعيدًا ووقفت تحت الشجرة الكبيرة. جاء الكلب الطيب وقال: من فضلك، دعيني أساعدك، ودفع الكرة بأنفه بهدوء حتى وصلت إلى القطة، فقالت: شكرًا يا صديقي. وفي اليوم التالي نزل المطر، فنادت القطة الكلب: تعال تحت مظلتي، المظلة تسعنا معًا. وبعد المطر سدت بركة ماء كبيرة الطريق، فوضعت القطة ألواح الخشب، وعبرا معًا خطوة خطوة بأمان. ومن يومها صارا صديقين لا يفترقان."}, {"type": "choice", "scene": "🌧️☂️", "q": "لما نزل المطر، القطة عملت إيه؟", "opts": ["جرت وسبت الكلب.", "نادت الكلب تحت مظلتها الكبيرة.", "نامت في البيت."], "a": 1, "why": "قالت له: تعال يا صديقي، المظلة تسعنا معًا.", "listen": "كانت القطة الصغيرة تلعب بالكرة في الحديقة، فتدحرجت الكرة بعيدًا ووقفت تحت الشجرة الكبيرة. جاء الكلب الطيب وقال: من فضلك، دعيني أساعدك، ودفع الكرة بأنفه بهدوء حتى وصلت إلى القطة، فقالت: شكرًا يا صديقي. وفي اليوم التالي نزل المطر، فنادت القطة الكلب: تعال تحت مظلتي، المظلة تسعنا معًا. وبعد المطر سدت بركة ماء كبيرة الطريق، فوضعت القطة ألواح الخشب، وعبرا معًا خطوة خطوة بأمان. ومن يومها صارا صديقين لا يفترقان."}, {"type": "choice", "scene": "💧🪵", "q": "عدّوا بركة الماء إزاي؟", "opts": ["قفزوا فوقها.", "حطوا ألواح خشب وعدّوا خطوة خطوة.", "رجعوا البيت."], "a": 1, "why": "التعاون خطوة خطوة حل المشكلة.", "listen": "كانت القطة الصغيرة تلعب بالكرة في الحديقة، فتدحرجت الكرة بعيدًا ووقفت تحت الشجرة الكبيرة. جاء الكلب الطيب وقال: من فضلك، دعيني أساعدك، ودفع الكرة بأنفه بهدوء حتى وصلت إلى القطة، فقالت: شكرًا يا صديقي. وفي اليوم التالي نزل المطر، فنادت القطة الكلب: تعال تحت مظلتي، المظلة تسعنا معًا. وبعد المطر سدت بركة ماء كبيرة الطريق، فوضعت القطة ألواح الخشب، وعبرا معًا خطوة خطوة بأمان. ومن يومها صارا صديقين لا يفترقان."}]}, {"name": "رتّب الأحداث", "hero": "🧩", "rounds": [{"type": "tiles", "scene": "🐱🐶", "q": "رتّب أحداث القصة بالترتيب الصحيح. المس بالترتيب!", "parts": ["أولًا: الكلب ساعد القطة في الكرة", "بعد ذلك: القطة شاركت الكلب المظلة", "أخيرًا: عبرا البركة وصارا صديقين"], "hint": "ابدأ باللي حصل في الحديقة الأول.", "why": "الترتيب صح يا بطل! الرفق والتعاون صنعا الصداقة.", "join": " ← "}, {"type": "tiles", "scene": "🔊 قِطَّة", "q": "حلّل كلمة «قِطَّة» لمقاطع صوتية. المس المقاطع بالترتيب!", "parts": ["قِطْ", "طَة"], "hint": "الطاء الأولى ساكنة، تمشي مع اللي قبلها: قِطْ", "why": "قِطَّة = قِطْ / طَة.", "join": " / "}, {"type": "tiles", "scene": "🔊 صَدِيق", "q": "حلّل كلمة «صَدِيق» لمقاطع صوتية. المس المقاطع بالترتيب!", "parts": ["صَ", "دِيق"], "hint": "ابدأ بصوت: صَ", "why": "صَدِيق = صَ / دِيق.", "join": " / "}]}, {"name": "الرفق والتعاون", "hero": "💗", "rounds": [{"type": "choice", "scene": "🐱🥛", "q": "شفت قطة صغيرة عطشانة… تعمل إيه؟", "opts": ["أحط لها مية بهدوء وأبعد عنها.", "أجري وراها وأخوفها."], "a": 0, "why": "الرفق بالحيوان يعني نساعده بهدوء ومنخوفوش."}, {"type": "choice", "scene": "🐶😢", "q": "صاحبك مش عارف يعدي حتة صعبة… تعمل إيه؟", "opts": ["أسيبه لوحده.", "أمسك إيده ونعدي معًا خطوة خطوة."], "a": 1, "why": "زي القطة والكلب: معًا نقدر!"}, {"type": "choice", "scene": "🐱🐶💗", "q": "القصة بتعلمنا إيه؟", "opts": ["الرفق والتعاون يصنعان الأصدقاء.", "نلعب لوحدنا دائمًا.", "منساعدش حد."], "a": 0, "why": "دي الفكرة الرئيسية: الرفق والتعاون يسعدان القلب."}, {"type": "choice", "scene": "🏠📖", "q": "في البيت، أحلى حاجة تعملها بالقصة هي…", "opts": ["أقرأها مع أهلي وأمثل صوت القطة والكلب.", "أنساها خالص."], "a": 0, "why": "القراءة مع الأسرة متعة وفايدة."}]}];
-const END_LINE="كن رفيقًا ومتعاونًا زي القطة والكلب!";
-let points=0, stars=0;
-const totalSteps=MISSIONS.reduce((n,m)=>n+m.rounds.length,0);
-let step=0;
-function addScore(n){points+=n;stars+=1;
-  document.getElementById("points").textContent=points;
-  document.getElementById("stars").textContent=stars;}
-function progress(){document.getElementById("bar").style.width=(step/totalSteps*100)+"%";}
-function setHead(tag,hero,mission,scene,listen){
-  document.getElementById("tag").textContent=tag;
-  document.getElementById("hero").textContent=hero;
-  document.getElementById("mission").textContent=mission;
-  document.getElementById("scene").textContent=scene;
-  document.getElementById("built").textContent="";
-  document.getElementById("feedback").textContent="";
-  document.getElementById("nextBtn").classList.add("hidden");
-  const lb=document.getElementById("listenBtn");
-  if(listen){lb.classList.remove("hidden");lb.onclick=()=>speak(listen);}
-  else lb.classList.add("hidden");
-  progress();
-}
-function done(why,score,onDone){
-  addScore(score);step++;progress();celebrate(false);
-  document.getElementById("feedback").textContent="✅ "+why;
-  const nb=document.getElementById("nextBtn");nb.classList.remove("hidden");
-  nb.textContent="كمّل يا بطل ◀";nb.onclick=onDone;
-}
-function choiceRound(item,tag,hero,onDone){
-  setHead(tag,hero,item.q,item.scene,item.listen);
-  const area=document.getElementById("area");area.innerHTML="";
-  const box=document.createElement("div");box.className="opts";
-  let locked=false;
-  item.opts.forEach((o,i)=>{
-    const b=document.createElement("button");b.className="opt";b.textContent=o;
-    b.onclick=()=>{
-      if(locked)return;
-      if(i===item.a){locked=true;b.classList.add("good");done(item.why,10,onDone);}
-      else{b.classList.add("soft");
-        document.getElementById("feedback").textContent="💪 قريب! فكّر تاني يا بطل، انت تقدر.";
-        setTimeout(()=>b.classList.remove("soft"),600);}
-    };
-    box.appendChild(b);
-  });
-  area.appendChild(box);
-}
-function tilesRound(item,tag,hero,onDone){
-  setHead(tag,hero,item.q,item.scene,item.listen);
-  const area=document.getElementById("area");area.innerHTML="";
-  const box=document.createElement("div");box.className="tiles";
-  const shuffled=item.parts.map((p,i)=>({p,i})).sort(()=>Math.random()-.5);
-  if(shuffled.every((x,i)=>x.i===i)&&shuffled.length>1) shuffled.reverse();
-  let expect=0;
-  shuffled.forEach(({p,i})=>{
-    const b=document.createElement("button");
-    b.className="tile"+(p.length>9?" long":"");b.textContent=p;
-    b.onclick=()=>{
-      if(b.classList.contains("used"))return;
-      if(i===expect){
-        b.classList.add("used");expect++;
-        document.getElementById("built").textContent=item.parts.slice(0,expect).join(item.join||" / ");
-        if(expect===item.parts.length) done(item.why,15,onDone);
-        else{document.getElementById("feedback").textContent="⭐ صح! كمّل اللي بعده.";sound();}
-      }else{b.classList.add("soft");
-        document.getElementById("feedback").textContent="💪 "+item.hint;
-        setTimeout(()=>b.classList.remove("soft"),600);}
-    };
-    box.appendChild(b);
-  });
-  area.appendChild(box);
-}
-function runMission(mi,ri){
-  if(mi>=MISSIONS.length){
-    document.getElementById("gameCard").classList.add("hidden");
-    document.getElementById("endCard").classList.remove("hidden");
-    document.getElementById("endText").textContent="جمعت "+points+" نقطة و"+stars+" نجمة. "+END_LINE;
-    progress();celebrate(true);return;
-  }
-  const m=MISSIONS[mi];
-  if(ri>=m.rounds.length) return runMission(mi+1,0);
-  const item=m.rounds[ri], tag="المهمة "+(mi+1)+" من "+MISSIONS.length+" — "+m.name;
-  const next=()=>runMission(mi,ri+1);
-  if(item.type==="tiles") tilesRound(item,tag,m.hero,next);
-  else choiceRound(item,tag,m.hero,next);
-}
-runMission(0,0);
-</script>
-</body>
-</html>
+const QS=[{"scene": "🐶", "q": "أين قابل الكلب القطة؟", "opts": ["في الحديقة", "عند النهر", "في السوق"], "a": 1, "why": "قابل الكلب القطة عند النهر.", "lv": 0}, {"scene": "🪣", "q": "ماذا أراد الكلب أن ينقل إلى بيته؟", "opts": ["الماء في الدلو", "الألعاب", "الطعام"], "a": 0, "why": "أراد الكلب نقل الماء من النهر إلى بيته في الدلو.", "lv": 0}, {"scene": "🐱", "q": "ماذا وعدت القطة الكلب؟", "opts": ["أن تحضر له طعامًا", "أن تأتي غدًا لتساعده", "أن تلعب معه"], "a": 1, "why": "وعدت القطة أن تكون عند النهر غدًا لتساعد الكلب.", "lv": 0}, {"scene": "😢", "q": "لماذا حزن الكلب في اليوم التالي؟", "opts": ["لأن الدلو انكسر", "لأن القطة لم تأتِ في موعدها", "لأنه جائع"], "a": 1, "why": "حزن الكلب لأن القطة تأخرت ولم تأتِ كما وعدت.", "lv": 0}, {"scene": "💡", "q": "معنى كلمة «ثقيل» عكسها…", "opts": ["كبير", "جديد", "خفيف"], "a": 2, "why": "عكس ثقيل: خفيف.", "lv": 1}, {"scene": "⏰", "q": "لماذا تأخرت القطة؟", "opts": ["لأن الطريق طويل", "لأنها نسيت موعدها مع الكلب", "لأنها كانت مريضة"], "a": 1, "why": "تذكرت القطة أنها نسيت موعدها مع الكلب.", "lv": 1}, {"scene": "🙏", "q": "ماذا قالت القطة للكلب عندما وصلت؟", "opts": ["لن أساعدك", "أنا آسفة، لقد تأخرت، لكني هنا الآن لأساعدك", "اذهب وحدك"], "a": 1, "why": "اعتذرت القطة وجاءت لتساعد الكلب كما وعدت.", "lv": 1}, {"scene": "🪣", "q": "بعد مساعدة القطة صار الدلو…", "opts": ["ليس ثقيلًا", "فارغًا", "أثقل"], "a": 0, "why": "قال الكلب: بمساعدتك الآن الدلو ليس ثقيلًا.", "lv": 1}, {"scene": "🔢", "q": "رتّب الأحداث: 1- اعتذرت القطة وساعدت الكلب 2- وعدت القطة بالمساعدة غدًا 3- تأخرت القطة عن الموعد", "opts": ["3 ثم 1 ثم 2", "2 ثم 3 ثم 1", "1 ثم 2 ثم 3"], "a": 1, "why": "الوعد أولًا، ثم التأخر، ثم الاعتذار والمساعدة.", "lv": 2}, {"scene": "🔊 قِطَّة", "q": "حلّل كلمة «قِطَّة» إلى مقاطع صوتية:", "opts": ["قِ / طَّة", "قِطْ / طَة", "قِطَّة مقطع واحد"], "a": 1, "why": "قِطَّة = قِطْ / طَة.", "lv": 2}, {"scene": "🤝", "q": "قال الكلب للقطة: أنت صديقة…", "opts": ["كسولة", "بعيدة", "رائعة"], "a": 2, "why": "شكر الكلب القطة وقال: أنت صديقة رائعة.", "lv": 2}, {"scene": "🌟", "q": "ماذا نتعلم من القصة؟", "opts": ["اللعب عند النهر خطر", "بالتعاون نجعل كل عمل أسهل", "النوم مبكرًا مهم"], "a": 1, "why": "قالت القطة: بالتعاون نجعل كل عمل أسهل.", "lv": 2}];
+const PASSAGE="في يوم من الأيام قابل الكلب القطة عند النهر، وقال لها: سأنقل الماء من النهر إلى بيتي غدًا، لكن الدلو سيكون ثقيلًا، هل يمكنك مساعدتي يا قطة؟ قالت القطة بفرح: طبعًا، وسأكون هنا غدًا لأساعدك. وفي اليوم التالي قال الكلب بحزن: أين القطة؟ لقد قالت لي إنها ستأتي اليوم. تذكرت القطة وعدها للكلب وقالت بحزن: أوه! لقد نسيت موعدي مع الكلب! ثم ذهبت إليه وقالت: أنا آسفة، لقد تأخرت، لكني هنا الآن لأساعدك. قال الكلب: شكرًا لك، بمساعدتك الآن الدلو ليس ثقيلًا، أنت صديقة رائعة. قالت القطة: بالتعاون نجعل كل عمل أسهل.";
+let cur=0,points=0,stars=0,locked=false;
+document.getElementById("listenBtn").onclick=()=>speak(PASSAGE);
+document.getElementById("startBtn").onclick=()=>{document.getElementById("introCard").classList.add("hidden");
+document.getElementById("gameCard").classList.remove("hidden");render();};
+function render(){locked=false;const item=QS[cur];
+const tag=document.getElementById("levelTag");tag.textContent=LEVELS[item.lv];tag.className="levelTag lv"+(item.lv+1);
+document.getElementById("qnum").textContent="سؤال "+(cur+1)+" من "+QS.length;
+document.getElementById("bar").style.width=(cur/QS.length*100)+"%";
+document.getElementById("scene").textContent=item.scene;
+document.getElementById("qtext").textContent=item.q;
+document.getElementById("feedback").textContent="";
+document.getElementById("nextBtn").classList.add("hidden");
+const box=document.getElementById("opts");box.innerHTML="";
+const letters=["أ","ب","ج","د"];
+item.opts.forEach((op,i)=>{const b=document.createElement("button");b.className="opt";
+b.innerHTML='<span class="letter">'+letters[i]+'</span><span>'+op+'</span>';
+b.onclick=()=>{if(locked)return;
+if(i===item.a){locked=true;b.classList.add("good");points+=10;stars++;
+document.getElementById("points").textContent=points;celebrate(false);
+document.getElementById("feedback").textContent="✅ "+item.why;
+const nb=document.getElementById("nextBtn");nb.classList.remove("hidden");
+nb.textContent=cur===QS.length-1?"شوف نتيجتك 🏆":"كمّل يا بطل ◀";
+nb.onclick=()=>{cur++;if(cur<QS.length)render();else finish();};}
+else{b.classList.add("soft");document.getElementById("feedback").textContent="💪 قريب يا بطل! فكّر تاني وحاول مرة كمان.";
+setTimeout(()=>b.classList.remove("soft"),700);}};
+box.appendChild(b);});}
+function finish(){document.getElementById("gameCard").classList.add("hidden");
+document.getElementById("endCard").classList.remove("hidden");
+document.getElementById("bar").style.width="100%";
+document.getElementById("endText").textContent="برافو يا بطل! جمعت "+points+" نقطة و"+stars+" نجمة، وعدّيت السهل والمتوسط والتحدي في درس «القطة والكلب»! 🎉";
+celebrate(true);}
+</script></body></html>
