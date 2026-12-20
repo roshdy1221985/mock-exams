@@ -5,69 +5,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>اختبار نبي الله شعيب عليه السلام — التربية الدينية الإسلامية</title>
 <style>
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#0d3b4c,#12616b 45%,#fdf6e0);min-height:100vh;color:#263a40}
-  .wrap{max-width:560px;margin:0 auto;padding:14px 14px 30px}
-  header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:20px;font-weight:800}
-  .stars{flex:none;color:#f9a825;letter-spacing:2px;font-size:24px}
-  .points{flex:none;white-space:nowrap;background:#fff8e1;border:3px solid #ffd54f;border-radius:999px;padding:2px 16px;transition:transform .25s}
-  .points.jump{transform:scale(1.3) rotate(-3deg)}
-  h1{font-size:32px;text-align:center;margin:16px 0 4px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35);line-height:1.5}
-  .sub{text-align:center;font-size:18px;margin:0 0 12px;color:#e0f2f1;font-weight:700}
-  .card{background:#fff;border-radius:26px;padding:20px 16px;box-shadow:0 6px 20px rgba(0,0,0,.2);margin-bottom:16px}
-  .mission{font-size:25px;font-weight:800;text-align:center;line-height:1.7;margin:4px 0 14px}
-  .scene{font-size:62px;text-align:center;line-height:1.3}
-  .levelTag{display:inline-block;background:#0d7a72;color:#fff;font-size:19px;font-weight:800;border-radius:999px;padding:4px 18px}
-  .center{text-align:center}
-  .bigbtn{display:block;width:100%;font-size:26px;font-weight:900;padding:18px;border:none;border-radius:22px;background:linear-gradient(180deg,#66bb6a,#43a047);color:#fff;cursor:pointer;box-shadow:0 6px 0 #2e7d32;margin-top:14px;font-family:inherit}
-  .bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #2e7d32}
-  .bigbtn.orange{background:linear-gradient(180deg,#ffb74d,#fb8c00);box-shadow:0 6px 0 #e65100}
-  .opts{display:flex;flex-direction:column;gap:12px;margin-top:10px}
-  .opt{font-size:25px;font-weight:900;padding:18px 14px;border:4px solid #80cbc4;border-radius:22px;background:#e0f2f1;cursor:pointer;font-family:inherit;color:#0d4f4a;line-height:1.6;width:100%}
-  .opt:active{transform:scale(.97)}
-  .opt.right{background:#c8e6c9;border-color:#43a047;color:#1b5e20}
-  .opt.wrong{background:#fff3e0;border-color:#ffb74d;color:#8d5a00;animation:wiggle .45s}
-  .opt.picked{background:#bbdefb;border-color:#42a5f5;color:#0d47a1}
-  .opt:disabled{cursor:default;opacity:.92}
-  @keyframes wiggle{0%,100%{transform:translateX(0)}25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
-  .feedback{font-size:24px;font-weight:900;text-align:center;min-height:42px;margin-top:14px;line-height:1.6}
-  .words{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
-  .word{flex:none;font-size:25px;font-weight:900;padding:14px 18px;border:4px solid #90caf9;border-radius:20px;background:#e3f2fd;cursor:pointer;font-family:inherit;color:#0d47a1;line-height:1.5}
-  .word:active{transform:scale(.94)}
-  .word.used{opacity:.25;pointer-events:none}
-  .word.wrong{background:#fff3e0;border-color:#ffb74d;color:#8d5a00;animation:wiggle .45s}
-  .slotline{min-height:64px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;background:#f1f8e9;border:3px dashed #aed581;border-radius:20px;padding:10px;margin-top:12px}
-  .slot{flex:none;font-size:25px;font-weight:900;background:#c8e6c9;border-radius:14px;padding:6px 14px;color:#1b5e20;animation:pop .3s;line-height:1.5}
-  @keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}
-  .hidden{display:none!important}
-  .progress{display:flex;gap:8px;justify-content:center;margin:10px 0}
-  .dot{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.45);border:3px solid #fff}
-  .dot.done{background:#fdd835}.dot.now{background:#4fc3f7}
-  .praise{position:fixed;inset:0;display:none;align-items:center;justify-content:center;pointer-events:none;z-index:50}
-  .praise.show{display:flex}
-  .praise span{background:#fff8e1;border:5px solid #f9a825;color:#b77900;font-size:40px;font-weight:900;border-radius:30px;padding:20px 32px;box-shadow:0 10px 34px rgba(0,0,0,.3);animation:praisePop .55s;text-align:center;line-height:1.45}
-  @keyframes praisePop{0%{transform:scale(.4) rotate(-4deg);opacity:0}60%{transform:scale(1.1) rotate(2deg);opacity:1}100%{transform:scale(1)}}
-  .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:49}
-  .confetti i{position:absolute;top:-40px;font-style:normal;animation:fall linear forwards}
-  @keyframes fall{to{transform:translateY(115vh) rotate(340deg);opacity:.15}}
-  .qnum{display:inline-block;background:#0d7a72;color:#fff;font-size:18px;font-weight:800;border-radius:999px;padding:3px 16px}
-  .explain{font-size:21px;font-weight:700;line-height:1.7;background:#f1f8e9;border-radius:16px;padding:10px 14px;margin-top:10px;color:#2e5b33}
-  .score{font-size:44px;font-weight:900;text-align:center;color:#0d545a;line-height:1.5}
-  footer{text-align:center;padding:14px 10px 22px;color:#e0f2f1;font-size:16px;font-weight:800;line-height:1.7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#0d3b4c,#12616b 45%,#fdf6e0);min-height:100vh;color:#263a40}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 30px}
+header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:19px;font-weight:800}
+.stars{flex:none;color:#f9a825;letter-spacing:2px;font-size:23px}
+.points{flex:none;white-space:nowrap;background:#fff8e1;border:3px solid #ffd54f;border-radius:999px;padding:2px 14px;transition:transform .25s}
+.points.jump{transform:scale(1.25)}
+h1{font-size:31px;text-align:center;margin:16px 0 4px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35);line-height:1.5}
+.sub{text-align:center;font-size:17px;margin:0 0 12px;color:#e0f2f1;font-weight:700;line-height:1.7}
+.card{background:#fff;border-radius:26px;padding:20px 16px;box-shadow:0 6px 20px rgba(0,0,0,.2);margin-bottom:16px}
+.mission{font-size:24px;font-weight:800;text-align:center;line-height:1.75;margin:4px 0 14px}
+.scene{font-size:58px;text-align:center;line-height:1.3}
+.levelTag{display:inline-block;background:#0d7a72;color:#fff;font-size:18px;font-weight:800;border-radius:999px;padding:4px 16px;line-height:1.6}
+.center{text-align:center}
+.bigbtn{display:block;width:100%;font-size:25px;font-weight:900;padding:17px;border:none;border-radius:22px;background:linear-gradient(180deg,#66bb6a,#43a047);color:#fff;cursor:pointer;box-shadow:0 6px 0 #2e7d32;margin-top:14px;font-family:inherit}
+.bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #2e7d32}
+.bigbtn.orange{background:linear-gradient(180deg,#ffb74d,#fb8c00);box-shadow:0 6px 0 #e65100}
+.opts{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.opt{font-size:23px;font-weight:900;padding:16px 12px;border:4px solid #80cbc4;border-radius:22px;background:#e0f2f1;cursor:pointer;font-family:inherit;color:#0d4f4a;line-height:1.65;width:100%}
+.opt:active{transform:scale(.97)}
+.opt.right{background:#c8e6c9;border-color:#43a047;color:#1b5e20}
+.opt.wrong{background:#fff3e0;border-color:#ffb74d;color:#8d5a00;animation:wiggle .45s}
+.opt.picked{background:#bbdefb;border-color:#42a5f5;color:#0d47a1}
+.opt:disabled{cursor:default;opacity:.95}
+@keyframes wiggle{0%,100%{transform:translateX(0)}25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.feedback{font-size:22px;font-weight:900;text-align:center;min-height:40px;margin-top:14px;line-height:1.65}
+.words{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.word{flex:none;font-size:23px;font-weight:900;padding:13px 16px;border:4px solid #90caf9;border-radius:20px;background:#e3f2fd;cursor:pointer;font-family:inherit;color:#0d47a1;line-height:1.55}
+.word.used{opacity:.25;pointer-events:none}
+.word.wrong{background:#fff3e0;border-color:#ffb74d;color:#8d5a00;animation:wiggle .45s}
+.slotline{min-height:62px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;background:#f1f8e9;border:3px dashed #aed581;border-radius:20px;padding:10px;margin-top:12px}
+.slot{flex:none;font-size:23px;font-weight:900;background:#c8e6c9;border-radius:14px;padding:6px 13px;color:#1b5e20;line-height:1.55}
+.hidden{display:none!important}
+.progress{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.dot{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.45);border:3px solid #fff}
+.dot.done{background:#fdd835}.dot.now{background:#4fc3f7}
+.praise{position:fixed;inset:0;display:none;align-items:center;justify-content:center;pointer-events:none;z-index:50}
+.praise.show{display:flex}
+.praise span{background:#fff8e1;border:4px solid #f9a825;color:#b77900;font-size:34px;font-weight:900;border-radius:28px;padding:18px 28px;box-shadow:0 10px 30px rgba(0,0,0,.28);animation:praisePop .5s;text-align:center;line-height:1.45}
+@keyframes praisePop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:49}
+.confetti i{position:absolute;top:-40px;font-style:normal;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(300deg);opacity:.15}}
+.qnum{display:inline-block;background:#0d7a72;color:#fff;font-size:17px;font-weight:800;border-radius:999px;padding:3px 15px;line-height:1.6}
+.explain{font-size:20px;font-weight:700;line-height:1.7;background:#f1f8e9;border-radius:16px;padding:10px 14px;margin-top:10px;color:#2e5b33}
+.score{font-size:42px;font-weight:900;text-align:center;color:#0d545a;line-height:1.5}
+footer{text-align:center;padding:14px 10px 22px;color:#e0f2f1;font-size:16px;font-weight:800;line-height:1.7}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div class="stars" id="starsBar">☆☆☆</div>
-    <div>📝 اختبار</div>
-    <div class="points">أجبت: <span id="answered">0</span> من 10</div>
-  </header>
+  <header><div class="stars" id="starsBar">☆☆☆</div><div>📝 اختبار</div><div class="points">أجبت: <span id="answered">0</span> من 12</div></header>
   <h1>اختبار نبي الله شعيب عليه السلام</h1>
-  <p class="sub">التربية الدينية الإسلامية — الصف الثاني الابتدائي — الترم الأول</p>
+  <p class="sub">التربية الدينية الإسلامية — الصف الثاني الابتدائي — الترم الأول<br>الوحدة الأولى: التوكل على الله تعالى — كتاب الوزارة ص25 إلى 28</p>
   <section class="card" id="screen-start">
     <div class="scene">📝⭐💚</div>
-    <p class="mission">أهلًا يا بطل! عندك 10 أسئلة جميلة.<br>اختر إجابة لكل سؤال، وعندما تنتهي اضغط «سلّم الاختبار»<br>وسترى نتيجتك ونجومك ⭐</p>
+    <p class="mission">أهلًا يا بطل! عندك 12 أسئلة متدرجة:<br>السهل 🌱 ثم المتوسط ⭐ ثم التحدي 🏆<br>اختر إجابة لكل سؤال، والتصحيح والنجوم بعد التسليم فقط ⭐</p>
     <button class="bigbtn" onclick="startTest()">ابدأ الاختبار ▶</button>
   </section>
   <div id="questions" class="hidden"></div>
@@ -86,7 +80,7 @@
 <div class="confetti" id="confetti"></div>
 <div class="praise" id="praise"></div>
 <script>
-const QUESTIONS = [{"q": "إلى من أرسل الله شعيبًا عليه السلام؟", "opts": ["أهل مدين", "أهل مكة", "أهل مصر"], "correct": 0, "explain": "أُرسل إلى أهل مدين."}, {"q": "ماذا كان يعمل أهل مدين؟", "opts": ["تجار يبيعون ويشترون", "صيادون فقط", "مزارعون فقط"], "correct": 0, "explain": "كانوا تجارًا يبيعون ويشترون."}, {"q": "ما خطأ أهل مدين؟", "opts": ["الغش في الميزان والمكيال", "حب الضيوف", "الصدق في البيع"], "correct": 0, "explain": "كانوا يغشون في الميزان والمكيال."}, {"q": "إلى ماذا دعاهم شعيب عليه السلام؟", "opts": ["ترك التجارة", "عبادة الله وحده والأمانة", "جمع المال بالغش"], "correct": 1, "explain": "دعاهم لعبادة الله وحده والأمانة."}, {"q": "أكمل الآية: وَأَوْفُواْ ٱلْكَيْلَ وَ...", "opts": ["ٱلْمَالَ", "ٱلْمِيزَانَ", "ٱلْحَقَّ"], "correct": 1, "explain": "وأوفوا الكيل والميزان بالقسط."}, {"q": "معنى: لا تبخسوا الناس أشياءهم؟", "opts": ["خذوا حقوق الناس", "لا تنقصوا الناس حقوقهم", "لا تعطوا الناس شيئًا"], "correct": 1, "explain": "نعطي كل إنسان حقه كاملًا."}, {"q": "ما صفة نبي الله شعيب عليه السلام؟", "opts": ["صادق أمين", "سريع الغضب", "يحب الغش"], "correct": 0, "explain": "كان صادقًا أمينًا."}, {"q": "من نجا في نهاية القصة؟", "opts": ["الغشاشون", "شعيب عليه السلام والمؤمنون", "من رفض الحق"], "correct": 1, "explain": "نجّى الله شعيبًا والمؤمنين."}, {"q": "بائع ينقص الميزان ليكسب أكثر، ما حكم فعله؟", "opts": ["غش لا يرضي الله", "لا بأس به", "ذكاء جميل"], "correct": 0, "explain": "الغش يغضب الله والأمانة ترضيه."}, {"q": "ماذا نفعل عندما نلعب مع أصدقائنا؟", "opts": ["نلعب بأمانة دون غش", "نغش لنكسب دائمًا", "نخفي قواعد اللعبة"], "correct": 0, "explain": "المسلم صادق أمين لا يغش."}];
+const QUESTIONS = [{"q": "النبي الذي أرسله الله إلى قوم مدين هو...", "opts": ["نوح عليه السلام", "شعيب عليه السلام", "إبراهيم عليه السلام"], "correct": 1, "explain": "أرسل الله شعيبًا عليه السلام إلى أهل مدين.", "level": "المستوى السهل 🌱"}, {"q": "كان قوم مدين يعملون في...", "opts": ["التجارة", "الزراعة", "الصيد"], "correct": 0, "explain": "كان أهل مدين تجارًا يبيعون ويشترون.", "level": "المستوى السهل 🌱"}, {"q": "من أفعال قوم مدين السيئة...", "opts": ["الصدق في البيع", "مساعدة الفقراء", "الغش في الميزان وقطع الطريق على الناس"], "correct": 2, "explain": "كانوا ينقصون الكيل والميزان ويقطعون طريق الناس ويصدونهم.", "level": "المستوى السهل 🌱"}, {"q": "دعا شعيب عليه السلام قومه إلى...", "opts": ["عبادة الأصنام", "ترك العمل", "الصدق وترك الغش"], "correct": 2, "explain": "دعاهم شعيب عليه السلام إلى قول الصدق وترك الغش.", "level": "المستوى السهل 🌱"}, {"q": "أكمل الآية: «وَلَا تَقْعُدُوا۟ بِكُلِّ صِرَٰطٍ تُوعِدُونَ وَتَصُدُّونَ عَن سَبِيلِ ٱللَّهِ مَنْ...»", "opts": ["كَفَرَ بِهِۦ", "ءَامَنَ بِهِۦ", "سَافَرَ"], "correct": 1, "explain": "نهاهم شعيب عليه السلام عن قطع الطريق وصد الناس عن سبيل الله (الأعراف 86).", "level": "المستوى المتوسط ⭐"}, {"q": "ماذا طلب شعيب عليه السلام من قومه؟", "opts": ["أن يكونوا صادقين أمناء", "أن يتركوا مدين", "أن يجمعوا المال"], "correct": 0, "explain": "طلب منهم أن يكونوا صادقين أمناء في البيع والشراء.", "level": "المستوى المتوسط ⭐"}, {"q": "العقاب الذي أنزله الله على قوم مدين كان...", "opts": ["صيحة شديدة", "مطرًا", "فيضانًا"], "correct": 0, "explain": "«فَأَخَذَتْهُمُ ٱلصَّيْحَةُ فَأَصْبَحُوا۟ فِى دِيَٰرِهِمْ جَٰثِمِينَ» (هود 94).", "level": "المستوى المتوسط ⭐"}, {"q": "أكمل الآية: «وَلَمَّا جَآءَ أَمْرُنَا نَجَّيْنَا شُعَيْبًا وَٱلَّذِينَ ءَامَنُوا۟ مَعَهُۥ...»", "opts": ["بِقُوَّةٍ مِّنَّا", "بِمَالٍ كَثِيرٍ", "بِرَحْمَةٍ مِّنَّا"], "correct": 2, "explain": "«نَجَّيْنَا شُعَيْبًا وَٱلَّذِينَ ءَامَنُوا۟ مَعَهُۥ بِرَحْمَةٍ مِّنَّا».", "level": "المستوى المتوسط ⭐"}, {"q": "أي عبارة صحيحة؟", "opts": ["كان قوم مدين يوفون الكيل والميزان ويعبدون الأصنام", "دعا شعيب عليه السلام قومه إلى قول الصدق وترك الغش", "أهلك الله قوم مدين بالغرق"], "correct": 1, "explain": "دعا شعيب عليه السلام قومه إلى الصدق والأمانة وترك الغش.", "level": "مستوى التحدي 🏆"}, {"q": "ما الدرس المستفاد من قصة شعيب عليه السلام مع قومه؟", "opts": ["الغش يجعلنا أغنياء", "الأمانة في البيع والشراء ترضي الله", "لا نسمع نصيحة الأنبياء"], "correct": 1, "explain": "الأمانة في البيع والشراء من الإيمان.", "level": "مستوى التحدي 🏆"}, {"q": "أعطاك البائع بقية مال أكثر من حقك بالخطأ، فماذا يفعل الأمين؟", "opts": ["يأخذه ويسكت", "يخفيه عن البائع", "يعيد المال الزائد ويقول: هذا ليس حقي"], "correct": 2, "explain": "المسلم الأمين يعيد الحق إلى صاحبه.", "level": "مستوى التحدي 🏆"}, {"q": "تلعب مع أصدقائك لعبة فيها نقاط، فكيف تكون أمينًا؟", "opts": ["ألعب بأمانة دون غش", "أغش لأكسب دائمًا", "أخفي قواعد اللعبة"], "correct": 0, "explain": "الأمانة تكون في اللعب والدراسة والبيع والشراء.", "level": "مستوى التحدي 🏆"}];
 let answers = new Array(QUESTIONS.length).fill(-1);
 let submitted = false;
 const $=id=>document.getElementById(id);
@@ -96,17 +90,17 @@ function celebrate(msg){
   p.innerHTML='<span>'+msg+'<br>⭐💚⭐</span>';
   p.classList.add('show');
   const box=document.getElementById('confetti'); box.innerHTML='';
-  const shapes=['⭐','💚','🌟','💛','✨'];
-  for(let i=0;i<34;i++){
+  const shapes=['⭐','💚','🌟'];
+  for(let i=0;i<12;i++){
     const el=document.createElement('i');
     el.textContent=shapes[i%shapes.length];
-    el.style.left=(Math.random()*96)+'vw';
-    el.style.fontSize=(20+Math.random()*26)+'px';
-    el.style.animationDuration=(1.8+Math.random()*1.6)+'s';
-    el.style.animationDelay=(Math.random()*0.5)+'s';
+    el.style.left=(8+Math.random()*84)+'vw';
+    el.style.fontSize=(18+Math.random()*16)+'px';
+    el.style.animationDuration=(1.6+Math.random()*1.0)+'s';
+    el.style.animationDelay=(Math.random()*0.3)+'s';
     box.appendChild(el);
   }
-  setTimeout(()=>{p.classList.remove('show');box.innerHTML='';},2100);
+  setTimeout(()=>{p.classList.remove('show');box.innerHTML='';},1600);
 }
 
 function startTest(){
@@ -115,7 +109,7 @@ function startTest(){
   QUESTIONS.forEach((q,qi)=>{
     const card=document.createElement('section');
     card.className='card'; card.id='qcard'+qi;
-    let html='<div class="center"><span class="qnum">السؤال '+(qi+1)+' من '+QUESTIONS.length+'</span></div>';
+    let html='<div class="center"><span class="qnum">'+q.level+' — السؤال '+(qi+1)+' من '+QUESTIONS.length+'</span></div>';
     html+='<p class="mission">'+q.q+'</p><div class="opts">';
     q.opts.forEach((o,oi)=>{ html+='<button class="opt" id="opt-'+qi+'-'+oi+'" onclick="pick('+qi+','+oi+')">'+o+'</button>'; });
     html+='</div><div class="explain hidden" id="explain'+qi+'"></div>';
@@ -128,9 +122,7 @@ function startTest(){
 function pick(qi,oi){
   if(submitted) return;
   answers[qi]=oi;
-  QUESTIONS[qi].opts.forEach((o,i)=>{
-    $('opt-'+qi+'-'+i).classList.toggle('picked', i===oi);
-  });
+  QUESTIONS[qi].opts.forEach((o,i)=>{ $('opt-'+qi+'-'+i).classList.toggle('picked', i===oi); });
   $('answered').textContent=answers.filter(a=>a>=0).length;
 }
 function submitTest(){
@@ -138,8 +130,7 @@ function submitTest(){
   const left=answers.filter(a=>a<0).length;
   if(left>0){
     $('submitHint').textContent='💚 بقي '+left+' من الأسئلة دون إجابة يا بطل، أكملها أولًا!';
-    const first=answers.indexOf(-1);
-    $('qcard'+first).scrollIntoView({behavior:'smooth',block:'center'});
+    $('qcard'+answers.indexOf(-1)).scrollIntoView({behavior:'smooth',block:'center'});
     return;
   }
   submitted=true;

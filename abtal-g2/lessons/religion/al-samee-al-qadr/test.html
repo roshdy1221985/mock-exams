@@ -3,226 +3,163 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>اختبار الله تعالى السميع وسورة القدر — التربية الدينية الإسلامية</title>
+<title>اختبار الله تعالى (السميع) — التربية الدينية الإسلامية</title>
 <style>
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#0d3b4c,#12616b 45%,#fdf6e0);min-height:100vh;color:#263a40}
-  .wrap{max-width:560px;margin:0 auto;padding:14px 14px 30px}
-  header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:21px;font-weight:800}
-  .points{background:#fff8e1;border:3px solid #ffd54f;border-radius:999px;padding:2px 16px}
-  h1{font-size:32px;text-align:center;margin:16px 0 4px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35)}
-  .sub{text-align:center;font-size:19px;margin:0 0 12px;color:#e0f2f1;font-weight:700}
-  .card{background:#fff;border-radius:26px;padding:18px 16px;box-shadow:0 6px 20px rgba(0,0,0,.2);margin-bottom:16px}
-  .mission{font-size:25px;font-weight:800;text-align:center;line-height:1.65;margin:4px 0 14px}
-  .scene{font-size:64px;text-align:center;line-height:1.25}
-  .qhead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-  .qnum{background:#0d7a72;color:#fff;font-size:20px;font-weight:900;border-radius:999px;min-width:46px;height:46px;display:flex;align-items:center;justify-content:center;padding:0 10px}
-  .qstar{font-size:30px;margin-inline-start:auto}
-  .qtext{font-size:25px;font-weight:800;line-height:1.65;margin:2px 0 12px}
-  .verse{font-size:30px;font-weight:900;text-align:center;line-height:1.9;background:#fffbf0;border:4px solid #ffd54f;border-radius:20px;padding:12px 8px;color:#0d545a;margin-bottom:12px}
-  .opts{display:flex;flex-direction:column;gap:11px}
-  .opt{font-size:25px;font-weight:800;padding:16px 14px;border:4px solid #80cbc4;border-radius:20px;background:#f4fbfa;cursor:pointer;font-family:inherit;color:#263a40;text-align:right;line-height:1.55;display:flex;gap:12px;align-items:center}
-  .opt .letter{background:#e0f2f1;border:3px solid #80cbc4;color:#0d4f4a;border-radius:50%;width:44px;height:44px;min-width:44px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900}
-  .opt:active{transform:scale(.98)}
-  .opt.sel{background:#e3f2fd;border-color:#42a5f5}
-  .opt.sel .letter{background:#42a5f5;border-color:#1e88e5;color:#fff}
-  .opt.right{background:#c8e6c9;border-color:#43a047}
-  .opt.right .letter{background:#43a047;border-color:#2e7d32;color:#fff}
-  .opt.wrong{background:#fff3e0;border-color:#ffb74d}
-  .opt.wrong .letter{background:#ffb74d;border-color:#fb8c00;color:#fff}
-  .explain{display:none;margin-top:12px;background:#f1f8e9;border:3px solid #aed581;border-radius:18px;padding:12px 14px;font-size:22px;font-weight:700;line-height:1.65}
-  .explain.show{display:block}
-  .bigbtn{display:block;width:100%;font-size:27px;font-weight:900;padding:18px;border:none;border-radius:22px;background:linear-gradient(180deg,#66bb6a,#43a047);color:#fff;cursor:pointer;box-shadow:0 6px 0 #2e7d32;margin-top:14px;font-family:inherit}
-  .bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #2e7d32}
-  .bigbtn.orange{background:linear-gradient(180deg,#ffb74d,#fb8c00);box-shadow:0 6px 0 #e65100}
-  .hidden{display:none!important}
-  .score{font-size:40px;font-weight:900;text-align:center;color:#0d545a;line-height:1.5}
-  .praise{position:fixed;inset:0;display:none;align-items:center;justify-content:center;pointer-events:none;z-index:50}
-  .praise.show{display:flex}
-  .praise span{background:#fff8e1;border:5px solid #f9a825;color:#b77900;font-size:40px;font-weight:900;border-radius:30px;padding:20px 32px;box-shadow:0 10px 34px rgba(0,0,0,.3);animation:praisePop .55s;text-align:center;line-height:1.4}
-  @keyframes praisePop{0%{transform:scale(.4) rotate(-4deg);opacity:0}60%{transform:scale(1.12) rotate(2deg);opacity:1}100%{transform:scale(1)}}
-  .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:49}
-  .confetti i{position:absolute;top:-40px;font-style:normal;animation:fall linear forwards}
-  @keyframes fall{to{transform:translateY(115vh) rotate(340deg);opacity:.15}}
-  footer{text-align:center;padding:14px 10px 22px;color:#e0f2f1;font-size:16px;font-weight:800}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#0d3b4c,#12616b 45%,#fdf6e0);min-height:100vh;color:#263a40}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 30px}
+header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:19px;font-weight:800}
+.stars{flex:none;color:#f9a825;letter-spacing:2px;font-size:23px}
+.points{flex:none;white-space:nowrap;background:#fff8e1;border:3px solid #ffd54f;border-radius:999px;padding:2px 14px;transition:transform .25s}
+.points.jump{transform:scale(1.25)}
+h1{font-size:31px;text-align:center;margin:16px 0 4px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35);line-height:1.5}
+.sub{text-align:center;font-size:17px;margin:0 0 12px;color:#e0f2f1;font-weight:700;line-height:1.7}
+.card{background:#fff;border-radius:26px;padding:20px 16px;box-shadow:0 6px 20px rgba(0,0,0,.2);margin-bottom:16px}
+.mission{font-size:24px;font-weight:800;text-align:center;line-height:1.75;margin:4px 0 14px}
+.scene{font-size:58px;text-align:center;line-height:1.3}
+.levelTag{display:inline-block;background:#0d7a72;color:#fff;font-size:18px;font-weight:800;border-radius:999px;padding:4px 16px;line-height:1.6}
+.center{text-align:center}
+.bigbtn{display:block;width:100%;font-size:25px;font-weight:900;padding:17px;border:none;border-radius:22px;background:linear-gradient(180deg,#66bb6a,#43a047);color:#fff;cursor:pointer;box-shadow:0 6px 0 #2e7d32;margin-top:14px;font-family:inherit}
+.bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #2e7d32}
+.bigbtn.orange{background:linear-gradient(180deg,#ffb74d,#fb8c00);box-shadow:0 6px 0 #e65100}
+.opts{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.opt{font-size:23px;font-weight:900;padding:16px 12px;border:4px solid #80cbc4;border-radius:22px;background:#e0f2f1;cursor:pointer;font-family:inherit;color:#0d4f4a;line-height:1.65;width:100%}
+.opt:active{transform:scale(.97)}
+.opt.right{background:#c8e6c9;border-color:#43a047;color:#1b5e20}
+.opt.wrong{background:#fff3e0;border-color:#ffb74d;color:#8d5a00;animation:wiggle .45s}
+.opt.picked{background:#bbdefb;border-color:#42a5f5;color:#0d47a1}
+.opt:disabled{cursor:default;opacity:.95}
+@keyframes wiggle{0%,100%{transform:translateX(0)}25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.feedback{font-size:22px;font-weight:900;text-align:center;min-height:40px;margin-top:14px;line-height:1.65}
+.words{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.word{flex:none;font-size:23px;font-weight:900;padding:13px 16px;border:4px solid #90caf9;border-radius:20px;background:#e3f2fd;cursor:pointer;font-family:inherit;color:#0d47a1;line-height:1.55}
+.word.used{opacity:.25;pointer-events:none}
+.word.wrong{background:#fff3e0;border-color:#ffb74d;color:#8d5a00;animation:wiggle .45s}
+.slotline{min-height:62px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;background:#f1f8e9;border:3px dashed #aed581;border-radius:20px;padding:10px;margin-top:12px}
+.slot{flex:none;font-size:23px;font-weight:900;background:#c8e6c9;border-radius:14px;padding:6px 13px;color:#1b5e20;line-height:1.55}
+.hidden{display:none!important}
+.progress{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.dot{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.45);border:3px solid #fff}
+.dot.done{background:#fdd835}.dot.now{background:#4fc3f7}
+.praise{position:fixed;inset:0;display:none;align-items:center;justify-content:center;pointer-events:none;z-index:50}
+.praise.show{display:flex}
+.praise span{background:#fff8e1;border:4px solid #f9a825;color:#b77900;font-size:34px;font-weight:900;border-radius:28px;padding:18px 28px;box-shadow:0 10px 30px rgba(0,0,0,.28);animation:praisePop .5s;text-align:center;line-height:1.45}
+@keyframes praisePop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:49}
+.confetti i{position:absolute;top:-40px;font-style:normal;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(300deg);opacity:.15}}
+.qnum{display:inline-block;background:#0d7a72;color:#fff;font-size:17px;font-weight:800;border-radius:999px;padding:3px 15px;line-height:1.6}
+.explain{font-size:20px;font-weight:700;line-height:1.7;background:#f1f8e9;border-radius:16px;padding:10px 14px;margin-top:10px;color:#2e5b33}
+.score{font-size:42px;font-weight:900;text-align:center;color:#0d545a;line-height:1.5}
+footer{text-align:center;padding:14px 10px 22px;color:#e0f2f1;font-size:16px;font-weight:800;line-height:1.7}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div>🌙 السميع والقدر</div>
-    <div class="points">الأسئلة: 10</div>
-  </header>
-  <h1>الله تعالى السميع وسورة القدر</h1>
-  <p class="sub">التربية الدينية الإسلامية — الصف الثاني الابتدائي — الترم الأول</p>
-
+  <header><div class="stars" id="starsBar">☆☆☆</div><div>📝 اختبار</div><div class="points">أجبت: <span id="answered">0</span> من 12</div></header>
+  <h1>اختبار الله تعالى (السميع)</h1>
+  <p class="sub">التربية الدينية الإسلامية — الصف الثاني الابتدائي — الترم الأول<br>الوحدة الأولى: التوكل على الله تعالى — كتاب الوزارة ص8 إلى 11</p>
   <section class="card" id="screen-start">
-    <div class="scene">🌙⭐📖</div>
-    <p class="mission">أهلًا يا بطل! اختبار قصير من 10 أسئلة.<br>اختر إجابة واحدة لكل سؤال بهدوء،<br>ثم اضغط زر التسليم في النهاية.<br>التصحيح والنجوم يظهران بعد التسليم ⭐</p>
+    <div class="scene">📝⭐💚</div>
+    <p class="mission">أهلًا يا بطل! عندك 12 أسئلة متدرجة:<br>السهل 🌱 ثم المتوسط ⭐ ثم التحدي 🏆<br>اختر إجابة لكل سؤال، والتصحيح والنجوم بعد التسليم فقط ⭐</p>
     <button class="bigbtn" onclick="startTest()">ابدأ الاختبار ▶</button>
   </section>
-
   <div id="questions" class="hidden"></div>
-
   <section class="card hidden" id="submitCard">
-    <p class="mission" id="answeredText"></p>
-    <button class="bigbtn" id="submitBtn" onclick="submitTest()">سلّم الاختبار ✅</button>
+    <p class="mission" id="submitHint">هل أجبت عن كل الأسئلة يا بطل؟</p>
+    <button class="bigbtn orange" id="submitBtn" onclick="submitTest()">سلّم الاختبار ✅</button>
   </section>
-
   <section class="card hidden" id="resultCard">
-    <div class="scene">🏆🌙⭐</div>
+    <div class="scene">🌟💚🌟</div>
     <div class="score" id="scoreText"></div>
     <p class="mission" id="resultText"></p>
-    <button class="bigbtn orange" onclick="location.reload()">حل الاختبار من الأول 🔄</button>
+    <button class="bigbtn" onclick="location.reload()">حاول مرة أخرى 🔁</button>
   </section>
+  <footer>التربية الدينية الإسلامية - الصف الثاني الابتدائي - الترم الأول - إعداد أ. رشدي سيد</footer>
 </div>
-
 <div class="confetti" id="confetti"></div>
-<div class="praise" id="praise"><span id="praiseText"></span></div>
-<footer>إعداد أ. رشدي سيد</footer>
-
+<div class="praise" id="praise"></div>
 <script>
-const QUESTIONS=[
- {q:"ما معنى اسم الله تعالى «السميع»؟",
-  opts:["الله تعالى يسمع كل شيء","الله تعالى يسمع الصوت العالي فقط","الله تعالى لا يسمع الدعاء"],a:0,
-  why:"السميع: الله تعالى يسمع كل شيء، كلامنا ودعاءنا."},
- {q:"عندما تدعو الله بصوت هادئ جدًّا...",
-  opts:["لا يسمعك أحد","الله السميع يسمع دعاءك","يجب أن تصرخ حتى تُسمع"],a:1,
-  why:"الله السميع يسمع حتى الصوت الهادئ جدًّا."},
- {q:"صديقك ساعدك في حمل حقيبتك. الكلمة الطيبة هي:",
-  opts:["ابتعد عني","لا أقول شيئًا","شكرًا جزيلًا"],a:2,
-  why:"«شكرًا جزيلًا» كلمة طيبة يحبها الله."},
- {q:"أخوك أغضبك. ماذا يفعل البطل الذي يعلم أن الله يسمع كلامه؟",
-  opts:["يتكلم بهدوء وكلام طيب","يصرخ بكلام جارح","يكسر لعبة أخيه"],a:0,
-  why:"لأن الله يسمع كلامنا، نختار الكلام الطيب الهادئ."},
- {q:"أكمل الآية من سورة القدر:",
-  verse:"لَيْلَةُ الْقَدْرِ خَيْرٌ مِنْ أَلْفِ ......",
-  opts:["يَوْمٍ","شَهْرٍ","سَنَةٍ"],a:1,
-  why:"الآية: «لَيْلَةُ الْقَدْرِ خَيْرٌ مِنْ أَلْفِ شَهْرٍ»."},
- {q:"في أي ليلة أنزل الله القرآن الكريم؟",
-  opts:["ليلة العيد","ليلة الجمعة","ليلة القدر"],a:2,
-  why:"أنزل الله القرآن في ليلة القدر: «إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ»."},
- {q:"ليلة القدر ليلة عظيمة في شهر...",
-  opts:["رمضان","شعبان","محرم"],a:0,
-  why:"ليلة القدر في شهر رمضان المبارك."},
- {q:"ما الكلمة التي تكمل بداية سورة القدر؟",
-  verse:"إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ ......",
-  opts:["الْعِيدِ","الْقَدْرِ","الْفِطْرِ"],a:1,
-  why:"الآية: «إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ»."},
- {q:"ماذا نفعل في ليلة القدر؟",
-  opts:["نلعب طوال الليل فقط","ننام ولا ندعو","ندعو الله ونصلي ونقرأ القرآن"],a:2,
-  why:"في ليلة القدر ندعو الله ونصلي ونقرأ القرآن."},
- {q:"قول الله تعالى: «وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ» يدل على أن ليلة القدر...",
-  opts:["ليلة عظيمة جدًّا","ليلة عادية","ليلة قصيرة"],a:0,
-  why:"الآية تدل على عظمة ليلة القدر ومكانتها الكبيرة."}
-];
-const LETTERS=["أ","ب","ج"];
-let answers=new Array(QUESTIONS.length).fill(-1);
-let submitted=false;
-let audioCtx=null;
-function tone(freq,dur=0.4,vol=0.06,delay=0){
-  try{
-    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
-    const t0=audioCtx.currentTime+delay;
-    const o=audioCtx.createOscillator(), g=audioCtx.createGain();
-    o.type="sine"; o.frequency.value=freq;
-    g.gain.setValueAtTime(0.0001,t0);
-    g.gain.exponentialRampToValueAtTime(vol,t0+0.03);
-    g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
-    o.connect(g); g.connect(audioCtx.destination);
-    o.start(t0); o.stop(t0+dur+0.05);
-  }catch(e){}
-}
-function celebrate(){
-  const p=document.getElementById("praise");
-  document.getElementById("praiseText").textContent="بارك الله فيك يا بطل! ⭐";
-  p.classList.add("show");
-  setTimeout(()=>p.classList.remove("show"),2400);
-  const c=document.getElementById("confetti");
-  const glyphs=["⭐","✨","🌙","💛","🩵","💚","🧡"];
-  for(let i=0;i<50;i++){
-    const s=document.createElement("i");
-    s.textContent=glyphs[i%glyphs.length];
-    s.style.left=(Math.random()*96)+"vw";
-    s.style.fontSize=(20+Math.random()*26)+"px";
-    s.style.animationDuration=(1.8+Math.random()*1.8)+"s";
-    s.style.animationDelay=(Math.random()*0.4)+"s";
-    c.appendChild(s);
-    setTimeout(()=>s.remove(),4200);
+const QUESTIONS = [{"q": "الله تعالى له صفات...", "opts": ["النقص", "الكمال والجلال", "التعب"], "correct": 1, "explain": "لله تعالى صفات الكمال والجلال، وله الأسماء الحسنى.", "level": "المستوى السهل 🌱"}, {"q": "ما معنى اسم الله تعالى «السميع»؟", "opts": ["يسمع كل شيء", "يرى كل شيء فقط", "يرزق الناس فقط"], "correct": 0, "explain": "السميع: يسمع الله تعالى كل شيء.", "level": "المستوى السهل 🌱"}, {"q": "هل يسمع الله تعالى الصوت الخفيض جدًّا؟", "opts": ["لا يسمعه أبدًا", "يسمعه أحيانًا فقط", "نعم، يسمعه"], "correct": 2, "explain": "حتى لو كان صوتنا خفيضًا جدًّا، الله السميع يسمعه.", "level": "المستوى السهل 🌱"}, {"q": "في أي مكان يسمع الله تعالى دعاءنا؟", "opts": ["في المدرسة فقط", "في المسجد فقط", "في كل مكان"], "correct": 2, "explain": "الله السميع يسمع دعاءنا في كل مكان.", "level": "المستوى السهل 🌱"}, {"q": "قال النبي ﷺ: «إنكم لا تدعون أصمّ ولا غائبًا، إنما تدعون...»", "opts": ["بعيدًا عنكم", "سميعًا بصيرًا", "من لا يسمعكم"], "correct": 1, "explain": "إنما تدعون سميعًا بصيرًا، فالله قريب يسمعنا ويرانا.", "level": "المستوى المتوسط ⭐"}, {"q": "ما معنى «اربعوا على أنفسكم» في الحديث؟", "opts": ["لا ترفعوا أصواتكم بالدعاء", "اصرخوا عاليًا", "لا تدعوا الله أبدًا"], "correct": 0, "explain": "اربعوا على أنفسكم: لا ترفعوا أصواتكم، فالله يسمعكم.", "level": "المستوى المتوسط ⭐"}, {"q": "من آثار الإيمان بأن الله سميع...", "opts": ["الحرص على الكلام الطيب", "رفع الصوت عند الكلام", "التحدث دون تفكير"], "correct": 0, "explain": "من يعلم أن الله يسمعه يحرص على الكلام الطيب.", "level": "المستوى المتوسط ⭐"}, {"q": "أكمل الآية من سورة الشورى: «لَيْسَ كَمِثْلِهِۦ شَىْءٌ ۖ وَهُوَ...»", "opts": ["ٱلْغَفُورُ ٱلرَّحِيمُ", "ٱلْعَلِيمُ ٱلْحَكِيمُ", "ٱلسَّمِيعُ ٱلْبَصِيرُ"], "correct": 2, "explain": "«لَيْسَ كَمِثْلِهِۦ شَىْءٌ ۖ وَهُوَ ٱلسَّمِيعُ ٱلْبَصِيرُ» (الشورى 11).", "level": "المستوى المتوسط ⭐"}, {"q": "صديقك ساعدك في حمل حقيبتك، فما الكلمة الطيبة التي يسمعها الله منك؟", "opts": ["ابتعد عني", "شكرًا جزيلًا، جزاك الله خيرًا", "لا أقول شيئًا"], "correct": 1, "explain": "الكلمة الطيبة يحبها الله السميع.", "level": "مستوى التحدي 🏆"}, {"q": "عندك أمنية جميلة لا يعلمها أحد، فماذا تفعل؟", "opts": ["أصرخ بها في الشارع", "أدعو الله بها بهدوء فهو يسمعني", "أتركها لأن لا أحد يسمعني"], "correct": 1, "explain": "الله السميع يسمع دعاءنا سرًّا وعلانية.", "level": "مستوى التحدي 🏆"}, {"q": "أي عبارة صحيحة؟", "opts": ["يجب أن نرفع صوتنا بالدعاء حتى يصل إلى الله", "الله يسمعنا في المسجد فقط", "الله تعالى سميع يبصر كل شيء من عباده"], "correct": 2, "explain": "الله تعالى سميع بصير، يسمعنا أينما كنا.", "level": "مستوى التحدي 🏆"}, {"q": "شعرتَ بالحزن ودعوتَ الله في سرّك، فبماذا تشعر؟", "opts": ["الطمأنينة، فالله قريب يسمعني", "الخوف لأن لا أحد يسمعني", "لا شيء أبدًا"], "correct": 0, "explain": "يعلّمنا اسم الله السميع الثقة بالله والطمأنينة، فهو قريب منا.", "level": "مستوى التحدي 🏆"}];
+let answers = new Array(QUESTIONS.length).fill(-1);
+let submitted = false;
+const $=id=>document.getElementById(id);
+
+function celebrate(msg){
+  const p=document.getElementById('praise');
+  p.innerHTML='<span>'+msg+'<br>⭐💚⭐</span>';
+  p.classList.add('show');
+  const box=document.getElementById('confetti'); box.innerHTML='';
+  const shapes=['⭐','💚','🌟'];
+  for(let i=0;i<12;i++){
+    const el=document.createElement('i');
+    el.textContent=shapes[i%shapes.length];
+    el.style.left=(8+Math.random()*84)+'vw';
+    el.style.fontSize=(18+Math.random()*16)+'px';
+    el.style.animationDuration=(1.6+Math.random()*1.0)+'s';
+    el.style.animationDelay=(Math.random()*0.3)+'s';
+    box.appendChild(el);
   }
-  [659.25,783.99,1046.5,1318.5].forEach((f,i)=>tone(f,0.55,0.06,i*0.18));
+  setTimeout(()=>{p.classList.remove('show');box.innerHTML='';},1600);
 }
+
 function startTest(){
-  document.getElementById("screen-start").classList.add("hidden");
-  const box=document.getElementById("questions");
-  box.classList.remove("hidden");
-  box.innerHTML="";
-  QUESTIONS.forEach((it,qi)=>{
-    const card=document.createElement("section");
-    card.className="card"; card.id="qcard"+qi;
-    let html=`<div class="qhead"><span class="qnum">${qi+1}</span><span class="qstar" id="qstar${qi}"></span></div>`;
-    html+=`<p class="qtext">${it.q}</p>`;
-    if(it.verse) html+=`<div class="verse">${it.verse}</div>`;
-    html+=`<div class="opts">`+it.opts.map((t,oi)=>
-      `<button class="opt" id="opt${qi}_${oi}" onclick="choose(${qi},${oi})"><span class="letter">${LETTERS[oi]}</span><span>${t}</span></button>`
-    ).join("")+`</div>`;
-    html+=`<div class="explain" id="explain${qi}"></div>`;
+  $('screen-start').classList.add('hidden');
+  const box=$('questions'); box.classList.remove('hidden');
+  QUESTIONS.forEach((q,qi)=>{
+    const card=document.createElement('section');
+    card.className='card'; card.id='qcard'+qi;
+    let html='<div class="center"><span class="qnum">'+q.level+' — السؤال '+(qi+1)+' من '+QUESTIONS.length+'</span></div>';
+    html+='<p class="mission">'+q.q+'</p><div class="opts">';
+    q.opts.forEach((o,oi)=>{ html+='<button class="opt" id="opt-'+qi+'-'+oi+'" onclick="pick('+qi+','+oi+')">'+o+'</button>'; });
+    html+='</div><div class="explain hidden" id="explain'+qi+'"></div>';
     card.innerHTML=html;
     box.appendChild(card);
   });
-  document.getElementById("submitCard").classList.remove("hidden");
-  updateAnswered();
+  $('submitCard').classList.remove('hidden');
   window.scrollTo(0,0);
 }
-function choose(qi,oi){
+function pick(qi,oi){
   if(submitted) return;
   answers[qi]=oi;
-  QUESTIONS[qi].opts.forEach((_,i)=>{
-    document.getElementById(`opt${qi}_${i}`).classList.toggle("sel",i===oi);
-  });
-  tone(740,0.18,0.035);
-  updateAnswered();
-}
-function updateAnswered(){
-  const n=answers.filter(a=>a>=0).length;
-  document.getElementById("answeredText").textContent=
-    "أجبت عن "+n+" من 10 أسئلة يا بطل";
+  QUESTIONS[qi].opts.forEach((o,i)=>{ $('opt-'+qi+'-'+i).classList.toggle('picked', i===oi); });
+  $('answered').textContent=answers.filter(a=>a>=0).length;
 }
 function submitTest(){
   if(submitted) return;
-  const missing=answers.findIndex(a=>a<0);
-  if(missing>=0){
-    document.getElementById("answeredText").textContent=
-      "بقي سؤال بلا إجابة يا بطل: السؤال "+(missing+1)+" 🌷";
-    document.getElementById("qcard"+missing).scrollIntoView({behavior:"smooth",block:"center"});
+  const left=answers.filter(a=>a<0).length;
+  if(left>0){
+    $('submitHint').textContent='💚 بقي '+left+' من الأسئلة دون إجابة يا بطل، أكملها أولًا!';
+    $('qcard'+answers.indexOf(-1)).scrollIntoView({behavior:'smooth',block:'center'});
     return;
   }
   submitted=true;
   let score=0;
-  QUESTIONS.forEach((it,qi)=>{
-    const correct=answers[qi]===it.a;
-    if(correct) score++;
-    document.getElementById("qstar"+qi).textContent=correct?"⭐":"🌷";
-    it.opts.forEach((_,oi)=>{
-      const el=document.getElementById(`opt${qi}_${oi}`);
-      el.classList.remove("sel");
-      if(oi===it.a) el.classList.add("right");
-      else if(oi===answers[qi]) el.classList.add("wrong");
+  QUESTIONS.forEach((q,qi)=>{
+    const ok = answers[qi]===q.correct;
+    if(ok) score++;
+    q.opts.forEach((o,oi)=>{
+      const b=$('opt-'+qi+'-'+oi);
+      b.disabled=true; b.classList.remove('picked');
+      if(oi===q.correct) b.classList.add('right');
+      else if(oi===answers[qi]) b.classList.add('wrong');
     });
-    const ex=document.getElementById("explain"+qi);
-    ex.textContent=(correct?"أحسنت يا بطل! ⭐ ":"حاول أن تتذكر يا بطل 🌷 ")+it.why;
-    ex.classList.add("show");
+    const ex=$('explain'+qi);
+    ex.classList.remove('hidden');
+    ex.innerHTML=(ok?'✅ أحسنت يا بطل! ':'💚 الإجابة الصحيحة مظللة بالأخضر. ')+q.explain;
   });
-  document.getElementById("submitCard").classList.add("hidden");
-  const rc=document.getElementById("resultCard");
-  rc.classList.remove("hidden");
-  document.getElementById("scoreText").textContent="نتيجتك: "+score+" من 10 ⭐";
-  document.getElementById("resultText").textContent=
-    score===10 ? "ما شاء الله يا بطل! إجاباتك كلها صحيحة. بارك الله فيك! 🌙" :
-    score>=7  ? "أحسنت يا بطل! راجع الشرح تحت كل سؤال وستكون أفضل. 🌟" :
-                "محاولة طيبة يا بطل! راجع الشرح بهدوء وحل الاختبار مرة أخرى. 🌷";
-  celebrate();
-  rc.scrollIntoView({behavior:"smooth",block:"center"});
+  $('submitCard').classList.add('hidden');
+  const pct=Math.round(score*100/QUESTIONS.length);
+  const stars = pct>=90?3 : pct>=70?2 : pct>=50?1 : 0;
+  $('starsBar').textContent='⭐'.repeat(stars)+'☆'.repeat(3-stars);
+  $('scoreText').textContent=score+' من '+QUESTIONS.length;
+  $('resultText').innerHTML = pct>=90 ? 'ممتاز يا بطل! بارك الله فيك! ⭐⭐⭐'
+    : pct>=70 ? 'أحسنت يا بطل! بارك الله فيك! ⭐⭐'
+    : pct>=50 ? 'جيد يا بطل! راجع الشرح وحاول مرة أخرى ⭐'
+    : 'لا بأس يا بطل! راجع الدرس بهدوء وحاول مرة أخرى، أنت تستطيع 💚';
+  $('resultCard').classList.remove('hidden');
+  if(pct>=50) celebrate('بارك الله فيك يا بطل!');
+  $('resultCard').scrollIntoView({behavior:'smooth',block:'center'});
 }
 </script>
 </body>
