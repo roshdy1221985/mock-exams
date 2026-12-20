@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>✏️ اختبار الخط المستقيم وتحويل الوحدات</title>
+<title>✏️ اختبار وحدات الطول (الجزء الثالث)</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
+body{margin:0;overflow-x:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
 .wrap{max-width:560px;margin:0 auto;padding:14px 14px 34px}
 header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:21px;font-weight:800}
 .stars{color:#f9a825;letter-spacing:2px;font-size:22px}
@@ -64,8 +64,8 @@ h1{font-size:31px;text-align:center;margin:16px 0 2px;color:#1565c0;line-height:
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .pop{animation:pop .45s}
 @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
-table.tbl{width:100%;border-collapse:separate;border-spacing:5px}
-table.tbl td,table.tbl th{text-align:center;font-size:24px;font-weight:900;padding:13px 6px;border-radius:14px;background:#fff;border:3px solid #90caf9}
+table.tbl{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px}
+table.tbl td,table.tbl th{text-align:center;font-size:20px;font-weight:900;padding:11px 2px;overflow-wrap:break-word;border-radius:14px;background:#fff;border:3px solid #90caf9}
 table.tbl th{background:#1565c0;color:#fff;font-size:22px}
 table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 .steps div{direction:ltr;text-align:center;font-size:36px;font-weight:900;border-radius:18px;padding:12px 6px;margin:8px 0;white-space:nowrap;overflow-x:auto}
@@ -74,14 +74,14 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 </head>
 <body>
 <div class="wrap">
-<header><span class="stars" id="stars"></span><span class="points">أجبت: <span id="answered">0 / 10</span></span></header>
-<h1>✏️ اختبار الخط المستقيم وتحويل الوحدات</h1>
-<p class="sub">وحدات الطول - جاوب على كل الأسئلة وبعدين سلّم يا بطل!</p>
+<header><span class="stars" id="stars"></span><span class="points">أجبت: <span id="answered">0 / 12</span></span></header>
+<h1>✏️ اختبار وحدات الطول (الجزء الثالث)</h1>
+<p class="sub">وحدات الطول - الخطوط المستقيمة وغير المستقيمة والتعبير عن الطول بالسنتيمتر والمليمتر - سهل ثم متوسط ثم تحدٍّ - جاوب على كل الأسئلة وبعدين سلّم يا بطل!</p>
 <div class="progress"><div id="bar" style="width:0%"></div></div>
 <div id="main"></div>
 <p class="footer">رياضيات - الصف الثاني الابتدائي - وحدات الطول - إعداد أ. رشدي سيد</p>
 </div>
-<script id="data" type="application/json">{"title": "✏️ اختبار الخط المستقيم وتحويل الوحدات", "items": [{"q": "أيهما أطول: 7 cm ولا 75 mm؟", "options": ["متساويين", "75 mm", "7 cm"], "ans": "75 mm", "hint": "7 cm تساوي 70 mm.", "explain": "70 mm أصغر من 75 mm، فـ 75 mm أطول.", "vis": null, "eq": null}, {"q": "أيهما أطول: 8 cm ولا 70 mm؟", "options": ["70 mm", "متساويين", "8 cm"], "ans": "8 cm", "hint": "8 cm تساوي 80 mm.", "explain": "80 mm أكبر من 70 mm، فـ 8 cm أطول.", "vis": null, "eq": null}, {"q": "3 cm و30 mm علاقتهم إيه؟", "options": ["متساويين", "3 cm أطول", "30 mm أطول"], "ans": "متساويين", "hint": "3 cm تساوي 30 mm.", "explain": "3 cm = 30 mm، متساويان.", "vis": null, "eq": null}, {"q": "طول الخط كام؟", "options": ["11 cm", "10 cm", "9 cm"], "ans": "10 cm", "hint": "آخره عند 10.", "explain": "طول الخط 10 cm.", "vis": {"t": "ruler", "length": 10, "unit": "cm", "maxv": 15, "label": "الخط", "start": 0, "wide": true}, "eq": null}, {"q": "أطول طول في: 5 cm و45 mm و6 cm؟", "options": ["5 cm", "45 mm", "6 cm"], "ans": "6 cm", "hint": "بالمليمتر: 50 و45 و60.", "explain": "6 cm = 60 mm وهي الأطول.", "vis": null, "eq": null}, {"q": "أيهما أقصر: 4 cm ولا 35 mm؟", "options": ["35 mm", "4 cm", "متساويين"], "ans": "35 mm", "hint": "4 cm تساوي 40 mm.", "explain": "35 mm أصغر من 40 mm، فهي الأقصر.", "vis": null, "eq": null}, {"q": "10 cm كام mm؟", "options": ["101 mm", "100 mm", "10 mm"], "ans": "100 mm", "hint": "زوّد صفر.", "explain": "10 cm = 100 mm", "vis": null, "eq": null}, {"q": "أيهما أطول: 2 cm ولا 25 mm؟", "options": ["2 cm", "متساويين", "25 mm"], "ans": "25 mm", "hint": "2 cm تساوي 20 mm.", "explain": "20 mm أصغر من 25 mm، فـ 25 mm أطول.", "vis": null, "eq": null}, {"q": "ليه منقارنش 45 و6 على طول؟", "options": ["الوحدات مختلفة", "الأرقام كبيرة", "المسطرة قصيرة"], "ans": "الوحدات مختلفة", "hint": "45 mm مقابل 6 cm.", "explain": "لأن الوحدات مختلفة، نحوّل أولًا.", "vis": null, "eq": null}, {"q": "أيهما أطول: 11 cm ولا 105 mm؟", "options": ["متساويين", "11 cm", "105 mm"], "ans": "11 cm", "hint": "11 cm تساوي 110 mm.", "explain": "110 mm أكبر من 105 mm، فـ 11 cm أطول.", "vis": null, "eq": null}]}</script>
+<script id="data" type="application/json">{"title": "✏️ اختبار وحدات الطول (الجزء الثالث)", "items": [{"q": "أي شكل يمثل خطًا مستقيمًا؟", "options": ["خط مرسوم بالمسطرة من نقطة لنقطة", "خط منحني كالقوس", "خط متعرج كالبرق", "دائرة"], "ans": "خط مرسوم بالمسطرة من نقطة لنقطة", "hint": "المستقيم لا ينحني.", "explain": "الخط المستقيم يرسم بالمسطرة.", "vis": null, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "أكمل التحويل يا بطل:", "options": [20, 33, 30, 40], "ans": 30, "hint": "اضرب في 10 عند التحويل من cm إلى mm.", "explain": "3 cm = 30 mm", "vis": null, "eq": "3 cm = ? mm", "type": "أكمل", "level": "سهل 🌱"}, {"q": "أكمل التحويل:", "options": [4, 14, 5, 6], "ans": 4, "hint": "كل 10 mm تعمل 1 cm.", "explain": "40 mm = 4 cm", "vis": null, "eq": "40 mm = ? cm", "type": "أكمل", "level": "سهل 🌱"}, {"q": "اختر الجملة الصحيحة:", "options": ["المنحني أطول دائمًا", "المسطرة ترسم الدوائر", "الخط غير المستقيم لا يمكن قياس طوله بالمسطرة مباشرة", "كل الخطوط مستقيمة"], "ans": "الخط غير المستقيم لا يمكن قياس طوله بالمسطرة مباشرة", "hint": "المسطرة للخطوط المستقيمة.", "explain": "المنحني لا يقاس بالمسطرة مباشرة.", "vis": null, "eq": null, "type": "اختر الإجابة الصحيحة", "level": "سهل 🌱"}, {"q": "أكمل: عبّر بالمليمتر:", "options": [57, 67, 47, 58], "ans": 57, "hint": "5 cm = 50 mm وزود 7.", "explain": "5 cm و7 mm = 57 mm", "vis": null, "eq": "5 cm و7 mm = ? mm", "type": "أكمل", "level": "متوسط ⭐"}, {"q": "أكمل: عبّر بالسنتيمتر والمليمتر:", "options": [8, 16, 6, 7], "ans": 6, "hint": "68 = 60 + 8.", "explain": "68 mm = 6 cm و8 mm", "vis": null, "eq": "68 mm = ? cm و8 mm", "type": "أكمل", "level": "متوسط ⭐"}, {"q": "صلّ: 9 cm تساوي؟", "options": ["90 mm", "9 mm", "19 mm", "900 mm"], "ans": "90 mm", "hint": "9 × 10 = 90.", "explain": "9 cm = 90 mm.", "vis": null, "eq": null, "type": "صلّ كل عملية بناتجها", "level": "متوسط ⭐"}, {"q": "طول خط مستقيم 6 cm و4 mm. كم طوله بالمليمتر؟", "options": [60, 604, 64, 46], "ans": 64, "hint": "6 cm = 60 mm وزود 4.", "explain": "60 + 4 = 64 mm.", "vis": null, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "متوسط ⭐"}, {"q": "تحدي: أيهما أطول: 75 mm أم 8 cm؟", "options": ["8 cm", "75 mm", "متساويان", "لا نعرف"], "ans": "8 cm", "hint": "8 cm = 80 mm.", "explain": "80 mm أكبر من 75 mm.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أكمل التحويل:", "options": [10, 14, 12, 22], "ans": 12, "hint": "اقسم على 10.", "explain": "120 mm = 12 cm", "vis": null, "eq": "120 mm = ? cm", "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: رتّب في ذهنك: الأطول بين 45 mm و4 cm و5 cm هو؟", "options": ["5 cm", "45 mm", "4 cm", "متساوية"], "ans": "5 cm", "hint": "حوّل الكل للمليمتر: 45 و40 و50.", "explain": "5 cm = 50 mm هو الأطول.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "شريط طوله 85 mm. عبّر عن طوله بالسنتيمتر والمليمتر: كم سنتيمترًا كاملًا فيه؟", "options": [85, 9, 8, 5], "ans": 8, "hint": "85 = 80 + 5.", "explain": "فيه 8 cm و5 mm.", "vis": null, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "تحدٍّ 🏆"}]}</script>
 <script>
 const DATA=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
@@ -235,7 +235,7 @@ function visHTML(item,showRes){
   let s='';
   [[v.a,v.la,0],[v.b,v.lb,1]].forEach(([val,lab,i])=>{const cx=i?398:142;
    s+=`<rect x="${cx-122}" y="35" width="244" height="170" rx="24" fill="${LGT[i]}" stroke="${PAL[i]}" stroke-width="5"/>`;
-   s+=`<text x="${cx}" y="128" font-size="54" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
+   s+=`<text x="${cx}" y="128" font-size="${String(val).length>5?36:54}" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
    if(lab)s+=`<text x="${cx}" y="178" font-size="27" font-weight="800" fill="#546e7a" text-anchor="middle">${lab}</text>`;});
   s+=`<circle cx="270" cy="120" r="42" fill="#fff8e1" stroke="#ffb300" stroke-width="5"/><text x="270" y="140" font-size="54" font-weight="900" fill="#e65100" text-anchor="middle">${v.sym||'?'}</text>`;
   out=svgWrap(s,'0 0 540 240');
@@ -292,7 +292,7 @@ const answers=new Array(DATA.items.length).fill(null);
 function render(){
  $('main').innerHTML=DATA.items.map((item,i)=>`
   <div class="card" id="card${i}">
-   <div class="center"><span class="tag">السؤال ${i+1} من ${DATA.items.length}</span></div>
+   <div class="center"><span class="tag">السؤال ${i+1} من ${DATA.items.length} • ${item.level} • ${item.type}</span></div>
    <div class="mission">${bidi(item.q)}</div>
    ${visHTML(item)}
    <div class="opts">${item.options.map((o,j)=>optHTML(item,j)).join('')}</div>

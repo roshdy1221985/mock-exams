@@ -6,7 +6,7 @@
 <title>📏 لعبة بطل المسطرة</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
+body{margin:0;overflow-x:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
 .wrap{max-width:560px;margin:0 auto;padding:14px 14px 34px}
 header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:21px;font-weight:800}
 .stars{color:#f9a825;letter-spacing:2px;font-size:22px}
@@ -64,8 +64,8 @@ h1{font-size:31px;text-align:center;margin:16px 0 2px;color:#1565c0;line-height:
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .pop{animation:pop .45s}
 @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
-table.tbl{width:100%;border-collapse:separate;border-spacing:5px}
-table.tbl td,table.tbl th{text-align:center;font-size:24px;font-weight:900;padding:13px 6px;border-radius:14px;background:#fff;border:3px solid #90caf9}
+table.tbl{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px}
+table.tbl td,table.tbl th{text-align:center;font-size:20px;font-weight:900;padding:11px 2px;overflow-wrap:break-word;border-radius:14px;background:#fff;border:3px solid #90caf9}
 table.tbl th{background:#1565c0;color:#fff;font-size:22px}
 table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 .steps div{direction:ltr;text-align:center;font-size:36px;font-weight:900;border-radius:18px;padding:12px 6px;margin:8px 0;white-space:nowrap;overflow-x:auto}
@@ -76,7 +76,7 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 <div class="wrap">
 <header><span class="stars" id="stars"></span><span class="points" id="points"><span id="score">0</span> ⭐<span class="plus10" id="plus"></span></span></header>
 <h1>📏 لعبة بطل المسطرة</h1>
-<p class="sub">وحدات الطول - القياس بالسنتيمتر - العب واجمع النجوم يا بطل!</p>
+<p class="sub">وحدات الطول - وحدات الطول (الجزء الأول) - سهل ثم متوسط ثم تحدٍّ - العب واجمع النجوم يا بطل!</p>
 <div class="progress"><div id="bar" style="width:0%"></div></div>
 <div id="main"><div class="card">
 <div class="center"><span class="tag" id="tag"></span></div>
@@ -88,7 +88,7 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 </div></div>
 <p class="footer">رياضيات - الصف الثاني الابتدائي - وحدات الطول - إعداد أ. رشدي سيد</p>
 </div>
-<script id="data" type="application/json">{"title": "لعبة بطل المسطرة", "items": [{"q": "طول الشريط كام سنتيمتر يا بطل؟", "options": ["8 cm", "7 cm", "9 cm"], "ans": "8 cm", "hint": "بدأ عند الصفر وخلص عند 8.", "explain": "الطول 8 cm.", "vis": {"t": "ruler", "length": 8, "unit": "cm", "maxv": 15, "label": "الشريط", "start": 0, "wide": true}, "eq": null}, {"q": "نبدأ القياس بالمسطرة منين؟", "options": ["من آخر المسطرة", "من الصفر", "من واحد"], "ans": "من الصفر", "hint": "السر الأول في القياس.", "explain": "نبدأ من الصفر دايمًا.", "vis": null, "eq": null}, {"q": "طول القلم كام؟", "options": ["10 cm", "15 cm", "12 cm"], "ans": "12 cm", "hint": "آخر القلم عند 12.", "explain": "طول القلم 12 cm.", "vis": {"t": "ruler", "length": 12, "unit": "cm", "maxv": 15, "label": "القلم", "start": 0, "wide": true}, "eq": null}, {"q": "أي شريط أطول؟", "options": ["الأحمر", "الأزرق", "زي بعض"], "ans": "الأحمر", "hint": "الأحمر 10 والأزرق 6.", "explain": "الأحمر أطول، 10 cm مقابل 6 cm.", "vis": {"t": "segments", "items": [["الأحمر", 10], ["الأزرق", 6]], "wide": true}, "eq": null}, {"q": "الأحمر أطول من الأزرق بكام سنتيمتر؟", "options": [2, 4, 16], "ans": 4, "hint": "10 - 6.", "explain": "10 - 6 = 4 cm", "vis": {"t": "segments", "items": [["الأحمر", 10], ["الأزرق", 6]], "wide": true}, "eq": null}, {"q": "طول الشريط كام؟", "options": ["8 cm", "10 cm", "9 cm"], "ans": "9 cm", "hint": "آخره عند 9.", "explain": "الطول 9 cm.", "vis": {"t": "ruler", "length": 9, "unit": "cm", "maxv": 15, "label": "الشريط", "start": 0, "wide": true}, "eq": null}, {"q": "أي حاجة هي الأقصر؟", "options": ["الممحاة", "الشريط", "القلم"], "ans": "الممحاة", "hint": "الممحاة 4 cm.", "explain": "الممحاة أقصر، طولها 4 cm.", "vis": {"t": "segments", "items": [["الممحاة", 4], ["الشريط", 8], ["القلم", 12]], "wide": true}, "eq": null}, {"q": "الشريط بدأ عند 1 وخلص عند 9، طوله كام؟", "options": ["10 cm", "8 cm", "9 cm"], "ans": "8 cm", "hint": "اطرح البداية من النهاية: 9 - 1.", "explain": "9 - 1 = 8 cm", "vis": {"t": "ruler", "length": 8, "unit": "cm", "maxv": 15, "label": "الشريط", "start": 1, "wide": true}, "eq": null}]}</script>
+<script id="data" type="application/json">{"title": "لعبة بطل المسطرة", "items": [{"q": "لاحظ المسطرة: كم طول الشريط بالسنتيمتر؟", "options": ["8 cm", "6 cm", "7 cm", "5 cm"], "ans": "6 cm", "hint": "ابدأ من الصفر وعدّ حتى نهاية الشريط.", "explain": "الطول 6 cm.", "vis": {"t": "ruler", "length": 6, "unit": "cm", "maxv": 15, "label": "", "start": 0, "wide": true}, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "لاحظ المسطرة: كم طول الشريط بالسنتيمتر؟", "options": ["10 cm", "8 cm", "11 cm", "9 cm"], "ans": "9 cm", "hint": "ابدأ من الصفر وعدّ حتى نهاية الشريط.", "explain": "الطول 9 cm.", "vis": {"t": "ruler", "length": 9, "unit": "cm", "maxv": 15, "label": "", "start": 0, "wide": true}, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "لاحظ المسطرة: كم طول الشريط بالسنتيمتر؟", "options": ["6 cm", "4 cm", "5 cm", "3 cm"], "ans": "4 cm", "hint": "ابدأ من الصفر وعدّ حتى نهاية الشريط.", "explain": "الطول 4 cm.", "vis": {"t": "ruler", "length": 4, "unit": "cm", "maxv": 15, "label": "", "start": 0, "wide": true}, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "اختر وحدة قياس طول القلم المناسبة:", "options": ["اللتر", "الدقيقة", "الكيلوجرام", "السنتيمتر (cm)"], "ans": "السنتيمتر (cm)", "hint": "الأطوال القصيرة تقاس بالسنتيمتر.", "explain": "طول القلم بالسنتيمتر.", "vis": null, "eq": null, "type": "اختر الإجابة الصحيحة", "level": "متوسط ⭐"}, {"q": "شريط يبدأ من 0 وينتهي عند العلامة 8 على المسطرة. كم طوله؟", "options": ["80 cm", "8 cm", "7 cm", "9 cm"], "ans": "8 cm", "hint": "النهاية عند 8 تعني 8 سنتيمترات.", "explain": "الطول 8 cm.", "vis": {"t": "ruler", "length": 8, "unit": "cm", "maxv": 15, "label": "", "start": 0, "wide": true}, "eq": null, "type": "لاحظ ثم أجب", "level": "متوسط ⭐"}, {"q": "طول شريط أحمر 7 cm وشريط أزرق 10 cm. أيهما أطول وبكم؟ أوجد الفرق:", "options": [4, 5, 7, 3], "ans": 3, "hint": "اطرح الأقصر من الأطول.", "explain": "الفرق 3 cm.", "vis": {"t": "segments", "items": [["أحمر", 7], ["أزرق", 10]], "wide": true}, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "متوسط ⭐"}, {"q": "تحدي: شريط طوله 11 cm، قصصنا منه 4 cm. كم بقي؟", "options": [8, 7, 15, 6], "ans": 7, "hint": "اطرح: 11 - 4.", "explain": "11 - 4 = 7 cm.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أي طول أطول: 9 cm أم 13 cm؟", "options": ["9 cm", "متساويان", "لا نعرف", "13 cm"], "ans": "13 cm", "hint": "العدد الأكبر هو الأطول.", "explain": "13 cm أطول.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "لاحظ المسطرة: كم طول الشريط؟", "options": ["13 cm", "14 cm", "12 cm", "15 cm"], "ans": "14 cm", "hint": "عدّ من الصفر للنهاية.", "explain": "الطول 14 cm.", "vis": {"t": "ruler", "length": 14, "unit": "cm", "maxv": 15, "label": "", "start": 0, "wide": true}, "eq": null, "type": "لاحظ ثم أجب", "level": "تحدٍّ 🏆"}]}</script>
 <script>
 const DATA=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
@@ -242,7 +242,7 @@ function visHTML(item,showRes){
   let s='';
   [[v.a,v.la,0],[v.b,v.lb,1]].forEach(([val,lab,i])=>{const cx=i?398:142;
    s+=`<rect x="${cx-122}" y="35" width="244" height="170" rx="24" fill="${LGT[i]}" stroke="${PAL[i]}" stroke-width="5"/>`;
-   s+=`<text x="${cx}" y="128" font-size="54" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
+   s+=`<text x="${cx}" y="128" font-size="${String(val).length>5?36:54}" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
    if(lab)s+=`<text x="${cx}" y="178" font-size="27" font-weight="800" fill="#546e7a" text-anchor="middle">${lab}</text>`;});
   s+=`<circle cx="270" cy="120" r="42" fill="#fff8e1" stroke="#ffb300" stroke-width="5"/><text x="270" y="140" font-size="54" font-weight="900" fill="#e65100" text-anchor="middle">${v.sym||'?'}</text>`;
   out=svgWrap(s,'0 0 540 240');
@@ -299,7 +299,7 @@ let cur=0,score=0,stars=0,locked=false,triedWrong=false;
 function render(){
  locked=false;triedWrong=false;
  const item=DATA.items[cur];
- $('tag').textContent=`المهمة ${cur+1} من ${DATA.items.length}`;
+ $('tag').textContent=`المهمة ${cur+1} من ${DATA.items.length} • ${item.level} • ${item.type}`;
  $('bar').style.width=(cur/DATA.items.length*100)+'%';
  $('stars').textContent='★'.repeat(stars)+'☆'.repeat(Math.max(0,DATA.items.length-stars));
  $('score').firstChild.textContent=score;

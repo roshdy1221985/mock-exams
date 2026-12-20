@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>➖ لعبة خطوط المقارنة</title>
+<title>➖ لعبة خطوط وتحويلات</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
+body{margin:0;overflow-x:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
 .wrap{max-width:560px;margin:0 auto;padding:14px 14px 34px}
 header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:21px;font-weight:800}
 .stars{color:#f9a825;letter-spacing:2px;font-size:22px}
@@ -64,8 +64,8 @@ h1{font-size:31px;text-align:center;margin:16px 0 2px;color:#1565c0;line-height:
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .pop{animation:pop .45s}
 @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
-table.tbl{width:100%;border-collapse:separate;border-spacing:5px}
-table.tbl td,table.tbl th{text-align:center;font-size:24px;font-weight:900;padding:13px 6px;border-radius:14px;background:#fff;border:3px solid #90caf9}
+table.tbl{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px}
+table.tbl td,table.tbl th{text-align:center;font-size:20px;font-weight:900;padding:11px 2px;overflow-wrap:break-word;border-radius:14px;background:#fff;border:3px solid #90caf9}
 table.tbl th{background:#1565c0;color:#fff;font-size:22px}
 table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 .steps div{direction:ltr;text-align:center;font-size:36px;font-weight:900;border-radius:18px;padding:12px 6px;margin:8px 0;white-space:nowrap;overflow-x:auto}
@@ -75,8 +75,8 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 <body>
 <div class="wrap">
 <header><span class="stars" id="stars"></span><span class="points" id="points"><span id="score">0</span> ⭐<span class="plus10" id="plus"></span></span></header>
-<h1>➖ لعبة خطوط المقارنة</h1>
-<p class="sub">وحدات الطول - الخط المستقيم وتحويل الوحدات - العب واجمع النجوم يا بطل!</p>
+<h1>➖ لعبة خطوط وتحويلات</h1>
+<p class="sub">وحدات الطول - وحدات الطول (الجزء الثالث) - سهل ثم متوسط ثم تحدٍّ - العب واجمع النجوم يا بطل!</p>
 <div class="progress"><div id="bar" style="width:0%"></div></div>
 <div id="main"><div class="card">
 <div class="center"><span class="tag" id="tag"></span></div>
@@ -88,7 +88,7 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 </div></div>
 <p class="footer">رياضيات - الصف الثاني الابتدائي - وحدات الطول - إعداد أ. رشدي سيد</p>
 </div>
-<script id="data" type="application/json">{"title": "لعبة خطوط المقارنة", "items": [{"q": "طول الخط المستقيم كام؟", "options": ["7 cm", "6 cm", "5 cm"], "ans": "6 cm", "hint": "من الصفر لحد 6.", "explain": "طول الخط 6 cm.", "vis": {"t": "ruler", "length": 6, "unit": "cm", "maxv": 15, "label": "الخط", "start": 0, "wide": true}, "eq": null}, {"q": "أيهما أطول: 6 cm ولا 45 mm؟", "options": ["45 mm", "متساويين", "6 cm"], "ans": "6 cm", "hint": "حوّل: 6 cm تساوي 60 mm.", "explain": "6 cm = 60 mm، وهي أكبر من 45 mm.", "vis": null, "eq": null}, {"q": "أيهما أطول: 4 cm ولا 55 mm؟", "options": ["55 mm", "4 cm", "متساويين"], "ans": "55 mm", "hint": "4 cm تساوي 40 mm.", "explain": "40 mm أصغر من 55 mm، فـ 55 mm أطول.", "vis": null, "eq": null}, {"q": "5 cm و50 mm علاقتهم إيه؟", "options": ["50 mm أطول", "متساويين", "5 cm أطول"], "ans": "متساويين", "hint": "5 cm تساوي 50 mm.", "explain": "5 cm = 50 mm، متساويان.", "vis": null, "eq": null}, {"q": "قبل المقارنة بين cm وmm نعمل إيه؟", "options": ["نقارن الأرقام بس", "نختار الرقم الأكبر", "نحوّل لنفس الوحدة"], "ans": "نحوّل لنفس الوحدة", "hint": "السر الذهبي.", "explain": "نحوّل لنفس الوحدة أولًا.", "vis": null, "eq": null}, {"q": "أيهما أطول: 9 cm ولا 80 mm؟", "options": ["9 cm", "80 mm", "متساويين"], "ans": "9 cm", "hint": "9 cm تساوي 90 mm.", "explain": "90 mm أكبر من 80 mm، فـ 9 cm أطول.", "vis": null, "eq": null}, {"q": "أقصر طول في: 3 cm و35 mm و2 cm؟", "options": ["35 mm", "2 cm", "3 cm"], "ans": "2 cm", "hint": "بالمليمتر: 30 و35 و20.", "explain": "2 cm = 20 mm وهي الأقصر.", "vis": null, "eq": null}, {"q": "12 cm كام mm؟", "options": ["12 mm", "102 mm", "120 mm"], "ans": "120 mm", "hint": "زوّد صفر.", "explain": "12 cm = 120 mm", "vis": null, "eq": null}]}</script>
+<script id="data" type="application/json">{"title": "لعبة خطوط وتحويلات", "items": [{"q": "أي شكل يمثل خطًا مستقيمًا؟", "options": ["خط منحني كالقوس", "خط متعرج كالبرق", "دائرة", "خط مرسوم بالمسطرة من نقطة لنقطة"], "ans": "خط مرسوم بالمسطرة من نقطة لنقطة", "hint": "المستقيم لا ينحني.", "explain": "الخط المستقيم يرسم بالمسطرة.", "vis": null, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "أكمل التحويل يا بطل:", "options": [33, 30, 40, 20], "ans": 30, "hint": "اضرب في 10 عند التحويل من cm إلى mm.", "explain": "3 cm = 30 mm", "vis": null, "eq": "3 cm = ? mm", "type": "أكمل", "level": "سهل 🌱"}, {"q": "أكمل التحويل:", "options": [14, 5, 6, 4], "ans": 4, "hint": "كل 10 mm تعمل 1 cm.", "explain": "40 mm = 4 cm", "vis": null, "eq": "40 mm = ? cm", "type": "أكمل", "level": "سهل 🌱"}, {"q": "أكمل: عبّر بالمليمتر:", "options": [58, 57, 67, 47], "ans": 57, "hint": "5 cm = 50 mm وزود 7.", "explain": "5 cm و7 mm = 57 mm", "vis": null, "eq": "5 cm و7 mm = ? mm", "type": "أكمل", "level": "متوسط ⭐"}, {"q": "أكمل: عبّر بالسنتيمتر والمليمتر:", "options": [7, 8, 16, 6], "ans": 6, "hint": "68 = 60 + 8.", "explain": "68 mm = 6 cm و8 mm", "vis": null, "eq": "68 mm = ? cm و8 mm", "type": "أكمل", "level": "متوسط ⭐"}, {"q": "صلّ: 9 cm تساوي؟", "options": ["900 mm", "90 mm", "9 mm", "19 mm"], "ans": "90 mm", "hint": "9 × 10 = 90.", "explain": "9 cm = 90 mm.", "vis": null, "eq": null, "type": "صلّ كل عملية بناتجها", "level": "متوسط ⭐"}, {"q": "تحدي: أيهما أطول: 75 mm أم 8 cm؟", "options": ["75 mm", "متساويان", "لا نعرف", "8 cm"], "ans": "8 cm", "hint": "8 cm = 80 mm.", "explain": "80 mm أكبر من 75 mm.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أكمل التحويل:", "options": [14, 12, 22, 10], "ans": 12, "hint": "اقسم على 10.", "explain": "120 mm = 12 cm", "vis": null, "eq": "120 mm = ? cm", "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: رتّب في ذهنك: الأطول بين 45 mm و4 cm و5 cm هو؟", "options": ["45 mm", "4 cm", "متساوية", "5 cm"], "ans": "5 cm", "hint": "حوّل الكل للمليمتر: 45 و40 و50.", "explain": "5 cm = 50 mm هو الأطول.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}]}</script>
 <script>
 const DATA=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
@@ -242,7 +242,7 @@ function visHTML(item,showRes){
   let s='';
   [[v.a,v.la,0],[v.b,v.lb,1]].forEach(([val,lab,i])=>{const cx=i?398:142;
    s+=`<rect x="${cx-122}" y="35" width="244" height="170" rx="24" fill="${LGT[i]}" stroke="${PAL[i]}" stroke-width="5"/>`;
-   s+=`<text x="${cx}" y="128" font-size="54" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
+   s+=`<text x="${cx}" y="128" font-size="${String(val).length>5?36:54}" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
    if(lab)s+=`<text x="${cx}" y="178" font-size="27" font-weight="800" fill="#546e7a" text-anchor="middle">${lab}</text>`;});
   s+=`<circle cx="270" cy="120" r="42" fill="#fff8e1" stroke="#ffb300" stroke-width="5"/><text x="270" y="140" font-size="54" font-weight="900" fill="#e65100" text-anchor="middle">${v.sym||'?'}</text>`;
   out=svgWrap(s,'0 0 540 240');
@@ -299,7 +299,7 @@ let cur=0,score=0,stars=0,locked=false,triedWrong=false;
 function render(){
  locked=false;triedWrong=false;
  const item=DATA.items[cur];
- $('tag').textContent=`المهمة ${cur+1} من ${DATA.items.length}`;
+ $('tag').textContent=`المهمة ${cur+1} من ${DATA.items.length} • ${item.level} • ${item.type}`;
  $('bar').style.width=(cur/DATA.items.length*100)+'%';
  $('stars').textContent='★'.repeat(stars)+'☆'.repeat(Math.max(0,DATA.items.length-stars));
  $('score').firstChild.textContent=score;

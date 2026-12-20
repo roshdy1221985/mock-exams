@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>✏️ اختبار المليمتر والتحويل بين سم ومم</title>
+<title>✏️ اختبار وحدات الطول (الجزء الثاني)</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
+body{margin:0;overflow-x:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
 .wrap{max-width:560px;margin:0 auto;padding:14px 14px 34px}
 header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:21px;font-weight:800}
 .stars{color:#f9a825;letter-spacing:2px;font-size:22px}
@@ -64,8 +64,8 @@ h1{font-size:31px;text-align:center;margin:16px 0 2px;color:#1565c0;line-height:
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .pop{animation:pop .45s}
 @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
-table.tbl{width:100%;border-collapse:separate;border-spacing:5px}
-table.tbl td,table.tbl th{text-align:center;font-size:24px;font-weight:900;padding:13px 6px;border-radius:14px;background:#fff;border:3px solid #90caf9}
+table.tbl{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px}
+table.tbl td,table.tbl th{text-align:center;font-size:20px;font-weight:900;padding:11px 2px;overflow-wrap:break-word;border-radius:14px;background:#fff;border:3px solid #90caf9}
 table.tbl th{background:#1565c0;color:#fff;font-size:22px}
 table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 .steps div{direction:ltr;text-align:center;font-size:36px;font-weight:900;border-radius:18px;padding:12px 6px;margin:8px 0;white-space:nowrap;overflow-x:auto}
@@ -74,14 +74,14 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 </head>
 <body>
 <div class="wrap">
-<header><span class="stars" id="stars"></span><span class="points">أجبت: <span id="answered">0 / 10</span></span></header>
-<h1>✏️ اختبار المليمتر والتحويل بين سم ومم</h1>
-<p class="sub">وحدات الطول - جاوب على كل الأسئلة وبعدين سلّم يا بطل!</p>
+<header><span class="stars" id="stars"></span><span class="points">أجبت: <span id="answered">0 / 12</span></span></header>
+<h1>✏️ اختبار وحدات الطول (الجزء الثاني)</h1>
+<p class="sub">وحدات الطول - وحدات قياس الطول: المليمتر واختيار الوحدة المناسبة - سهل ثم متوسط ثم تحدٍّ - جاوب على كل الأسئلة وبعدين سلّم يا بطل!</p>
 <div class="progress"><div id="bar" style="width:0%"></div></div>
 <div id="main"></div>
 <p class="footer">رياضيات - الصف الثاني الابتدائي - وحدات الطول - إعداد أ. رشدي سيد</p>
 </div>
-<script id="data" type="application/json">{"title": "✏️ اختبار المليمتر والتحويل بين سم ومم", "items": [{"q": "7 cm كام mm؟", "options": ["17 mm", "70 mm", "7 mm"], "ans": "70 mm", "hint": "زوّد صفر.", "explain": "7 cm = 70 mm", "vis": null, "eq": null}, {"q": "90 mm كام cm؟", "options": ["90 cm", "19 cm", "9 cm"], "ans": "9 cm", "hint": "شيل صفر.", "explain": "90 mm = 9 cm", "vis": null, "eq": null}, {"q": "1 cm يساوي كام mm؟", "options": ["10 mm", "100 mm", "5 mm"], "ans": "10 mm", "hint": "القاعدة الذهبية.", "explain": "1 cm = 10 mm", "vis": null, "eq": null}, {"q": "4 cm كام mm؟", "options": ["14 mm", "40 mm", "4 mm"], "ans": "40 mm", "hint": "4 في 10.", "explain": "4 cm = 40 mm", "vis": null, "eq": null}, {"q": "30 mm كام cm؟", "options": ["30 cm", "13 cm", "3 cm"], "ans": "3 cm", "hint": "كل 10 mm بسنتيمتر.", "explain": "30 mm = 3 cm", "vis": null, "eq": null}, {"q": "3 cm 2 mm كام mm؟", "options": ["32 mm", "5 mm", "23 mm"], "ans": "32 mm", "hint": "3 cm تساوي 30 mm، زائد 2.", "explain": "3 cm 2 mm = 32 mm", "vis": null, "eq": null}, {"q": "أيهما أكبر؟", "options": ["زي بعض", "السنتيمتر", "المليمتر"], "ans": "السنتيمتر", "hint": "فيه 10 مليمتر.", "explain": "السنتيمتر أكبر من المليمتر.", "vis": null, "eq": null}, {"q": "8 cm كام mm؟", "options": ["8 mm", "18 mm", "80 mm"], "ans": "80 mm", "hint": "زوّد صفر.", "explain": "8 cm = 80 mm", "vis": null, "eq": null}, {"q": "50 mm كام cm؟", "options": ["5 cm", "50 cm", "15 cm"], "ans": "5 cm", "hint": "شيل صفر.", "explain": "50 mm = 5 cm", "vis": null, "eq": null}, {"q": "6 cm 4 mm كام mm؟", "options": ["46 mm", "64 mm", "10 mm"], "ans": "64 mm", "hint": "6 cm تساوي 60 mm، زائد 4.", "explain": "6 cm 4 mm = 64 mm", "vis": null, "eq": null}]}</script>
+<script id="data" type="application/json">{"title": "✏️ اختبار وحدات الطول (الجزء الثاني)", "items": [{"q": "لاحظ المسطرة: كم طول القطعة بالمليمتر؟", "options": ["7 mm", "9 mm", "8 cm", "8 mm"], "ans": "8 mm", "hint": "عدّ العلامات الصغيرة بالمليمتر.", "explain": "الطول 8 mm.", "vis": {"t": "ruler", "length": 8, "unit": "mm", "maxv": 10, "label": "", "start": 0, "wide": true}, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "أكمل يا بطل:", "options": [11, 10, 20, 15], "ans": 10, "hint": "السنتيمتر مقسم 10 أجزاء صغيرة.", "explain": "1 cm = 10 mm", "vis": null, "eq": "1 cm = ? mm", "type": "أكمل", "level": "سهل 🌱"}, {"q": "اختر الوحدة المناسبة لقياس سمك عملة معدنية:", "options": ["السنتيمتر", "اللتر", "المتر", "المليمتر (mm)"], "ans": "المليمتر (mm)", "hint": "الأشياء الرفيعة جدًا بالمليمتر.", "explain": "سمك العملة بالمليمتر.", "vis": null, "eq": null, "type": "اختر الإجابة الصحيحة", "level": "سهل 🌱"}, {"q": "قلم طوله 8 cm و3 mm. كم طوله بالسنتيمتر والمليمتر معًا كما يُكتب؟", "options": ["8 mm و3 cm", "8 cm و3 mm", "83 cm", "3 cm و8 mm"], "ans": "8 cm و3 mm", "hint": "الجزء الكبير سم والصغير مم.", "explain": "يكتب 8 cm و3 mm.", "vis": null, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "أكمل: 5 cm و6 mm تعني 5 سنتيمترات و؟ مليمترات", "options": [5, 56, 11, 6], "ans": 6, "hint": "الرقم بعد cm هو المليمترات.", "explain": "6 مليمترات.", "vis": null, "eq": null, "type": "أكمل", "level": "متوسط ⭐"}, {"q": "اختر الوحدة المناسبة لقياس طول كتاب:", "options": ["الدقيقة", "السنتيمتر (cm)", "المليمتر فقط", "اللتر"], "ans": "السنتيمتر (cm)", "hint": "الكتاب أطول من أن يقاس بالمليمتر وحده.", "explain": "طول الكتاب بالسنتيمتر.", "vis": null, "eq": null, "type": "اختر الإجابة الصحيحة", "level": "متوسط ⭐"}, {"q": "طول مسمار 4 cm و5 mm وطول مسمار آخر 4 cm و8 mm. أيهما أطول؟", "options": ["الأول 4 cm و5 mm", "متساويان", "لا نعرف", "الثاني 4 cm و8 mm"], "ans": "الثاني 4 cm و8 mm", "hint": "قارن المليمترات بعد تساوي السنتيمترات.", "explain": "8 mm أكبر من 5 mm.", "vis": null, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "متوسط ⭐"}, {"q": "لاحظ المسطرة: كم طول القطعة بالمليمتر؟", "options": ["9 cm", "9 mm", "8 mm", "10 mm"], "ans": "9 mm", "hint": "عدّ علامات المليمتر.", "explain": "الطول 9 mm.", "vis": {"t": "ruler", "length": 9, "unit": "mm", "maxv": 10, "label": "", "start": 0, "wide": true}, "eq": null, "type": "لاحظ ثم أجب", "level": "متوسط ⭐"}, {"q": "تحدي: أيهما أطول: 6 cm أم 6 cm و4 mm؟", "options": ["6 cm", "متساويان", "لا نعرف", "6 cm و4 mm"], "ans": "6 cm و4 mm", "hint": "الزيادة بالمليمتر تجعله أطول.", "explain": "6 cm و4 mm أطول.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: طول شريط 7 cm و2 mm. كم مليمترًا زيادة عن 7 cm؟", "options": [9, 2, 7, 72], "ans": 2, "hint": "الزيادة هي جزء المليمتر.", "explain": "الزيادة 2 mm.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أكمل التحويل:", "options": [30, 10, 22, 20], "ans": 20, "hint": "كل سنتيمتر 10 مليمترات.", "explain": "2 cm = 20 mm", "vis": null, "eq": "2 cm = ? mm", "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "طول فرشاة أسنان 15 cm. هل نقيسها بالسنتيمتر أم المليمتر وحده؟", "options": ["الدقيقة", "السنتيمتر", "المليمتر وحده", "اللتر"], "ans": "السنتيمتر", "hint": "15 cm طول مناسب للسنتيمتر.", "explain": "تقاس بالسنتيمتر.", "vis": null, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "تحدٍّ 🏆"}]}</script>
 <script>
 const DATA=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
@@ -235,7 +235,7 @@ function visHTML(item,showRes){
   let s='';
   [[v.a,v.la,0],[v.b,v.lb,1]].forEach(([val,lab,i])=>{const cx=i?398:142;
    s+=`<rect x="${cx-122}" y="35" width="244" height="170" rx="24" fill="${LGT[i]}" stroke="${PAL[i]}" stroke-width="5"/>`;
-   s+=`<text x="${cx}" y="128" font-size="54" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
+   s+=`<text x="${cx}" y="128" font-size="${String(val).length>5?36:54}" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
    if(lab)s+=`<text x="${cx}" y="178" font-size="27" font-weight="800" fill="#546e7a" text-anchor="middle">${lab}</text>`;});
   s+=`<circle cx="270" cy="120" r="42" fill="#fff8e1" stroke="#ffb300" stroke-width="5"/><text x="270" y="140" font-size="54" font-weight="900" fill="#e65100" text-anchor="middle">${v.sym||'?'}</text>`;
   out=svgWrap(s,'0 0 540 240');
@@ -292,7 +292,7 @@ const answers=new Array(DATA.items.length).fill(null);
 function render(){
  $('main').innerHTML=DATA.items.map((item,i)=>`
   <div class="card" id="card${i}">
-   <div class="center"><span class="tag">السؤال ${i+1} من ${DATA.items.length}</span></div>
+   <div class="center"><span class="tag">السؤال ${i+1} من ${DATA.items.length} • ${item.level} • ${item.type}</span></div>
    <div class="mission">${bidi(item.q)}</div>
    ${visHTML(item)}
    <div class="opts">${item.options.map((o,j)=>optHTML(item,j)).join('')}</div>

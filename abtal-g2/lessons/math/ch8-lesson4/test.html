@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>✏️ اختبار الطرح الرأسي بأعداد من 3 أرقام بدون استلاف</title>
+<title>✏️ اختبار الجمع والطرح بالطريقة الرأسية (الجزء 4)</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
+body{margin:0;overflow-x:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
 .wrap{max-width:560px;margin:0 auto;padding:14px 14px 34px}
 header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:21px;font-weight:800}
 .stars{color:#f9a825;letter-spacing:2px;font-size:22px}
@@ -64,8 +64,8 @@ h1{font-size:31px;text-align:center;margin:16px 0 2px;color:#1565c0;line-height:
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .pop{animation:pop .45s}
 @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
-table.tbl{width:100%;border-collapse:separate;border-spacing:5px}
-table.tbl td,table.tbl th{text-align:center;font-size:24px;font-weight:900;padding:13px 6px;border-radius:14px;background:#fff;border:3px solid #90caf9}
+table.tbl{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px}
+table.tbl td,table.tbl th{text-align:center;font-size:20px;font-weight:900;padding:11px 2px;overflow-wrap:break-word;border-radius:14px;background:#fff;border:3px solid #90caf9}
 table.tbl th{background:#1565c0;color:#fff;font-size:22px}
 table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 .steps div{direction:ltr;text-align:center;font-size:36px;font-weight:900;border-radius:18px;padding:12px 6px;margin:8px 0;white-space:nowrap;overflow-x:auto}
@@ -74,14 +74,14 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 </head>
 <body>
 <div class="wrap">
-<header><span class="stars" id="stars"></span><span class="points">أجبت: <span id="answered">0 / 10</span></span></header>
-<h1>✏️ اختبار الطرح الرأسي بأعداد من 3 أرقام بدون استلاف</h1>
-<p class="sub">الجمع والطرح بالطريقة الرأسية - جاوب على كل الأسئلة وبعدين سلّم يا بطل!</p>
+<header><span class="stars" id="stars"></span><span class="points">أجبت: <span id="answered">0 / 12</span></span></header>
+<h1>✏️ اختبار الجمع والطرح بالطريقة الرأسية (الجزء 4)</h1>
+<p class="sub">الجمع والطرح بالطريقة الرأسية - طرح عددين بإعادة التسمية: الاستلاف من العشرات والمئات - سهل ثم متوسط ثم تحدٍّ - جاوب على كل الأسئلة وبعدين سلّم يا بطل!</p>
 <div class="progress"><div id="bar" style="width:0%"></div></div>
 <div id="main"></div>
 <p class="footer">رياضيات - الصف الثاني الابتدائي - الجمع والطرح بالطريقة الرأسية - إعداد أ. رشدي سيد</p>
 </div>
-<script id="data" type="application/json">{"title": "✏️ اختبار الطرح الرأسي بأعداد من 3 أرقام بدون استلاف", "items": [{"q": "اطرح رأسيًا يا بطل", "options": [345, 245, 235], "ans": 245, "hint": "ابدأ بالآحاد.", "explain": "587 - 342 = 245", "vis": {"t": "board", "a": 587, "b": 342, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null}, {"q": "اطرح رأسيًا يا بطل", "options": [412, 522, 422], "ans": 422, "hint": "آحاد 2 وعشرات 2 ومئات 4.", "explain": "976 - 554 = 422", "vis": {"t": "board", "a": 976, "b": 554, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null}, {"q": "أي عدد يبقى فوق في الطرح؟", "options": ["العدد الكبير", "العدد الصغير", "أي عدد"], "ans": "العدد الكبير", "hint": "الطرح له اتجاه واحد.", "explain": "الكبير فوق والصغير تحت.", "vis": null, "eq": null}, {"q": "اطرح رأسيًا يا بطل", "options": [534, 434, 424], "ans": 434, "hint": "آحاد 4 وعشرات 3 ومئات 4.", "explain": "869 - 435 = 434", "vis": {"t": "board", "a": 869, "b": 435, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null}, {"q": "رقم الآحاد في الناتج كام؟", "options": [8, 5, 3], "ans": 3, "hint": "8 - 5 في الآحاد.", "explain": "648 - 5 = 643، فالآحاد 3.", "vis": {"t": "board", "a": 648, "b": 5, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null}, {"q": "الرقم الناقص في الناتج كام؟", "options": [4, 8, 2], "ans": 4, "hint": "8 - 4 في العشرات.", "explain": "587 - 342 = 245، فالناقص 4.", "vis": {"t": "board", "a": 587, "b": 342, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": "2?5"}, "eq": null}, {"q": "اطرح رأسيًا يا بطل", "options": [432, 332, 322], "ans": 332, "hint": "آحاد 2 وعشرات 3 ومئات 3.", "explain": "689 - 357 = 332", "vis": {"t": "board", "a": 689, "b": 357, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null}, {"q": "عندنا 795 نجمة، خسرنا 361. فاضل كام؟", "options": [1156, 424, 434], "ans": 434, "hint": "اطرح بيت بيت.", "explain": "795 - 361 = 434", "vis": null, "eq": "795 - 361 = ?"}, {"q": "نتحقق من الطرح بإيه؟", "options": ["بالجمع", "بطرح تاني", "بالعدّ"], "ans": "بالجمع", "hint": "الناتج زائد المطروح.", "explain": "نتحقق من الطرح بالجمع.", "vis": null, "eq": null}, {"q": "اطرح رأسيًا يا بطل", "options": [211, 111, 101], "ans": 111, "hint": "آحاد 1 وعشرات 1 ومئات 1.", "explain": "654 - 543 = 111", "vis": {"t": "board", "a": 654, "b": 543, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null}]}</script>
+<script id="data" type="application/json">{"title": "✏️ اختبار الجمع والطرح بالطريقة الرأسية (الجزء 4)", "items": [{"q": "أوجد ناتج الطرح بالطريقة الرأسية يا بطل:", "options": [70, 80, 60, 71], "ans": 70, "hint": "استلف من العشرات ثم من المئات.", "explain": "150 - 80 = 70", "vis": {"t": "board", "a": 150, "b": 80, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "150 - 80 = ?", "type": "أوجد الناتج بالطريقة الرأسية", "level": "سهل 🌱"}, {"q": "أوجد ناتج الطرح بالطريقة الرأسية يا بطل:", "options": [143, 154, 153, 163], "ans": 153, "hint": "استلف من العشرات ثم من المئات.", "explain": "240 - 87 = 153", "vis": {"t": "board", "a": 240, "b": 87, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "240 - 87 = ?", "type": "أوجد الناتج بالطريقة الرأسية", "level": "سهل 🌱"}, {"q": "أوجد ناتج الطرح بالطريقة الرأسية يا بطل:", "options": [262, 272, 252, 263], "ans": 262, "hint": "استلف من العشرات ثم من المئات.", "explain": "320 - 58 = 262", "vis": {"t": "board", "a": 320, "b": 58, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "320 - 58 = ?", "type": "أوجد الناتج بالطريقة الرأسية", "level": "سهل 🌱"}, {"q": "أوجد ناتج الطرح بالطريقة الرأسية يا بطل:", "options": [331, 342, 341, 351], "ans": 341, "hint": "استلف من العشرات ثم من المئات.", "explain": "410 - 69 = 341", "vis": {"t": "board", "a": 410, "b": 69, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "410 - 69 = ?", "type": "أوجد الناتج بالطريقة الرأسية", "level": "سهل 🌱"}, {"q": "صلّ كل عملية بناتجها الصحيح يا بطل:", "options": [435, 445, 425, 436], "ans": 435, "hint": "استلف من العشرات ثم من المئات.", "explain": "530 - 95 = 435", "vis": {"t": "board", "a": 530, "b": 95, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "530 - 95 = ?", "type": "صلّ كل عملية بناتجها", "level": "متوسط ⭐"}, {"q": "صلّ كل عملية بناتجها الصحيح يا بطل:", "options": [534, 545, 544, 554], "ans": 544, "hint": "استلف من العشرات ثم من المئات.", "explain": "620 - 76 = 544", "vis": {"t": "board", "a": 620, "b": 76, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "620 - 76 = ?", "type": "صلّ كل عملية بناتجها", "level": "متوسط ⭐"}, {"q": "في مكتبة 730 كتابًا، أُعير منها 89 كتابًا. كم كتابًا بقي؟", "options": [641, 651, 631, 741], "ans": 641, "hint": "استلف من العشرات ثم من المئات.", "explain": "730 - 89 = 641", "vis": {"t": "board", "a": 730, "b": 89, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "متوسط ⭐"}, {"q": "أوجد ناتج الطرح بالطريقة الرأسية يا بطل:", "options": [760, 771, 770, 780], "ans": 770, "hint": "استلف من العشرات ثم من المئات.", "explain": "840 - 70 = 770", "vis": {"t": "board", "a": 840, "b": 70, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "840 - 70 = ?", "type": "أوجد الناتج بالطريقة الرأسية", "level": "متوسط ⭐"}, {"q": "تحدي: أوجد الناتج بالطريقة الرأسية يا بطل:", "options": [162, 172, 152, 163], "ans": 162, "hint": "استلف من العشرات ثم من المئات.", "explain": "260 - 98 = 162", "vis": {"t": "board", "a": 260, "b": 98, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "260 - 98 = ?", "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أوجد الناتج بالطريقة الرأسية يا بطل:", "options": [374, 385, 384, 394], "ans": 384, "hint": "استلف من العشرات ثم من المئات.", "explain": "470 - 86 = 384", "vis": {"t": "board", "a": 470, "b": 86, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "470 - 86 = ?", "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أكمل العدد الناقص:", "options": [97, 107, 87, 197], "ans": 97, "hint": "فكّر في قيمة كل خانة.", "explain": "580 - 97 = 483", "vis": null, "eq": "580 - ? = 483", "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "كان في حديقة 690 وردة، قُطف منها 79 وردة. كم بقي؟", "options": [601, 711, 611, 621], "ans": 611, "hint": "استلف من العشرات ثم من المئات.", "explain": "690 - 79 = 611", "vis": {"t": "board", "a": 690, "b": 79, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "تحدٍّ 🏆"}]}</script>
 <script>
 const DATA=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
@@ -235,7 +235,7 @@ function visHTML(item,showRes){
   let s='';
   [[v.a,v.la,0],[v.b,v.lb,1]].forEach(([val,lab,i])=>{const cx=i?398:142;
    s+=`<rect x="${cx-122}" y="35" width="244" height="170" rx="24" fill="${LGT[i]}" stroke="${PAL[i]}" stroke-width="5"/>`;
-   s+=`<text x="${cx}" y="128" font-size="54" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
+   s+=`<text x="${cx}" y="128" font-size="${String(val).length>5?36:54}" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
    if(lab)s+=`<text x="${cx}" y="178" font-size="27" font-weight="800" fill="#546e7a" text-anchor="middle">${lab}</text>`;});
   s+=`<circle cx="270" cy="120" r="42" fill="#fff8e1" stroke="#ffb300" stroke-width="5"/><text x="270" y="140" font-size="54" font-weight="900" fill="#e65100" text-anchor="middle">${v.sym||'?'}</text>`;
   out=svgWrap(s,'0 0 540 240');
@@ -292,7 +292,7 @@ const answers=new Array(DATA.items.length).fill(null);
 function render(){
  $('main').innerHTML=DATA.items.map((item,i)=>`
   <div class="card" id="card${i}">
-   <div class="center"><span class="tag">السؤال ${i+1} من ${DATA.items.length}</span></div>
+   <div class="center"><span class="tag">السؤال ${i+1} من ${DATA.items.length} • ${item.level} • ${item.type}</span></div>
    <div class="mission">${bidi(item.q)}</div>
    ${visHTML(item)}
    <div class="opts">${item.options.map((o,j)=>optHTML(item,j)).join('')}</div>

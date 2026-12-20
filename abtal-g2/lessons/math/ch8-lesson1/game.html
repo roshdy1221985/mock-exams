@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>➕ لعبة جمع المئات</title>
+<title>🚀 لعبة نقلة للمئات</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
+body{margin:0;overflow-x:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
 .wrap{max-width:560px;margin:0 auto;padding:14px 14px 34px}
 header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:21px;font-weight:800}
 .stars{color:#f9a825;letter-spacing:2px;font-size:22px}
@@ -64,8 +64,8 @@ h1{font-size:31px;text-align:center;margin:16px 0 2px;color:#1565c0;line-height:
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .pop{animation:pop .45s}
 @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
-table.tbl{width:100%;border-collapse:separate;border-spacing:5px}
-table.tbl td,table.tbl th{text-align:center;font-size:24px;font-weight:900;padding:13px 6px;border-radius:14px;background:#fff;border:3px solid #90caf9}
+table.tbl{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px}
+table.tbl td,table.tbl th{text-align:center;font-size:20px;font-weight:900;padding:11px 2px;overflow-wrap:break-word;border-radius:14px;background:#fff;border:3px solid #90caf9}
 table.tbl th{background:#1565c0;color:#fff;font-size:22px}
 table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 .steps div{direction:ltr;text-align:center;font-size:36px;font-weight:900;border-radius:18px;padding:12px 6px;margin:8px 0;white-space:nowrap;overflow-x:auto}
@@ -75,8 +75,8 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 <body>
 <div class="wrap">
 <header><span class="stars" id="stars"></span><span class="points" id="points"><span id="score">0</span> ⭐<span class="plus10" id="plus"></span></span></header>
-<h1>➕ لعبة جمع المئات</h1>
-<p class="sub">الجمع والطرح بالطريقة الرأسية - الجمع الرأسي بأعداد من 3 أرقام بدون نقل - العب واجمع النجوم يا بطل!</p>
+<h1>🚀 لعبة نقلة للمئات</h1>
+<p class="sub">الجمع والطرح بالطريقة الرأسية - الجمع والطرح بالطريقة الرأسية (الجزء 1) - سهل ثم متوسط ثم تحدٍّ - العب واجمع النجوم يا بطل!</p>
 <div class="progress"><div id="bar" style="width:0%"></div></div>
 <div id="main"><div class="card">
 <div class="center"><span class="tag" id="tag"></span></div>
@@ -88,7 +88,7 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 </div></div>
 <p class="footer">رياضيات - الصف الثاني الابتدائي - الجمع والطرح بالطريقة الرأسية - إعداد أ. رشدي سيد</p>
 </div>
-<script id="data" type="application/json">{"title": "لعبة جمع المئات", "items": [{"q": "اجمع رأسيًا يا بطل", "options": [386, 376, 486], "ans": 386, "hint": "آحاد 6 وعشرات 8 ومئات 3.", "explain": "234 + 152 = 386", "vis": {"t": "board", "a": 234, "b": 152, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null}, {"q": "نبدأ جمع 3 أرقام منين؟", "options": ["العشرات", "الآحاد", "المئات"], "ans": "الآحاد", "hint": "نفس السر دايمًا.", "explain": "نبدأ بالآحاد.", "vis": null, "eq": null}, {"q": "اجمع رأسيًا يا بطل", "options": [678, 788, 688], "ans": 688, "hint": "آحاد 8 وعشرات 8 ومئات 6.", "explain": "423 + 265 = 688", "vis": {"t": "board", "a": 423, "b": 265, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null}, {"q": "رقم المئات في الناتج كام؟", "options": [8, 9, 6], "ans": 8, "hint": "5 + 3 في المئات.", "explain": "542 + 354 = 896، فالمئات 8.", "vis": {"t": "board", "a": 542, "b": 354, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null}, {"q": "اجمع رأسيًا يا بطل", "options": [1035, 639, 675], "ans": 639, "hint": "الأربعة تحت الآحاد.", "explain": "635 + 4 = 639", "vis": {"t": "board", "a": 635, "b": 4, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null}, {"q": "اجمع رأسيًا يا بطل", "options": [578, 688, 588], "ans": 588, "hint": "آحاد 8 وعشرات 8 ومئات 5.", "explain": "361 + 227 = 588", "vis": {"t": "board", "a": 361, "b": 227, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null}, {"q": "رقم العشرات في الناتج كام؟", "options": [8, 6, 3], "ans": 8, "hint": "3 + 5 في العشرات.", "explain": "234 + 152 = 386، فالعشرات 8.", "vis": {"t": "board", "a": 234, "b": 152, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null}, {"q": "عندنا 425 قلم و263 قلم، كلهم كام؟", "options": [162, 688, 678], "ans": 688, "hint": "اجمع بيت بيت.", "explain": "425 + 263 = 688", "vis": null, "eq": "425 + 263 = ?"}]}</script>
+<script id="data" type="application/json">{"title": "لعبة نقلة للمئات", "items": [{"q": "أوجد ناتج الجمع بالطريقة الرأسية يا بطل:", "options": [138, 118, 129, 128], "ans": 128, "hint": "مجموع العشرات يتجاوز 9: انقل 1 لخانة المئات.", "explain": "76 + 52 = 128", "vis": {"t": "board", "a": 76, "b": 52, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "76 + 52 = ?", "type": "أوجد الناتج بالطريقة الرأسية", "level": "سهل 🌱"}, {"q": "أوجد ناتج الجمع بالطريقة الرأسية يا بطل:", "options": [116, 115, 125, 105], "ans": 115, "hint": "مجموع العشرات يتجاوز 9: انقل 1 لخانة المئات.", "explain": "68 + 47 = 115", "vis": {"t": "board", "a": 68, "b": 47, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "68 + 47 = ?", "type": "أوجد الناتج بالطريقة الرأسية", "level": "سهل 🌱"}, {"q": "أوجد ناتج الجمع بالطريقة الرأسية يا بطل:", "options": [131, 111, 122, 121], "ans": 121, "hint": "مجموع العشرات يتجاوز 9: انقل 1 لخانة المئات.", "explain": "85 + 36 = 121", "vis": {"t": "board", "a": 85, "b": 36, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "85 + 36 = ?", "type": "أوجد الناتج بالطريقة الرأسية", "level": "سهل 🌱"}, {"q": "صلّ كل عملية بناتجها الصحيح يا بطل:", "options": [136, 135, 145, 125], "ans": 135, "hint": "مجموع العشرات يتجاوز 9: انقل 1 لخانة المئات.", "explain": "77 + 58 = 135", "vis": {"t": "board", "a": 77, "b": 58, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "77 + 58 = ?", "type": "صلّ كل عملية بناتجها", "level": "متوسط ⭐"}, {"q": "صلّ كل عملية بناتجها الصحيح يا بطل:", "options": [133, 113, 124, 123], "ans": 123, "hint": "مجموع العشرات يتجاوز 9: انقل 1 لخانة المئات.", "explain": "94 + 29 = 123", "vis": {"t": "board", "a": 94, "b": 29, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "94 + 29 = ?", "type": "صلّ كل عملية بناتجها", "level": "متوسط ⭐"}, {"q": "في مدرسة 66 تلميذًا في الصف الأول و57 تلميذًا في الصف الثاني. كم تلميذًا في الصفين؟", "options": [223, 123, 133, 113], "ans": 123, "hint": "مجموع العشرات يتجاوز 9: انقل 1 لخانة المئات.", "explain": "66 + 57 = 123", "vis": {"t": "board", "a": 66, "b": 57, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "متوسط ⭐"}, {"q": "تحدي: أوجد الناتج بالطريقة الرأسية يا بطل:", "options": [157, 137, 148, 147], "ans": 147, "hint": "مجموع العشرات يتجاوز 9: انقل 1 لخانة المئات.", "explain": "79 + 68 = 147", "vis": {"t": "board", "a": 79, "b": 68, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "79 + 68 = ?", "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أوجد الناتج بالطريقة الرأسية يا بطل:", "options": [172, 171, 181, 161], "ans": 171, "hint": "مجموع العشرات يتجاوز 9: انقل 1 لخانة المئات.", "explain": "95 + 76 = 171", "vis": {"t": "board", "a": 95, "b": 76, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "95 + 76 = ?", "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أكمل العدد الناقص:", "options": [99, 79, 189, 89], "ans": 89, "hint": "فكّر في قيمة كل خانة.", "explain": "67 + 89 = 156", "vis": null, "eq": "67 + ? = 156", "type": "تحدي", "level": "تحدٍّ 🏆"}]}</script>
 <script>
 const DATA=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
@@ -242,7 +242,7 @@ function visHTML(item,showRes){
   let s='';
   [[v.a,v.la,0],[v.b,v.lb,1]].forEach(([val,lab,i])=>{const cx=i?398:142;
    s+=`<rect x="${cx-122}" y="35" width="244" height="170" rx="24" fill="${LGT[i]}" stroke="${PAL[i]}" stroke-width="5"/>`;
-   s+=`<text x="${cx}" y="128" font-size="54" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
+   s+=`<text x="${cx}" y="128" font-size="${String(val).length>5?36:54}" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
    if(lab)s+=`<text x="${cx}" y="178" font-size="27" font-weight="800" fill="#546e7a" text-anchor="middle">${lab}</text>`;});
   s+=`<circle cx="270" cy="120" r="42" fill="#fff8e1" stroke="#ffb300" stroke-width="5"/><text x="270" y="140" font-size="54" font-weight="900" fill="#e65100" text-anchor="middle">${v.sym||'?'}</text>`;
   out=svgWrap(s,'0 0 540 240');
@@ -299,7 +299,7 @@ let cur=0,score=0,stars=0,locked=false,triedWrong=false;
 function render(){
  locked=false;triedWrong=false;
  const item=DATA.items[cur];
- $('tag').textContent=`المهمة ${cur+1} من ${DATA.items.length}`;
+ $('tag').textContent=`المهمة ${cur+1} من ${DATA.items.length} • ${item.level} • ${item.type}`;
  $('bar').style.width=(cur/DATA.items.length*100)+'%';
  $('stars').textContent='★'.repeat(stars)+'☆'.repeat(Math.max(0,DATA.items.length-stars));
  $('score').firstChild.textContent=score;

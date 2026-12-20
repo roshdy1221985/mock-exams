@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>✏️ اختبار العلاقة بين الجمع والطرح والتحقق</title>
+<title>✏️ اختبار العلاقة بين الطرح والجمع</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
+body{margin:0;overflow-x:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
 .wrap{max-width:560px;margin:0 auto;padding:14px 14px 34px}
 header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:21px;font-weight:800}
 .stars{color:#f9a825;letter-spacing:2px;font-size:22px}
@@ -64,8 +64,8 @@ h1{font-size:31px;text-align:center;margin:16px 0 2px;color:#1565c0;line-height:
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .pop{animation:pop .45s}
 @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
-table.tbl{width:100%;border-collapse:separate;border-spacing:5px}
-table.tbl td,table.tbl th{text-align:center;font-size:24px;font-weight:900;padding:13px 6px;border-radius:14px;background:#fff;border:3px solid #90caf9}
+table.tbl{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px}
+table.tbl td,table.tbl th{text-align:center;font-size:20px;font-weight:900;padding:11px 2px;overflow-wrap:break-word;border-radius:14px;background:#fff;border:3px solid #90caf9}
 table.tbl th{background:#1565c0;color:#fff;font-size:22px}
 table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 .steps div{direction:ltr;text-align:center;font-size:36px;font-weight:900;border-radius:18px;padding:12px 6px;margin:8px 0;white-space:nowrap;overflow-x:auto}
@@ -74,14 +74,14 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 </head>
 <body>
 <div class="wrap">
-<header><span class="stars" id="stars"></span><span class="points">أجبت: <span id="answered">0 / 10</span></span></header>
-<h1>✏️ اختبار العلاقة بين الجمع والطرح والتحقق</h1>
-<p class="sub">الطرح الرأسي - جاوب على كل الأسئلة وبعدين سلّم يا بطل!</p>
+<header><span class="stars" id="stars"></span><span class="points">أجبت: <span id="answered">0 / 12</span></span></header>
+<h1>✏️ اختبار العلاقة بين الطرح والجمع</h1>
+<p class="sub">الطرح الرأسي - التحقق من الطرح بالجمع - سهل ثم متوسط ثم تحدٍّ - جاوب على كل الأسئلة وبعدين سلّم يا بطل!</p>
 <div class="progress"><div id="bar" style="width:0%"></div></div>
 <div id="main"></div>
 <p class="footer">رياضيات - الصف الثاني الابتدائي - الطرح الرأسي - إعداد أ. رشدي سيد</p>
 </div>
-<script id="data" type="application/json">{"title": "✏️ اختبار العلاقة بين الجمع والطرح والتحقق", "items": [{"q": "28 + 19 = 47، فـ 47 - 19 = كام؟", "options": [28, 19, 66], "ans": 28, "hint": "الطرح يعكس الجمع.", "explain": "47 - 19 = 28", "vis": null, "eq": "47 - 19 = ?"}, {"q": "28 + 19 = 47، فـ 47 - 28 = كام؟", "options": [75, 19, 28], "ans": 19, "hint": "عيلة الأعداد نفسها.", "explain": "47 - 28 = 19", "vis": null, "eq": "47 - 28 = ?"}, {"q": "نتحقق من 52 - 27 = 25 إزاي؟", "options": ["52 + 27 = 79", "27 - 25 = 2", "25 + 27 = 52"], "ans": "25 + 27 = 52", "hint": "الناتج زائد المطروح.", "explain": "25 + 27 = 52، فالحل صح.", "vis": null, "eq": null}, {"q": "العدد الناقص: ؟ + 37 = 62", "options": [25, 99, 37], "ans": 25, "hint": "62 - 37.", "explain": "62 - 37 = 25، فالناقص 25.", "vis": null, "eq": "? + 37 = 62"}, {"q": "العدد الناقص: 71 - ؟ = 38", "options": [38, 33, 109], "ans": 33, "hint": "71 - 38.", "explain": "71 - 38 = 33، فالناقص 33.", "vis": null, "eq": "71 - ? = 38"}, {"q": "أي واحدة تحقق صح من 80 - 45 = 35؟", "options": ["80 + 45 = 125", "45 - 35 = 10", "35 + 45 = 80"], "ans": "35 + 45 = 80", "hint": "الناتج زائد المطروح.", "explain": "35 + 45 = 80، فالحل صح.", "vis": null, "eq": null}, {"q": "36 + 27 = 63، فـ 63 - 27 = كام؟", "options": [36, 27, 90], "ans": 36, "hint": "الطرح يعكس الجمع.", "explain": "63 - 27 = 36", "vis": null, "eq": "63 - 27 = ?"}, {"q": "العدد الناقص: ؟ - 25 = 34", "options": [34, 59, 9], "ans": 59, "hint": "اجمع الناتج والمطروح: 34 + 25.", "explain": "34 + 25 = 59، فالناقص 59.", "vis": null, "eq": "? - 25 = 34"}, {"q": "الجمع والطرح علاقتهم إيه؟", "options": ["زي بعض بالضبط", "مالهمش علاقة", "عكس بعض"], "ans": "عكس بعض", "hint": "الطرح يرجّعنا للعدد الأول.", "explain": "الجمع والطرح عمليتان متعاكستان.", "vis": null, "eq": null}, {"q": "العدد الناقص: ؟ + 46 = 83", "options": [37, 129, 46], "ans": 37, "hint": "83 - 46.", "explain": "83 - 46 = 37، فالناقص 37.", "vis": null, "eq": "? + 46 = 83"}]}</script>
+<script id="data" type="application/json">{"title": "✏️ اختبار العلاقة بين الطرح والجمع", "items": [{"q": "أكمل التحقق بالجمع يا بطل:", "options": [53, 63, 43, 54], "ans": 53, "hint": "اجمع الناتج مع المطروح يرجع العدد الأول.", "explain": "53 - 27 = 26  ←  التحقق: 26 + 27 = 53", "vis": null, "eq": "53 - 27 = 26  ←  التحقق: 26 + 27 = ?", "type": "أكمل", "level": "سهل 🌱"}, {"q": "أكمل التحقق بالجمع يا بطل:", "options": [53, 64, 63, 73], "ans": 63, "hint": "اجمع الناتج مع المطروح يرجع العدد الأول.", "explain": "63 - 39 = 24  ←  التحقق: 24 + 39 = 63", "vis": null, "eq": "63 - 39 = 24  ←  التحقق: 24 + 39 = ?", "type": "أكمل", "level": "سهل 🌱"}, {"q": "أكمل التحقق بالجمع يا بطل:", "options": [74, 84, 64, 75], "ans": 74, "hint": "اجمع الناتج مع المطروح يرجع العدد الأول.", "explain": "74 - 49 = 25  ←  التحقق: 25 + 49 = 74", "vis": null, "eq": "74 - 49 = 25  ←  التحقق: 25 + 49 = ?", "type": "أكمل", "level": "سهل 🌱"}, {"q": "أكمل التحقق بالجمع يا بطل:", "options": [75, 86, 85, 95], "ans": 85, "hint": "اجمع الناتج مع المطروح يرجع العدد الأول.", "explain": "85 - 58 = 27  ←  التحقق: 27 + 58 = 85", "vis": null, "eq": "85 - 58 = 27  ←  التحقق: 27 + 58 = ?", "type": "أكمل", "level": "سهل 🌱"}, {"q": "صلّ عملية الطرح 91 - 64 بعملية الجمع اللي نتحقق بيها:", "options": ["27 + 64 = 91", "91 + 64 = 155", "27 + 91 = 118", "64 - 27 = 37"], "ans": "27 + 64 = 91", "hint": "الناتج + المطروح = العدد الأول.", "explain": "التحقق: 27 + 64 = 91", "vis": null, "eq": null, "type": "صلّ كل عملية بناتجها", "level": "متوسط ⭐"}, {"q": "صلّ عملية الطرح 72 - 45 بعملية الجمع اللي نتحقق بيها:", "options": ["27 + 72 = 99", "45 - 27 = 18", "27 + 45 = 72", "72 + 45 = 117"], "ans": "27 + 45 = 72", "hint": "الناتج + المطروح = العدد الأول.", "explain": "التحقق: 27 + 45 = 72", "vis": null, "eq": null, "type": "صلّ كل عملية بناتجها", "level": "متوسط ⭐"}, {"q": "في حديقة 84 وردة، قُطف منها 58 وردة. كم بقي؟ وتحقّق بالجمع. أوجد الباقي:", "options": [26, 36, 16, 27], "ans": 26, "hint": "اطرح ثم تحقق بجمع الناتج مع المقطوف.", "explain": "84 - 58 = 26، والتحقق 26 + 58 = 84", "vis": {"t": "board", "a": 84, "b": 58, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "متوسط ⭐"}, {"q": "اختر جملة التحقق الصحيحة لعملية 70 - 45 = 25:", "options": ["25 + 70 = 95", "45 - 25 = 20", "25 + 45 = 70", "70 + 45 = 115"], "ans": "25 + 45 = 70", "hint": "الناتج + المطروح = الأول.", "explain": "25 + 45 = 70", "vis": null, "eq": null, "type": "اختر الإجابة الصحيحة", "level": "متوسط ⭐"}, {"q": "تحدي: أكمل العدد الناقص مستخدمًا العلاقة بين الجمع والطرح:", "options": [95, 105, 85, 97], "ans": 95, "hint": "اجمع الناتج مع المطروح.", "explain": "95 - 67 = 28", "vis": null, "eq": "? - 67 = 28", "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أكمل العدد الناقص مستخدمًا العلاقة بين الجمع والطرح:", "options": [72, 84, 82, 92], "ans": 82, "hint": "اجمع الناتج مع المطروح.", "explain": "82 - 53 = 29", "vis": null, "eq": "? - 53 = 29", "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: إذا كان 73 - 48 = 25، فما ناتج 73 - 25؟", "options": [48, 58, 38, 49], "ans": 48, "hint": "العلاقة بين الجمع والطرح تبدّل المطروح والناتج.", "explain": "73 - 25 = 48", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "كان مع بطل 92 جنيهًا، دفع 75 جنيهًا. كم بقي؟", "options": [7, 18, 17, 27], "ans": 17, "hint": "اطرح وتحقّق بالجمع.", "explain": "92 - 75 = 17", "vis": {"t": "board", "a": 92, "b": 75, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "تحدٍّ 🏆"}]}</script>
 <script>
 const DATA=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
@@ -235,7 +235,7 @@ function visHTML(item,showRes){
   let s='';
   [[v.a,v.la,0],[v.b,v.lb,1]].forEach(([val,lab,i])=>{const cx=i?398:142;
    s+=`<rect x="${cx-122}" y="35" width="244" height="170" rx="24" fill="${LGT[i]}" stroke="${PAL[i]}" stroke-width="5"/>`;
-   s+=`<text x="${cx}" y="128" font-size="54" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
+   s+=`<text x="${cx}" y="128" font-size="${String(val).length>5?36:54}" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
    if(lab)s+=`<text x="${cx}" y="178" font-size="27" font-weight="800" fill="#546e7a" text-anchor="middle">${lab}</text>`;});
   s+=`<circle cx="270" cy="120" r="42" fill="#fff8e1" stroke="#ffb300" stroke-width="5"/><text x="270" y="140" font-size="54" font-weight="900" fill="#e65100" text-anchor="middle">${v.sym||'?'}</text>`;
   out=svgWrap(s,'0 0 540 240');
@@ -292,7 +292,7 @@ const answers=new Array(DATA.items.length).fill(null);
 function render(){
  $('main').innerHTML=DATA.items.map((item,i)=>`
   <div class="card" id="card${i}">
-   <div class="center"><span class="tag">السؤال ${i+1} من ${DATA.items.length}</span></div>
+   <div class="center"><span class="tag">السؤال ${i+1} من ${DATA.items.length} • ${item.level} • ${item.type}</span></div>
    <div class="mission">${bidi(item.q)}</div>
    ${visHTML(item)}
    <div class="opts">${item.options.map((o,j)=>optHTML(item,j)).join('')}</div>

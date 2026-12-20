@@ -6,7 +6,7 @@
 <title>💯 لعبة بطل المئات</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
+body{margin:0;overflow-x:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
 .wrap{max-width:560px;margin:0 auto;padding:14px 14px 34px}
 header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:21px;font-weight:800}
 .stars{color:#f9a825;letter-spacing:2px;font-size:22px}
@@ -64,8 +64,8 @@ h1{font-size:31px;text-align:center;margin:16px 0 2px;color:#1565c0;line-height:
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .pop{animation:pop .45s}
 @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
-table.tbl{width:100%;border-collapse:separate;border-spacing:5px}
-table.tbl td,table.tbl th{text-align:center;font-size:24px;font-weight:900;padding:13px 6px;border-radius:14px;background:#fff;border:3px solid #90caf9}
+table.tbl{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px}
+table.tbl td,table.tbl th{text-align:center;font-size:20px;font-weight:900;padding:11px 2px;overflow-wrap:break-word;border-radius:14px;background:#fff;border:3px solid #90caf9}
 table.tbl th{background:#1565c0;color:#fff;font-size:22px}
 table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 .steps div{direction:ltr;text-align:center;font-size:36px;font-weight:900;border-radius:18px;padding:12px 6px;margin:8px 0;white-space:nowrap;overflow-x:auto}
@@ -76,7 +76,7 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 <div class="wrap">
 <header><span class="stars" id="stars"></span><span class="points" id="points"><span id="score">0</span> ⭐<span class="plus10" id="plus"></span></span></header>
 <h1>💯 لعبة بطل المئات</h1>
-<p class="sub">أعداد أكبر من 100 - قراءة وكتابة الأعداد حتى 999 - العب واجمع النجوم يا بطل!</p>
+<p class="sub">أعداد أكبر من 100 - أعداد أكبر من 100 (الجزء الأول) - سهل ثم متوسط ثم تحدٍّ - العب واجمع النجوم يا بطل!</p>
 <div class="progress"><div id="bar" style="width:0%"></div></div>
 <div id="main"><div class="card">
 <div class="center"><span class="tag" id="tag"></span></div>
@@ -88,7 +88,7 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 </div></div>
 <p class="footer">رياضيات - الصف الثاني الابتدائي - أعداد أكبر من 100 - إعداد أ. رشدي سيد</p>
 </div>
-<script id="data" type="application/json">{"title": "لعبة بطل المئات", "items": [{"q": "العدد اللي في المكعبات كام يا بطل؟", "options": [354, 435, 345], "ans": 345, "hint": "عدّ المئات ثم العشرات ثم الآحاد.", "explain": "3 مئات و4 عشرات و5 آحاد، العدد 345.", "vis": {"t": "blocks", "h": 3, "tens": 4, "o": 5, "show_num": false}, "eq": null}, {"q": "رقم المئات في 562 كام؟", "options": [5, 6, 2], "ans": 5, "hint": "أول رقم من الشمال.", "explain": "المئات في 562 هي 5.", "vis": null, "eq": null}, {"q": "قيمة الرقم 4 في 345 كام؟", "options": [400, 40, 4], "ans": 40, "hint": "الأربعة في بيت العشرات.", "explain": "4 عشرات قيمتها 40.", "vis": null, "eq": null}, {"q": "345 تتفكك إزاي؟", "options": ["3 + 4 + 5", "300 + 4 + 5", "300 + 40 + 5"], "ans": "300 + 40 + 5", "hint": "كل رقم بقيمته.", "explain": "345 = 300 + 40 + 5", "vis": null, "eq": null}, {"q": "سبعمية تمانية وعشرين تتكتب كام؟", "options": [728, 782, 278], "ans": 728, "hint": "7 مئات و2 عشرات و8 آحاد.", "explain": "728", "vis": null, "eq": null}, {"q": "أكبر عدد من 3 خانات كام؟", "options": [100, 999, 900], "ans": 999, "hint": "تسعة في كل بيت.", "explain": "أكبر عدد من 3 خانات هو 999.", "vis": null, "eq": null}, {"q": "رقم العشرات في 473 كام؟", "options": [4, 3, 7], "ans": 7, "hint": "الرقم اللي في النص.", "explain": "العشرات في 473 هي 7.", "vis": null, "eq": null}, {"q": "العدد اللي في المكعبات كام؟", "options": [264, 246, 624], "ans": 264, "hint": "2 مئات و6 عشرات و4 آحاد.", "explain": "العدد 264.", "vis": {"t": "blocks", "h": 2, "tens": 6, "o": 4, "show_num": false}, "eq": null}]}</script>
+<script id="data" type="application/json">{"title": "لعبة بطل المئات", "items": [{"q": "لاحظ النماذج: ما العدد الذي تمثله؟", "options": [245, 225, 335, 235], "ans": 235, "hint": "عدّ المئات ثم العشرات ثم الآحاد.", "explain": "العدد 235.", "vis": {"t": "blocks", "h": 2, "tens": 3, "o": 5, "show_num": false}, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "لاحظ النماذج: ما العدد الذي تمثله؟", "options": [512, 412, 422, 402], "ans": 412, "hint": "عدّ المئات ثم العشرات ثم الآحاد.", "explain": "العدد 412.", "vis": {"t": "blocks", "h": 4, "tens": 1, "o": 2, "show_num": false}, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "أكمل: العدد 618 يتكون من ؟ مئات و1 عشرات و8 آحاد", "options": [7, 8, 9, 6], "ans": 6, "hint": "أول رقم من الشمال هو المئات.", "explain": "فيه 6 مئات.", "vis": {"t": "blocks", "h": 6, "tens": 1, "o": 8, "show_num": true}, "eq": null, "type": "أكمل", "level": "سهل 🌱"}, {"q": "أكمل: قيمة الرقم 3 في العدد 235 تساوي؟", "options": [235, 30, 3, 300], "ans": 30, "hint": "الرقم في خانة العشرات قيمته عشرات.", "explain": "قيمته 30.", "vis": {"t": "blocks", "h": 2, "tens": 3, "o": 5, "show_num": true}, "eq": null, "type": "أكمل", "level": "متوسط ⭐"}, {"q": "صلّ العدد أربعمائة واثنا عشر بكتابة بالأرقام:", "options": [422, 402, 512, 412], "ans": 412, "hint": "اكتب المئات والعشرات والآحاد بالترتيب.", "explain": "يكتب 412.", "vis": null, "eq": null, "type": "صلّ كل عملية بناتجها", "level": "متوسط ⭐"}, {"q": "في مكتبة 618 كتابًا. كم مائة كاملة في هذا العدد؟", "options": [9, 6, 7, 8], "ans": 6, "hint": "رقم المئات هو أول رقم.", "explain": "فيه 6 مئات.", "vis": null, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "متوسط ⭐"}, {"q": "تحدي: أكمل الصورة الممتدة: 235 = 200 + ? + 5", "options": [3, 300, 35, 30], "ans": 30, "hint": "جزء العشرات قيمته عشرات.", "explain": "الجزء الناقص 30.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أكبر عدد مكون من 3 أرقام هو؟", "options": [1000, 999, 900, 100], "ans": 999, "hint": "تسعة في كل خانة.", "explain": "أكبر عدد 999.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: العدد الذي يزيد عن 412 بمقدار 100 هو؟", "options": [522, 502, 612, 512], "ans": 512, "hint": "زود مائة واحدة في خانة المئات.", "explain": "412 + 100 = 512", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}]}</script>
 <script>
 const DATA=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
@@ -242,7 +242,7 @@ function visHTML(item,showRes){
   let s='';
   [[v.a,v.la,0],[v.b,v.lb,1]].forEach(([val,lab,i])=>{const cx=i?398:142;
    s+=`<rect x="${cx-122}" y="35" width="244" height="170" rx="24" fill="${LGT[i]}" stroke="${PAL[i]}" stroke-width="5"/>`;
-   s+=`<text x="${cx}" y="128" font-size="54" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
+   s+=`<text x="${cx}" y="128" font-size="${String(val).length>5?36:54}" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
    if(lab)s+=`<text x="${cx}" y="178" font-size="27" font-weight="800" fill="#546e7a" text-anchor="middle">${lab}</text>`;});
   s+=`<circle cx="270" cy="120" r="42" fill="#fff8e1" stroke="#ffb300" stroke-width="5"/><text x="270" y="140" font-size="54" font-weight="900" fill="#e65100" text-anchor="middle">${v.sym||'?'}</text>`;
   out=svgWrap(s,'0 0 540 240');
@@ -299,7 +299,7 @@ let cur=0,score=0,stars=0,locked=false,triedWrong=false;
 function render(){
  locked=false;triedWrong=false;
  const item=DATA.items[cur];
- $('tag').textContent=`المهمة ${cur+1} من ${DATA.items.length}`;
+ $('tag').textContent=`المهمة ${cur+1} من ${DATA.items.length} • ${item.level} • ${item.type}`;
  $('bar').style.width=(cur/DATA.items.length*100)+'%';
  $('stars').textContent='★'.repeat(stars)+'☆'.repeat(Math.max(0,DATA.items.length-stars));
  $('score').firstChild.textContent=score;

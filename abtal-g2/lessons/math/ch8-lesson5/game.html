@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🦸 لعبة الاستلاف الكبير</title>
+<title>🕳️ لعبة صفر العشرات</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
+body{margin:0;overflow-x:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
 .wrap{max-width:560px;margin:0 auto;padding:14px 14px 34px}
 header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:21px;font-weight:800}
 .stars{color:#f9a825;letter-spacing:2px;font-size:22px}
@@ -64,8 +64,8 @@ h1{font-size:31px;text-align:center;margin:16px 0 2px;color:#1565c0;line-height:
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .pop{animation:pop .45s}
 @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
-table.tbl{width:100%;border-collapse:separate;border-spacing:5px}
-table.tbl td,table.tbl th{text-align:center;font-size:24px;font-weight:900;padding:13px 6px;border-radius:14px;background:#fff;border:3px solid #90caf9}
+table.tbl{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px}
+table.tbl td,table.tbl th{text-align:center;font-size:20px;font-weight:900;padding:11px 2px;overflow-wrap:break-word;border-radius:14px;background:#fff;border:3px solid #90caf9}
 table.tbl th{background:#1565c0;color:#fff;font-size:22px}
 table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 .steps div{direction:ltr;text-align:center;font-size:36px;font-weight:900;border-radius:18px;padding:12px 6px;margin:8px 0;white-space:nowrap;overflow-x:auto}
@@ -75,8 +75,8 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 <body>
 <div class="wrap">
 <header><span class="stars" id="stars"></span><span class="points" id="points"><span id="score">0</span> ⭐<span class="plus10" id="plus"></span></span></header>
-<h1>🦸 لعبة الاستلاف الكبير</h1>
-<p class="sub">الجمع والطرح بالطريقة الرأسية - الطرح الرأسي مع الاستلاف من العشرات - العب واجمع النجوم يا بطل!</p>
+<h1>🕳️ لعبة صفر العشرات</h1>
+<p class="sub">الجمع والطرح بالطريقة الرأسية - الجمع والطرح بالطريقة الرأسية (الجزء 5) - سهل ثم متوسط ثم تحدٍّ - العب واجمع النجوم يا بطل!</p>
 <div class="progress"><div id="bar" style="width:0%"></div></div>
 <div id="main"><div class="card">
 <div class="center"><span class="tag" id="tag"></span></div>
@@ -88,7 +88,7 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 </div></div>
 <p class="footer">رياضيات - الصف الثاني الابتدائي - الجمع والطرح بالطريقة الرأسية - إعداد أ. رشدي سيد</p>
 </div>
-<script id="data" type="application/json">{"title": "لعبة الاستلاف الكبير", "items": [{"q": "الآحاد 3 أصغر من 8، نعمل إيه يا بطل؟", "options": ["نبدّل العددين", "نكتب صفر", "نستلف عشرة من العشرات"], "ans": "نستلف عشرة من العشرات", "hint": "الاستلاف الشجاع.", "explain": "نستلف عشرة من العشرات.", "vis": {"t": "board", "a": 463, "b": 128, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null}, {"q": "اطرح رأسيًا واستلف يا بطل", "options": [335, 345, 235], "ans": 335, "hint": "13 - 8 و5 - 2 و4 - 1.", "explain": "463 - 128 = 335", "vis": {"t": "board", "a": 463, "b": 128, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null}, {"q": "اطرح رأسيًا يا بطل", "options": [224, 324, 334], "ans": 324, "hint": "12 - 8 و6 - 4 و5 - 2.", "explain": "572 - 248 = 324", "vis": {"t": "board", "a": 572, "b": 248, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null}, {"q": "بعد الاستلاف، عشرات 463 تبقى كام؟", "options": [6, 7, 5], "ans": 5, "hint": "العشرة المستلفة تنقص من العشرات.", "explain": "6 - 1 = 5", "vis": null, "eq": null}, {"q": "اطرح رأسيًا يا بطل", "options": [414, 424, 314], "ans": 414, "hint": "11 - 7 و2 - 1 و6 - 2.", "explain": "631 - 217 = 414", "vis": {"t": "board", "a": 631, "b": 217, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null}, {"q": "رقم المئات في الناتج كام؟", "options": [5, 6, 8], "ans": 6, "hint": "8 - 2 في المئات.", "explain": "843 - 227 = 616، فالمئات 6.", "vis": {"t": "board", "a": 843, "b": 227, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null}, {"q": "اطرح رأسيًا يا بطل", "options": [626, 516, 616], "ans": 616, "hint": "13 - 7 و3 - 2 و8 - 2.", "explain": "843 - 227 = 616", "vis": {"t": "board", "a": 843, "b": 227, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null}, {"q": "عندنا 754 كرة، ادّينا صاحبنا 339. فاضل كام؟", "options": [415, 425, 1093], "ans": 415, "hint": "استلف من العشرات.", "explain": "754 - 339 = 415", "vis": null, "eq": "754 - 339 = ?"}]}</script>
+<script id="data" type="application/json">{"title": "لعبة صفر العشرات", "items": [{"q": "أوجد ناتج الطرح بالطريقة الرأسية يا بطل:", "options": [108, 88, 99, 98], "ans": 98, "hint": "العشرات صفر: استلف من المئات ثم من العشرات.", "explain": "106 - 8 = 98", "vis": {"t": "board", "a": 106, "b": 8, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "106 - 8 = ?", "type": "أوجد الناتج بالطريقة الرأسية", "level": "سهل 🌱"}, {"q": "أوجد ناتج الطرح بالطريقة الرأسية يا بطل:", "options": [169, 168, 178, 158], "ans": 168, "hint": "العشرات صفر: استلف من المئات ثم من العشرات.", "explain": "205 - 37 = 168", "vis": {"t": "board", "a": 205, "b": 37, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "205 - 37 = ?", "type": "أوجد الناتج بالطريقة الرأسية", "level": "سهل 🌱"}, {"q": "أوجد ناتج الطرح بالطريقة الرأسية يا بطل:", "options": [256, 236, 247, 246], "ans": 246, "hint": "العشرات صفر: استلف من المئات ثم من العشرات.", "explain": "304 - 58 = 246", "vis": {"t": "board", "a": 304, "b": 58, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "304 - 58 = ?", "type": "أوجد الناتج بالطريقة الرأسية", "level": "سهل 🌱"}, {"q": "صلّ كل عملية بناتجها الصحيح يا بطل:", "options": [417, 416, 426, 406], "ans": 416, "hint": "العشرات صفر: استلف من المئات ثم من العشرات.", "explain": "503 - 87 = 416", "vis": {"t": "board", "a": 503, "b": 87, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "503 - 87 = ?", "type": "صلّ كل عملية بناتجها", "level": "متوسط ⭐"}, {"q": "صلّ كل عملية بناتجها الصحيح يا بطل:", "options": [533, 513, 524, 523], "ans": 523, "hint": "العشرات صفر: استلف من المئات ثم من العشرات.", "explain": "601 - 78 = 523", "vis": {"t": "board", "a": 601, "b": 78, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "601 - 78 = ?", "type": "صلّ كل عملية بناتجها", "level": "متوسط ⭐"}, {"q": "في مكتبة 700 كتابًا، أُعير منها 45 كتابًا. كم كتابًا بقي؟", "options": [755, 655, 665, 645], "ans": 655, "hint": "العشرات صفر: استلف من المئات ثم من العشرات.", "explain": "700 - 45 = 655", "vis": {"t": "board", "a": 700, "b": 45, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "متوسط ⭐"}, {"q": "تحدي: أوجد الناتج بالطريقة الرأسية يا بطل:", "options": [247, 227, 238, 237], "ans": 237, "hint": "العشرات صفر: استلف من المئات ثم من العشرات.", "explain": "305 - 68 = 237", "vis": {"t": "board", "a": 305, "b": 68, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "305 - 68 = ?", "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أوجد الناتج بالطريقة الرأسية يا بطل:", "options": [326, 325, 335, 315], "ans": 325, "hint": "العشرات صفر: استلف من المئات ثم من العشرات.", "explain": "404 - 79 = 325", "vis": {"t": "board", "a": 404, "b": 79, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "404 - 79 = ?", "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أكمل العدد الناقص:", "options": [99, 79, 189, 89], "ans": 89, "hint": "فكّر في قيمة كل خانة.", "explain": "506 - 89 = 417", "vis": null, "eq": "506 - ? = 417", "type": "تحدي", "level": "تحدٍّ 🏆"}]}</script>
 <script>
 const DATA=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
@@ -242,7 +242,7 @@ function visHTML(item,showRes){
   let s='';
   [[v.a,v.la,0],[v.b,v.lb,1]].forEach(([val,lab,i])=>{const cx=i?398:142;
    s+=`<rect x="${cx-122}" y="35" width="244" height="170" rx="24" fill="${LGT[i]}" stroke="${PAL[i]}" stroke-width="5"/>`;
-   s+=`<text x="${cx}" y="128" font-size="54" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
+   s+=`<text x="${cx}" y="128" font-size="${String(val).length>5?36:54}" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
    if(lab)s+=`<text x="${cx}" y="178" font-size="27" font-weight="800" fill="#546e7a" text-anchor="middle">${lab}</text>`;});
   s+=`<circle cx="270" cy="120" r="42" fill="#fff8e1" stroke="#ffb300" stroke-width="5"/><text x="270" y="140" font-size="54" font-weight="900" fill="#e65100" text-anchor="middle">${v.sym||'?'}</text>`;
   out=svgWrap(s,'0 0 540 240');
@@ -299,7 +299,7 @@ let cur=0,score=0,stars=0,locked=false,triedWrong=false;
 function render(){
  locked=false;triedWrong=false;
  const item=DATA.items[cur];
- $('tag').textContent=`المهمة ${cur+1} من ${DATA.items.length}`;
+ $('tag').textContent=`المهمة ${cur+1} من ${DATA.items.length} • ${item.level} • ${item.type}`;
  $('bar').style.width=(cur/DATA.items.length*100)+'%';
  $('stars').textContent='★'.repeat(stars)+'☆'.repeat(Math.max(0,DATA.items.length-stars));
  $('score').firstChild.textContent=score;

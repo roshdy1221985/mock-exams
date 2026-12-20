@@ -3,480 +3,351 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>لعبة محقق الفواكه 🕵️ — الرسوم البيانية والجداول</title>
+<title>🕵️ لعبة محقق الفواكه</title>
 <style>
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238}
-  .wrap{max-width:560px;margin:0 auto;padding:14px 14px 40px}
-  header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:22px;font-weight:800}
-  .stars{color:#f9a825;letter-spacing:2px}
-  .points{background:#fff3e0;border:3px solid #ffb74d;border-radius:999px;padding:2px 14px}
-  h1{font-size:34px;text-align:center;margin:16px 0 4px;color:#1565c0}
-  .sub{text-align:center;font-size:20px;margin:0 0 14px;color:#455a64;font-weight:700}
-  .card{background:#fff;border-radius:26px;padding:20px 16px;box-shadow:0 6px 20px rgba(0,0,0,.13);margin-bottom:16px}
-  .mission{font-size:26px;font-weight:800;text-align:center;line-height:1.6;margin:4px 0 14px}
-  .detective{font-size:64px;text-align:center;line-height:1.1}
-  .levelTag{display:inline-block;background:#7e57c2;color:#fff;font-size:19px;font-weight:800;border-radius:999px;padding:4px 18px}
-  .center{text-align:center}
-  .basket{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;background:#fff8e1;border:4px dashed #ffb74d;border-radius:22px;padding:16px 10px;min-height:120px}
-  .fruit{font-size:58px;background:#fff;border:4px solid #e0e0e0;border-radius:20px;width:86px;height:86px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:transform .15s}
-  .fruit:active{transform:scale(.92)}
-  .fruit.counted{border-color:#43a047;background:#e8f5e9;transform:scale(1.05)}
-  .fruit .num{position:absolute;top:-14px;inset-inline-start:-10px;background:#e53935;color:#fff;font-size:22px;font-weight:900;width:38px;height:38px;border-radius:50%;display:none;align-items:center;justify-content:center;border:3px solid #fff}
-  .fruit.counted .num{display:flex}
-  .counter{font-size:30px;font-weight:900;text-align:center;margin:14px 0 4px;color:#2e7d32}
-  .bigbtn{display:block;width:100%;font-size:27px;font-weight:900;padding:18px;border:none;border-radius:22px;background:linear-gradient(180deg,#66bb6a,#43a047);color:#fff;cursor:pointer;box-shadow:0 6px 0 #2e7d32;margin-top:14px;font-family:inherit}
-  .bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #2e7d32}
-  .bigbtn.blue{background:linear-gradient(180deg,#42a5f5,#1e88e5);box-shadow:0 6px 0 #1565c0}
-  .bigbtn.orange{background:linear-gradient(180deg,#ffb74d,#fb8c00);box-shadow:0 6px 0 #e65100}
-  .opts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-  .opt{font-size:34px;font-weight:900;min-width:96px;padding:16px 10px;border:4px solid #90caf9;border-radius:22px;background:#e3f2fd;cursor:pointer;font-family:inherit;color:#0d47a1}
-  .opt:active{transform:scale(.94)}
-  .opt.right{background:#c8e6c9;border-color:#43a047;color:#1b5e20}
-  .opt.wrong{background:#ffcdd2;border-color:#e53935;color:#b71c1c;animation:shake .4s}
-  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
-  .feedback{font-size:27px;font-weight:900;text-align:center;min-height:42px;margin-top:14px}
-  .chart{display:flex;justify-content:space-between;align-items:flex-end;background:#fafafa;border:3px solid #e0e0e0;border-radius:20px;padding:16px 4px 10px;min-height:230px}
-  .col{display:flex;flex-direction:column;align-items:center;gap:6px}
-  .stack{display:flex;flex-direction:column-reverse;gap:2px;min-height:150px;justify-content:flex-start}
-  .stack span{font-size:38px;line-height:1.05;animation:pop .25s}
-  @keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}
-  .colLabel{font-size:21px;font-weight:900;border-top:5px solid #78909c;padding-top:6px;width:104px;text-align:center}
-  .plusminus{display:flex;gap:8px}
-  .pm{font-size:32px;font-weight:900;width:50px;height:58px;border-radius:18px;border:none;cursor:pointer;color:#fff;font-family:inherit}
-  .pm.plus{background:#43a047;box-shadow:0 4px 0 #2e7d32}
-  .pm.minus{background:#ef5350;box-shadow:0 4px 0 #b71c1c}
-  .pm:active{transform:translateY(3px);box-shadow:none}
-  table{width:100%;border-collapse:collapse;font-size:22px;font-weight:800;text-align:center}
-  td,th{border:3px solid #90caf9;padding:10px 6px;border-radius:8px}
-  th{background:#e3f2fd;color:#0d47a1}
-  .hidden{display:none!important}
-  .winStar{font-size:90px;text-align:center;animation:pop .5s}
-  .progress{display:flex;gap:8px;justify-content:center;margin:10px 0}
-  .dot{width:22px;height:22px;border-radius:50%;background:#cfd8dc;border:3px solid #fff}
-  .dot.done{background:#fdd835}
-  .dot.now{background:#42a5f5}
-
-  /* ===== احتفال الإجابة الصحيحة ===== */
-  #cheerBanner{position:fixed;top:24%;left:50%;width:max-content;transform:translate(-50%,-50%) scale(.4);z-index:10000;pointer-events:none;opacity:0;max-width:92vw;text-align:center;font-size:42px;font-weight:900;line-height:1.35;color:#fff;background:linear-gradient(135deg,#fb8c00,#e53935 55%,#8e24aa);border:5px solid #fff;border-radius:28px;padding:16px 26px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
-  #cheerBanner.big{font-size:50px;padding:22px 30px}
-  #cheerBanner.gentle{font-size:29px;background:linear-gradient(135deg,#42a5f5,#7e57c2)}
-  #cheerBanner.show{animation:cheerPop .5s cubic-bezier(.2,1.6,.4,1) forwards}
-  @keyframes cheerPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-4deg)}60%{opacity:1;transform:translate(-50%,-50%) scale(1.12) rotate(2deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
-  .confettiPiece{position:fixed;top:-24px;z-index:9998;pointer-events:none;animation:confettiFall linear forwards}
-  @keyframes confettiFall{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--drift),108vh) rotate(var(--spin));opacity:.85}}
-  .flyStar{position:fixed;z-index:9999;pointer-events:none;line-height:1;animation:starFly 1.25s ease-out forwards;text-shadow:0 3px 8px rgba(0,0,0,.25)}
-  @keyframes starFly{0%{transform:translate(-50%,-50%) scale(.4) rotate(0);opacity:1}70%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.6) rotate(330deg);opacity:0}}
-  .points{position:relative;display:inline-block;white-space:nowrap}
-  .points.jump{animation:pointsJump .6s cubic-bezier(.2,1.8,.4,1)}
-  @keyframes pointsJump{0%{transform:scale(1)}35%{transform:scale(1.5) rotate(-4deg)}65%{transform:scale(1.2) rotate(3deg)}100%{transform:scale(1)}}
-  .floatPlus{position:absolute;top:-14px;inset-inline-end:-10px;color:#2e7d32;font-size:24px;font-weight:900;pointer-events:none;animation:floatUp 1s ease-out forwards;text-shadow:0 2px 0 #fff}
-  @keyframes floatUp{0%{transform:translateY(6px) scale(.7);opacity:0}25%{opacity:1}100%{transform:translateY(-34px) scale(1.25);opacity:0}}
-  @media (prefers-reduced-motion:reduce){.confettiPiece,.flyStar{animation-duration:.01s}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow-x:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 34px}
+header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:21px;font-weight:800}
+.stars{color:#f9a825;letter-spacing:2px;font-size:22px}
+.points{background:#fff3e0;border:3px solid #ffb74d;border-radius:999px;padding:2px 16px;position:relative;transition:transform .25s}
+.points.jump{transform:scale(1.35) rotate(-3deg)}
+.plus10{position:absolute;top:-26px;inset-inline-start:8px;color:#2e7d32;font-size:24px;font-weight:900;opacity:0;pointer-events:none}
+.plus10.go{animation:rise 1s ease-out}
+@keyframes rise{0%{opacity:0;transform:translateY(8px)}30%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+h1{font-size:31px;text-align:center;margin:16px 0 2px;color:#1565c0;line-height:1.35}
+.sub{text-align:center;font-size:19px;margin:0 0 14px;color:#455a64;font-weight:700}
+.card{background:#fff;border-radius:26px;padding:20px 16px;box-shadow:0 6px 20px rgba(0,0,0,.13);margin-bottom:16px}
+.mission{font-size:25px;font-weight:800;text-align:center;line-height:1.65;margin:4px 0 12px}
+.hero{font-size:62px;text-align:center;line-height:1.15}
+.tag{display:inline-block;background:#7e57c2;color:#fff;font-size:18px;font-weight:800;border-radius:999px;padding:4px 18px}
+.center{text-align:center}
+.board{direction:ltr;display:flex;justify-content:center;margin:16px 0 4px}
+.board table{border-collapse:separate;border-spacing:6px}
+.board td{width:66px;height:66px;text-align:center;font-size:42px;font-weight:900;border-radius:16px;background:#e3f2fd;color:#1565c0;border:3px solid #90caf9;position:relative}
+.board td.head{height:40px;font-size:19px;background:#fff3e0;color:#e65100;border-color:#ffcc80}
+.board td.empty{background:#fafafa;border:3px dashed #cfd8dc}
+.board td.plus{background:#fff;border:none;color:#e65100;font-size:42px;width:40px}
+.board td.res{background:#fff8e1;border-color:#ffd54f;color:#ef6c00}
+.board td.res.ok{background:#e8f5e9;border-color:#66bb6a;color:#2e7d32}
+.board td.linecell{height:10px!important;font-size:0;line-height:0;padding:0;background:#455a64;border:none;border-radius:5px}
+.carry{position:absolute;top:-30px;inset-inline-start:2px;font-size:24px;color:#e53935;font-weight:900;background:#ffebee;border:3px solid #ef9a9a;border-radius:50%;min-width:38px;height:38px;line-height:32px;padding:0 4px}
+.eq{direction:ltr;text-align:center;font-size:42px;font-weight:900;color:#1565c0;background:#e3f2fd;border-radius:20px;padding:14px 8px;margin:12px 0;letter-spacing:1px;white-space:nowrap;overflow-x:auto}
+.vis{margin:10px 0}
+.vis svg{width:100%;height:auto;display:block}
+.opts{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+.opt{font-size:26px;font-weight:900;padding:18px 12px;border:4px solid #90caf9;background:#fff;border-radius:22px;cursor:pointer;color:#263238;font-family:inherit;line-height:1.45;transition:transform .15s,background .15s}
+.opt:active{transform:scale(.96)}
+.opt.num{direction:ltr;font-size:34px}
+.opt.sel{border-color:#7e57c2;background:#ede7f6}
+.opt.good{border-color:#43a047;background:#e8f5e9;color:#2e7d32}
+.opt.bad{border-color:#e53935;background:#ffebee;color:#c62828}
+.opt:disabled{cursor:default;opacity:.92}
+.feedback{min-height:44px;text-align:center;font-size:24px;font-weight:900;margin:14px 0 2px;line-height:1.55}
+.feedback.good{color:#2e7d32}.feedback.gentle{color:#ef6c00}
+.bigbtn{display:block;width:100%;font-size:27px;font-weight:900;padding:18px;border:none;border-radius:22px;background:#43a047;color:#fff;cursor:pointer;font-family:inherit;box-shadow:0 6px 16px rgba(67,160,71,.4);margin-top:14px}
+.bigbtn:active{transform:scale(.97)}
+.bigbtn.blue{background:#1565c0;box-shadow:0 6px 16px rgba(21,101,192,.4)}
+.progress{height:18px;background:#eceff1;border-radius:999px;overflow:hidden;margin:10px 0 4px}
+.progress>div{height:100%;background:linear-gradient(90deg,#ffb300,#ff8f00);border-radius:999px;transition:width .4s}
+.reviewItem{border:3px solid #eceff1;border-radius:20px;padding:14px;margin-bottom:14px}
+.reviewItem.ok{border-color:#a5d6a7;background:#f1f8e9}
+.reviewItem.no{border-color:#ef9a9a;background:#fff5f5}
+.reviewItem .rq{font-size:22px;font-weight:800;line-height:1.6}
+.reviewItem .ra{font-size:21px;font-weight:700;line-height:1.7;margin-top:6px}
+.footer{text-align:center;color:#78909c;font-size:16px;font-weight:700;margin-top:10px;line-height:1.7}
+.confetti{position:fixed;top:-20px;z-index:99;pointer-events:none;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.7}}
+.burstStar{position:fixed;z-index:99;pointer-events:none;color:#ffb300;font-weight:900;animation:burst 1.1s ease-out forwards}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.7) rotate(160deg)}}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.pop{animation:pop .45s}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+table.tbl{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px}
+table.tbl td,table.tbl th{text-align:center;font-size:20px;font-weight:900;padding:11px 2px;overflow-wrap:break-word;border-radius:14px;background:#fff;border:3px solid #90caf9}
+table.tbl th{background:#1565c0;color:#fff;font-size:22px}
+table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
+.steps div{direction:ltr;text-align:center;font-size:36px;font-weight:900;border-radius:18px;padding:12px 6px;margin:8px 0;white-space:nowrap;overflow-x:auto}
+.countgrid{text-align:center;font-size:44px;line-height:1.5;letter-spacing:6px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div class="stars" id="starsBar">☆☆☆</div>
-    <div>🕵️ محقق الفواكه</div>
-    <div class="points">⭐ <span id="points">0</span></div>
-  </header>
-  <h1>الرسوم البيانية والجداول</h1>
-  <p class="sub">رياضيات — الصف الثاني الابتدائي — الفصل الأول</p>
-  <div class="progress" id="progress"></div>
-
-  <!-- البداية -->
-  <section class="card" id="screen-start">
-    <div class="detective">🕵️🔍</div>
-    <p class="mission">أهلًا يا بطل! أنا محقق الفواكه.<br>سلة الفواكه اتلخبطت، ومهمتك تعدّ وترتّب!<br>عندك 3 مهمات قصيرة، وكل مهمة بنجمة ⭐</p>
-    <button class="bigbtn" onclick="startLevel(1)">ابدأ المهمة الأولى ▶</button>
-  </section>
-
-  <!-- المستوى 1: عدّ باللمس -->
-  <section class="card hidden" id="screen-1">
-    <div class="center"><span class="levelTag">المهمة 1 — عدّ باللمس 👆</span></div>
-    <p class="mission">المس كل تفاحة 🍎 عشان تعدّها.<br>وخلي بالك: ما تعدّش الموز 🍌!</p>
-    <div class="basket" id="basket1"></div>
-    <div class="counter" id="counter1">عدّينا: 0 تفاحة</div>
-    <div id="q1" class="hidden">
-      <p class="mission">برافو! كم عدد التفاح كله؟</p>
-      <div class="opts" id="opts1"></div>
-    </div>
-    <div class="feedback" id="fb1"></div>
-  </section>
-
-  <!-- المستوى 2: ابنِ الرسم -->
-  <section class="card hidden" id="screen-2">
-    <div class="center"><span class="levelTag">المهمة 2 — ابنِ الرسم المصور 📊</span></div>
-    <p class="mission">ده جدول الفواكه. ابنِ الرسم زي الجدول بالضبط!<br>المس ➕ عشان تزود صورة في العمود.</p>
-    <table>
-      <tr><th>الفاكهة</th><th>🍌 موز</th><th>🍊 برتقال</th><th>🍇 عنب</th></tr>
-      <tr><td>العدد</td><td>4</td><td>2</td><td>5</td></tr>
-    </table>
-    <div style="height:14px"></div>
-    <div class="chart" id="chart2"></div>
-    <button class="bigbtn blue" onclick="checkLevel2()">خلصت! شوف الرسم ✅</button>
-    <div class="feedback" id="fb2"></div>
-  </section>
-
-  <!-- المستوى 3: قارن -->
-  <section class="card hidden" id="screen-3">
-    <div class="center"><span class="levelTag">المهمة 3 — المحقق يقارن 🔍</span></div>
-    <p class="mission">بص على الرسم المصور وجاوب:</p>
-    <div class="chart" id="chart3"></div>
-    <p class="mission" id="q3text"></p>
-    <div class="opts" id="opts3"></div>
-    <div class="feedback" id="fb3"></div>
-  </section>
-
-  <!-- النهاية -->
-  <section class="card hidden" id="screen-end">
-    <div class="winStar">🏆</div>
-    <p class="mission" id="endText"></p>
-    <button class="bigbtn orange" onclick="location.reload()">العب من الأول 🔄</button>
-  </section>
+<header><span class="stars" id="stars"></span><span class="points" id="points"><span id="score">0</span> ⭐<span class="plus10" id="plus"></span></span></header>
+<h1>🕵️ لعبة محقق الفواكه</h1>
+<p class="sub">الرسوم البيانية والجداول - الرسوم البيانية والجداول - سهل ثم متوسط ثم تحدٍّ - العب واجمع النجوم يا بطل!</p>
+<div class="progress"><div id="bar" style="width:0%"></div></div>
+<div id="main"><div class="card">
+<div class="center"><span class="tag" id="tag"></span></div>
+<div class="mission" id="q"></div>
+<div id="visual"></div>
+<div class="opts" id="opts"></div>
+<div class="feedback" id="fb"></div>
+<button class="bigbtn" id="next" style="display:none"></button>
+</div></div>
+<p class="footer">رياضيات - الصف الثاني الابتدائي - الرسوم البيانية والجداول - إعداد أ. رشدي سيد</p>
 </div>
-
+<script id="data" type="application/json">{"title": "لعبة محقق الفواكه", "items": [{"q": "لاحظ الرسم المصور: كم عدد التفاح يا بطل؟", "options": [7, 5, 6, 4], "ans": 5, "hint": "عدّ صور التفاح واحدة واحدة.", "explain": "عدد التفاح 5.", "vis": {"t": "chart", "labels": ["تفاح", "موز", "برتقال", "عنب"], "values": [5, 3, 6, 4], "icons": ["🍎", "🍌", "🍊", "🍇"], "mode": "picto", "hl": null, "wide": true}, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "من الرسم: أي فاكهة عددها أقل؟", "options": ["تفاح", "برتقال", "عنب", "موز"], "ans": "موز", "hint": "أقصر عمود هو الأقل.", "explain": "الموز أقل عددًا.", "vis": {"t": "chart", "labels": ["تفاح", "موز", "برتقال", "عنب"], "values": [5, 3, 6, 4], "icons": ["🍎", "🍌", "🍊", "🍇"], "mode": "picto", "hl": null, "wide": true}, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "انقل العدد من الرسم إلى الجدول: عدد العنب = ؟", "options": [6, 4, 5, 3], "ans": 4, "hint": "عدّ صور العنب في الرسم.", "explain": "عدد العنب 4.", "vis": {"t": "table", "head": ["الفاكهة", "تفاح", "موز", "برتقال", "عنب"], "rows": [["العدد", 5, 3, 6, 4]], "hl": null, "wide": true}, "eq": null, "type": "أكمل", "level": "سهل 🌱"}, {"q": "مجموع التفاح والموز معًا = ؟", "options": [9, 7, 10, 8], "ans": 8, "hint": "اجمع العددين من الجدول.", "explain": "5 + 3 = 8", "vis": {"t": "table", "head": ["الفاكهة", "تفاح", "موز", "برتقال", "عنب"], "rows": [["العدد", 5, 3, 6, 4]], "hl": null, "wide": true}, "eq": null, "type": "أكمل", "level": "متوسط ⭐"}, {"q": "في سلة فاكهة: البرتقال أكثر من العنب بكم؟ اكتب العملية والإجابة.", "options": [5, 2, 3, 4], "ans": 2, "hint": "الفرق يعني نطرح الأصغر من الأكبر.", "explain": "6 - 4 = 2", "vis": {"t": "chart", "labels": ["تفاح", "موز", "برتقال", "عنب"], "values": [5, 3, 6, 4], "icons": ["🍎", "🍌", "🍊", "🍇"], "mode": "picto", "hl": null, "wide": true}, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "متوسط ⭐"}, {"q": "صلّ: عدد البرتقال في الجدول يساوي؟", "options": [7, 5, 8, 6], "ans": 6, "hint": "بص على خانة البرتقال.", "explain": "عدد البرتقال 6.", "vis": {"t": "table", "head": ["الفاكهة", "تفاح", "موز", "برتقال", "عنب"], "rows": [["العدد", 5, 3, 6, 4]], "hl": null, "wide": true}, "eq": null, "type": "صلّ كل عملية بناتجها", "level": "متوسط ⭐"}, {"q": "تحدي: لو أضفنا موزة واحدة، يصبح عدد الموز كم؟", "options": [6, 4, 5, 3], "ans": 4, "hint": "زود واحد على عدد الموز.", "explain": "3 + 1 = 4", "vis": {"t": "chart", "labels": ["تفاح", "موز", "برتقال", "عنب"], "values": [5, 3, 6, 4], "icons": ["🍎", "🍌", "🍊", "🍇"], "mode": "picto", "hl": null, "wide": true}, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أي فاكهتين لهما نفس العدد بعد إضافة موزة واحدة للموز؟", "options": ["التفاح والعنب", "البرتقال والموز", "التفاح والبرتقال", "الموز والعنب"], "ans": "الموز والعنب", "hint": "الموز يصبح 4 مثل العنب.", "explain": "الموز والعنب يصبحان 4 و4.", "vis": {"t": "chart", "labels": ["تفاح", "موز", "برتقال", "عنب"], "values": [5, 3, 6, 4], "icons": ["🍎", "🍌", "🍊", "🍇"], "mode": "picto", "hl": null, "wide": true}, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: الفرق بين أكثر فاكهة وأقل فاكهة = ؟", "options": [6, 3, 4, 5], "ans": 3, "hint": "اطرح الأقل من الأكثر.", "explain": "6 - 3 = 3", "vis": {"t": "chart", "labels": ["تفاح", "موز", "برتقال", "عنب"], "values": [5, 3, 6, 4], "icons": ["🍎", "🍌", "🍊", "🍇"], "mode": "picto", "hl": null, "wide": true}, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}]}</script>
 <script>
-const AR = n => String(n);
-let points = 0, stars = 0;
-let audioCtx = null;
-function beep(freq, dur=0.15){
-  try{
-    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
-    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-    o.frequency.value = freq; o.type = "sine";
-    g.gain.setValueAtTime(0.18, audioCtx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-    o.connect(g); g.connect(audioCtx.destination);
-    o.start(); o.stop(audioCtx.currentTime + dur);
-  }catch(e){}
+const DATA=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const bidi=s=>String(s).replace(/(\d+(?:\s*(?:[+\-<>=\u00d7:]|\bcm\b|\bmm\b|\bml\b|\bdl\b)\s*\d*)+(?:\s*(?:cm|mm|ml|dl|l))?)/g,'\u2066$1\u2069');
+let AC=null;
+function tone(f,t0,d,type='sine',v=.16){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+ const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;
+ g.gain.setValueAtTime(v,AC.currentTime+t0);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t0+d);
+ o.connect(g).connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+d);}catch(e){}}
+function cheerSound(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.32,'triangle',.18));tone(1319,.46,.45,'triangle',.16);}
+function gentleSound(){tone(392,0,.25,'sine',.1);tone(330,.18,.3,'sine',.1);}
+const PRAISE=['برافو يا بطل! 🎉','ممتاز يا بطل! ⭐','أحسنت! أنت نجم الرياضيات! 🌟','رائع يا بطل! 🏆','عبقري! كمل كده! 🚀'];
+const GENTLE=['قربت يا بطل! جرّب تاني 💪','مش دي، بس أنت تقدر! 🌈','فكّر شوية كمان يا بطل 🧠'];
+function celebrate(big){
+ const colors=['#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa','#ec407a'];
+ const n=big?140:70;
+ for(let i=0;i<n;i++){const c=document.createElement('div');c.className='confetti';
+  const s=7+Math.random()*9;c.style.width=s+'px';c.style.height=(s*.55)+'px';
+  c.style.left=Math.random()*100+'vw';c.style.background=colors[i%colors.length];
+  c.style.animationDuration=(1.4+Math.random()*1.4)+'s';c.style.animationDelay=(Math.random()*.35)+'s';
+  document.body.appendChild(c);setTimeout(()=>c.remove(),3400);}
+ for(let i=0;i<(big?26:14);i++){const s=document.createElement('div');s.className='burstStar';s.textContent='★';
+  s.style.left=(15+Math.random()*70)+'vw';s.style.top=(25+Math.random()*35)+'vh';
+  s.style.fontSize=(24+Math.random()*30)+'px';
+  s.style.setProperty('--dx',(Math.random()*260-130)+'px');s.style.setProperty('--dy',(Math.random()*-260-40)+'px');
+  document.body.appendChild(s);setTimeout(()=>s.remove(),1200);}
+ cheerSound();
+}
+const PAL=['#1565c0','#e65100','#2e7d32','#7e57c2','#d81b60','#00897b','#f9a825','#5d4037'];
+const LGT=['#e3f2fd','#fff3e0','#e8f5e9','#f3e5f5','#fce4ec','#e0f2f1','#fff8e1','#efebe9'];
+function boardHTML(v,showRes){
+ const a=String(v.a),b=String(v.b);
+ let res=v.res!==undefined&&v.res!==null?String(v.res):null;
+ if(res===null&&showRes!==undefined&&showRes!==null)res=String(showRes);
+ if(res===null&&/^\d+$/.test(a)&&/^\d+$/.test(b))res=String(v.op==='+'?+a+ +b:+a- +b);
+ const ncol=Math.max(a.length,b.length,res?res.length:2);
+ const pad=s=>s.padStart(ncol,' ');
+ const A=pad(a),B=pad(b),R=res?pad(res):'';
+ const names=['آحاد','عشرات','مئات','آلاف'];
+ const cell=(ch,cls)=>ch===' '?`<td class="empty"></td>`:`<td class="${cls||''}">${ch}</td>`;
+ let head='<tr><td class="plus"></td>',ra='<tr><td class="plus"></td>',rb=`<tr><td class="plus">${v.op}</td>`,rr='<tr><td class="plus"></td>';
+ for(let i=0;i<ncol;i++){
+  const col=ncol-1-i;
+  let ann='';
+  if((v.carry||[]).includes(col))ann='<span class="carry">1</span>';
+  if(v.ann&&v.ann[col]!==undefined)ann=`<span class="carry">${v.ann[col]}</span>`;
+  head+=`<td class="head">${names[col]}${ann}</td>`;
+  ra+=cell(A[i]);rb+=cell(B[i]);
+  if(res!==null&&(showRes!==undefined&&showRes!==null||v.res!==undefined&&v.res!==null||col<(v.stage||0)))
+    rr+=cell(R[i],'res '+(showRes!==undefined&&showRes!==null?'ok':''));
+  else rr+=`<td class="res">?</td>`;
+ }
+ return `<div class="board"><table>${head}</tr>${ra}</tr>${rb}</tr>
+  <tr><td class="linecell" style="background:transparent"></td><td colspan="${ncol}" class="linecell"></td></tr>
+  ${rr}</tr></table></div>`;
+}
+function svgWrap(inner,vb){return `<div class="vis"><svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${inner}</svg></div>`;}
+function visHTML(item,showRes){
+ const v=item.vis;
+ if(!v)return item.eq?`<div class="eq">${item.eq}</div>`:'';
+ let out='';
+ if(v.t==='board')out=boardHTML(v,showRes);
+ else if(v.t==='chart'){
+  const mx=Math.max(...v.values),W=520,H=330,base=270,top=45,n=v.labels.length,slot=(W-80)/n;
+  let s='';
+  for(let g=0;g<=mx;g++){const y=base-(base-top)*g/mx;
+   s+=`<line x1="55" y1="${y}" x2="${W-15}" y2="${y}" stroke="#cfd8dc" stroke-width="2"/><text x="30" y="${y+7}" font-size="21" font-weight="700" fill="#546e7a" text-anchor="middle">${g}</text>`;}
+  s+=`<line x1="55" y1="${base}" x2="${W-15}" y2="${base}" stroke="#546e7a" stroke-width="4"/>`;
+  const hls=Array.isArray(v.hl)?v.hl:(v.hl===null||v.hl===undefined?[]:[v.hl]);
+  v.labels.forEach((lab,i)=>{const cx=55+slot*(i+.5);
+   if(v.mode==='picto'){const ch=(base-top)/mx;
+    for(let k=0;k<v.values[i];k++)s+=`<text x="${cx}" y="${base-ch*(k+.5)+13}" font-size="34" text-anchor="middle">${v.icons[i]}</text>`;
+    if(hls.includes(i))s+=`<rect x="${cx-slot/2+6}" y="${top-18}" width="${slot-12}" height="${base-top+26}" rx="16" fill="none" stroke="#ffb300" stroke-width="6"/>`;
+   }else{const bh=(base-top)*v.values[i]/mx,bw=Math.min(86,slot*.58);
+    s+=`<rect x="${cx-bw/2}" y="${base-bh}" width="${bw}" height="${bh}" rx="10" fill="${PAL[i%8]}" ${hls.includes(i)?'stroke="#ffb300" stroke-width="7"':''}/>`;
+    s+=`<text x="${cx}" y="${base-bh-12}" font-size="30" font-weight="900" fill="${PAL[i%8]}" text-anchor="middle">${v.values[i]}</text>`;}
+   s+=`<text x="${cx}" y="${base+38}" font-size="26" font-weight="800" fill="#263238" text-anchor="middle">${lab}</text>`;});
+  out=svgWrap(s,`0 0 ${W} ${H}`);
+ }
+ else if(v.t==='table'){
+  let s='<table class="tbl"><tr>'+v.head.map(h=>`<th>${h}</th>`).join('')+'</tr>';
+  v.rows.forEach((row,r)=>{s+='<tr>'+row.map((c,ci)=>
+   `<td class="${v.hl&&v.hl[0]===r&&v.hl[1]===ci?'hl':''}">${bidi(c)}</td>`).join('')+'</tr>';});
+  out=`<div class="vis">${s}</table></div>`;
+ }
+ else if(v.t==='clock'){
+  const cx=170,cy=165,r=140;let s=`<circle cx="${cx}" cy="${cy}" r="${r+12}" fill="#fff3e0" stroke="#e65100" stroke-width="7"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff"/>`;
+  for(let i=0;i<60;i++){const a=(i*6-90)*Math.PI/180,big=i%5===0,r1=r-(big?22:11);
+   s+=`<line x1="${cx+r1*Math.cos(a)}" y1="${cy+r1*Math.sin(a)}" x2="${cx+(r-5)*Math.cos(a)}" y2="${cy+(r-5)*Math.sin(a)}" stroke="${big?'#263238':'#b0bec5'}" stroke-width="${big?5:2}"/>`;}
+  for(let i=1;i<=12;i++){const a=(i*30-90)*Math.PI/180;
+   s+=`<text x="${cx+(r-44)*Math.cos(a)}" y="${cy+(r-44)*Math.sin(a)+11}" font-size="32" font-weight="900" fill="#1565c0" text-anchor="middle">${i}</text>`;}
+  const ha=((v.h%12)+v.m/60)*30-90,ma=v.m*6-90;
+  s+=`<line x1="${cx}" y1="${cy}" x2="${cx+r*.52*Math.cos(ha*Math.PI/180)}" y2="${cy+r*.52*Math.sin(ha*Math.PI/180)}" stroke="#e53935" stroke-width="13" stroke-linecap="round"/>`;
+  s+=`<line x1="${cx}" y1="${cy}" x2="${cx+r*.78*Math.cos(ma*Math.PI/180)}" y2="${cy+r*.78*Math.sin(ma*Math.PI/180)}" stroke="#1565c0" stroke-width="8" stroke-linecap="round"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="13" fill="#fb8c00" stroke="#263238" stroke-width="3"/>`;
+  if(v.label)s+=`<text x="${cx}" y="352" font-size="32" font-weight="900" fill="#7e57c2" text-anchor="middle">${v.label}</text>`;
+  out=svgWrap(s,'0 0 340 370');
+ }
+ else if(v.t==='ruler'){
+  const W=540,x0=45,x1=495,ry=150,X=val=>x0+(x1-x0)*val/v.maxv;
+  let s=`<rect x="${X(v.start||0)}" y="55" width="${X((v.start||0)+v.length)-X(v.start||0)}" height="48" rx="14" fill="#ffcdd2" stroke="#d81b60" stroke-width="4"/>`;
+  if(v.label)s+=`<text x="${(X(v.start||0)+X((v.start||0)+v.length))/2}" y="90" font-size="27" font-weight="900" fill="#d81b60" text-anchor="middle">${v.label}</text>`;
+  s+=`<line x1="${X(v.start||0)}" y1="103" x2="${X(v.start||0)}" y2="${ry}" stroke="#d81b60" stroke-width="4"/><line x1="${X((v.start||0)+v.length)}" y1="103" x2="${X((v.start||0)+v.length)}" y2="${ry}" stroke="#d81b60" stroke-width="4"/>`;
+  s+=`<rect x="${x0-22}" y="${ry}" width="${x1-x0+44}" height="92" rx="14" fill="#fff8e1" stroke="#ffd54f" stroke-width="4"/>`;
+  const minor=v.unit==='cm'?10:1;
+  for(let i=0;i<=v.maxv*minor;i++){const val=i/minor,px=X(val);
+   if(v.unit==='cm'&&i%10===0){s+=`<line x1="${px}" y1="${ry}" x2="${px}" y2="${ry+44}" stroke="#263238" stroke-width="4"/><text x="${px}" y="${ry+76}" font-size="25" font-weight="800" text-anchor="middle">${val}</text>`;}
+   else if(v.unit==='cm'&&i%5===0)s+=`<line x1="${px}" y1="${ry}" x2="${px}" y2="${ry+32}" stroke="#546e7a" stroke-width="3"/>`;
+   else if(v.unit==='mm'){s+=`<line x1="${px}" y1="${ry}" x2="${px}" y2="${ry+36}" stroke="#263238" stroke-width="3"/><text x="${px}" y="${ry+72}" font-size="23" font-weight="800" text-anchor="middle">${i}</text>`;}
+   else s+=`<line x1="${px}" y1="${ry}" x2="${px}" y2="${ry+20}" stroke="#b0bec5" stroke-width="2"/>`;}
+  s+=`<text x="${x1}" y="36" font-size="30" font-weight="900" fill="#e65100" text-anchor="end">${v.unit}</text>`;
+  out=svgWrap(s,`0 0 ${W} 262`);
+ }
+ else if(v.t==='segments'){
+  const mx=Math.max(...v.items.map(i=>i[1]));let s='';
+  v.items.forEach((it,i)=>{const y=18+i*74,bw=290*it[1]/mx;
+   s+=`<text x="128" y="${y+40}" font-size="27" font-weight="800" fill="#263238" text-anchor="end">${it[0]}</text>`;
+   s+=`<rect x="140" y="${y}" width="${bw}" height="46" rx="12" fill="${PAL[i%8]}"/>`;
+   s+=`<text x="${150+bw}" y="${y+36}" font-size="28" font-weight="900" fill="${PAL[i%8]}">${it[1]} cm</text>`;});
+  out=svgWrap(s,`0 0 540 ${v.items.length*74+24}`);
+ }
+ else if(v.t==='blocks'){
+  let s='';
+  const grp=(x,lab)=>`<text x="${x}" y="34" font-size="26" font-weight="900" fill="#e65100" text-anchor="middle">${lab}</text>`;
+  if(v.h){s+=grp(88,'مئات');
+   for(let i=0;i<v.h;i++){const bx=12+(i%3)*54,by=52+Math.floor(i/3)*54;
+    s+=`<rect x="${bx}" y="${by}" width="48" height="48" rx="8" fill="#bbdefb" stroke="#1565c0" stroke-width="3"/>`;}}
+  if(v.tens){s+=grp(272,'عشرات');
+   for(let i=0;i<v.tens;i++){const bx=196+i*17;
+    s+=`<rect x="${bx}" y="52" width="13" height="150" rx="5" fill="#c8e6c9" stroke="#2e7d32" stroke-width="2"/>`;}}
+  if(v.o){s+=grp(438,'آحاد');
+   for(let i=0;i<v.o;i++){const bx=398+(i%3)*34,by=66+Math.floor(i/3)*34;
+    s+=`<circle cx="${bx}" cy="${by}" r="14" fill="#ffe0b2" stroke="#e65100" stroke-width="3"/>`;}}
+  if(v.show_num)s+=`<text x="270" y="262" font-size="52" font-weight="900" fill="#7e57c2" text-anchor="middle">${v.h*100+v.tens*10+v.o}</text>`;
+  out=svgWrap(s,'0 0 540 282');
+ }
+ else if(v.t==='numline'){
+  const W=540,lx=45,rx=480,ly=140,X=val=>lx+(rx-lx)*(val-v.lo)/(v.hi-v.lo);
+  let s=`<line x1="${lx-22}" y1="${ly}" x2="${rx+28}" y2="${ly}" stroke="#263238" stroke-width="5"/><polygon points="${rx+42},${ly} ${rx+16},${ly-12} ${rx+16},${ly+12}" fill="#263238"/>`;
+  for(let val=v.lo;val<=v.hi+1e-9;val+=v.step){const px=X(val);
+   s+=`<line x1="${px}" y1="${ly-15}" x2="${px}" y2="${ly+15}" stroke="#263238" stroke-width="4"/><text x="${px}" y="${ly+48}" font-size="25" font-weight="800" text-anchor="middle">${Math.round(val*100)/100}</text>`;}
+  (v.jumps||[]).forEach(j=>{const xa=X(j[0]),xb=X(j[1]);
+   s+=`<path d="M ${xa} ${ly-14} Q ${(xa+xb)/2} ${ly-105} ${xb} ${ly-14}" fill="none" stroke="#00897b" stroke-width="5"/>`;
+   if(j[2])s+=`<text x="${(xa+xb)/2}" y="${ly-82}" font-size="27" font-weight="900" fill="#00897b" text-anchor="middle">${j[2]}</text>`;});
+  (v.marks||[]).forEach(m=>{const px=X(m[0]);
+   s+=`<circle cx="${px}" cy="${ly}" r="14" fill="${m[2]?'#e53935':'#ffb300'}" stroke="#263238" stroke-width="3"/>`;
+   if(m[1])s+=`<text x="${px}" y="${ly-34}" font-size="27" font-weight="900" fill="${m[2]?'#e53935':'#7e57c2'}" text-anchor="middle">${m[1]}</text>`;});
+  out=svgWrap(s,`0 0 ${W} 205`);
+ }
+ else if(v.t==='compare'){
+  let s='';
+  [[v.a,v.la,0],[v.b,v.lb,1]].forEach(([val,lab,i])=>{const cx=i?398:142;
+   s+=`<rect x="${cx-122}" y="35" width="244" height="170" rx="24" fill="${LGT[i]}" stroke="${PAL[i]}" stroke-width="5"/>`;
+   s+=`<text x="${cx}" y="128" font-size="${String(val).length>5?36:54}" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
+   if(lab)s+=`<text x="${cx}" y="178" font-size="27" font-weight="800" fill="#546e7a" text-anchor="middle">${lab}</text>`;});
+  s+=`<circle cx="270" cy="120" r="42" fill="#fff8e1" stroke="#ffb300" stroke-width="5"/><text x="270" y="140" font-size="54" font-weight="900" fill="#e65100" text-anchor="middle">${v.sym||'?'}</text>`;
+  out=svgWrap(s,'0 0 540 240');
+ }
+ else if(v.t==='container'){
+  const n=v.items.length,slot=540/n;let s='';
+  v.items.forEach((it,i)=>{const cx=slot*(i+.5),jw=Math.min(150,slot*.62),jh=225,jy1=285,jy0=jy1-jh;
+   const fh=jh*Math.max(0,Math.min(1,it[1])),topw=jw*(.76+.24*(fh/jh));
+   s+=`<text x="${cx}" y="${jy0-18}" font-size="29" font-weight="900" fill="#263238" text-anchor="middle">${it[0]}</text>`;
+   s+=`<polygon points="${cx-jw/2},${jy0} ${cx+jw/2},${jy0} ${cx+jw*.38},${jy1} ${cx-jw*.38},${jy1}" fill="#eceff1"/>`;
+   if(fh>3)s+=`<polygon points="${cx-topw/2},${jy1-fh} ${cx+topw/2},${jy1-fh} ${cx+jw*.38},${jy1} ${cx-jw*.38},${jy1}" fill="#81d4fa"/>`;
+   s+=`<polyline points="${cx-jw/2},${jy0} ${cx-jw*.38},${jy1} ${cx+jw*.38},${jy1} ${cx+jw/2},${jy0}" fill="none" stroke="#546e7a" stroke-width="6"/>`;
+   if(it[2])s+=`<text x="${cx}" y="${jy1+42}" font-size="30" font-weight="900" fill="${PAL[i%8]}" text-anchor="middle">${it[2]}</text>`;});
+  out=svgWrap(s,'0 0 540 345');
+ }
+ else if(v.t==='steps'){
+  out='<div class="vis steps">'+v.lines.map((l,i)=>
+   `<div style="background:${LGT[i%8]};color:${PAL[i%8]};border:4px solid ${PAL[i%8]}">${l}</div>`).join('')+'</div>';
+ }
+ else if(v.t==='count'){
+  let icons='';for(let i=0;i<v.n;i++)icons+=v.icon+(i%5===4?'<br>':' ');
+  out=`<div class="vis"><div class="countgrid">${icons}</div>${v.label?`<div class="center" style="font-size:26px;font-weight:900;color:#7e57c2">${bidi(v.label)}</div>`:''}</div>`;
+ }
+ else if(v.t==='groups'){
+  const n=v.items.length,slot=540/n;let s='';
+  v.items.forEach((it,i)=>{const cx0=slot*i;
+   s+=`<text x="${cx0+slot/2}" y="36" font-size="29" font-weight="900" fill="#263238" text-anchor="middle">${it[0]}</text>`;
+   for(let k=0;k<it[1];k++){const cx=cx0+slot*(.16+.17*(k%5)),cy=88+58*Math.floor(k/5);
+    s+=`<text x="${cx}" y="${cy}" font-size="38" text-anchor="middle">${it[2]}</text>`;}
+   s+=`<text x="${cx0+slot/2}" y="292" font-size="42" font-weight="900" fill="${PAL[i%8]}" text-anchor="middle">${it[1]}</text>`;});
+  out=svgWrap(s,'0 0 540 312');
+ }
+ else if(v.t==='ten'){
+  let s='';
+  for(let i=0;i<10;i++){const cx=45+(i%5)*92,cy=18+Math.floor(i/5)*92,on=i<v.filled;
+   s+=`<rect x="${cx}" y="${cy}" width="84" height="84" rx="16" fill="${on?'#ffe0b2':'#fafafa'}" stroke="${on?'#e65100':'#cfd8dc'}" stroke-width="4"/>`;
+   if(on)s+=`<text x="${cx+42}" y="${cy+62}" font-size="50" text-anchor="middle">⭐</text>`;}
+  let y=215;
+  if(v.extra){s+=`<text x="270" y="${y}" font-size="26" font-weight="800" fill="#546e7a" text-anchor="middle">والباقي</text>`;
+   for(let i=0;i<v.extra;i++)s+=`<text x="${270-v.extra*30+i*60+30}" y="${y+58}" font-size="48" text-anchor="middle">⭐</text>`;
+   y+=78;}
+  if(v.label)s+=`<text x="270" y="${y+30}" font-size="32" font-weight="900" fill="#7e57c2" text-anchor="middle">${v.label}</text>`;
+  out=svgWrap(s,`0 0 540 ${y+52}`);
+ }
+ if(item.eq)out+=`<div class="eq">${item.eq}</div>`;
+ return out;
+}
+function optHTML(item,idx,cls,dis){
+ const o=item.options[idx];const num=typeof o==='number';
+ return `<button class="opt ${num?'num':''} ${cls||''}" data-i="${idx}" ${dis?'disabled':''}>${bidi(o)}</button>`;
 }
 
-/* ===== احتفال الإجابة الصحيحة: قصاصات + نجوم + صوت مولّد داخليًا ===== */
-const CHEER_PHRASES = ["أحسنت يا بطل! 🎉","رائع! 🌟","أنت نجم! ⭐","ممتاز! 🏆","برافو يا بطل! 👏","عبقري يا بطل! ✨"];
-let cheerIdx = 0, cheerTimer = null;
-function ensureAudio(){
-  try{
-    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
-    if(audioCtx.state === "suspended") audioCtx.resume();
-    return audioCtx;
-  }catch(e){ return null; }
+let cur=0,score=0,stars=0,locked=false,triedWrong=false;
+function render(){
+ locked=false;triedWrong=false;
+ const item=DATA.items[cur];
+ $('tag').textContent=`المهمة ${cur+1} من ${DATA.items.length} • ${item.level} • ${item.type}`;
+ $('bar').style.width=(cur/DATA.items.length*100)+'%';
+ $('stars').textContent='★'.repeat(stars)+'☆'.repeat(Math.max(0,DATA.items.length-stars));
+ $('score').firstChild.textContent=score;
+ $('q').textContent=bidi(item.q);
+ $('visual').innerHTML=visHTML(item);
+ $('opts').innerHTML=item.options.map((o,i)=>optHTML(item,i)).join('');
+ $('fb').textContent='';$('fb').className='feedback';
+ $('next').style.display='none';
+ document.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>pick(+btn.dataset.i,btn));
 }
-function clapSound(ctx, at){
-  const dur = 0.09, buf = ctx.createBuffer(1, ctx.sampleRate*dur, ctx.sampleRate);
-  const data = buf.getChannelData(0);
-  for(let i=0;i<data.length;i++) data[i] = (Math.random()*2-1) * (1 - i/data.length);
-  const src = ctx.createBufferSource(); src.buffer = buf;
-  const filter = ctx.createBiquadFilter(); filter.type = "bandpass"; filter.frequency.value = 1700; filter.Q.value = 0.9;
-  const g = ctx.createGain();
-  g.gain.setValueAtTime(0.5, at);
-  g.gain.exponentialRampToValueAtTime(0.001, at + dur);
-  src.connect(filter); filter.connect(g); g.connect(ctx.destination);
-  src.start(at);
+function pick(i,btn){
+ if(locked)return;
+ const item=DATA.items[cur];
+ if(item.options[i]===item.ans){
+  locked=true;btn.classList.add('good','pop');
+  document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  const gain=triedWrong?5:10;score+=gain;stars++;
+  $('score').firstChild.textContent=score;
+  $('stars').textContent='★'.repeat(stars)+'☆'.repeat(Math.max(0,DATA.items.length-stars));
+  const p=$('points');p.classList.remove('jump');void p.offsetWidth;p.classList.add('jump');
+  const plus=$('plus');plus.textContent='+'+gain;plus.classList.remove('go');void plus.offsetWidth;plus.classList.add('go');
+  $('fb').textContent=PRAISE[Math.floor(Math.random()*PRAISE.length)]+' '+bidi(item.explain);
+  $('fb').className='feedback good';
+  if(item.vis&&item.vis.t==='board'&&typeof item.ans==='number')
+    $('visual').innerHTML=visHTML(item,item.ans);
+  celebrate(false);
+  $('next').style.display='block';
+  $('next').textContent=cur===DATA.items.length-1?'شوف نتيجتك يا بطل 🏆':'المهمة اللي بعدها ←';
+ }else{
+  triedWrong=true;btn.classList.add('bad','shake');btn.disabled=true;
+  $('fb').textContent=GENTLE[Math.floor(Math.random()*GENTLE.length)]+' '+bidi(item.hint);
+  $('fb').className='feedback gentle';gentleSound();
+ }
 }
-function playCelebrationSound(big){
-  const ctx = ensureAudio(); if(!ctx) return;
-  const notes = big ? [523,659,784,1047,1319,1568,2093] : [659,784,1047,1319];
-  const t0 = ctx.currentTime + 0.02;
-  notes.forEach((f,i) => {
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = "triangle"; o.frequency.value = f;
-    const at = t0 + i*0.13;
-    g.gain.setValueAtTime(0.0001, at);
-    g.gain.exponentialRampToValueAtTime(0.22, at + 0.03);
-    g.gain.exponentialRampToValueAtTime(0.001, at + 0.42);
-    o.connect(g); g.connect(ctx.destination);
-    o.start(at); o.stop(at + 0.45);
-  });
-  const claps = big ? 14 : 7;
-  for(let i=0;i<claps;i++) clapSound(ctx, t0 + 0.08 + i*0.16 + Math.random()*0.05);
-}
-function playGentleSound(){
-  const ctx = ensureAudio(); if(!ctx) return;
-  [392,523].forEach((f,i) => {
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = "sine"; o.frequency.value = f;
-    const at = ctx.currentTime + i*0.16;
-    g.gain.setValueAtTime(0.0001, at);
-    g.gain.exponentialRampToValueAtTime(0.07, at + 0.04);
-    g.gain.exponentialRampToValueAtTime(0.001, at + 0.35);
-    o.connect(g); g.connect(ctx.destination);
-    o.start(at); o.stop(at + 0.4);
-  });
-}
-function spawnConfetti(count){
-  const colors = ["#e53935","#fb8c00","#fdd835","#43a047","#1e88e5","#8e24aa","#ec407a"];
-  for(let i=0;i<count;i++){
-    const p = document.createElement("div");
-    p.className = "confettiPiece";
-    const size = 8 + Math.random()*8;
-    p.style.left = (Math.random()*100) + "vw";
-    p.style.width = size + "px";
-    p.style.height = (size * (0.5 + Math.random())) + "px";
-    p.style.background = colors[i % colors.length];
-    p.style.borderRadius = Math.random() < 0.4 ? "50%" : "3px";
-    p.style.setProperty("--drift", ((Math.random()-0.5)*240) + "px");
-    p.style.setProperty("--spin", (540 + Math.random()*720) + "deg");
-    p.style.animationDuration = (1.7 + Math.random()*1.3) + "s";
-    p.style.animationDelay = (Math.random()*0.35) + "s";
-    document.body.appendChild(p);
-    setTimeout(() => p.remove(), 3800);
-  }
-}
-function spawnStars(count){
-  const glyphs = ["⭐","🌟","✨","💫"];
-  for(let i=0;i<count;i++){
-    const s = document.createElement("div");
-    s.className = "flyStar";
-    s.textContent = glyphs[i % glyphs.length];
-    const angle = (i / count) * Math.PI * 2 + Math.random()*0.5;
-    const dist = 110 + Math.random()*150;
-    s.style.left = "50vw"; s.style.top = "38vh";
-    s.style.fontSize = (26 + Math.random()*22) + "px";
-    s.style.setProperty("--dx", (Math.cos(angle)*dist) + "px");
-    s.style.setProperty("--dy", (Math.sin(angle)*dist - 40) + "px");
-    s.style.animationDelay = (Math.random()*0.15) + "s";
-    document.body.appendChild(s);
-    setTimeout(() => s.remove(), 1700);
-  }
-}
-function showCheerBanner(text, cls, holdMs){
-  let banner = document.getElementById("cheerBanner");
-  if(!banner){
-    banner = document.createElement("div");
-    banner.id = "cheerBanner";
-    banner.setAttribute("aria-live", "polite");
-    document.body.appendChild(banner);
-  }
-  banner.textContent = text;
-  banner.className = cls;
-  void banner.offsetWidth;
-  banner.classList.add("show");
-  clearTimeout(cheerTimer);
-  cheerTimer = setTimeout(() => { banner.classList.remove("show"); banner.style.opacity = "0"; }, holdMs);
-  banner.style.opacity = "";
-}
-function celebrate(big, phrase){
-  const text = phrase || CHEER_PHRASES[cheerIdx++ % CHEER_PHRASES.length];
-  showCheerBanner(text, big ? "big" : "", big ? 2600 : 1650);
-  spawnConfetti(big ? 150 : 60);
-  spawnStars(big ? 24 : 13);
-  playCelebrationSound(!!big);
-  if(big) setTimeout(() => { spawnConfetti(90); spawnStars(16); }, 650);
-}
-function gentleEncourage(phrase){
-  showCheerBanner(phrase || "قربت! حاول تاني يا بطل 💪", "gentle", 1500);
-  playGentleSound();
-}
-
-function addPoints(n){
-  points += n;
-  document.getElementById("points").textContent = AR(points);
-  const box = document.querySelector(".points");
-  box.classList.remove("jump"); void box.offsetWidth; box.classList.add("jump");
-  const plus = document.createElement("span");
-  plus.className = "floatPlus"; plus.textContent = "+" + AR(n);
-  box.appendChild(plus);
-  setTimeout(() => plus.remove(), 1050);
-}
-function awardStar(){
-  stars++;
-  document.getElementById("starsBar").textContent = "★".repeat(stars) + "☆".repeat(3-stars);
-  spawnStars(10);
-}
-function setProgress(level){
-  const p = document.getElementById("progress");
-  p.innerHTML = [1,2,3].map(i =>
-    `<div class="dot ${i<level?'done':i===level?'now':''}"></div>`).join("");
-}
-function show(id){
-  ["screen-start","screen-1","screen-2","screen-3","screen-end"]
-    .forEach(s => document.getElementById(s).classList.toggle("hidden", s!==id));
-  window.scrollTo(0,0);
-}
-function startLevel(n){
-  setProgress(n);
-  show("screen-"+n);
-  if(n===1) buildLevel1();
-  if(n===2) buildLevel2();
-  if(n===3) buildLevel3();
-}
-
-/* ---------- المستوى 1 ---------- */
-let countedApples = 0; const TOTAL_APPLES = 6;
-function buildLevel1(){
-  countedApples = 0;
-  const fruits = ["🍎","🍌","🍎","🍎","🍌","🍎","🍌","🍎","🍎"]; // 6 تفاحات و3 موزات
-  const basket = document.getElementById("basket1");
-  basket.innerHTML = "";
-  document.getElementById("counter1").textContent = "عدّينا: 0 تفاحة";
-  document.getElementById("q1").classList.add("hidden");
-  document.getElementById("fb1").textContent = "";
-  fruits.forEach(f => {
-    const b = document.createElement("button");
-    b.className = "fruit"; b.type = "button";
-    b.innerHTML = f + '<span class="num"></span>';
-    b.onclick = () => {
-      if(b.classList.contains("counted")) return;
-      if(f === "🍌"){
-        gentleEncourage("قربت! حاول تاني يا بطل 💪");
-        document.getElementById("fb1").textContent = "دي موزة 🍌! إحنا بنعدّ التفاح بس 🍎";
-        b.animate([{transform:"translateX(0)"},{transform:"translateX(7px)"},{transform:"translateX(-7px)"},{transform:"translateX(0)"}],{duration:350});
-        return;
-      }
-      countedApples++;
-      b.classList.add("counted");
-      b.querySelector(".num").textContent = AR(countedApples);
-      addPoints(2);
-      celebrate(false);
-      document.getElementById("counter1").textContent = "عدّينا: " + AR(countedApples) + " تفاحة";
-      document.getElementById("fb1").textContent = ["أحسنت! 👏","كمّل يا بطل! 💪","برافو! 🌟","رائع! 🎉","قربت تخلص! 🔍","خلصنا العدّ! 🏅"][countedApples-1];
-      if(countedApples === TOTAL_APPLES){
-        const opts = document.getElementById("opts1");
-        opts.innerHTML = "";
-        delete opts.dataset.done;
-        [5,6,7].forEach(v => {
-          const o = document.createElement("button");
-          o.className = "opt"; o.textContent = AR(v);
-          o.onclick = () => {
-            if(opts.dataset.done) return;
-            if(v === TOTAL_APPLES){
-              opts.dataset.done = "1";
-              o.classList.add("right"); addPoints(10); awardStar();
-              celebrate(true, "أحسنت يا بطل! نجمة للمحقق ⭐");
-              document.getElementById("fb1").textContent = "صح! التفاح 6 🍎 نجمة للمحقق ⭐";
-              setTimeout(()=>startLevel(2), 2400);
-            } else {
-              o.classList.add("wrong");
-              gentleEncourage("قربت! حاول تاني يا بطل 💪");
-              document.getElementById("fb1").textContent = "بص على الأرقام فوق التفاح وعدّ تاني 🔍";
-              setTimeout(()=>o.classList.remove("wrong"), 600);
-            }
-          };
-          opts.appendChild(o);
-        });
-        document.getElementById("q1").classList.remove("hidden");
-      }
-    };
-    basket.appendChild(b);
-  });
-}
-
-/* ---------- المستوى 2 ---------- */
-const target2 = [4,2,5];
-const fruits2 = [["🍌","موز"],["🍊","برتقال"],["🍇","عنب"]];
-let built2 = [0,0,0];
-function buildLevel2(){
-  level2Done = false;
-  built2 = [0,0,0];
-  document.getElementById("fb2").textContent = "";
-  renderChart2();
-}
-function renderChart2(){
-  const chart = document.getElementById("chart2");
-  chart.innerHTML = "";
-  fruits2.forEach(([emoji,name],i) => {
-    const col = document.createElement("div"); col.className = "col";
-    const stack = document.createElement("div"); stack.className = "stack";
-    for(let k=0;k<built2[i];k++){ const s=document.createElement("span"); s.textContent=emoji; stack.appendChild(s); }
-    const label = document.createElement("div"); label.className = "colLabel";
-    label.textContent = name + " " + AR(built2[i]);
-    const pm = document.createElement("div"); pm.className = "plusminus";
-    const plus = document.createElement("button"); plus.className="pm plus"; plus.textContent="+";
-    plus.onclick = () => { if(built2[i]<7){ built2[i]++; beep(600+built2[i]*50); renderChart2();
-      if(built2[i]===target2[i]) celebrate(false, "عمود " + name + " كمل! أحسنت يا بطل! 🎉");
-      else spawnStars(4); } };
-    const minus = document.createElement("button"); minus.className="pm minus"; minus.textContent="−";
-    minus.onclick = () => { if(built2[i]>0){ built2[i]--; beep(350); renderChart2();
-      if(built2[i]===target2[i]) celebrate(false, "عمود " + name + " كمل! أحسنت يا بطل! 🎉"); } };
-    pm.appendChild(plus); pm.appendChild(minus);
-    col.appendChild(stack); col.appendChild(label); col.appendChild(pm);
-    chart.appendChild(col);
-  });
-}
-let level2Done = false;
-function checkLevel2(){
-  if(level2Done) return;
-  const fb = document.getElementById("fb2");
-  if(built2.every((v,i)=>v===target2[i])){
-    level2Done = true;
-    addPoints(15); awardStar();
-    celebrate(true, "رائع! الرسم مطابق للجدول! 📊⭐");
-    fb.textContent = "الرسم مطابق للجدول بالضبط! 📊⭐";
-    setTimeout(()=>startLevel(3), 2400);
-  } else {
-    gentleEncourage("قربت! حاول تاني يا بطل 💪");
-    const wrong = fruits2.filter((f,i)=>built2[i]!==target2[i]).map(f=>f[1]).join(" و");
-    fb.textContent = "قريب! راجع عمود: " + wrong + " وقارنه بالجدول 🔍";
-  }
-}
-
-/* ---------- المستوى 3 ---------- */
-const data3 = [["🍓","فراولة",5],["🍐","كمثرى",3],["🍑","خوخ",4]];
-const questions3 = [
-  {q:"أي فاكهة هي الأكثر؟", opts:["🍓 فراولة","🍐 كمثرى","🍑 خوخ"], a:0, why:"عمود الفراولة أطول عمود: 5"},
-  {q:"أي فاكهة هي الأقل؟", opts:["🍓 فراولة","🍐 كمثرى","🍑 خوخ"], a:1, why:"عمود الكمثرى أقصر عمود: 3"},
-  {q:"الفراولة أكثر من الكمثرى بكام؟", opts:["1","2","3"], a:1, why:"5 − 3 = 2"}
-];
-let q3i = 0;
-function buildLevel3(){
-  q3i = 0;
-  const chart = document.getElementById("chart3");
-  chart.innerHTML = "";
-  data3.forEach(([emoji,name,count]) => {
-    const col = document.createElement("div"); col.className = "col";
-    const stack = document.createElement("div"); stack.className = "stack";
-    for(let k=0;k<count;k++){ const s=document.createElement("span"); s.textContent=emoji; stack.appendChild(s); }
-    const label = document.createElement("div"); label.className = "colLabel"; label.textContent = name;
-    col.appendChild(stack); col.appendChild(label);
-    chart.appendChild(col);
-  });
-  askQ3();
-}
-function askQ3(){
-  const item = questions3[q3i];
-  document.getElementById("q3text").textContent = item.q;
-  document.getElementById("fb3").textContent = "";
-  const opts = document.getElementById("opts3");
-  opts.innerHTML = "";
-  delete opts.dataset.done;
-  item.opts.forEach((text,i) => {
-    const o = document.createElement("button");
-    o.className = "opt"; o.style.fontSize = "26px"; o.textContent = text;
-    o.onclick = () => {
-      if(opts.dataset.done) return;
-      if(i === item.a){
-        opts.dataset.done = "1";
-        o.classList.add("right"); addPoints(10);
-        celebrate(q3i === questions3.length - 1);
-        document.getElementById("fb3").textContent = "صح! " + item.why + " 🎉";
-        q3i++;
-        setTimeout(() => {
-          if(q3i < questions3.length) askQ3();
-          else { awardStar(); finish(); }
-        }, 2000);
-      } else {
-        o.classList.add("wrong");
-        gentleEncourage("قربت! حاول تاني يا بطل 💪");
-        document.getElementById("fb3").textContent = "عدّ الصور في كل عمود وحاول تاني 🔍";
-        setTimeout(()=>o.classList.remove("wrong"), 600);
-      }
-    };
-    opts.appendChild(o);
-  });
-}
-function finish(){
-  setProgress(4);
-  document.getElementById("endText").innerHTML =
-    "مبروك يا محقق الفواكه! 🕵️🏆<br>جمعت " + AR(stars) + " نجوم و" + AR(points) + " نقطة!<br>اتعلمت تعدّ، وتبني رسمًا مصورًا من جدول، وتقارن بين الأعمدة.";
-  show("screen-end");
-  celebrate(true, "مبروك يا بطل! أنت محقق الفواكه! 🏆");
-  setTimeout(() => celebrate(true, "أنت نجم! ⭐⭐⭐"), 1400);
-}
-setProgress(0);
+$('next').onclick=()=>{
+ cur++;
+ if(cur<DATA.items.length){render();window.scrollTo(0,0);}
+ else{
+  $('bar').style.width='100%';
+  $('main').innerHTML=`<div class="card center pop"><div class="hero">🏆</div>
+   <div class="mission">برافو يا بطل! خلصت اللعبة كلها!</div>
+   <div style="font-size:30px;font-weight:900;color:#ef6c00">نقاطك: ${score} ⭐</div>
+   <div style="font-size:26px;color:#f9a825;letter-spacing:3px;margin:10px 0">${'★'.repeat(stars)}</div>
+   <button class="bigbtn" onclick="location.reload()">العب تاني 🔄</button></div>`;
+  celebrate(true);setTimeout(()=>celebrate(true),700);
+ }
+};
+render();
 </script>
-<footer style="text-align:center;padding:14px 10px 22px;color:#607d8b;font-size:15px;font-weight:700">إعداد أ. رشدي سيد</footer>
 </body>
 </html>

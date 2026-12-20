@@ -6,7 +6,7 @@
 <title>🕐 لعبة بطل الساعة</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
+body{margin:0;overflow-x:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
 .wrap{max-width:560px;margin:0 auto;padding:14px 14px 34px}
 header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:21px;font-weight:800}
 .stars{color:#f9a825;letter-spacing:2px;font-size:22px}
@@ -64,8 +64,8 @@ h1{font-size:31px;text-align:center;margin:16px 0 2px;color:#1565c0;line-height:
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .pop{animation:pop .45s}
 @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
-table.tbl{width:100%;border-collapse:separate;border-spacing:5px}
-table.tbl td,table.tbl th{text-align:center;font-size:24px;font-weight:900;padding:13px 6px;border-radius:14px;background:#fff;border:3px solid #90caf9}
+table.tbl{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px}
+table.tbl td,table.tbl th{text-align:center;font-size:20px;font-weight:900;padding:11px 2px;overflow-wrap:break-word;border-radius:14px;background:#fff;border:3px solid #90caf9}
 table.tbl th{background:#1565c0;color:#fff;font-size:22px}
 table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 .steps div{direction:ltr;text-align:center;font-size:36px;font-weight:900;border-radius:18px;padding:12px 6px;margin:8px 0;white-space:nowrap;overflow-x:auto}
@@ -76,7 +76,7 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 <div class="wrap">
 <header><span class="stars" id="stars"></span><span class="points" id="points"><span id="score">0</span> ⭐<span class="plus10" id="plus"></span></span></header>
 <h1>🕐 لعبة بطل الساعة</h1>
-<p class="sub">الوقت والمدة الزمنية - قراءة الساعة والدقائق - العب واجمع النجوم يا بطل!</p>
+<p class="sub">الوقت والمدة الزمنية - الوقت والمدة الزمنية (الجزء الأول) - سهل ثم متوسط ثم تحدٍّ - العب واجمع النجوم يا بطل!</p>
 <div class="progress"><div id="bar" style="width:0%"></div></div>
 <div id="main"><div class="card">
 <div class="center"><span class="tag" id="tag"></span></div>
@@ -88,7 +88,7 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 </div></div>
 <p class="footer">رياضيات - الصف الثاني الابتدائي - الوقت والمدة الزمنية - إعداد أ. رشدي سيد</p>
 </div>
-<script id="data" type="application/json">{"title": "لعبة بطل الساعة", "items": [{"q": "الساعة كام يا بطل؟", "options": ["3:30", "3:00", "12:15"], "ans": "3:00", "hint": "القصير على 3 والطويل على 12.", "explain": "القصير على 3 والطويل على 12، فالساعة 3:00.", "vis": {"t": "clock", "h": 3, "m": 0, "label": ""}, "eq": null}, {"q": "الساعة كام يا بطل؟", "options": ["6:20", "4:00", "4:30"], "ans": "4:30", "hint": "الطويل على 6 يعني والنصف.", "explain": "الساعة 4:30، أربعة ونصف.", "vis": {"t": "clock", "h": 4, "m": 30, "label": ""}, "eq": null}, {"q": "العقرب القصير بيقول إيه؟", "options": ["الساعات", "الدقائق", "الثواني"], "ans": "الساعات", "hint": "القصير الأحمر.", "explain": "العقرب القصير للساعات.", "vis": null, "eq": null}, {"q": "الساعة كام يا بطل؟", "options": ["2:45", "2:15", "3:10"], "ans": "2:15", "hint": "الطويل على 3 يعني والربع.", "explain": "الساعة 2:15، اتنين وربع.", "vis": {"t": "clock", "h": 2, "m": 15, "label": ""}, "eq": null}, {"q": "العقرب الطويل على 6 يعني كام دقيقة؟", "options": [6, 60, 30], "ans": 30, "hint": "النصف ساعة.", "explain": "النصف 30 دقيقة.", "vis": {"t": "clock", "h": 4, "m": 30, "label": ""}, "eq": null}, {"q": "الساعة كام يا بطل؟", "options": ["5:45", "9:25", "6:45"], "ans": "5:45", "hint": "الطويل على 9 يعني إلا ربع.", "explain": "الساعة 5:45، ستة إلا ربع.", "vis": {"t": "clock", "h": 5, "m": 45, "label": ""}, "eq": null}, {"q": "الساعة الكاملة فيها كام دقيقة؟", "options": [100, 60, 30], "ans": 60, "hint": "لفة كاملة للعقرب الطويل.", "explain": "الساعة 60 دقيقة.", "vis": null, "eq": null}, {"q": "الساعة كام يا بطل؟", "options": ["6:45", "9:00", "9:30"], "ans": "9:30", "hint": "القصير قرب من 10 والطويل على 6.", "explain": "الساعة 9:30، تسعة ونصف.", "vis": {"t": "clock", "h": 9, "m": 30, "label": ""}, "eq": null}]}</script>
+<script id="data" type="application/json">{"title": "لعبة بطل الساعة", "items": [{"q": "لاحظ الساعة: كم الوقت يا بطل؟", "options": ["4:00", "3:15", "2:00", "3:00"], "ans": "3:00", "hint": "العقرب القصير للساعات والطويل للدقائق.", "explain": "الوقت 3:00.", "vis": {"t": "clock", "h": 3, "m": 0, "label": ""}, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "لاحظ الساعة: كم الوقت يا بطل؟", "options": ["6:30", "7:30", "8:30", "7:45"], "ans": "7:30", "hint": "العقرب القصير للساعات والطويل للدقائق.", "explain": "الوقت 7:30.", "vis": {"t": "clock", "h": 7, "m": 30, "label": ""}, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "لاحظ الساعة: كم الوقت يا بطل؟", "options": ["10:15", "9:30", "8:15", "9:15"], "ans": "9:15", "hint": "العقرب القصير للساعات والطويل للدقائق.", "explain": "الوقت 9:15.", "vis": {"t": "clock", "h": 9, "m": 15, "label": ""}, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "أكمل يا بطل:", "options": [90, 60, 70, 50], "ans": 60, "hint": "فكّر في قيمة كل خانة.", "explain": "1 ساعة = 60 دقيقة", "vis": null, "eq": "1 ساعة = ? دقيقة", "type": "أكمل", "level": "متوسط ⭐"}, {"q": "أكمل: حوّل لعدد الدقائق:", "options": [100, 80, 120, 90], "ans": 90, "hint": "الساعة 60 دقيقة وزود 30.", "explain": "ساعة واحدة و30 دقيقة = 90 دقيقة", "vis": null, "eq": "ساعة واحدة و30 دقيقة = ? دقيقة", "type": "أكمل", "level": "متوسط ⭐"}, {"q": "بدأت حصة الساعة 8:00 وانتهت 8:45. ما مدة الحصة بالدقائق؟", "options": [15, 45, 30, 60], "ans": 45, "hint": "المدة هي الفرق بين الوقتين.", "explain": "من 8:00 إلى 8:45 مدة 45 دقيقة.", "vis": {"t": "clock", "h": 8, "m": 45, "label": ""}, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "متوسط ⭐"}, {"q": "تحدي: الوقت الآن 9:45. كم يكون الوقت بعد 15 دقيقة؟", "options": ["9:60", "10:15", "9:30", "10:00"], "ans": "10:00", "hint": "45 + 15 = 60 دقيقة تكمل ساعة.", "explain": "يصبح 10:00 بالضبط.", "vis": {"t": "clock", "h": 9, "m": 45, "label": ""}, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: خرج بطل من بيته 7:20 ووصل المدرسة 7:55. كم دقيقة استغرق الطريق؟", "options": [75, 35, 25, 45], "ans": 35, "hint": "اطرح الدقائق: 55 - 20.", "explain": "55 - 20 = 35 دقيقة.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أكمل التحويل:", "options": [40, 20, 45, 30], "ans": 30, "hint": "اطرح 60 دقيقة للساعة الكاملة.", "explain": "90 دقيقة = ساعة واحدة و30 دقيقة", "vis": null, "eq": "90 دقيقة = ساعة واحدة و? دقيقة", "type": "تحدي", "level": "تحدٍّ 🏆"}]}</script>
 <script>
 const DATA=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
@@ -242,7 +242,7 @@ function visHTML(item,showRes){
   let s='';
   [[v.a,v.la,0],[v.b,v.lb,1]].forEach(([val,lab,i])=>{const cx=i?398:142;
    s+=`<rect x="${cx-122}" y="35" width="244" height="170" rx="24" fill="${LGT[i]}" stroke="${PAL[i]}" stroke-width="5"/>`;
-   s+=`<text x="${cx}" y="128" font-size="54" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
+   s+=`<text x="${cx}" y="128" font-size="${String(val).length>5?36:54}" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
    if(lab)s+=`<text x="${cx}" y="178" font-size="27" font-weight="800" fill="#546e7a" text-anchor="middle">${lab}</text>`;});
   s+=`<circle cx="270" cy="120" r="42" fill="#fff8e1" stroke="#ffb300" stroke-width="5"/><text x="270" y="140" font-size="54" font-weight="900" fill="#e65100" text-anchor="middle">${v.sym||'?'}</text>`;
   out=svgWrap(s,'0 0 540 240');
@@ -299,7 +299,7 @@ let cur=0,score=0,stars=0,locked=false,triedWrong=false;
 function render(){
  locked=false;triedWrong=false;
  const item=DATA.items[cur];
- $('tag').textContent=`المهمة ${cur+1} من ${DATA.items.length}`;
+ $('tag').textContent=`المهمة ${cur+1} من ${DATA.items.length} • ${item.level} • ${item.type}`;
  $('bar').style.width=(cur/DATA.items.length*100)+'%';
  $('stars').textContent='★'.repeat(stars)+'☆'.repeat(Math.max(0,DATA.items.length-stars));
  $('score').firstChild.textContent=score;

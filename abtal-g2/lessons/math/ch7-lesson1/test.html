@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>✏️ اختبار وحدات السعة</title>
+<title>✏️ اختبار الديسيلتر (دسل) والسعة</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
+body{margin:0;overflow-x:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
 .wrap{max-width:560px;margin:0 auto;padding:14px 14px 34px}
 header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:21px;font-weight:800}
 .stars{color:#f9a825;letter-spacing:2px;font-size:22px}
@@ -64,8 +64,8 @@ h1{font-size:31px;text-align:center;margin:16px 0 2px;color:#1565c0;line-height:
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .pop{animation:pop .45s}
 @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
-table.tbl{width:100%;border-collapse:separate;border-spacing:5px}
-table.tbl td,table.tbl th{text-align:center;font-size:24px;font-weight:900;padding:13px 6px;border-radius:14px;background:#fff;border:3px solid #90caf9}
+table.tbl{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px}
+table.tbl td,table.tbl th{text-align:center;font-size:20px;font-weight:900;padding:11px 2px;overflow-wrap:break-word;border-radius:14px;background:#fff;border:3px solid #90caf9}
 table.tbl th{background:#1565c0;color:#fff;font-size:22px}
 table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 .steps div{direction:ltr;text-align:center;font-size:36px;font-weight:900;border-radius:18px;padding:12px 6px;margin:8px 0;white-space:nowrap;overflow-x:auto}
@@ -74,14 +74,14 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 </head>
 <body>
 <div class="wrap">
-<header><span class="stars" id="stars"></span><span class="points">أجبت: <span id="answered">0 / 10</span></span></header>
-<h1>✏️ اختبار وحدات السعة</h1>
-<p class="sub">وحدات السعة - جاوب على كل الأسئلة وبعدين سلّم يا بطل!</p>
+<header><span class="stars" id="stars"></span><span class="points">أجبت: <span id="answered">0 / 12</span></span></header>
+<h1>✏️ اختبار الديسيلتر (دسل) والسعة</h1>
+<p class="sub">وحدات السعة - قياس السعة بكوب القياس 1 ديسيلتر - سهل ثم متوسط ثم تحدٍّ - جاوب على كل الأسئلة وبعدين سلّم يا بطل!</p>
 <div class="progress"><div id="bar" style="width:0%"></div></div>
 <div id="main"></div>
 <p class="footer">رياضيات - الصف الثاني الابتدائي - وحدات السعة - إعداد أ. رشدي سيد</p>
 </div>
-<script id="data" type="application/json">{"title": "✏️ اختبار وحدات السعة", "items": [{"q": "أيهما سعته أكبر: الجردل ولا الكوباية؟", "options": ["الكوباية", "زي بعض", "الجردل"], "ans": "الجردل", "hint": "الجردل يشيل أكتر بكتير.", "explain": "الجردل سعته أكبر.", "vis": null, "eq": null}, {"q": "زجاجة اتملت بـ3 أكواب، سعتها كام؟", "options": ["3 أكواب", "1 كوباية", "6 أكواب"], "ans": "3 أكواب", "hint": "عدّ الأكواب.", "explain": "سعة الزجاجة 3 أكواب.", "vis": null, "eq": null}, {"q": "الإناء المليان على آخره وصل لإيه؟", "options": ["ولا حاجة", "سعته الكاملة", "نص سعته"], "ans": "سعته الكاملة", "hint": "مليان على آخره.", "explain": "وصل لسعته الكاملة.", "vis": null, "eq": null}, {"q": "إبريق 8 أكواب وزجاجة 5 أكواب، الفرق كام كوباية؟", "options": [13, 5, 3], "ans": 3, "hint": "8 - 5.", "explain": "8 - 5 = 3 أكواب.", "vis": null, "eq": null}, {"q": "رتّب من الأصغر: كوباية وإبريق وملعقة، الأول إيه؟", "options": ["الملعقة", "الكوباية", "الإبريق"], "ans": "الملعقة", "hint": "أصغر سعة الأول.", "explain": "الملعقة ثم الكوباية ثم الإبريق.", "vis": null, "eq": null}, {"q": "إبريق سعته 7 أكواب، صبينا 3، فاضل كام؟", "options": [7, 4, 10], "ans": 4, "hint": "7 - 3.", "explain": "7 - 3 = 4 أكواب.", "vis": null, "eq": null}, {"q": "ليه منخدعش بطول الإناء؟", "options": ["الطويل دايمًا أكبر", "مش مهم", "الرفيع ممكن يشيل أقل"], "ans": "الرفيع ممكن يشيل أقل", "hint": "العرض بيفرق كمان.", "explain": "الطويل الرفيع قد يشيل أقل من القصير العريض.", "vis": null, "eq": null}, {"q": "أيهما سعته أصغر: الإبريق ولا الكوباية؟", "options": ["الكوباية", "الإبريق", "زي بعض"], "ans": "الكوباية", "hint": "الكوباية أصغر.", "explain": "الكوباية سعتها أصغر.", "vis": null, "eq": null}, {"q": "حلة اتملت بـ12 كوباية، سعتها كام؟", "options": ["2 كوباية", "12 كوباية", "6 أكواب"], "ans": "12 كوباية", "hint": "عدّ الأكواب اللي ملتها.", "explain": "سعة الحلة 12 كوباية.", "vis": null, "eq": null}, {"q": "زجاجتين كل واحدة 4 أكواب، مع بعض كام كوباية؟", "options": [0, 4, 8], "ans": 8, "hint": "4 + 4.", "explain": "4 + 4 = 8 أكواب.", "vis": null, "eq": null}]}</script>
+<script id="data" type="application/json">{"title": "✏️ اختبار الديسيلتر (دسل) والسعة", "items": [{"q": "زجاجة تسع 5 أكواب قياس، كل كوب 1 ديسيلتر. ما سعة الزجاجة؟", "options": ["5 ديسيلتر", "5 لتر", "1 ديسيلتر", "50 ديسيلتر"], "ans": "5 ديسيلتر", "hint": "عدّ الأكواب: كل كوب ديسيلتر.", "explain": "السعة 5 ديسيلتر.", "vis": {"t": "container", "items": [["زجاجة", 0.8, "5 أكواب"]]}, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "أكمل: وحدة قياس السعة بكوب القياس الصغير تسمى؟", "options": ["السنتيمتر", "الدقيقة", "الديسيلتر (دسل)", "المليمتر"], "ans": "الديسيلتر (دسل)", "hint": "كوب القياس سعته 1 دسل.", "explain": "تسمى الديسيلتر.", "vis": null, "eq": null, "type": "أكمل", "level": "سهل 🌱"}, {"q": "إناء أ يسع 7 ديسيلتر وإناء ب يسع 4 ديسيلتر. أيهما أكبر سعة؟", "options": ["إناء أ", "إناء ب", "متساويان", "لا نعرف"], "ans": "إناء أ", "hint": "العدد الأكبر سعته أكبر.", "explain": "إناء أ أكبر سعة.", "vis": {"t": "container", "items": [["أ", 0.9, "7 دسل"], ["ب", 0.5, "4 دسل"]]}, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "أكمل: إبريق يسع 8 أكواب قياس، سعته ؟ ديسيلتر", "options": [1, 18, 8, 80], "ans": 8, "hint": "كل كوب ديسيلتر واحد.", "explain": "سعته 8 ديسيلتر.", "vis": null, "eq": null, "type": "أكمل", "level": "سهل 🌱"}, {"q": "زجاجة سعتها 9 ديسيلتر وأخرى 6 ديسيلتر. بكم تزيد الأولى عن الثانية؟", "options": [3, 15, 2, 4], "ans": 3, "hint": "اطرح: 9 - 6.", "explain": "تزيد بمقدار 3 ديسيلتر.", "vis": null, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "متوسط ⭐"}, {"q": "صلّ: إناء يسع 10 أكواب قياس سعته؟", "options": ["1 ديسيلتر", "100 ديسيلتر", "10 ديسيلتر", "10 لتر"], "ans": "10 ديسيلتر", "hint": "10 أكواب × 1 دسل.", "explain": "سعته 10 ديسيلتر.", "vis": null, "eq": null, "type": "صلّ كل عملية بناتجها", "level": "متوسط ⭐"}, {"q": "رتّب في ذهنك من الأقل سعة: 3 دسل، 8 دسل، 5 دسل. الأقل هو؟", "options": ["3 ديسيلتر", "8 ديسيلتر", "5 ديسيلتر", "كلها متساوية"], "ans": "3 ديسيلتر", "hint": "العدد الأصغر هو الأقل.", "explain": "الأقل 3 ديسيلتر.", "vis": {"t": "container", "items": [["أ", 0.3, "3 دسل"], ["ب", 0.8, "8 دسل"], ["ج", 0.5, "5 دسل"]]}, "eq": null, "type": "لاحظ ثم أجب", "level": "متوسط ⭐"}, {"q": "صببنا 4 ديسيلتر ماء في إناء سعته 9 ديسيلتر. كم ديسيلترًا يتبقى ليمتلئ؟", "options": [4, 6, 5, 13], "ans": 5, "hint": "اطرح: 9 - 4.", "explain": "يتبقى 5 ديسيلتر.", "vis": null, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "متوسط ⭐"}, {"q": "تحدي: إناءان سعتهما 7 دسل و5 دسل. كم سعتهما معًا؟", "options": ["12 ديسيلتر", "2 ديسيلتر", "35 ديسيلتر", "12 لتر"], "ans": "12 ديسيلتر", "hint": "اجمع: 7 + 5.", "explain": "معًا 12 ديسيلتر.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أي سعة أكبر: 12 ديسيلتر أم 9 ديسيلتر؟", "options": ["متساويتان", "لا نعرف", "12 ديسيلتر", "9 ديسيلتر"], "ans": "12 ديسيلتر", "hint": "قارن العددين.", "explain": "12 ديسيلتر أكبر.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: زجاجة سعتها 15 ديسيلتر، ملأنا منها 6 ديسيلتر. كم بقي فارغًا؟", "options": [9, 21, 8, 10], "ans": 9, "hint": "15 - 6 = 9.", "explain": "بقي 9 ديسيلتر.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "عندنا 3 زجاجات سعة كل واحدة 4 ديسيلتر. كم سعتها كلها؟", "options": ["12 لتر", "34 ديسيلتر", "12 ديسيلتر", "7 ديسيلتر"], "ans": "12 ديسيلتر", "hint": "4 + 4 + 4 = 12.", "explain": "سعتها 12 ديسيلتر.", "vis": null, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "تحدٍّ 🏆"}]}</script>
 <script>
 const DATA=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
@@ -235,7 +235,7 @@ function visHTML(item,showRes){
   let s='';
   [[v.a,v.la,0],[v.b,v.lb,1]].forEach(([val,lab,i])=>{const cx=i?398:142;
    s+=`<rect x="${cx-122}" y="35" width="244" height="170" rx="24" fill="${LGT[i]}" stroke="${PAL[i]}" stroke-width="5"/>`;
-   s+=`<text x="${cx}" y="128" font-size="54" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
+   s+=`<text x="${cx}" y="128" font-size="${String(val).length>5?36:54}" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
    if(lab)s+=`<text x="${cx}" y="178" font-size="27" font-weight="800" fill="#546e7a" text-anchor="middle">${lab}</text>`;});
   s+=`<circle cx="270" cy="120" r="42" fill="#fff8e1" stroke="#ffb300" stroke-width="5"/><text x="270" y="140" font-size="54" font-weight="900" fill="#e65100" text-anchor="middle">${v.sym||'?'}</text>`;
   out=svgWrap(s,'0 0 540 240');
@@ -292,7 +292,7 @@ const answers=new Array(DATA.items.length).fill(null);
 function render(){
  $('main').innerHTML=DATA.items.map((item,i)=>`
   <div class="card" id="card${i}">
-   <div class="center"><span class="tag">السؤال ${i+1} من ${DATA.items.length}</span></div>
+   <div class="center"><span class="tag">السؤال ${i+1} من ${DATA.items.length} • ${item.level} • ${item.type}</span></div>
    <div class="mission">${bidi(item.q)}</div>
    ${visHTML(item)}
    <div class="opts">${item.options.map((o,j)=>optHTML(item,j)).join('')}</div>

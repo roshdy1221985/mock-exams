@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>💧 لعبة قطرات الملليلتر</title>
+<title>🧴 لعبة بطل اللتر</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
+body{margin:0;overflow-x:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
 .wrap{max-width:560px;margin:0 auto;padding:14px 14px 34px}
 header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:21px;font-weight:800}
 .stars{color:#f9a825;letter-spacing:2px;font-size:22px}
@@ -64,8 +64,8 @@ h1{font-size:31px;text-align:center;margin:16px 0 2px;color:#1565c0;line-height:
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .pop{animation:pop .45s}
 @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
-table.tbl{width:100%;border-collapse:separate;border-spacing:5px}
-table.tbl td,table.tbl th{text-align:center;font-size:24px;font-weight:900;padding:13px 6px;border-radius:14px;background:#fff;border:3px solid #90caf9}
+table.tbl{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px}
+table.tbl td,table.tbl th{text-align:center;font-size:20px;font-weight:900;padding:11px 2px;overflow-wrap:break-word;border-radius:14px;background:#fff;border:3px solid #90caf9}
 table.tbl th{background:#1565c0;color:#fff;font-size:22px}
 table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 .steps div{direction:ltr;text-align:center;font-size:36px;font-weight:900;border-radius:18px;padding:12px 6px;margin:8px 0;white-space:nowrap;overflow-x:auto}
@@ -75,8 +75,8 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 <body>
 <div class="wrap">
 <header><span class="stars" id="stars"></span><span class="points" id="points"><span id="score">0</span> ⭐<span class="plus10" id="plus"></span></span></header>
-<h1>💧 لعبة قطرات الملليلتر</h1>
-<p class="sub">وحدات السعة - الملليلتر (مل) - العب واجمع النجوم يا بطل!</p>
+<h1>🧴 لعبة بطل اللتر</h1>
+<p class="sub">وحدات السعة - اللتر (ل) والسعة - سهل ثم متوسط ثم تحدٍّ - العب واجمع النجوم يا بطل!</p>
 <div class="progress"><div id="bar" style="width:0%"></div></div>
 <div id="main"><div class="card">
 <div class="center"><span class="tag" id="tag"></span></div>
@@ -88,7 +88,7 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 </div></div>
 <p class="footer">رياضيات - الصف الثاني الابتدائي - وحدات السعة - إعداد أ. رشدي سيد</p>
 </div>
-<script id="data" type="application/json">{"title": "لعبة قطرات الملليلتر", "items": [{"q": "وحدة السعة الصغيرة اسمها إيه يا بطل؟", "options": ["الملليلتر", "السنتيمتر", "الدقيقة"], "ans": "الملليلتر", "hint": "وبنكتبها ml.", "explain": "الملليلتر ورمزه ml.", "vis": null, "eq": null}, {"q": "علبة العصير سعتها كام؟", "options": ["2000 ml", "200 ml", "20 ml"], "ans": "200 ml", "hint": "اقرأ الرقم على العلبة.", "explain": "سعة علبة العصير 200 ml.", "vis": {"t": "container", "items": [["علبة عصير", 1, "200 ml"]]}, "eq": null}, {"q": "أيهما أكبر: 500 ml ولا 200 ml؟", "options": ["200 ml", "متساويين", "500 ml"], "ans": "500 ml", "hint": "قارن الأرقام.", "explain": "500 ml أكبر من 200 ml.", "vis": null, "eq": null}, {"q": "علبتين عصير 200 ml، مع بعض كام؟", "options": ["400 ml", "200 ml", "40 ml"], "ans": "400 ml", "hint": "200 + 200.", "explain": "200 + 200 = 400 ml", "vis": null, "eq": null}, {"q": "زجاجة 500 ml شربنا 200 ml، فاضل كام؟", "options": ["200 ml", "300 ml", "700 ml"], "ans": "300 ml", "hint": "500 - 200.", "explain": "500 - 200 = 300 ml", "vis": null, "eq": null}, {"q": "ملعقة الشاي تشيل حوالي كام؟", "options": ["50 ml", "500 ml", "5 ml"], "ans": "5 ml", "hint": "وحدة صغيرة قوي.", "explain": "ملعقة الشاي حوالي 5 ml.", "vis": null, "eq": null}, {"q": "رتّب من الأصغر: 100 و50 و300 ml، الأول كام؟", "options": ["50 ml", "100 ml", "300 ml"], "ans": "50 ml", "hint": "الأصغر الأول.", "explain": "الترتيب 50 ثم 100 ثم 300 ml.", "vis": null, "eq": null}, {"q": "750 ml ناقص 250 ml يساوي كام؟", "options": ["450 ml", "500 ml", "1000 ml"], "ans": "500 ml", "hint": "750 - 250.", "explain": "750 - 250 = 500 ml", "vis": null, "eq": null}]}</script>
+<script id="data" type="application/json">{"title": "لعبة بطل اللتر", "items": [{"q": "أكمل يا بطل:", "options": [10, 20, 15, 11], "ans": 10, "hint": "اللتر فيه 10 أكواب قياس.", "explain": "1 لتر = 10 ديسيلتر", "vis": null, "eq": "1 لتر = ? ديسيلتر", "type": "أكمل", "level": "سهل 🌱"}, {"q": "أكمل التحويل:", "options": [20, 33, 30, 40], "ans": 30, "hint": "3 × 10 = 30.", "explain": "3 لتر = 30 ديسيلتر", "vis": null, "eq": "3 لتر = ? ديسيلتر", "type": "أكمل", "level": "سهل 🌱"}, {"q": "أكمل التحويل:", "options": [5, 15, 6, 7], "ans": 5, "hint": "كل 10 دسل تعمل لترًا.", "explain": "50 ديسيلتر = 5 لتر", "vis": null, "eq": "50 ديسيلتر = ? لتر", "type": "أكمل", "level": "سهل 🌱"}, {"q": "أكمل: 2 لتر و5 ديسيلتر = ؟ ديسيلتر", "options": [7, 205, 25, 52], "ans": 25, "hint": "2 لتر = 20 دسل وزود 5.", "explain": "يساوي 25 ديسيلتر.", "vis": null, "eq": null, "type": "أكمل", "level": "متوسط ⭐"}, {"q": "صلّ: 7 لتر تساوي؟", "options": ["70 ديسيلتر", "7 ديسيلتر", "17 ديسيلتر", "700 ديسيلتر"], "ans": "70 ديسيلتر", "hint": "7 × 10 = 70.", "explain": "7 لتر = 70 ديسيلتر.", "vis": null, "eq": null, "type": "صلّ كل عملية بناتجها", "level": "متوسط ⭐"}, {"q": "زجاجة سعتها 2 لتر، صببنا منها 5 ديسيلتر. كم بقي فيها بالديسيلتر؟", "options": [3, 20, 15, 25], "ans": 15, "hint": "2 لتر = 20 دسل، اطرح 5.", "explain": "بقي 15 ديسيلتر.", "vis": null, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "متوسط ⭐"}, {"q": "تحدي: أيهما أكبر سعة: 4 لتر أم 35 ديسيلتر؟", "options": ["4 لتر", "35 ديسيلتر", "متساويان", "لا نعرف"], "ans": "4 لتر", "hint": "4 لتر = 40 دسل.", "explain": "40 أكبر من 35.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أكمل: 6 لتر و3 ديسيلتر = ؟ ديسيلتر", "options": [9, 603, 63, 36], "ans": 63, "hint": "60 + 3 = 63.", "explain": "يساوي 63 ديسيلتر.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: إناء سعته 45 ديسيلتر. عبّر عنها باللتر والديسيلتر: كم لترًا كاملًا؟", "options": [4, 5, 45, 9], "ans": 4, "hint": "45 = 40 + 5.", "explain": "فيه 4 لتر و5 ديسيلتر.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}]}</script>
 <script>
 const DATA=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
@@ -242,7 +242,7 @@ function visHTML(item,showRes){
   let s='';
   [[v.a,v.la,0],[v.b,v.lb,1]].forEach(([val,lab,i])=>{const cx=i?398:142;
    s+=`<rect x="${cx-122}" y="35" width="244" height="170" rx="24" fill="${LGT[i]}" stroke="${PAL[i]}" stroke-width="5"/>`;
-   s+=`<text x="${cx}" y="128" font-size="54" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
+   s+=`<text x="${cx}" y="128" font-size="${String(val).length>5?36:54}" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
    if(lab)s+=`<text x="${cx}" y="178" font-size="27" font-weight="800" fill="#546e7a" text-anchor="middle">${lab}</text>`;});
   s+=`<circle cx="270" cy="120" r="42" fill="#fff8e1" stroke="#ffb300" stroke-width="5"/><text x="270" y="140" font-size="54" font-weight="900" fill="#e65100" text-anchor="middle">${v.sym||'?'}</text>`;
   out=svgWrap(s,'0 0 540 240');
@@ -299,7 +299,7 @@ let cur=0,score=0,stars=0,locked=false,triedWrong=false;
 function render(){
  locked=false;triedWrong=false;
  const item=DATA.items[cur];
- $('tag').textContent=`المهمة ${cur+1} من ${DATA.items.length}`;
+ $('tag').textContent=`المهمة ${cur+1} من ${DATA.items.length} • ${item.level} • ${item.type}`;
  $('bar').style.width=(cur/DATA.items.length*100)+'%';
  $('stars').textContent='★'.repeat(stars)+'☆'.repeat(Math.max(0,DATA.items.length-stars));
  $('score').firstChild.textContent=score;

@@ -6,7 +6,7 @@
 <title>🕵️ لعبة المحقق المتحقق</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
+body{margin:0;overflow-x:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
 .wrap{max-width:560px;margin:0 auto;padding:14px 14px 34px}
 header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:21px;font-weight:800}
 .stars{color:#f9a825;letter-spacing:2px;font-size:22px}
@@ -64,8 +64,8 @@ h1{font-size:31px;text-align:center;margin:16px 0 2px;color:#1565c0;line-height:
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .pop{animation:pop .45s}
 @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
-table.tbl{width:100%;border-collapse:separate;border-spacing:5px}
-table.tbl td,table.tbl th{text-align:center;font-size:24px;font-weight:900;padding:13px 6px;border-radius:14px;background:#fff;border:3px solid #90caf9}
+table.tbl{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px}
+table.tbl td,table.tbl th{text-align:center;font-size:20px;font-weight:900;padding:11px 2px;overflow-wrap:break-word;border-radius:14px;background:#fff;border:3px solid #90caf9}
 table.tbl th{background:#1565c0;color:#fff;font-size:22px}
 table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 .steps div{direction:ltr;text-align:center;font-size:36px;font-weight:900;border-radius:18px;padding:12px 6px;margin:8px 0;white-space:nowrap;overflow-x:auto}
@@ -76,7 +76,7 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 <div class="wrap">
 <header><span class="stars" id="stars"></span><span class="points" id="points"><span id="score">0</span> ⭐<span class="plus10" id="plus"></span></span></header>
 <h1>🕵️ لعبة المحقق المتحقق</h1>
-<p class="sub">الطرح الرأسي - العلاقة بين الجمع والطرح والتحقق - العب واجمع النجوم يا بطل!</p>
+<p class="sub">الطرح الرأسي - العلاقة بين الطرح والجمع - سهل ثم متوسط ثم تحدٍّ - العب واجمع النجوم يا بطل!</p>
 <div class="progress"><div id="bar" style="width:0%"></div></div>
 <div id="main"><div class="card">
 <div class="center"><span class="tag" id="tag"></span></div>
@@ -88,7 +88,7 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 </div></div>
 <p class="footer">رياضيات - الصف الثاني الابتدائي - الطرح الرأسي - إعداد أ. رشدي سيد</p>
 </div>
-<script id="data" type="application/json">{"title": "لعبة المحقق المتحقق", "items": [{"q": "34 + 25 = 59، فـ 59 - 25 = كام؟", "options": [84, 34, 25], "ans": 34, "hint": "الطرح يعكس الجمع.", "explain": "59 - 25 = 34", "vis": null, "eq": "59 - 25 = ?"}, {"q": "34 + 25 = 59، فـ 59 - 34 = كام؟", "options": [34, 93, 25], "ans": 25, "hint": "من نفس عيلة الأعداد.", "explain": "59 - 34 = 25", "vis": null, "eq": "59 - 34 = ?"}, {"q": "نتحقق من الطرح بإيه يا بطل؟", "options": ["بالجمع", "بطرح تاني", "بالعدّ بس"], "ans": "بالجمع", "hint": "الناتج زائد المطروح يساوي العدد الأول.", "explain": "التحقق من الطرح يكون بالجمع.", "vis": null, "eq": null}, {"q": "47 - 19 = 28، التحقق الصح إيه؟", "options": ["28 - 19 = 9", "28 + 19 = 47", "47 + 19 = 66"], "ans": "28 + 19 = 47", "hint": "الناتج زائد المطروح.", "explain": "28 + 19 = 47، فالحل صح.", "vis": null, "eq": null}, {"q": "العدد الناقص: ؟ + 25 = 59", "options": [84, 25, 34], "ans": 34, "hint": "اطرح 25 من 59.", "explain": "59 - 25 = 34، فالناقص 34.", "vis": null, "eq": "? + 25 = 59"}, {"q": "العدد الناقص: 59 - ؟ = 34", "options": [25, 93, 34], "ans": 25, "hint": "اطرح الناتج من العدد الأول.", "explain": "59 - 34 = 25، فالناقص 25.", "vis": null, "eq": "59 - ? = 34"}, {"q": "62 - 37 = 25، هل الحل صح؟ تحقق بالجمع", "options": ["مش عارف", "صح، 25 + 37 = 62", "غلط"], "ans": "صح، 25 + 37 = 62", "hint": "اجمع الناتج والمطروح.", "explain": "25 + 37 = 62، فالحل صح.", "vis": null, "eq": null}, {"q": "العدد الناقص: ؟ + 33 = 71", "options": [104, 33, 38], "ans": 38, "hint": "71 - 33.", "explain": "71 - 33 = 38، فالناقص 38.", "vis": null, "eq": "? + 33 = 71"}]}</script>
+<script id="data" type="application/json">{"title": "لعبة المحقق المتحقق", "items": [{"q": "أكمل التحقق بالجمع يا بطل:", "options": [53, 52, 62, 42], "ans": 52, "hint": "اجمع الناتج مع المطروح يرجع العدد الأول.", "explain": "52 - 27 = 25  ←  التحقق: 25 + 27 = 52", "vis": null, "eq": "52 - 27 = 25  ←  التحقق: 25 + 27 = ?", "type": "أكمل", "level": "سهل 🌱"}, {"q": "أكمل التحقق بالجمع يا بطل:", "options": [73, 53, 64, 63], "ans": 63, "hint": "اجمع الناتج مع المطروح يرجع العدد الأول.", "explain": "63 - 38 = 25  ←  التحقق: 25 + 38 = 63", "vis": null, "eq": "63 - 38 = 25  ←  التحقق: 25 + 38 = ?", "type": "أكمل", "level": "سهل 🌱"}, {"q": "أكمل التحقق بالجمع يا بطل:", "options": [75, 74, 84, 64], "ans": 74, "hint": "اجمع الناتج مع المطروح يرجع العدد الأول.", "explain": "74 - 49 = 25  ←  التحقق: 25 + 49 = 74", "vis": null, "eq": "74 - 49 = 25  ←  التحقق: 25 + 49 = ?", "type": "أكمل", "level": "سهل 🌱"}, {"q": "صلّ عملية الطرح 91 - 64 بعملية الجمع اللي نتحقق بيها:", "options": ["91 + 64 = 155", "27 + 91 = 118", "64 - 27 = 37", "27 + 64 = 91"], "ans": "27 + 64 = 91", "hint": "الناتج + المطروح = العدد الأول.", "explain": "التحقق: 27 + 64 = 91", "vis": null, "eq": null, "type": "صلّ كل عملية بناتجها", "level": "متوسط ⭐"}, {"q": "صلّ عملية الطرح 72 - 45 بعملية الجمع اللي نتحقق بيها:", "options": ["45 - 27 = 18", "27 + 45 = 72", "72 + 45 = 117", "27 + 72 = 99"], "ans": "27 + 45 = 72", "hint": "الناتج + المطروح = العدد الأول.", "explain": "التحقق: 27 + 45 = 72", "vis": null, "eq": null, "type": "صلّ كل عملية بناتجها", "level": "متوسط ⭐"}, {"q": "في حديقة 83 وردة، قُطف منها 58 وردة. كم بقي؟ وتحقّق بالجمع. أوجد الباقي:", "options": [35, 15, 26, 25], "ans": 25, "hint": "اطرح ثم تحقق بجمع الناتج مع المقطوف.", "explain": "83 - 58 = 25، والتحقق 25 + 58 = 83", "vis": {"t": "board", "a": 83, "b": 58, "op": "-", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "متوسط ⭐"}, {"q": "تحدي: أكمل العدد الناقص مستخدمًا العلاقة بين الجمع والطرح:", "options": [97, 95, 105, 85], "ans": 95, "hint": "اجمع الناتج مع المطروح.", "explain": "95 - 67 = 28", "vis": null, "eq": "? - 67 = 28", "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أكمل العدد الناقص مستخدمًا العلاقة بين الجمع والطرح:", "options": [91, 71, 83, 81], "ans": 81, "hint": "اجمع الناتج مع المطروح.", "explain": "81 - 53 = 28", "vis": null, "eq": "? - 53 = 28", "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: إذا كان 73 - 48 = 25، فما ناتج 73 - 25؟", "options": [49, 48, 58, 38], "ans": 48, "hint": "العلاقة بين الجمع والطرح تبدّل المطروح والناتج.", "explain": "73 - 25 = 48", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}]}</script>
 <script>
 const DATA=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
@@ -242,7 +242,7 @@ function visHTML(item,showRes){
   let s='';
   [[v.a,v.la,0],[v.b,v.lb,1]].forEach(([val,lab,i])=>{const cx=i?398:142;
    s+=`<rect x="${cx-122}" y="35" width="244" height="170" rx="24" fill="${LGT[i]}" stroke="${PAL[i]}" stroke-width="5"/>`;
-   s+=`<text x="${cx}" y="128" font-size="54" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
+   s+=`<text x="${cx}" y="128" font-size="${String(val).length>5?36:54}" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
    if(lab)s+=`<text x="${cx}" y="178" font-size="27" font-weight="800" fill="#546e7a" text-anchor="middle">${lab}</text>`;});
   s+=`<circle cx="270" cy="120" r="42" fill="#fff8e1" stroke="#ffb300" stroke-width="5"/><text x="270" y="140" font-size="54" font-weight="900" fill="#e65100" text-anchor="middle">${v.sym||'?'}</text>`;
   out=svgWrap(s,'0 0 540 240');
@@ -299,7 +299,7 @@ let cur=0,score=0,stars=0,locked=false,triedWrong=false;
 function render(){
  locked=false;triedWrong=false;
  const item=DATA.items[cur];
- $('tag').textContent=`المهمة ${cur+1} من ${DATA.items.length}`;
+ $('tag').textContent=`المهمة ${cur+1} من ${DATA.items.length} • ${item.level} • ${item.type}`;
  $('bar').style.width=(cur/DATA.items.length*100)+'%';
  $('stars').textContent='★'.repeat(stars)+'☆'.repeat(Math.max(0,DATA.items.length-stars));
  $('score').firstChild.textContent=score;

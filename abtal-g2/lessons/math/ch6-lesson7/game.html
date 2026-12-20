@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>⚖️ لعبة علامات المقارنة</title>
+<title>⚡ لعبة مضاعفات سريعة</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
+body{margin:0;overflow-x:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
 .wrap{max-width:560px;margin:0 auto;padding:14px 14px 34px}
 header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:21px;font-weight:800}
 .stars{color:#f9a825;letter-spacing:2px;font-size:22px}
@@ -64,8 +64,8 @@ h1{font-size:31px;text-align:center;margin:16px 0 2px;color:#1565c0;line-height:
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .pop{animation:pop .45s}
 @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
-table.tbl{width:100%;border-collapse:separate;border-spacing:5px}
-table.tbl td,table.tbl th{text-align:center;font-size:24px;font-weight:900;padding:13px 6px;border-radius:14px;background:#fff;border:3px solid #90caf9}
+table.tbl{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px}
+table.tbl td,table.tbl th{text-align:center;font-size:20px;font-weight:900;padding:11px 2px;overflow-wrap:break-word;border-radius:14px;background:#fff;border:3px solid #90caf9}
 table.tbl th{background:#1565c0;color:#fff;font-size:22px}
 table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 .steps div{direction:ltr;text-align:center;font-size:36px;font-weight:900;border-radius:18px;padding:12px 6px;margin:8px 0;white-space:nowrap;overflow-x:auto}
@@ -75,8 +75,8 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 <body>
 <div class="wrap">
 <header><span class="stars" id="stars"></span><span class="points" id="points"><span id="score">0</span> ⭐<span class="plus10" id="plus"></span></span></header>
-<h1>⚖️ لعبة علامات المقارنة</h1>
-<p class="sub">أعداد أكبر من 100 - مقارنة الأعداد حتى 999 - العب واجمع النجوم يا بطل!</p>
+<h1>⚡ لعبة مضاعفات سريعة</h1>
+<p class="sub">أعداد أكبر من 100 - أعداد أكبر من 100 (الجزء السابع) - سهل ثم متوسط ثم تحدٍّ - العب واجمع النجوم يا بطل!</p>
 <div class="progress"><div id="bar" style="width:0%"></div></div>
 <div id="main"><div class="card">
 <div class="center"><span class="tag" id="tag"></span></div>
@@ -88,7 +88,7 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 </div></div>
 <p class="footer">رياضيات - الصف الثاني الابتدائي - أعداد أكبر من 100 - إعداد أ. رشدي سيد</p>
 </div>
-<script id="data" type="application/json">{"title": "لعبة علامات المقارنة", "items": [{"q": "أيهما أكبر: 523 ولا 499؟", "options": [499, "متساويين", 523], "ans": 523, "hint": "المئات 5 أكبر من 4.", "explain": "523 > 499", "vis": null, "eq": null}, {"q": "العلامة الصح: 645 ؟ 628", "options": [">", "<", "="], "ans": ">", "hint": "العشرات 4 أكبر من 2.", "explain": "645 > 628", "vis": null, "eq": null}, {"q": "العلامة الصح: 372 ؟ 377", "options": ["=", "<", ">"], "ans": "<", "hint": "الآحاد 2 أصغر من 7.", "explain": "372 < 377", "vis": null, "eq": null}, {"q": "العلامة الصح: 450 ؟ 450", "options": ["<", ">", "="], "ans": "=", "hint": "كل الخانات متساوية.", "explain": "450 = 450", "vis": null, "eq": null}, {"q": "أيهما أكبر: 100 ولا 99؟", "options": [100, 99, "متساويين"], "ans": 100, "hint": "3 خانات أكبر من خانتين.", "explain": "100 > 99", "vis": null, "eq": null}, {"q": "العلامة الصح: 909 ؟ 899", "options": ["=", ">", "<"], "ans": ">", "hint": "المئات 9 أكبر من 8.", "explain": "909 > 899", "vis": null, "eq": null}, {"q": "أيهما أصغر: 760 ولا 706؟", "options": [760, "متساويين", 706], "ans": 706, "hint": "العشرات 0 أصغر من 6.", "explain": "706 < 760", "vis": null, "eq": null}, {"q": "العلامة الصح: 845 ؟ 854", "options": ["<", ">", "="], "ans": "<", "hint": "العشرات 4 أصغر من 5.", "explain": "845 < 854", "vis": null, "eq": null}]}</script>
+<script id="data" type="application/json">{"title": "لعبة مضاعفات سريعة", "items": [{"q": "أكمل جمع مضاعفات العدد 10:", "options": [230, 130, 140, 120], "ans": 130, "hint": "6 عشرات + 7 عشرات = 13 عشرة.", "explain": "60 + 70 = 130", "vis": null, "eq": "60 + 70 = ?", "type": "أكمل", "level": "سهل 🌱"}, {"q": "أكمل جمع مضاعفات العدد 100:", "options": [800, 600, 710, 700], "ans": 700, "hint": "4 مئات + 3 مئات = 7 مئات.", "explain": "400 + 300 = 700", "vis": null, "eq": "400 + 300 = ?", "type": "أكمل", "level": "سهل 🌱"}, {"q": "أكمل طرح مضاعفات العدد 10:", "options": [150, 50, 60, 40], "ans": 50, "hint": "8 عشرات - 3 عشرات = 5 عشرات.", "explain": "80 - 30 = 50", "vis": null, "eq": "80 - 30 = ?", "type": "أكمل", "level": "سهل 🌱"}, {"q": "أكمل يا بطل:", "options": [220, 200, 310, 210], "ans": 210, "hint": "15 عشرة + 6 عشرات = 21 عشرة.", "explain": "150 + 60 = 210", "vis": null, "eq": "150 + 60 = ?", "type": "أكمل", "level": "متوسط ⭐"}, {"q": "صلّ: 230 - 70 يساوي؟", "options": [60, 160, 300, 170], "ans": 160, "hint": "23 عشرة - 7 عشرات = 16 عشرة.", "explain": "230 - 70 = 160", "vis": null, "eq": null, "type": "صلّ كل عملية بناتجها", "level": "متوسط ⭐"}, {"q": "مع بطل 500 جنيه، اشترى لعبة بـ200 جنيه. كم بقي معه؟", "options": [700, 480, 200, 300], "ans": 300, "hint": "5 مئات - 2 مئات = 3 مئات.", "explain": "بقي 300 جنيه.", "vis": null, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "متوسط ⭐"}, {"q": "تحدي: أكمل: 670 - 90 = ?", "options": [480, 580, 760, 590], "ans": 580, "hint": "67 عشرة - 9 عشرات = 58 عشرة.", "explain": "670 - 90 = 580", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أي عملية ناتجها 1000؟", "options": ["600 + 40", "900 + 90", "500 + 400", "600 + 400"], "ans": "600 + 400", "hint": "6 مئات + 4 مئات = 10 مئات.", "explain": "600 + 400 = 1000", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أكمل العدد الناقص:", "options": [810, 800, 900, 700], "ans": 800, "hint": "500 + 300 = 800.", "explain": "800 - 300 = 500", "vis": null, "eq": "? - 300 = 500", "type": "تحدي", "level": "تحدٍّ 🏆"}]}</script>
 <script>
 const DATA=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
@@ -242,7 +242,7 @@ function visHTML(item,showRes){
   let s='';
   [[v.a,v.la,0],[v.b,v.lb,1]].forEach(([val,lab,i])=>{const cx=i?398:142;
    s+=`<rect x="${cx-122}" y="35" width="244" height="170" rx="24" fill="${LGT[i]}" stroke="${PAL[i]}" stroke-width="5"/>`;
-   s+=`<text x="${cx}" y="128" font-size="54" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
+   s+=`<text x="${cx}" y="128" font-size="${String(val).length>5?36:54}" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
    if(lab)s+=`<text x="${cx}" y="178" font-size="27" font-weight="800" fill="#546e7a" text-anchor="middle">${lab}</text>`;});
   s+=`<circle cx="270" cy="120" r="42" fill="#fff8e1" stroke="#ffb300" stroke-width="5"/><text x="270" y="140" font-size="54" font-weight="900" fill="#e65100" text-anchor="middle">${v.sym||'?'}</text>`;
   out=svgWrap(s,'0 0 540 240');
@@ -299,7 +299,7 @@ let cur=0,score=0,stars=0,locked=false,triedWrong=false;
 function render(){
  locked=false;triedWrong=false;
  const item=DATA.items[cur];
- $('tag').textContent=`المهمة ${cur+1} من ${DATA.items.length}`;
+ $('tag').textContent=`المهمة ${cur+1} من ${DATA.items.length} • ${item.level} • ${item.type}`;
  $('bar').style.width=(cur/DATA.items.length*100)+'%';
  $('stars').textContent='★'.repeat(stars)+'☆'.repeat(Math.max(0,DATA.items.length-stars));
  $('score').firstChild.textContent=score;

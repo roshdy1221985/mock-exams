@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>✏️ اختبار قراءة الساعة والدقائق</title>
+<title>✏️ اختبار الوقت والمدة الزمنية (الجزء الأول)</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
+body{margin:0;overflow-x:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
 .wrap{max-width:560px;margin:0 auto;padding:14px 14px 34px}
 header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:21px;font-weight:800}
 .stars{color:#f9a825;letter-spacing:2px;font-size:22px}
@@ -64,8 +64,8 @@ h1{font-size:31px;text-align:center;margin:16px 0 2px;color:#1565c0;line-height:
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .pop{animation:pop .45s}
 @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
-table.tbl{width:100%;border-collapse:separate;border-spacing:5px}
-table.tbl td,table.tbl th{text-align:center;font-size:24px;font-weight:900;padding:13px 6px;border-radius:14px;background:#fff;border:3px solid #90caf9}
+table.tbl{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px}
+table.tbl td,table.tbl th{text-align:center;font-size:20px;font-weight:900;padding:11px 2px;overflow-wrap:break-word;border-radius:14px;background:#fff;border:3px solid #90caf9}
 table.tbl th{background:#1565c0;color:#fff;font-size:22px}
 table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 .steps div{direction:ltr;text-align:center;font-size:36px;font-weight:900;border-radius:18px;padding:12px 6px;margin:8px 0;white-space:nowrap;overflow-x:auto}
@@ -74,14 +74,14 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 </head>
 <body>
 <div class="wrap">
-<header><span class="stars" id="stars"></span><span class="points">أجبت: <span id="answered">0 / 10</span></span></header>
-<h1>✏️ اختبار قراءة الساعة والدقائق</h1>
-<p class="sub">الوقت والمدة الزمنية - جاوب على كل الأسئلة وبعدين سلّم يا بطل!</p>
+<header><span class="stars" id="stars"></span><span class="points">أجبت: <span id="answered">0 / 12</span></span></header>
+<h1>✏️ اختبار الوقت والمدة الزمنية (الجزء الأول)</h1>
+<p class="sub">الوقت والمدة الزمنية - قراءة الوقت وحساب المدة الزمنية - سهل ثم متوسط ثم تحدٍّ - جاوب على كل الأسئلة وبعدين سلّم يا بطل!</p>
 <div class="progress"><div id="bar" style="width:0%"></div></div>
 <div id="main"></div>
 <p class="footer">رياضيات - الصف الثاني الابتدائي - الوقت والمدة الزمنية - إعداد أ. رشدي سيد</p>
 </div>
-<script id="data" type="application/json">{"title": "✏️ اختبار قراءة الساعة والدقائق", "items": [{"q": "الساعة كام يا بطل؟", "options": ["12:35", "7:30", "7:00"], "ans": "7:00", "hint": "الطويل على 12 يعني بالضبط.", "explain": "الساعة 7:00، سبعة بالضبط.", "vis": {"t": "clock", "h": 7, "m": 0, "label": ""}, "eq": null}, {"q": "الساعة كام يا بطل؟", "options": ["6:15", "3:30", "6:45"], "ans": "6:15", "hint": "الطويل على 3 يعني والربع.", "explain": "الساعة 6:15، ستة وربع.", "vis": {"t": "clock", "h": 6, "m": 15, "label": ""}, "eq": null}, {"q": "العقرب الطويل بيقول إيه؟", "options": ["اليوم", "الدقائق", "الساعات"], "ans": "الدقائق", "hint": "الطويل الأزرق.", "explain": "العقرب الطويل للدقائق.", "vis": null, "eq": null}, {"q": "ربع الساعة كام دقيقة؟", "options": [25, 30, 15], "ans": 15, "hint": "الطويل على 3.", "explain": "الربع 15 دقيقة.", "vis": null, "eq": null}, {"q": "الساعة كام يا بطل؟", "options": ["8:20", "4:40", "8:04"], "ans": "8:20", "hint": "الطويل على 4، عدّ بالخمسة: 20 دقيقة.", "explain": "الساعة 8:20.", "vis": {"t": "clock", "h": 8, "m": 20, "label": ""}, "eq": null}, {"q": "الساعة كام يا بطل؟", "options": ["6:00", "12:00", "12:30"], "ans": "12:00", "hint": "العقربان على 12.", "explain": "الساعة 12:00، اتناشر بالضبط.", "vis": {"t": "clock", "h": 12, "m": 0, "label": ""}, "eq": null}, {"q": "النصف ساعة كام دقيقة؟", "options": [50, 15, 30], "ans": 30, "hint": "الطويل على 6.", "explain": "النصف 30 دقيقة.", "vis": null, "eq": null}, {"q": "الساعة كام يا بطل؟", "options": ["10:30", "6:50", "10:06"], "ans": "10:30", "hint": "الطويل على 6 يعني والنصف.", "explain": "الساعة 10:30، عشرة ونصف.", "vis": {"t": "clock", "h": 10, "m": 30, "label": ""}, "eq": null}, {"q": "العقرب الطويل على 2 يعني كام دقيقة؟", "options": [20, 10, 2], "ans": 10, "hint": "عدّ بالخمسة: 5 ثم 10.", "explain": "كل رقم 5 دقائق، فعلى 2 يعني 10 دقائق.", "vis": {"t": "clock", "h": 9, "m": 10, "label": ""}, "eq": null}, {"q": "الساعة كام يا بطل؟", "options": ["9:05", "2:45", "1:45"], "ans": "1:45", "hint": "الطويل على 9 يعني إلا ربع.", "explain": "الساعة 1:45، اتنين إلا ربع.", "vis": {"t": "clock", "h": 1, "m": 45, "label": ""}, "eq": null}]}</script>
+<script id="data" type="application/json">{"title": "✏️ اختبار الوقت والمدة الزمنية (الجزء الأول)", "items": [{"q": "لاحظ الساعة: كم الوقت يا بطل؟", "options": ["2:00", "3:00", "4:00", "3:15"], "ans": "3:00", "hint": "العقرب القصير للساعات والطويل للدقائق.", "explain": "الوقت 3:00.", "vis": {"t": "clock", "h": 3, "m": 0, "label": ""}, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "لاحظ الساعة: كم الوقت يا بطل؟", "options": ["9:30", "8:45", "7:30", "8:30"], "ans": "8:30", "hint": "العقرب القصير للساعات والطويل للدقائق.", "explain": "الوقت 8:30.", "vis": {"t": "clock", "h": 8, "m": 30, "label": ""}, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "لاحظ الساعة: كم الوقت يا بطل؟", "options": ["8:15", "9:15", "10:15", "9:30"], "ans": "9:15", "hint": "العقرب القصير للساعات والطويل للدقائق.", "explain": "الوقت 9:15.", "vis": {"t": "clock", "h": 9, "m": 15, "label": ""}, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "لاحظ الساعة: كم الوقت يا بطل؟", "options": ["1:30", "12:45", "11:30", "12:30"], "ans": "12:30", "hint": "العقرب القصير للساعات والطويل للدقائق.", "explain": "الوقت 12:30.", "vis": {"t": "clock", "h": 12, "m": 30, "label": ""}, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "أكمل يا بطل:", "options": [90, 60, 70, 50], "ans": 60, "hint": "فكّر في قيمة كل خانة.", "explain": "1 ساعة = 60 دقيقة", "vis": null, "eq": "1 ساعة = ? دقيقة", "type": "أكمل", "level": "متوسط ⭐"}, {"q": "أكمل: حوّل لعدد الدقائق:", "options": [100, 80, 120, 90], "ans": 90, "hint": "الساعة 60 دقيقة وزود 30.", "explain": "ساعة واحدة و30 دقيقة = 90 دقيقة", "vis": null, "eq": "ساعة واحدة و30 دقيقة = ? دقيقة", "type": "أكمل", "level": "متوسط ⭐"}, {"q": "بدأت حصة الساعة 8:00 وانتهت 8:45. ما مدة الحصة بالدقائق؟", "options": [15, 45, 30, 60], "ans": 45, "hint": "المدة هي الفرق بين الوقتين.", "explain": "من 8:00 إلى 8:45 مدة 45 دقيقة.", "vis": {"t": "clock", "h": 8, "m": 45, "label": ""}, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "متوسط ⭐"}, {"q": "الوقت الآن 6:00. كم يكون الوقت بعد 30 دقيقة؟", "options": ["6:15", "7:00", "5:30", "6:30"], "ans": "6:30", "hint": "زود 30 دقيقة على عقرب الدقائق.", "explain": "بعد 30 دقيقة يصبح 6:30.", "vis": {"t": "clock", "h": 6, "m": 0, "label": ""}, "eq": null, "type": "لاحظ ثم أجب", "level": "متوسط ⭐"}, {"q": "تحدي: الوقت الآن 9:45. كم يكون الوقت بعد 15 دقيقة؟", "options": ["9:30", "10:00", "9:60", "10:15"], "ans": "10:00", "hint": "45 + 15 = 60 دقيقة تكمل ساعة.", "explain": "يصبح 10:00 بالضبط.", "vis": {"t": "clock", "h": 9, "m": 45, "label": ""}, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: خرج بطل من بيته 7:20 ووصل المدرسة 7:55. كم دقيقة استغرق الطريق؟", "options": [25, 45, 75, 35], "ans": 35, "hint": "اطرح الدقائق: 55 - 20.", "explain": "55 - 20 = 35 دقيقة.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أكمل التحويل:", "options": [45, 30, 40, 20], "ans": 30, "hint": "اطرح 60 دقيقة للساعة الكاملة.", "explain": "90 دقيقة = ساعة واحدة و30 دقيقة", "vis": null, "eq": "90 دقيقة = ساعة واحدة و? دقيقة", "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "بدأ فيلم الساعة 4:10 ومدته 50 دقيقة. متى ينتهي؟", "options": ["4:50", "5:10", "4:60", "5:00"], "ans": "5:00", "hint": "10 + 50 = 60 دقيقة تكمل ساعة.", "explain": "ينتهي 5:00.", "vis": {"t": "clock", "h": 4, "m": 10, "label": ""}, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "تحدٍّ 🏆"}]}</script>
 <script>
 const DATA=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
@@ -235,7 +235,7 @@ function visHTML(item,showRes){
   let s='';
   [[v.a,v.la,0],[v.b,v.lb,1]].forEach(([val,lab,i])=>{const cx=i?398:142;
    s+=`<rect x="${cx-122}" y="35" width="244" height="170" rx="24" fill="${LGT[i]}" stroke="${PAL[i]}" stroke-width="5"/>`;
-   s+=`<text x="${cx}" y="128" font-size="54" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
+   s+=`<text x="${cx}" y="128" font-size="${String(val).length>5?36:54}" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
    if(lab)s+=`<text x="${cx}" y="178" font-size="27" font-weight="800" fill="#546e7a" text-anchor="middle">${lab}</text>`;});
   s+=`<circle cx="270" cy="120" r="42" fill="#fff8e1" stroke="#ffb300" stroke-width="5"/><text x="270" y="140" font-size="54" font-weight="900" fill="#e65100" text-anchor="middle">${v.sym||'?'}</text>`;
   out=svgWrap(s,'0 0 540 240');
@@ -292,7 +292,7 @@ const answers=new Array(DATA.items.length).fill(null);
 function render(){
  $('main').innerHTML=DATA.items.map((item,i)=>`
   <div class="card" id="card${i}">
-   <div class="center"><span class="tag">السؤال ${i+1} من ${DATA.items.length}</span></div>
+   <div class="center"><span class="tag">السؤال ${i+1} من ${DATA.items.length} • ${item.level} • ${item.type}</span></div>
    <div class="mission">${bidi(item.q)}</div>
    ${visHTML(item)}
    <div class="opts">${item.options.map((o,j)=>optHTML(item,j)).join('')}</div>
