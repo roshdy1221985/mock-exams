@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🔬 لعبة المليمتر الصغير</title>
+<title>🔬 لعبة المحوّل الصغير</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;overflow-x:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
@@ -75,8 +75,8 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 <body>
 <div class="wrap">
 <header><span class="stars" id="stars"></span><span class="points" id="points"><span id="score">0</span> ⭐<span class="plus10" id="plus"></span></span></header>
-<h1>🔬 لعبة المليمتر الصغير</h1>
-<p class="sub">وحدات الطول - وحدات الطول (الجزء الثاني) - سهل ثم متوسط ثم تحدٍّ - العب واجمع النجوم يا بطل!</p>
+<h1>🔬 لعبة المحوّل الصغير</h1>
+<p class="sub">وحدات الطول - المليمتر والتحويل بين سم ومم - سهل ثم متوسط ثم تحدٍّ - العب واجمع النجوم يا بطل!</p>
 <div class="progress"><div id="bar" style="width:0%"></div></div>
 <div id="main"><div class="card">
 <div class="center"><span class="tag" id="tag"></span></div>
@@ -88,7 +88,7 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 </div></div>
 <p class="footer">رياضيات - الصف الثاني الابتدائي - وحدات الطول - إعداد أ. رشدي سيد</p>
 </div>
-<script id="data" type="application/json">{"title": "لعبة المليمتر الصغير", "items": [{"q": "لاحظ المسطرة: كم طول القطعة بالمليمتر؟", "options": ["7 mm", "6 mm", "8 mm", "7 cm"], "ans": "7 mm", "hint": "عدّ العلامات الصغيرة بالمليمتر.", "explain": "الطول 7 mm.", "vis": {"t": "ruler", "length": 7, "unit": "mm", "maxv": 10, "label": "", "start": 0, "wide": true}, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "أكمل يا بطل:", "options": [15, 11, 10, 20], "ans": 10, "hint": "السنتيمتر مقسم 10 أجزاء صغيرة.", "explain": "1 cm = 10 mm", "vis": null, "eq": "1 cm = ? mm", "type": "أكمل", "level": "سهل 🌱"}, {"q": "اختر الوحدة المناسبة لقياس سمك عملة معدنية:", "options": ["المليمتر (mm)", "السنتيمتر", "اللتر", "المتر"], "ans": "المليمتر (mm)", "hint": "الأشياء الرفيعة جدًا بالمليمتر.", "explain": "سمك العملة بالمليمتر.", "vis": null, "eq": null, "type": "اختر الإجابة الصحيحة", "level": "سهل 🌱"}, {"q": "أكمل: 5 cm و6 mm تعني 5 سنتيمترات و؟ مليمترات", "options": [56, 11, 6, 5], "ans": 6, "hint": "الرقم بعد cm هو المليمترات.", "explain": "6 مليمترات.", "vis": null, "eq": null, "type": "أكمل", "level": "متوسط ⭐"}, {"q": "اختر الوحدة المناسبة لقياس طول كتاب:", "options": ["السنتيمتر (cm)", "المليمتر فقط", "اللتر", "الدقيقة"], "ans": "السنتيمتر (cm)", "hint": "الكتاب أطول من أن يقاس بالمليمتر وحده.", "explain": "طول الكتاب بالسنتيمتر.", "vis": null, "eq": null, "type": "اختر الإجابة الصحيحة", "level": "متوسط ⭐"}, {"q": "طول مسمار 4 cm و5 mm وطول مسمار آخر 4 cm و8 mm. أيهما أطول؟", "options": ["متساويان", "لا نعرف", "الثاني 4 cm و8 mm", "الأول 4 cm و5 mm"], "ans": "الثاني 4 cm و8 mm", "hint": "قارن المليمترات بعد تساوي السنتيمترات.", "explain": "8 mm أكبر من 5 mm.", "vis": null, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "متوسط ⭐"}, {"q": "تحدي: أيهما أطول: 6 cm أم 6 cm و4 mm؟", "options": ["6 cm و4 mm", "6 cm", "متساويان", "لا نعرف"], "ans": "6 cm و4 mm", "hint": "الزيادة بالمليمتر تجعله أطول.", "explain": "6 cm و4 mm أطول.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: طول شريط 7 cm و2 mm. كم مليمترًا زيادة عن 7 cm؟", "options": [72, 9, 2, 7], "ans": 2, "hint": "الزيادة هي جزء المليمتر.", "explain": "الزيادة 2 mm.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أكمل التحويل:", "options": [20, 30, 10, 22], "ans": 20, "hint": "كل سنتيمتر 10 مليمترات.", "explain": "2 cm = 20 mm", "vis": null, "eq": "2 cm = ? mm", "type": "تحدي", "level": "تحدٍّ 🏆"}]}</script>
+<script id="data" type="application/json">{"title": "لعبة المحوّل الصغير", "items": [{"q": "1 cm كم mm يا بطل؟", "options": ["100 mm", "1 mm", "10 mm"], "ans": "10 mm", "hint": "القاعدة الذهبية.", "explain": "1 cm = 10 mm", "vis": null, "eq": null, "level": "سهل 🌱", "type": "اختر الإجابة الصحيحة"}, {"q": "3 cm كم mm؟", "options": ["30 mm", "3 mm", "13 mm"], "ans": "30 mm", "hint": "أضف صفرًا.", "explain": "3 cm = 30 mm", "vis": null, "eq": null, "level": "سهل 🌱", "type": "اختر الإجابة الصحيحة"}, {"q": "40 mm كم cm؟", "options": ["14 cm", "4 cm", "40 cm"], "ans": "4 cm", "hint": "احذف صفرًا.", "explain": "40 mm = 4 cm", "vis": null, "eq": null, "level": "سهل 🌱", "type": "اختر الإجابة الصحيحة"}, {"q": "أيهما أصغر؟", "options": ["السنتيمتر", "متساويان", "المليمتر"], "ans": "المليمتر", "hint": "عشرة مليمتر تعمل سنتيمتر واحد.", "explain": "المليمتر أصغر من السنتيمتر.", "vis": null, "eq": null, "level": "متوسط ⭐", "type": "اختر الإجابة الصحيحة"}, {"q": "5 cm كم mm؟", "options": ["50 mm", "5 mm", "15 mm"], "ans": "50 mm", "hint": "5 في 10.", "explain": "5 cm = 50 mm", "vis": null, "eq": null, "level": "متوسط ⭐", "type": "اختر الإجابة الصحيحة"}, {"q": "60 mm كم cm؟", "options": ["16 cm", "6 cm", "60 cm"], "ans": "6 cm", "hint": "كل 10 mm بسنتيمتر.", "explain": "60 mm = 6 cm", "vis": null, "eq": null, "level": "متوسط ⭐", "type": "اختر الإجابة الصحيحة"}, {"q": "2 cm 5 mm كم mm؟", "options": ["7 mm", "52 mm", "25 mm"], "ans": "25 mm", "hint": "2 cm تساوي 20 mm، زائد 5.", "explain": "2 cm 5 mm = 25 mm", "vis": null, "eq": null, "level": "تحدٍّ 🏆", "type": "اختر الإجابة الصحيحة"}, {"q": "طول المسمار كم مليمتر؟", "options": ["15 mm", "10 mm", "20 mm"], "ans": "15 mm", "hint": "آخره عند 15.", "explain": "طول المسمار 15 mm.", "vis": {"t": "ruler", "length": 15, "unit": "mm", "maxv": 20, "label": "المسمار", "start": 0, "wide": true}, "eq": null, "level": "تحدٍّ 🏆", "type": "لاحظ ثم أجب"}]}</script>
 <script>
 const DATA=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
@@ -100,8 +100,8 @@ function tone(f,t0,d,type='sine',v=.16){try{AC=AC||new (window.AudioContext||win
  o.connect(g).connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+d);}catch(e){}}
 function cheerSound(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.32,'triangle',.18));tone(1319,.46,.45,'triangle',.16);}
 function gentleSound(){tone(392,0,.25,'sine',.1);tone(330,.18,.3,'sine',.1);}
-const PRAISE=['برافو يا بطل! 🎉','ممتاز يا بطل! ⭐','أحسنت! أنت نجم الرياضيات! 🌟','رائع يا بطل! 🏆','عبقري! كمل كده! 🚀'];
-const GENTLE=['قربت يا بطل! جرّب تاني 💪','مش دي، بس أنت تقدر! 🌈','فكّر شوية كمان يا بطل 🧠'];
+const PRAISE=['أحسنت يا بطل! 🎉','ممتاز يا بطل! ⭐','أحسنت! أنت نجم الرياضيات! 🌟','رائع يا بطل! 🏆','عبقري! أكمل هكذا! 🚀'];
+const GENTLE=['اقتربت يا بطل! حاول مرة أخرى 💪','ليست هذه، لكنك تستطيع! 🌈','فكّر قليلًا أيضًا يا بطل 🧠'];
 function celebrate(big){
  const colors=['#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa','#ec407a'];
  const n=big?140:70;
@@ -327,7 +327,7 @@ function pick(i,btn){
     $('visual').innerHTML=visHTML(item,item.ans);
   celebrate(false);
   $('next').style.display='block';
-  $('next').textContent=cur===DATA.items.length-1?'شوف نتيجتك يا بطل 🏆':'المهمة اللي بعدها ←';
+  $('next').textContent=cur===DATA.items.length-1?'انظر إلى نتيجتك يا بطل 🏆':'المهمة التالية ←';
  }else{
   triedWrong=true;btn.classList.add('bad','shake');btn.disabled=true;
   $('fb').textContent=GENTLE[Math.floor(Math.random()*GENTLE.length)]+' '+bidi(item.hint);
@@ -340,10 +340,10 @@ $('next').onclick=()=>{
  else{
   $('bar').style.width='100%';
   $('main').innerHTML=`<div class="card center pop"><div class="hero">🏆</div>
-   <div class="mission">برافو يا بطل! خلصت اللعبة كلها!</div>
+   <div class="mission">أحسنت يا بطل! أنهيت اللعبة كلها!</div>
    <div style="font-size:30px;font-weight:900;color:#ef6c00">نقاطك: ${score} ⭐</div>
    <div style="font-size:26px;color:#f9a825;letter-spacing:3px;margin:10px 0">${'★'.repeat(stars)}</div>
-   <button class="bigbtn" onclick="location.reload()">العب تاني 🔄</button></div>`;
+   <button class="bigbtn" onclick="location.reload()">العب مرة أخرى 🔄</button></div>`;
   celebrate(true);setTimeout(()=>celebrate(true),700);
  }
 };

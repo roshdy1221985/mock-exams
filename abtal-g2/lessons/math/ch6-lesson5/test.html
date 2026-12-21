@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>✏️ اختبار أعداد أكبر من 100 (الجزء الخامس)</title>
+<title>✏️ اختبار خط الأعداد والمقياس</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;overflow-x:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
@@ -74,14 +74,14 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 </head>
 <body>
 <div class="wrap">
-<header><span class="stars" id="stars"></span><span class="points">أجبت: <span id="answered">0 / 12</span></span></header>
-<h1>✏️ اختبار أعداد أكبر من 100 (الجزء الخامس)</h1>
-<p class="sub">أعداد أكبر من 100 - خط الأعداد ومقياسه - سهل ثم متوسط ثم تحدٍّ - جاوب على كل الأسئلة وبعدين سلّم يا بطل!</p>
+<header><span class="stars" id="stars"></span><span class="points">أجبت: <span id="answered">0 / 10</span></span></header>
+<h1>✏️ اختبار خط الأعداد والمقياس</h1>
+<p class="sub">أعداد أكبر من 100 - أجب عن كل الأسئلة ثم سلّم يا بطل!</p>
 <div class="progress"><div id="bar" style="width:0%"></div></div>
 <div id="main"></div>
 <p class="footer">رياضيات - الصف الثاني الابتدائي - أعداد أكبر من 100 - إعداد أ. رشدي سيد</p>
 </div>
-<script id="data" type="application/json">{"title": "✏️ اختبار أعداد أكبر من 100 (الجزء الخامس)", "items": [{"q": "لاحظ خط الأعداد: ما العدد الذي تشير إليه العلامة الحمراء؟", "options": [250, 270, 240, 260], "ans": 260, "hint": "كل علامة تمثل 10.", "explain": "العلامة عند 260.", "vis": {"t": "numline", "lo": 200, "hi": 300, "step": 10, "marks": [[260, "؟", true]], "jumps": [], "wide": true}, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "خط أعداد من 0 إلى 100 وكل علامة تمثل 10. العلامة بعد 40 مباشرة هي؟", "options": [45, 50, 41, 60], "ans": 50, "hint": "زود 10 كل خطوة.", "explain": "بعد 40 يأتي 50.", "vis": {"t": "numline", "lo": 0, "hi": 100, "step": 10, "marks": [[40, "", false]], "jumps": [], "wide": true}, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "أكمل على خط الأعداد: 300، 310، 320، ؟", "options": [321, 340, 230, 330], "ans": 330, "hint": "القفزة 10 كل مرة.", "explain": "التالي 330.", "vis": {"t": "numline", "lo": 300, "hi": 400, "step": 10, "marks": [], "jumps": [], "wide": true}, "eq": null, "type": "أكمل", "level": "سهل 🌱"}, {"q": "لاحظ خط الأعداد: ما مقياس الخط (كل علامة تمثل كم)؟", "options": [1000, 100, 10, 50], "ans": 100, "hint": "الفرق بين علامتين متتاليتين.", "explain": "كل علامة تمثل 100.", "vis": {"t": "numline", "lo": 0, "hi": 1000, "step": 100, "marks": [], "jumps": [], "wide": true}, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "أكمل: 450، 500، 550، ؟ (القفزة 50)", "options": [560, 650, 505, 600], "ans": 600, "hint": "زود 50 كل مرة.", "explain": "التالي 600.", "vis": {"t": "numline", "lo": 400, "hi": 700, "step": 50, "marks": [], "jumps": [], "wide": true}, "eq": null, "type": "أكمل", "level": "متوسط ⭐"}, {"q": "صلّ: العدد الواقع بين 670 و690 على خط أعداد مقياسه 10 هو؟", "options": [660, 680, 675, 700], "ans": 680, "hint": "في المنتصف تمامًا بخطوة 10.", "explain": "العدد 680.", "vis": {"t": "numline", "lo": 600, "hi": 700, "step": 10, "marks": [], "jumps": [], "wide": true}, "eq": null, "type": "صلّ كل عملية بناتجها", "level": "متوسط ⭐"}, {"q": "قفز ضفدع على خط الأعداد من 240 قفزة واحدة مقدارها 30. أين وصل؟", "options": [243, 300, 210, 270], "ans": 270, "hint": "240 + 30 = 270.", "explain": "وصل إلى 270.", "vis": {"t": "numline", "lo": 200, "hi": 300, "step": 10, "marks": [], "jumps": [[240, 270, "+30"]], "wide": true}, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "متوسط ⭐"}, {"q": "لاحظ خط الأعداد: العلامة الحمراء عند أي عدد؟", "options": [650, 750, 700, 800], "ans": 750, "hint": "كل علامة تمثل 50.", "explain": "العلامة عند 750.", "vis": {"t": "numline", "lo": 500, "hi": 1000, "step": 50, "marks": [[750, "؟", true]], "jumps": [], "wide": true}, "eq": null, "type": "لاحظ ثم أجب", "level": "متوسط ⭐"}, {"q": "تحدي: خط أعداد علاماته 120، 140، 160. ما مقياسه؟", "options": [10, 40, 120, 20], "ans": 20, "hint": "الفرق بين علامتين.", "explain": "المقياس 20.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أكمل: 385، 395، 405، ؟", "options": [315, 415, 406, 425], "ans": 415, "hint": "القفزة 10.", "explain": "التالي 415.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: عدد يقع بين 890 و910 ومقياس الخط 10. ما العدد؟", "options": [895, 920, 880, 900], "ans": 900, "hint": "خطوة واحدة من 890.", "explain": "العدد 900.", "vis": {"t": "numline", "lo": 800, "hi": 1000, "step": 10, "marks": [], "jumps": [], "wide": true}, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "بدأ بطل من 560 على خط الأعداد وقفز قفزتين كل واحدة 20. أين وصل؟", "options": [540, 600, 580, 620], "ans": 600, "hint": "560 + 20 + 20 = 600.", "explain": "وصل إلى 600.", "vis": {"t": "numline", "lo": 500, "hi": 700, "step": 20, "marks": [], "jumps": [[560, 580, "+20"], [580, 600, "+20"]], "wide": true}, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "تحدٍّ 🏆"}]}</script>
+<script id="data" type="application/json">{"title": "✏️ اختبار خط الأعداد والمقياس", "items": [{"q": "العدد المعلّم على الخط كم؟", "options": [300, 200, 400], "ans": 300, "hint": "ثلاث قفزات بالمائة من الصفر.", "explain": "العدد 300.", "vis": {"t": "numline", "lo": 0, "hi": 1000, "step": 100, "marks": [[300, "؟", true]], "jumps": [], "wide": true}, "eq": null, "level": "سهل 🌱", "type": "لاحظ ثم أجب"}, {"q": "245 بين أي عشرتان؟", "options": ["245 و246", "240 و250", "200 و300"], "ans": "240 و250", "hint": "على خط العشرات.", "explain": "245 بين 240 و250.", "vis": null, "eq": null, "level": "سهل 🌱", "type": "اختر الإجابة الصحيحة"}, {"q": "430 أقرب لأي مائة؟", "options": [500, 300, 400], "ans": 400, "hint": "لم يتجاوز المنتصف بعد.", "explain": "430 أقرب إلى 400.", "vis": null, "eq": null, "level": "سهل 🌱", "type": "اختر الإجابة الصحيحة"}, {"q": "العدد الذي يسبق 700 مباشرة كم؟", "options": [699, 690, 600], "ans": 699, "hint": "جاره الذي قبله.", "explain": "قبل 700 يأتي 699.", "vis": null, "eq": null, "level": "سهل 🌱", "type": "اختر الإجابة الصحيحة"}, {"q": "نعدّ بالمئات بعد 600 يأتي كم؟", "options": [800, 700, 610], "ans": 700, "hint": "قفزة بمائة.", "explain": "بعد 600 بالمئات يأتي 700.", "vis": null, "eq": null, "level": "متوسط ⭐", "type": "اختر الإجابة الصحيحة"}, {"q": "العدد المعلّم على خط العشرات كم؟", "options": [802, 280, 820], "ans": 820, "hint": "من 800 قفزتان بالعشرة.", "explain": "العدد 820.", "vis": {"t": "numline", "lo": 800, "hi": 900, "step": 10, "marks": [[820, "؟", true]], "jumps": [], "wide": true}, "eq": null, "level": "متوسط ⭐", "type": "لاحظ ثم أجب"}, {"q": "قبل قراءة خط الأعداد ننظر إلى ما؟", "options": ["المقياس", "اللون", "الطول"], "ans": "المقياس", "hint": "القفزة بمائة أم بعشرة؟", "explain": "نقرأ المقياس أولًا.", "vis": null, "eq": null, "level": "متوسط ⭐", "type": "اختر الإجابة الصحيحة"}, {"q": "670 أقرب لأي مائة؟", "options": [500, 700, 600], "ans": 700, "hint": "تجاوز المنتصف بين 600 و700.", "explain": "670 أقرب إلى 700.", "vis": null, "eq": null, "level": "متوسط ⭐", "type": "اختر الإجابة الصحيحة"}, {"q": "العدد الذي يلي 999 مباشرة كم؟", "options": [900, 990, 1000], "ans": 1000, "hint": "الألف بعد أكبر عدد من 3 خانات.", "explain": "بعد 999 يأتي 1000.", "vis": null, "eq": null, "level": "تحدٍّ 🏆", "type": "اختر الإجابة الصحيحة"}, {"q": "العدد المعلّم على الخط كم؟", "options": [900, 800, 1000], "ans": 900, "hint": "قبل الألف بقفزة مائة.", "explain": "العدد 900.", "vis": {"t": "numline", "lo": 0, "hi": 1000, "step": 100, "marks": [[900, "؟", true]], "jumps": [], "wide": true}, "eq": null, "level": "تحدٍّ 🏆", "type": "لاحظ ثم أجب"}]}</script>
 <script>
 const DATA=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
@@ -93,8 +93,8 @@ function tone(f,t0,d,type='sine',v=.16){try{AC=AC||new (window.AudioContext||win
  o.connect(g).connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+d);}catch(e){}}
 function cheerSound(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.32,'triangle',.18));tone(1319,.46,.45,'triangle',.16);}
 function gentleSound(){tone(392,0,.25,'sine',.1);tone(330,.18,.3,'sine',.1);}
-const PRAISE=['برافو يا بطل! 🎉','ممتاز يا بطل! ⭐','أحسنت! أنت نجم الرياضيات! 🌟','رائع يا بطل! 🏆','عبقري! كمل كده! 🚀'];
-const GENTLE=['قربت يا بطل! جرّب تاني 💪','مش دي، بس أنت تقدر! 🌈','فكّر شوية كمان يا بطل 🧠'];
+const PRAISE=['أحسنت يا بطل! 🎉','ممتاز يا بطل! ⭐','أحسنت! أنت نجم الرياضيات! 🌟','رائع يا بطل! 🏆','عبقري! أكمل هكذا! 🚀'];
+const GENTLE=['اقتربت يا بطل! حاول مرة أخرى 💪','ليست هذه، لكنك تستطيع! 🌈','فكّر قليلًا أيضًا يا بطل 🧠'];
 function celebrate(big){
  const colors=['#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa','#ec407a'];
  const n=big?140:70;
@@ -311,7 +311,7 @@ function render(){
 function submit(){
  const missing=answers.findIndex(x=>x===null);
  if(missing>=0){
-  $('warn').textContent=`لسه في سؤال من غير إجابة يا بطل (السؤال ${missing+1}) 💪`;
+  $('warn').textContent=`ما زال هناك سؤال بلا إجابة يا بطل (السؤال ${missing+1}) 💪`;
   document.getElementById('card'+missing).scrollIntoView({behavior:'smooth',block:'center'});
   gentleSound();return;
  }
@@ -321,21 +321,21 @@ function submit(){
   return `<div class="reviewItem ${ok?'ok':'no'}">
    <div class="rq">${ok?'✅':'💪'} السؤال ${i+1}: ${bidi(item.q)}</div>
    ${visHTML(item,(item.vis&&item.vis.t==='board'&&typeof item.ans==='number')?item.ans:null)}
-   <div class="ra">إجابتك: <b>${bidi(item.options[answers[i]])}</b>${ok?'':'<br>الإجابة الصح: <b>'+bidi(item.ans)+'</b>'}
+   <div class="ra">إجابتك: <b>${bidi(item.options[answers[i]])}</b>${ok?'':'<br>الإجابة الصحيحة: <b>'+bidi(item.ans)+'</b>'}
    <br>${bidi(item.explain)}</div></div>`;
  }).join('');
  const total=DATA.items.length;
  const starCount=correct===total?3:(correct>=Math.ceil(total*.7)?2:(correct>=Math.ceil(total*.4)?1:0));
  const msg=correct===total?'نتيجة كاملة! أنت بطل الرياضيات! 🏆':
-   correct>=Math.ceil(total*.7)?'برافو يا بطل! نتيجة جميلة! 🎉':
-   correct>=Math.ceil(total*.4)?'أحسنت يا بطل! راجع الشرح وهتبقى أقوى! 💪':
-   'محاولة شجاعة يا بطل! راجع الشرح والعب تاني! 🌈';
+   correct>=Math.ceil(total*.7)?'أحسنت يا بطل! نتيجة جميلة! 🎉':
+   correct>=Math.ceil(total*.4)?'أحسنت يا بطل! راجع الشرح وستصبح أقوى! 💪':
+   'محاولة شجاعة يا بطل! راجع الشرح والعب مرة أخرى! 🌈';
  $('main').innerHTML=`<div class="card center pop"><div class="hero">${correct>=Math.ceil(total*.7)?'🏆':'🌟'}</div>
   <div class="mission">${msg}</div>
   <div dir="ltr" style="font-size:34px;font-weight:900;color:#1565c0">${correct} / ${total}</div>
   <div style="font-size:44px;color:#f9a825;letter-spacing:6px">${'★'.repeat(starCount)}${'☆'.repeat(3-starCount)}</div>
   </div><div class="card"><div class="mission">مراجعة الإجابات والشرح</div>${review}
-  <button class="bigbtn" onclick="location.reload()">اختبار تاني 🔄</button></div>`;
+  <button class="bigbtn" onclick="location.reload()">أعد الاختبار 🔄</button></div>`;
  $('bar').style.width='100%';
  window.scrollTo(0,0);
  celebrate(true);if(correct>=Math.ceil(total*.7))setTimeout(()=>celebrate(true),700);

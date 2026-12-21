@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>➖ لعبة خطوط وتحويلات</title>
+<title>➖ لعبة خطوط المقارنة</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;overflow-x:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
@@ -75,8 +75,8 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 <body>
 <div class="wrap">
 <header><span class="stars" id="stars"></span><span class="points" id="points"><span id="score">0</span> ⭐<span class="plus10" id="plus"></span></span></header>
-<h1>➖ لعبة خطوط وتحويلات</h1>
-<p class="sub">وحدات الطول - وحدات الطول (الجزء الثالث) - سهل ثم متوسط ثم تحدٍّ - العب واجمع النجوم يا بطل!</p>
+<h1>➖ لعبة خطوط المقارنة</h1>
+<p class="sub">وحدات الطول - الخط المستقيم وتحويل الوحدات - سهل ثم متوسط ثم تحدٍّ - العب واجمع النجوم يا بطل!</p>
 <div class="progress"><div id="bar" style="width:0%"></div></div>
 <div id="main"><div class="card">
 <div class="center"><span class="tag" id="tag"></span></div>
@@ -88,7 +88,7 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 </div></div>
 <p class="footer">رياضيات - الصف الثاني الابتدائي - وحدات الطول - إعداد أ. رشدي سيد</p>
 </div>
-<script id="data" type="application/json">{"title": "لعبة خطوط وتحويلات", "items": [{"q": "أي شكل يمثل خطًا مستقيمًا؟", "options": ["خط منحني كالقوس", "خط متعرج كالبرق", "دائرة", "خط مرسوم بالمسطرة من نقطة لنقطة"], "ans": "خط مرسوم بالمسطرة من نقطة لنقطة", "hint": "المستقيم لا ينحني.", "explain": "الخط المستقيم يرسم بالمسطرة.", "vis": null, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "أكمل التحويل يا بطل:", "options": [33, 30, 40, 20], "ans": 30, "hint": "اضرب في 10 عند التحويل من cm إلى mm.", "explain": "3 cm = 30 mm", "vis": null, "eq": "3 cm = ? mm", "type": "أكمل", "level": "سهل 🌱"}, {"q": "أكمل التحويل:", "options": [14, 5, 6, 4], "ans": 4, "hint": "كل 10 mm تعمل 1 cm.", "explain": "40 mm = 4 cm", "vis": null, "eq": "40 mm = ? cm", "type": "أكمل", "level": "سهل 🌱"}, {"q": "أكمل: عبّر بالمليمتر:", "options": [58, 57, 67, 47], "ans": 57, "hint": "5 cm = 50 mm وزود 7.", "explain": "5 cm و7 mm = 57 mm", "vis": null, "eq": "5 cm و7 mm = ? mm", "type": "أكمل", "level": "متوسط ⭐"}, {"q": "أكمل: عبّر بالسنتيمتر والمليمتر:", "options": [7, 8, 16, 6], "ans": 6, "hint": "68 = 60 + 8.", "explain": "68 mm = 6 cm و8 mm", "vis": null, "eq": "68 mm = ? cm و8 mm", "type": "أكمل", "level": "متوسط ⭐"}, {"q": "صلّ: 9 cm تساوي؟", "options": ["900 mm", "90 mm", "9 mm", "19 mm"], "ans": "90 mm", "hint": "9 × 10 = 90.", "explain": "9 cm = 90 mm.", "vis": null, "eq": null, "type": "صلّ كل عملية بناتجها", "level": "متوسط ⭐"}, {"q": "تحدي: أيهما أطول: 75 mm أم 8 cm؟", "options": ["75 mm", "متساويان", "لا نعرف", "8 cm"], "ans": "8 cm", "hint": "8 cm = 80 mm.", "explain": "80 mm أكبر من 75 mm.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أكمل التحويل:", "options": [14, 12, 22, 10], "ans": 12, "hint": "اقسم على 10.", "explain": "120 mm = 12 cm", "vis": null, "eq": "120 mm = ? cm", "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: رتّب في ذهنك: الأطول بين 45 mm و4 cm و5 cm هو؟", "options": ["45 mm", "4 cm", "متساوية", "5 cm"], "ans": "5 cm", "hint": "حوّل الكل للمليمتر: 45 و40 و50.", "explain": "5 cm = 50 mm هو الأطول.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}]}</script>
+<script id="data" type="application/json">{"title": "لعبة خطوط المقارنة", "items": [{"q": "طول الخط المستقيم كم؟", "options": ["7 cm", "6 cm", "5 cm"], "ans": "6 cm", "hint": "من الصفر حتى 6.", "explain": "طول الخط 6 cm.", "vis": {"t": "ruler", "length": 6, "unit": "cm", "maxv": 15, "label": "الخط", "start": 0, "wide": true}, "eq": null, "level": "سهل 🌱", "type": "لاحظ ثم أجب"}, {"q": "أيهما أطول: 6 cm ولا 45 mm؟", "options": ["45 mm", "متساويان", "6 cm"], "ans": "6 cm", "hint": "حوّل: 6 cm تساوي 60 mm.", "explain": "6 cm = 60 mm، وهي أكبر من 45 mm.", "vis": null, "eq": null, "level": "سهل 🌱", "type": "اختر الإجابة الصحيحة"}, {"q": "أيهما أطول: 4 cm ولا 55 mm؟", "options": ["55 mm", "4 cm", "متساويان"], "ans": "55 mm", "hint": "4 cm تساوي 40 mm.", "explain": "40 mm أصغر من 55 mm، فـ 55 mm أطول.", "vis": null, "eq": null, "level": "سهل 🌱", "type": "اختر الإجابة الصحيحة"}, {"q": "5 cm و50 mm ما علاقتهما؟", "options": ["50 mm أطول", "متساويان", "5 cm أطول"], "ans": "متساويان", "hint": "5 cm تساوي 50 mm.", "explain": "5 cm = 50 mm، متساويان.", "vis": null, "eq": null, "level": "متوسط ⭐", "type": "اختر الإجابة الصحيحة"}, {"q": "قبل المقارنة بين cm وmm ماذا نفعل؟", "options": ["نقارن الأرقام فقط", "نختار الرقم الأكبر", "نحوّل لالوحدة نفسها"], "ans": "نحوّل لالوحدة نفسها", "hint": "السر الذهبي.", "explain": "نحوّل لالوحدة نفسها أولًا.", "vis": null, "eq": null, "level": "متوسط ⭐", "type": "اختر الإجابة الصحيحة"}, {"q": "أيهما أطول: 9 cm ولا 80 mm؟", "options": ["9 cm", "80 mm", "متساويان"], "ans": "9 cm", "hint": "9 cm تساوي 90 mm.", "explain": "90 mm أكبر من 80 mm، فـ 9 cm أطول.", "vis": null, "eq": null, "level": "متوسط ⭐", "type": "اختر الإجابة الصحيحة"}, {"q": "أقصر طول في: 3 cm و35 mm و2 cm؟", "options": ["35 mm", "2 cm", "3 cm"], "ans": "2 cm", "hint": "بالمليمتر: 30 و35 و20.", "explain": "2 cm = 20 mm وهي الأقصر.", "vis": null, "eq": null, "level": "تحدٍّ 🏆", "type": "اختر الإجابة الصحيحة"}, {"q": "12 cm كم mm؟", "options": ["12 mm", "102 mm", "120 mm"], "ans": "120 mm", "hint": "أضف صفرًا.", "explain": "12 cm = 120 mm", "vis": null, "eq": null, "level": "تحدٍّ 🏆", "type": "اختر الإجابة الصحيحة"}]}</script>
 <script>
 const DATA=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
@@ -100,8 +100,8 @@ function tone(f,t0,d,type='sine',v=.16){try{AC=AC||new (window.AudioContext||win
  o.connect(g).connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+d);}catch(e){}}
 function cheerSound(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.32,'triangle',.18));tone(1319,.46,.45,'triangle',.16);}
 function gentleSound(){tone(392,0,.25,'sine',.1);tone(330,.18,.3,'sine',.1);}
-const PRAISE=['برافو يا بطل! 🎉','ممتاز يا بطل! ⭐','أحسنت! أنت نجم الرياضيات! 🌟','رائع يا بطل! 🏆','عبقري! كمل كده! 🚀'];
-const GENTLE=['قربت يا بطل! جرّب تاني 💪','مش دي، بس أنت تقدر! 🌈','فكّر شوية كمان يا بطل 🧠'];
+const PRAISE=['أحسنت يا بطل! 🎉','ممتاز يا بطل! ⭐','أحسنت! أنت نجم الرياضيات! 🌟','رائع يا بطل! 🏆','عبقري! أكمل هكذا! 🚀'];
+const GENTLE=['اقتربت يا بطل! حاول مرة أخرى 💪','ليست هذه، لكنك تستطيع! 🌈','فكّر قليلًا أيضًا يا بطل 🧠'];
 function celebrate(big){
  const colors=['#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa','#ec407a'];
  const n=big?140:70;
@@ -327,7 +327,7 @@ function pick(i,btn){
     $('visual').innerHTML=visHTML(item,item.ans);
   celebrate(false);
   $('next').style.display='block';
-  $('next').textContent=cur===DATA.items.length-1?'شوف نتيجتك يا بطل 🏆':'المهمة اللي بعدها ←';
+  $('next').textContent=cur===DATA.items.length-1?'انظر إلى نتيجتك يا بطل 🏆':'المهمة التالية ←';
  }else{
   triedWrong=true;btn.classList.add('bad','shake');btn.disabled=true;
   $('fb').textContent=GENTLE[Math.floor(Math.random()*GENTLE.length)]+' '+bidi(item.hint);
@@ -340,10 +340,10 @@ $('next').onclick=()=>{
  else{
   $('bar').style.width='100%';
   $('main').innerHTML=`<div class="card center pop"><div class="hero">🏆</div>
-   <div class="mission">برافو يا بطل! خلصت اللعبة كلها!</div>
+   <div class="mission">أحسنت يا بطل! أنهيت اللعبة كلها!</div>
    <div style="font-size:30px;font-weight:900;color:#ef6c00">نقاطك: ${score} ⭐</div>
    <div style="font-size:26px;color:#f9a825;letter-spacing:3px;margin:10px 0">${'★'.repeat(stars)}</div>
-   <button class="bigbtn" onclick="location.reload()">العب تاني 🔄</button></div>`;
+   <button class="bigbtn" onclick="location.reload()">العب مرة أخرى 🔄</button></div>`;
   celebrate(true);setTimeout(()=>celebrate(true),700);
  }
 };

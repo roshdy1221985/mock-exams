@@ -3,47 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>✏️ اختبار الجمع الرأسي (الجزء الثاني)</title>
+<title>✏️ اختبار رقمين + رقم</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;overflow-x:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
 .wrap{max-width:560px;margin:0 auto;padding:14px 14px 34px}
 header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:21px;font-weight:800}
-.stars{color:#f9a825;letter-spacing:2px;font-size:22px}
+.stars{color:#f9a825;letter-spacing:2px;font-size:24px}
 .points{background:#fff3e0;border:3px solid #ffb74d;border-radius:999px;padding:2px 16px;position:relative;transition:transform .25s}
 .points.jump{transform:scale(1.35) rotate(-3deg)}
 .plus10{position:absolute;top:-26px;inset-inline-start:8px;color:#2e7d32;font-size:24px;font-weight:900;opacity:0;pointer-events:none}
 .plus10.go{animation:rise 1s ease-out}
 @keyframes rise{0%{opacity:0;transform:translateY(8px)}30%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
-h1{font-size:31px;text-align:center;margin:16px 0 2px;color:#1565c0;line-height:1.35}
+h1{font-size:32px;text-align:center;margin:16px 0 2px;color:#1565c0;line-height:1.35}
 .sub{text-align:center;font-size:19px;margin:0 0 14px;color:#455a64;font-weight:700}
 .card{background:#fff;border-radius:26px;padding:20px 16px;box-shadow:0 6px 20px rgba(0,0,0,.13);margin-bottom:16px}
 .mission{font-size:25px;font-weight:800;text-align:center;line-height:1.65;margin:4px 0 12px}
 .hero{font-size:62px;text-align:center;line-height:1.15}
 .tag{display:inline-block;background:#7e57c2;color:#fff;font-size:18px;font-weight:800;border-radius:999px;padding:4px 18px}
 .center{text-align:center}
-.board{direction:ltr;display:flex;justify-content:center;margin:16px 0 4px}
+.board{direction:ltr;display:flex;justify-content:center;margin:10px 0 4px}
 .board table{border-collapse:separate;border-spacing:6px}
-.board td{width:66px;height:66px;text-align:center;font-size:42px;font-weight:900;border-radius:16px;background:#e3f2fd;color:#1565c0;border:3px solid #90caf9;position:relative}
-.board td.head{height:40px;font-size:19px;background:#fff3e0;color:#e65100;border-color:#ffcc80}
+.board td{width:74px;height:74px;text-align:center;font-size:46px;font-weight:900;border-radius:16px;background:#e3f2fd;color:#1565c0;border:3px solid #90caf9;position:relative}
+.board td.head{height:40px;font-size:20px;background:#fff3e0;color:#e65100;border-color:#ffcc80}
 .board td.empty{background:#fafafa;border:3px dashed #cfd8dc}
-.board td.plus{background:#fff;border:none;color:#e65100;font-size:42px;width:40px}
+.board td.plus{background:#fff;border:none;color:#e65100;font-size:44px;width:44px}
 .board td.res{background:#fff8e1;border-color:#ffd54f;color:#ef6c00}
 .board td.res.ok{background:#e8f5e9;border-color:#66bb6a;color:#2e7d32}
 .board td.linecell{height:10px!important;font-size:0;line-height:0;padding:0;background:#455a64;border:none;border-radius:5px}
-.carry{position:absolute;top:-30px;inset-inline-start:2px;font-size:24px;color:#e53935;font-weight:900;background:#ffebee;border:3px solid #ef9a9a;border-radius:50%;min-width:38px;height:38px;line-height:32px;padding:0 4px}
-.eq{direction:ltr;text-align:center;font-size:42px;font-weight:900;color:#1565c0;background:#e3f2fd;border-radius:20px;padding:14px 8px;margin:12px 0;letter-spacing:1px;white-space:nowrap;overflow-x:auto}
-.vis{margin:10px 0}
-.vis svg{width:100%;height:auto;display:block}
+.carry{position:absolute;top:-30px;inset-inline-start:6px;font-size:26px;color:#e53935;font-weight:900;background:#ffebee;border:3px solid #ef9a9a;border-radius:50%;width:38px;height:38px;line-height:32px}
+.eq{direction:ltr;text-align:center;font-size:46px;font-weight:900;color:#1565c0;background:#e3f2fd;border-radius:20px;padding:14px 8px;margin:12px 0;letter-spacing:2px;white-space:nowrap}
 .opts{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
-.opt{font-size:26px;font-weight:900;padding:18px 12px;border:4px solid #90caf9;background:#fff;border-radius:22px;cursor:pointer;color:#263238;font-family:inherit;line-height:1.45;transition:transform .15s,background .15s}
+.opt{font-size:27px;font-weight:900;padding:18px 12px;border:4px solid #90caf9;background:#fff;border-radius:22px;cursor:pointer;color:#263238;font-family:inherit;line-height:1.45;transition:transform .15s,background .15s}
 .opt:active{transform:scale(.96)}
-.opt.num{direction:ltr;font-size:34px}
+.opt.num{direction:ltr;font-size:36px}
 .opt.sel{border-color:#7e57c2;background:#ede7f6}
 .opt.good{border-color:#43a047;background:#e8f5e9;color:#2e7d32}
 .opt.bad{border-color:#e53935;background:#ffebee;color:#c62828}
 .opt:disabled{cursor:default;opacity:.92}
-.feedback{min-height:44px;text-align:center;font-size:24px;font-weight:900;margin:14px 0 2px;line-height:1.55}
+.feedback{min-height:44px;text-align:center;font-size:25px;font-weight:900;margin:14px 0 2px;line-height:1.5}
 .feedback.good{color:#2e7d32}.feedback.gentle{color:#ef6c00}
 .bigbtn{display:block;width:100%;font-size:27px;font-weight:900;padding:18px;border:none;border-radius:22px;background:#43a047;color:#fff;cursor:pointer;font-family:inherit;box-shadow:0 6px 16px rgba(67,160,71,.4);margin-top:14px}
 .bigbtn:active{transform:scale(.97)}
@@ -64,28 +62,22 @@ h1{font-size:31px;text-align:center;margin:16px 0 2px;color:#1565c0;line-height:
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .pop{animation:pop .45s}
 @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
-table.tbl{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px}
-table.tbl td,table.tbl th{text-align:center;font-size:20px;font-weight:900;padding:11px 2px;overflow-wrap:break-word;border-radius:14px;background:#fff;border:3px solid #90caf9}
-table.tbl th{background:#1565c0;color:#fff;font-size:22px}
-table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
-.steps div{direction:ltr;text-align:center;font-size:36px;font-weight:900;border-radius:18px;padding:12px 6px;margin:8px 0;white-space:nowrap;overflow-x:auto}
-.countgrid{text-align:center;font-size:44px;line-height:1.5;letter-spacing:6px}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><span class="stars" id="stars"></span><span class="points">أجبت: <span id="answered">0 / 12</span></span></header>
-<h1>✏️ اختبار الجمع الرأسي (الجزء الثاني)</h1>
-<p class="sub">الجمع الرأسي - جمع عدد من رقمين مع عدد من رقم واحد ومسائل كلامية - سهل ثم متوسط ثم تحدٍّ - جاوب على كل الأسئلة وبعدين سلّم يا بطل!</p>
+<header><span class="stars" id="stars"></span><span class="points">أجبت: <span id="answered">0 / 10</span></span></header>
+<h1>✏️ اختبار رقمين + رقم</h1>
+<p class="sub">الجمع الرأسي - أجب عن كل الأسئلة ثم سلّم يا بطل!</p>
 <div class="progress"><div id="bar" style="width:0%"></div></div>
 <div id="main"></div>
 <p class="footer">رياضيات - الصف الثاني الابتدائي - الجمع الرأسي - إعداد أ. رشدي سيد</p>
 </div>
-<script id="data" type="application/json">{"title": "✏️ اختبار الجمع الرأسي (الجزء الثاني)", "items": [{"q": "أوجد ناتج الجمع بالطريقة الرأسية يا بطل:", "options": [40, 50, 30, 41], "ans": 40, "hint": "الرقم الواحد يتحط تحت الآحاد، والعشرات تنزل زي ما هي.", "explain": "35 + 5 = 40", "vis": {"t": "board", "a": 35, "b": 5, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "35 + 5 = ?", "type": "أوجد الناتج بالطريقة الرأسية", "level": "سهل 🌱"}, {"q": "أوجد ناتج الجمع بالطريقة الرأسية يا بطل:", "options": [49, 60, 59, 69], "ans": 59, "hint": "الرقم الواحد يتحط تحت الآحاد، والعشرات تنزل زي ما هي.", "explain": "52 + 7 = 59", "vis": {"t": "board", "a": 52, "b": 7, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "52 + 7 = ?", "type": "أوجد الناتج بالطريقة الرأسية", "level": "سهل 🌱"}, {"q": "أوجد ناتج الجمع بالطريقة الرأسية يا بطل:", "options": [48, 58, 38, 49], "ans": 48, "hint": "الرقم الواحد يتحط تحت الآحاد، والعشرات تنزل زي ما هي.", "explain": "41 + 7 = 48", "vis": {"t": "board", "a": 41, "b": 7, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "41 + 7 = ?", "type": "أوجد الناتج بالطريقة الرأسية", "level": "سهل 🌱"}, {"q": "أوجد ناتج الجمع بالطريقة الرأسية يا بطل:", "options": [58, 69, 68, 78], "ans": 68, "hint": "الرقم الواحد يتحط تحت الآحاد، والعشرات تنزل زي ما هي.", "explain": "64 + 4 = 68", "vis": {"t": "board", "a": 64, "b": 4, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "64 + 4 = ?", "type": "أوجد الناتج بالطريقة الرأسية", "level": "سهل 🌱"}, {"q": "صلّ كل عملية بناتجها: الرقم الصغير تحت الآحاد يا بطل:", "options": [78, 88, 68, 79], "ans": 78, "hint": "ابدأ بالآحاد ثم العشرات ثم المئات.", "explain": "75 + 3 = 78", "vis": {"t": "board", "a": 75, "b": 3, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "75 + 3 = ?", "type": "صلّ كل عملية بناتجها", "level": "متوسط ⭐"}, {"q": "صلّ كل عملية بناتجها: الرقم الصغير تحت الآحاد يا بطل:", "options": [20, 31, 30, 40], "ans": 30, "hint": "ابدأ بالآحاد ثم العشرات ثم المئات.", "explain": "28 + 2 = 30", "vis": {"t": "board", "a": 28, "b": 2, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "28 + 2 = ?", "type": "صلّ كل عملية بناتجها", "level": "متوسط ⭐"}, {"q": "مع بطل 56 ملصقًا، اشترى 2 ملصقات جديدة. كم ملصقًا معه الآن؟", "options": [58, 68, 48, 59], "ans": 58, "hint": "اجمع الجديد على اللي معاه.", "explain": "56 + 2 = 58", "vis": {"t": "board", "a": 56, "b": 2, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "متوسط ⭐"}, {"q": "اختر الترتيب الصحيح لجمع 45 + 3 بالطريقة الرأسية:", "options": ["الـ3 فوق الـ45", "نكتب 345", "الـ3 تحت الـ5 في الآحاد", "الـ3 تحت الـ4 في العشرات"], "ans": "الـ3 تحت الـ5 في الآحاد", "hint": "الآحاد تحت الآحاد دائمًا.", "explain": "الرقم الواحد مكانه خانة الآحاد.", "vis": null, "eq": null, "type": "اختر الإجابة الصحيحة", "level": "متوسط ⭐"}, {"q": "تحدي: أوجد الناتج، وخلي بالك العشرات ما تتغيرش:", "options": [39, 49, 29, 40], "ans": 39, "hint": "ابدأ بالآحاد ثم العشرات ثم المئات.", "explain": "37 + 2 = 39", "vis": {"t": "board", "a": 37, "b": 2, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "37 + 2 = ?", "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أوجد الناتج، وخلي بالك العشرات ما تتغيرش:", "options": [59, 70, 69, 79], "ans": 69, "hint": "ابدأ بالآحاد ثم العشرات ثم المئات.", "explain": "65 + 4 = 69", "vis": {"t": "board", "a": 65, "b": 4, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "65 + 4 = ?", "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أكمل العدد الناقص يا بطل:", "options": [1, 2, 3, 4], "ans": 1, "hint": "فكّر في قيمة كل خانة.", "explain": "50 + 1 = 51", "vis": null, "eq": "50 + ? = 51", "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "في حديقة 73 وردة حمراء و6 وردات صفراء. كم وردة في الكل؟", "options": [69, 80, 79, 89], "ans": 79, "hint": "اجمع الورد كله.", "explain": "73 + 6 = 79", "vis": {"t": "board", "a": 73, "b": 6, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "تحدٍّ 🏆"}]}</script>
+<script id="data" type="application/json">{"title": "✏️ اختبار رقمين + رقم", "items": [{"q": "اجمع رأسيًا يا بطل", "options": [48, 75, 47], "ans": 48, "hint": "الثلاثة تحت الآحاد.", "explain": "45 + 3 = 48", "board": [45, 3], "eq": null, "carry": false}, {"q": "اجمع رأسيًا يا بطل", "options": [67, 76, 112], "ans": 67, "hint": "الخمسة تحت الآحاد.", "explain": "62 + 5 = 67", "board": [62, 5], "eq": null, "carry": false}, {"q": "تحت ماذا يقف الرقم الواحد؟", "options": ["الآحاد", "العشرات", "العدد كله"], "ans": "الآحاد", "hint": "بيته بيت الآحاد.", "explain": "الرقم الواحد تحت الآحاد.", "board": null, "eq": null, "carry": false}, {"q": "اجمع رأسيًا يا بطل", "options": [79, 97, 151], "ans": 79, "hint": "1 + 8 والسبعة تنزل.", "explain": "71 + 8 = 79", "board": [71, 8], "eq": null, "carry": false}, {"q": "رقم العشرات في الناتج كم؟", "options": [5, 8, 4], "ans": 5, "hint": "العشرات تنزل كما هي.", "explain": "54 + 4 = 58، فالعشرات 5.", "board": [54, 4], "eq": null, "carry": false}, {"q": "الرقم الناقص كم؟", "options": [2, 3, 4], "ans": 3, "hint": "6 + ؟ = 9 في الآحاد.", "explain": "36 + 3 = 39، فالناقص 3.", "board": ["36", "?", "39"], "eq": null, "carry": false}, {"q": "اجمع رأسيًا يا بطل", "options": [86, 68, 122], "ans": 86, "hint": "3 + 3 والثمانية تنزل.", "explain": "83 + 3 = 86", "board": [83, 3], "eq": null, "carry": false}, {"q": "لدينا 36 قلم و2 قلم أيضًا. كم مجموعها؟", "options": [38, 56, 83], "ans": 38, "hint": "الاثنين تحت الآحاد.", "explain": "36 + 2 = 38", "board": null, "eq": "36 + 2 = ?", "carry": false}, {"q": "إذا وضعنا 4 تحت العشرات في 52 + 4، الناتج الخطأ كم يصبح؟", "options": [56, 92, 54], "ans": 92, "hint": "كأننا جمعنا 40 لا 4.", "explain": "52 + 40 = 92، وهو الناتج الخطأ.", "board": null, "eq": null, "carry": false}, {"q": "اجمع رأسيًا يا بطل", "options": [96, 69, 123], "ans": 96, "hint": "4 + 2 والتسعة تنزل.", "explain": "94 + 2 = 96", "board": [94, 2], "eq": null, "carry": false}]}</script>
 <script>
 const DATA=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
-const bidi=s=>String(s).replace(/(\d+(?:\s*(?:[+\-<>=\u00d7:]|\bcm\b|\bmm\b|\bml\b|\bdl\b)\s*\d*)+(?:\s*(?:cm|mm|ml|dl|l))?)/g,'\u2066$1\u2069');
+const bidi=s=>String(s).replace(/(\d+(?:\s*[+\-]\s*\d+)+\s*=\s*[\d?؟]+)/g,'\u2066$1\u2069');
 let AC=null;
 function tone(f,t0,d,type='sine',v=.16){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
  const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;
@@ -93,8 +85,8 @@ function tone(f,t0,d,type='sine',v=.16){try{AC=AC||new (window.AudioContext||win
  o.connect(g).connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+d);}catch(e){}}
 function cheerSound(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.32,'triangle',.18));tone(1319,.46,.45,'triangle',.16);}
 function gentleSound(){tone(392,0,.25,'sine',.1);tone(330,.18,.3,'sine',.1);}
-const PRAISE=['برافو يا بطل! 🎉','ممتاز يا بطل! ⭐','أحسنت! أنت نجم الرياضيات! 🌟','رائع يا بطل! 🏆','عبقري! كمل كده! 🚀'];
-const GENTLE=['قربت يا بطل! جرّب تاني 💪','مش دي، بس أنت تقدر! 🌈','فكّر شوية كمان يا بطل 🧠'];
+const PRAISE=['أحسنت يا بطل! 🎉','ممتاز يا بطل! ⭐','أحسنت! أنت نجم الجمع! 🌟','رائع يا بطل! 🏆','عبقري! أكمل هكذا! 🚀'];
+const GENTLE=['اقتربت يا بطل! حاول مرة أخرى 💪','ليست هذه، لكنك تستطيع! 🌈','فكّر قليلًا أيضًا يا بطل 🧠'];
 function celebrate(big){
  const colors=['#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa','#ec407a'];
  const n=big?140:70;
@@ -110,191 +102,38 @@ function celebrate(big){
   document.body.appendChild(s);setTimeout(()=>s.remove(),1200);}
  cheerSound();
 }
-const PAL=['#1565c0','#e65100','#2e7d32','#7e57c2','#d81b60','#00897b','#f9a825','#5d4037'];
-const LGT=['#e3f2fd','#fff3e0','#e8f5e9','#f3e5f5','#fce4ec','#e0f2f1','#fff8e1','#efebe9'];
-function boardHTML(v,showRes){
- const a=String(v.a),b=String(v.b);
- let res=v.res!==undefined&&v.res!==null?String(v.res):null;
- if(res===null&&showRes!==undefined&&showRes!==null)res=String(showRes);
- if(res===null&&/^\d+$/.test(a)&&/^\d+$/.test(b))res=String(v.op==='+'?+a+ +b:+a- +b);
- const ncol=Math.max(a.length,b.length,res?res.length:2);
- const pad=s=>s.padStart(ncol,' ');
- const A=pad(a),B=pad(b),R=res?pad(res):'';
- const names=['آحاد','عشرات','مئات','آلاف'];
+function boardHTML(item,showRes){
+ if(!item.board) return item.eq?`<div class="eq">${item.eq}</div>`:'';
+ const a=String(item.board[0]), b=String(item.board[1]);
+ const res=item.board[2]!==undefined?String(item.board[2]):null;
+ const pad=s=>s.length<2?' '+s:s;
+ const A=pad(a),B=pad(b);
  const cell=(ch,cls)=>ch===' '?`<td class="empty"></td>`:`<td class="${cls||''}">${ch}</td>`;
- let head='<tr><td class="plus"></td>',ra='<tr><td class="plus"></td>',rb=`<tr><td class="plus">${v.op}</td>`,rr='<tr><td class="plus"></td>';
- for(let i=0;i<ncol;i++){
-  const col=ncol-1-i;
-  let ann='';
-  if((v.carry||[]).includes(col))ann='<span class="carry">1</span>';
-  if(v.ann&&v.ann[col]!==undefined)ann=`<span class="carry">${v.ann[col]}</span>`;
-  head+=`<td class="head">${names[col]}${ann}</td>`;
-  ra+=cell(A[i]);rb+=cell(B[i]);
-  if(res!==null&&(showRes!==undefined&&showRes!==null||v.res!==undefined&&v.res!==null||col<(v.stage||0)))
-    rr+=cell(R[i],'res '+(showRes!==undefined&&showRes!==null?'ok':''));
-  else rr+=`<td class="res">?</td>`;
- }
- return `<div class="board"><table>${head}</tr>${ra}</tr>${rb}</tr>
-  <tr><td class="linecell" style="background:transparent"></td><td colspan="${ncol}" class="linecell"></td></tr>
-  ${rr}</tr></table></div>`;
-}
-function svgWrap(inner,vb){return `<div class="vis"><svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${inner}</svg></div>`;}
-function visHTML(item,showRes){
- const v=item.vis;
- if(!v)return item.eq?`<div class="eq">${item.eq}</div>`:'';
- let out='';
- if(v.t==='board')out=boardHTML(v,showRes);
- else if(v.t==='chart'){
-  const mx=Math.max(...v.values),W=520,H=330,base=270,top=45,n=v.labels.length,slot=(W-80)/n;
-  let s='';
-  for(let g=0;g<=mx;g++){const y=base-(base-top)*g/mx;
-   s+=`<line x1="55" y1="${y}" x2="${W-15}" y2="${y}" stroke="#cfd8dc" stroke-width="2"/><text x="30" y="${y+7}" font-size="21" font-weight="700" fill="#546e7a" text-anchor="middle">${g}</text>`;}
-  s+=`<line x1="55" y1="${base}" x2="${W-15}" y2="${base}" stroke="#546e7a" stroke-width="4"/>`;
-  const hls=Array.isArray(v.hl)?v.hl:(v.hl===null||v.hl===undefined?[]:[v.hl]);
-  v.labels.forEach((lab,i)=>{const cx=55+slot*(i+.5);
-   if(v.mode==='picto'){const ch=(base-top)/mx;
-    for(let k=0;k<v.values[i];k++)s+=`<text x="${cx}" y="${base-ch*(k+.5)+13}" font-size="34" text-anchor="middle">${v.icons[i]}</text>`;
-    if(hls.includes(i))s+=`<rect x="${cx-slot/2+6}" y="${top-18}" width="${slot-12}" height="${base-top+26}" rx="16" fill="none" stroke="#ffb300" stroke-width="6"/>`;
-   }else{const bh=(base-top)*v.values[i]/mx,bw=Math.min(86,slot*.58);
-    s+=`<rect x="${cx-bw/2}" y="${base-bh}" width="${bw}" height="${bh}" rx="10" fill="${PAL[i%8]}" ${hls.includes(i)?'stroke="#ffb300" stroke-width="7"':''}/>`;
-    s+=`<text x="${cx}" y="${base-bh-12}" font-size="30" font-weight="900" fill="${PAL[i%8]}" text-anchor="middle">${v.values[i]}</text>`;}
-   s+=`<text x="${cx}" y="${base+38}" font-size="26" font-weight="800" fill="#263238" text-anchor="middle">${lab}</text>`;});
-  out=svgWrap(s,`0 0 ${W} ${H}`);
- }
- else if(v.t==='table'){
-  let s='<table class="tbl"><tr>'+v.head.map(h=>`<th>${h}</th>`).join('')+'</tr>';
-  v.rows.forEach((row,r)=>{s+='<tr>'+row.map((c,ci)=>
-   `<td class="${v.hl&&v.hl[0]===r&&v.hl[1]===ci?'hl':''}">${bidi(c)}</td>`).join('')+'</tr>';});
-  out=`<div class="vis">${s}</table></div>`;
- }
- else if(v.t==='clock'){
-  const cx=170,cy=165,r=140;let s=`<circle cx="${cx}" cy="${cy}" r="${r+12}" fill="#fff3e0" stroke="#e65100" stroke-width="7"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff"/>`;
-  for(let i=0;i<60;i++){const a=(i*6-90)*Math.PI/180,big=i%5===0,r1=r-(big?22:11);
-   s+=`<line x1="${cx+r1*Math.cos(a)}" y1="${cy+r1*Math.sin(a)}" x2="${cx+(r-5)*Math.cos(a)}" y2="${cy+(r-5)*Math.sin(a)}" stroke="${big?'#263238':'#b0bec5'}" stroke-width="${big?5:2}"/>`;}
-  for(let i=1;i<=12;i++){const a=(i*30-90)*Math.PI/180;
-   s+=`<text x="${cx+(r-44)*Math.cos(a)}" y="${cy+(r-44)*Math.sin(a)+11}" font-size="32" font-weight="900" fill="#1565c0" text-anchor="middle">${i}</text>`;}
-  const ha=((v.h%12)+v.m/60)*30-90,ma=v.m*6-90;
-  s+=`<line x1="${cx}" y1="${cy}" x2="${cx+r*.52*Math.cos(ha*Math.PI/180)}" y2="${cy+r*.52*Math.sin(ha*Math.PI/180)}" stroke="#e53935" stroke-width="13" stroke-linecap="round"/>`;
-  s+=`<line x1="${cx}" y1="${cy}" x2="${cx+r*.78*Math.cos(ma*Math.PI/180)}" y2="${cy+r*.78*Math.sin(ma*Math.PI/180)}" stroke="#1565c0" stroke-width="8" stroke-linecap="round"/>`;
-  s+=`<circle cx="${cx}" cy="${cy}" r="13" fill="#fb8c00" stroke="#263238" stroke-width="3"/>`;
-  if(v.label)s+=`<text x="${cx}" y="352" font-size="32" font-weight="900" fill="#7e57c2" text-anchor="middle">${v.label}</text>`;
-  out=svgWrap(s,'0 0 340 370');
- }
- else if(v.t==='ruler'){
-  const W=540,x0=45,x1=495,ry=150,X=val=>x0+(x1-x0)*val/v.maxv;
-  let s=`<rect x="${X(v.start||0)}" y="55" width="${X((v.start||0)+v.length)-X(v.start||0)}" height="48" rx="14" fill="#ffcdd2" stroke="#d81b60" stroke-width="4"/>`;
-  if(v.label)s+=`<text x="${(X(v.start||0)+X((v.start||0)+v.length))/2}" y="90" font-size="27" font-weight="900" fill="#d81b60" text-anchor="middle">${v.label}</text>`;
-  s+=`<line x1="${X(v.start||0)}" y1="103" x2="${X(v.start||0)}" y2="${ry}" stroke="#d81b60" stroke-width="4"/><line x1="${X((v.start||0)+v.length)}" y1="103" x2="${X((v.start||0)+v.length)}" y2="${ry}" stroke="#d81b60" stroke-width="4"/>`;
-  s+=`<rect x="${x0-22}" y="${ry}" width="${x1-x0+44}" height="92" rx="14" fill="#fff8e1" stroke="#ffd54f" stroke-width="4"/>`;
-  const minor=v.unit==='cm'?10:1;
-  for(let i=0;i<=v.maxv*minor;i++){const val=i/minor,px=X(val);
-   if(v.unit==='cm'&&i%10===0){s+=`<line x1="${px}" y1="${ry}" x2="${px}" y2="${ry+44}" stroke="#263238" stroke-width="4"/><text x="${px}" y="${ry+76}" font-size="25" font-weight="800" text-anchor="middle">${val}</text>`;}
-   else if(v.unit==='cm'&&i%5===0)s+=`<line x1="${px}" y1="${ry}" x2="${px}" y2="${ry+32}" stroke="#546e7a" stroke-width="3"/>`;
-   else if(v.unit==='mm'){s+=`<line x1="${px}" y1="${ry}" x2="${px}" y2="${ry+36}" stroke="#263238" stroke-width="3"/><text x="${px}" y="${ry+72}" font-size="23" font-weight="800" text-anchor="middle">${i}</text>`;}
-   else s+=`<line x1="${px}" y1="${ry}" x2="${px}" y2="${ry+20}" stroke="#b0bec5" stroke-width="2"/>`;}
-  s+=`<text x="${x1}" y="36" font-size="30" font-weight="900" fill="#e65100" text-anchor="end">${v.unit}</text>`;
-  out=svgWrap(s,`0 0 ${W} 262`);
- }
- else if(v.t==='segments'){
-  const mx=Math.max(...v.items.map(i=>i[1]));let s='';
-  v.items.forEach((it,i)=>{const y=18+i*74,bw=290*it[1]/mx;
-   s+=`<text x="128" y="${y+40}" font-size="27" font-weight="800" fill="#263238" text-anchor="end">${it[0]}</text>`;
-   s+=`<rect x="140" y="${y}" width="${bw}" height="46" rx="12" fill="${PAL[i%8]}"/>`;
-   s+=`<text x="${150+bw}" y="${y+36}" font-size="28" font-weight="900" fill="${PAL[i%8]}">${it[1]} cm</text>`;});
-  out=svgWrap(s,`0 0 540 ${v.items.length*74+24}`);
- }
- else if(v.t==='blocks'){
-  let s='';
-  const grp=(x,lab)=>`<text x="${x}" y="34" font-size="26" font-weight="900" fill="#e65100" text-anchor="middle">${lab}</text>`;
-  if(v.h){s+=grp(88,'مئات');
-   for(let i=0;i<v.h;i++){const bx=12+(i%3)*54,by=52+Math.floor(i/3)*54;
-    s+=`<rect x="${bx}" y="${by}" width="48" height="48" rx="8" fill="#bbdefb" stroke="#1565c0" stroke-width="3"/>`;}}
-  if(v.tens){s+=grp(272,'عشرات');
-   for(let i=0;i<v.tens;i++){const bx=196+i*17;
-    s+=`<rect x="${bx}" y="52" width="13" height="150" rx="5" fill="#c8e6c9" stroke="#2e7d32" stroke-width="2"/>`;}}
-  if(v.o){s+=grp(438,'آحاد');
-   for(let i=0;i<v.o;i++){const bx=398+(i%3)*34,by=66+Math.floor(i/3)*34;
-    s+=`<circle cx="${bx}" cy="${by}" r="14" fill="#ffe0b2" stroke="#e65100" stroke-width="3"/>`;}}
-  if(v.show_num)s+=`<text x="270" y="262" font-size="52" font-weight="900" fill="#7e57c2" text-anchor="middle">${v.h*100+v.tens*10+v.o}</text>`;
-  out=svgWrap(s,'0 0 540 282');
- }
- else if(v.t==='numline'){
-  const W=540,lx=45,rx=480,ly=140,X=val=>lx+(rx-lx)*(val-v.lo)/(v.hi-v.lo);
-  let s=`<line x1="${lx-22}" y1="${ly}" x2="${rx+28}" y2="${ly}" stroke="#263238" stroke-width="5"/><polygon points="${rx+42},${ly} ${rx+16},${ly-12} ${rx+16},${ly+12}" fill="#263238"/>`;
-  for(let val=v.lo;val<=v.hi+1e-9;val+=v.step){const px=X(val);
-   s+=`<line x1="${px}" y1="${ly-15}" x2="${px}" y2="${ly+15}" stroke="#263238" stroke-width="4"/><text x="${px}" y="${ly+48}" font-size="25" font-weight="800" text-anchor="middle">${Math.round(val*100)/100}</text>`;}
-  (v.jumps||[]).forEach(j=>{const xa=X(j[0]),xb=X(j[1]);
-   s+=`<path d="M ${xa} ${ly-14} Q ${(xa+xb)/2} ${ly-105} ${xb} ${ly-14}" fill="none" stroke="#00897b" stroke-width="5"/>`;
-   if(j[2])s+=`<text x="${(xa+xb)/2}" y="${ly-82}" font-size="27" font-weight="900" fill="#00897b" text-anchor="middle">${j[2]}</text>`;});
-  (v.marks||[]).forEach(m=>{const px=X(m[0]);
-   s+=`<circle cx="${px}" cy="${ly}" r="14" fill="${m[2]?'#e53935':'#ffb300'}" stroke="#263238" stroke-width="3"/>`;
-   if(m[1])s+=`<text x="${px}" y="${ly-34}" font-size="27" font-weight="900" fill="${m[2]?'#e53935':'#7e57c2'}" text-anchor="middle">${m[1]}</text>`;});
-  out=svgWrap(s,`0 0 ${W} 205`);
- }
- else if(v.t==='compare'){
-  let s='';
-  [[v.a,v.la,0],[v.b,v.lb,1]].forEach(([val,lab,i])=>{const cx=i?398:142;
-   s+=`<rect x="${cx-122}" y="35" width="244" height="170" rx="24" fill="${LGT[i]}" stroke="${PAL[i]}" stroke-width="5"/>`;
-   s+=`<text x="${cx}" y="128" font-size="${String(val).length>5?36:54}" font-weight="900" fill="${PAL[i]}" text-anchor="middle">${val}</text>`;
-   if(lab)s+=`<text x="${cx}" y="178" font-size="27" font-weight="800" fill="#546e7a" text-anchor="middle">${lab}</text>`;});
-  s+=`<circle cx="270" cy="120" r="42" fill="#fff8e1" stroke="#ffb300" stroke-width="5"/><text x="270" y="140" font-size="54" font-weight="900" fill="#e65100" text-anchor="middle">${v.sym||'?'}</text>`;
-  out=svgWrap(s,'0 0 540 240');
- }
- else if(v.t==='container'){
-  const n=v.items.length,slot=540/n;let s='';
-  v.items.forEach((it,i)=>{const cx=slot*(i+.5),jw=Math.min(150,slot*.62),jh=225,jy1=285,jy0=jy1-jh;
-   const fh=jh*Math.max(0,Math.min(1,it[1])),topw=jw*(.76+.24*(fh/jh));
-   s+=`<text x="${cx}" y="${jy0-18}" font-size="29" font-weight="900" fill="#263238" text-anchor="middle">${it[0]}</text>`;
-   s+=`<polygon points="${cx-jw/2},${jy0} ${cx+jw/2},${jy0} ${cx+jw*.38},${jy1} ${cx-jw*.38},${jy1}" fill="#eceff1"/>`;
-   if(fh>3)s+=`<polygon points="${cx-topw/2},${jy1-fh} ${cx+topw/2},${jy1-fh} ${cx+jw*.38},${jy1} ${cx-jw*.38},${jy1}" fill="#81d4fa"/>`;
-   s+=`<polyline points="${cx-jw/2},${jy0} ${cx-jw*.38},${jy1} ${cx+jw*.38},${jy1} ${cx+jw/2},${jy0}" fill="none" stroke="#546e7a" stroke-width="6"/>`;
-   if(it[2])s+=`<text x="${cx}" y="${jy1+42}" font-size="30" font-weight="900" fill="${PAL[i%8]}" text-anchor="middle">${it[2]}</text>`;});
-  out=svgWrap(s,'0 0 540 345');
- }
- else if(v.t==='steps'){
-  out='<div class="vis steps">'+v.lines.map((l,i)=>
-   `<div style="background:${LGT[i%8]};color:${PAL[i%8]};border:4px solid ${PAL[i%8]}">${l}</div>`).join('')+'</div>';
- }
- else if(v.t==='count'){
-  let icons='';for(let i=0;i<v.n;i++)icons+=v.icon+(i%5===4?'<br>':' ');
-  out=`<div class="vis"><div class="countgrid">${icons}</div>${v.label?`<div class="center" style="font-size:26px;font-weight:900;color:#7e57c2">${bidi(v.label)}</div>`:''}</div>`;
- }
- else if(v.t==='groups'){
-  const n=v.items.length,slot=540/n;let s='';
-  v.items.forEach((it,i)=>{const cx0=slot*i;
-   s+=`<text x="${cx0+slot/2}" y="36" font-size="29" font-weight="900" fill="#263238" text-anchor="middle">${it[0]}</text>`;
-   for(let k=0;k<it[1];k++){const cx=cx0+slot*(.16+.17*(k%5)),cy=88+58*Math.floor(k/5);
-    s+=`<text x="${cx}" y="${cy}" font-size="38" text-anchor="middle">${it[2]}</text>`;}
-   s+=`<text x="${cx0+slot/2}" y="292" font-size="42" font-weight="900" fill="${PAL[i%8]}" text-anchor="middle">${it[1]}</text>`;});
-  out=svgWrap(s,'0 0 540 312');
- }
- else if(v.t==='ten'){
-  let s='';
-  for(let i=0;i<10;i++){const cx=45+(i%5)*92,cy=18+Math.floor(i/5)*92,on=i<v.filled;
-   s+=`<rect x="${cx}" y="${cy}" width="84" height="84" rx="16" fill="${on?'#ffe0b2':'#fafafa'}" stroke="${on?'#e65100':'#cfd8dc'}" stroke-width="4"/>`;
-   if(on)s+=`<text x="${cx+42}" y="${cy+62}" font-size="50" text-anchor="middle">⭐</text>`;}
-  let y=215;
-  if(v.extra){s+=`<text x="270" y="${y}" font-size="26" font-weight="800" fill="#546e7a" text-anchor="middle">والباقي</text>`;
-   for(let i=0;i<v.extra;i++)s+=`<text x="${270-v.extra*30+i*60+30}" y="${y+58}" font-size="48" text-anchor="middle">⭐</text>`;
-   y+=78;}
-  if(v.label)s+=`<text x="270" y="${y+30}" font-size="32" font-weight="900" fill="#7e57c2" text-anchor="middle">${v.label}</text>`;
-  out=svgWrap(s,`0 0 540 ${y+52}`);
- }
- if(item.eq)out+=`<div class="eq">${item.eq}</div>`;
- return out;
+ let resRow='';
+ if(res!==null){const R=pad(res);resRow=`<tr><td class="plus"></td>${cell(R[0],'res')}${cell(R[1],'res')}</tr>`;}
+ else if(showRes!==undefined&&showRes!==null){const R=pad(String(showRes));
+  resRow=`<tr><td class="plus"></td>${cell(R[0],'res ok')}${cell(R[1],'res ok')}</tr>`;}
+ else resRow=`<tr><td class="plus"></td><td class="res">?</td><td class="res">?</td></tr>`;
+ const carry=item.carry?'<span class="carry">1</span>':'';
+ return `<div class="board"><table>
+  <tr><td class="plus"></td><td class="head">عشرات${carry}</td><td class="head">آحاد</td></tr>
+  <tr><td class="plus"></td>${cell(A[0])}${cell(A[1])}</tr>
+  <tr><td class="plus">+</td>${cell(B[0])}${cell(B[1])}</tr>
+  <tr><td class="linecell" style="background:transparent"></td><td colspan="2" class="linecell"></td></tr>
+  ${resRow}</table></div>`;
 }
 function optHTML(item,idx,cls,dis){
  const o=item.options[idx];const num=typeof o==='number';
- return `<button class="opt ${num?'num':''} ${cls||''}" data-i="${idx}" ${dis?'disabled':''}>${bidi(o)}</button>`;
+ return `<button class="opt ${num?'num':''} ${cls||''}" data-i="${idx}" ${dis?'disabled':''}>${o}</button>`;
 }
 
 const answers=new Array(DATA.items.length).fill(null);
 function render(){
  $('main').innerHTML=DATA.items.map((item,i)=>`
   <div class="card" id="card${i}">
-   <div class="center"><span class="tag">السؤال ${i+1} من ${DATA.items.length} • ${item.level} • ${item.type}</span></div>
+   <div class="center"><span class="tag">السؤال ${i+1} من ${DATA.items.length}</span></div>
    <div class="mission">${bidi(item.q)}</div>
-   ${visHTML(item)}
+   ${boardHTML(item)}
    <div class="opts">${item.options.map((o,j)=>optHTML(item,j)).join('')}</div>
   </div>`).join('')+`
   <div class="feedback gentle" id="warn"></div>
@@ -311,7 +150,7 @@ function render(){
 function submit(){
  const missing=answers.findIndex(x=>x===null);
  if(missing>=0){
-  $('warn').textContent=`لسه في سؤال من غير إجابة يا بطل (السؤال ${missing+1}) 💪`;
+  $('warn').textContent=`ما زال هناك سؤال بلا إجابة يا بطل (السؤال ${missing+1}) 💪`;
   document.getElementById('card'+missing).scrollIntoView({behavior:'smooth',block:'center'});
   gentleSound();return;
  }
@@ -320,22 +159,22 @@ function submit(){
   const ok=item.options[answers[i]]===item.ans;if(ok)correct++;
   return `<div class="reviewItem ${ok?'ok':'no'}">
    <div class="rq">${ok?'✅':'💪'} السؤال ${i+1}: ${bidi(item.q)}</div>
-   ${visHTML(item,(item.vis&&item.vis.t==='board'&&typeof item.ans==='number')?item.ans:null)}
-   <div class="ra">إجابتك: <b>${bidi(item.options[answers[i]])}</b>${ok?'':'<br>الإجابة الصح: <b>'+bidi(item.ans)+'</b>'}
+   ${boardHTML(item,(item.board&&item.board[2]===undefined&&typeof item.ans==='number')?item.ans:null)}
+   <div class="ra">إجابتك: <b>${item.options[answers[i]]}</b>${ok?'':'<br>الإجابة الصحيحة: <b>'+item.ans+'</b>'}
    <br>${bidi(item.explain)}</div></div>`;
  }).join('');
  const total=DATA.items.length;
  const starCount=correct===total?3:(correct>=Math.ceil(total*.7)?2:(correct>=Math.ceil(total*.4)?1:0));
- const msg=correct===total?'نتيجة كاملة! أنت بطل الرياضيات! 🏆':
-   correct>=Math.ceil(total*.7)?'برافو يا بطل! نتيجة جميلة! 🎉':
-   correct>=Math.ceil(total*.4)?'أحسنت يا بطل! راجع الشرح وهتبقى أقوى! 💪':
-   'محاولة شجاعة يا بطل! راجع الشرح والعب تاني! 🌈';
+ const msg=correct===total?'نتيجة كاملة! أنت بطل الجمع الرأسي! 🏆':
+   correct>=Math.ceil(total*.7)?'أحسنت يا بطل! نتيجة جميلة! 🎉':
+   correct>=Math.ceil(total*.4)?'أحسنت يا بطل! راجع الشرح وستصبح أقوى! 💪':
+   'محاولة شجاعة يا بطل! راجع الشرح والعب مرة أخرى! 🌈';
  $('main').innerHTML=`<div class="card center pop"><div class="hero">${correct>=Math.ceil(total*.7)?'🏆':'🌟'}</div>
   <div class="mission">${msg}</div>
   <div dir="ltr" style="font-size:34px;font-weight:900;color:#1565c0">${correct} / ${total}</div>
   <div style="font-size:44px;color:#f9a825;letter-spacing:6px">${'★'.repeat(starCount)}${'☆'.repeat(3-starCount)}</div>
   </div><div class="card"><div class="mission">مراجعة الإجابات والشرح</div>${review}
-  <button class="bigbtn" onclick="location.reload()">اختبار تاني 🔄</button></div>`;
+  <button class="bigbtn" onclick="location.reload()">أعد الاختبار 🔄</button></div>`;
  $('bar').style.width='100%';
  window.scrollTo(0,0);
  celebrate(true);if(correct>=Math.ceil(total*.7))setTimeout(()=>celebrate(true),700);
