@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🚀 لعبة نقلة للمئات</title>
+<title>➕ لعبة جمع المئات</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;overflow-x:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
@@ -75,8 +75,8 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 <body>
 <div class="wrap">
 <header><span class="stars" id="stars"></span><span class="points" id="points"><span id="score">0</span> ⭐<span class="plus10" id="plus"></span></span></header>
-<h1>🚀 لعبة نقلة للمئات</h1>
-<p class="sub">الجمع والطرح بالطريقة الرأسية - الجمع والطرح بالطريقة الرأسية (الجزء 1) - سهل ثم متوسط ثم تحدٍّ - العب واجمع النجوم يا بطل!</p>
+<h1>➕ لعبة جمع المئات</h1>
+<p class="sub">الجمع والطرح بالطريقة الرأسية - الجمع الرأسي بأعداد من 3 أرقام بدون نقل - سهل ثم متوسط ثم تحدٍّ - العب واجمع النجوم يا بطل!</p>
 <div class="progress"><div id="bar" style="width:0%"></div></div>
 <div id="main"><div class="card">
 <div class="center"><span class="tag" id="tag"></span></div>
@@ -88,7 +88,7 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 </div></div>
 <p class="footer">رياضيات - الصف الثاني الابتدائي - الجمع والطرح بالطريقة الرأسية - إعداد أ. رشدي سيد</p>
 </div>
-<script id="data" type="application/json">{"title": "لعبة نقلة للمئات", "items": [{"q": "أوجد ناتج الجمع بالطريقة الرأسية يا بطل:", "options": [138, 118, 129, 128], "ans": 128, "hint": "مجموع العشرات يتجاوز 9: انقل 1 لخانة المئات.", "explain": "76 + 52 = 128", "vis": {"t": "board", "a": 76, "b": 52, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "76 + 52 = ?", "type": "أوجد الناتج بالطريقة الرأسية", "level": "سهل 🌱"}, {"q": "أوجد ناتج الجمع بالطريقة الرأسية يا بطل:", "options": [116, 115, 125, 105], "ans": 115, "hint": "مجموع العشرات يتجاوز 9: انقل 1 لخانة المئات.", "explain": "68 + 47 = 115", "vis": {"t": "board", "a": 68, "b": 47, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "68 + 47 = ?", "type": "أوجد الناتج بالطريقة الرأسية", "level": "سهل 🌱"}, {"q": "أوجد ناتج الجمع بالطريقة الرأسية يا بطل:", "options": [131, 111, 122, 121], "ans": 121, "hint": "مجموع العشرات يتجاوز 9: انقل 1 لخانة المئات.", "explain": "85 + 36 = 121", "vis": {"t": "board", "a": 85, "b": 36, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "85 + 36 = ?", "type": "أوجد الناتج بالطريقة الرأسية", "level": "سهل 🌱"}, {"q": "صلّ كل عملية بناتجها الصحيح يا بطل:", "options": [136, 135, 145, 125], "ans": 135, "hint": "مجموع العشرات يتجاوز 9: انقل 1 لخانة المئات.", "explain": "77 + 58 = 135", "vis": {"t": "board", "a": 77, "b": 58, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "77 + 58 = ?", "type": "صلّ كل عملية بناتجها", "level": "متوسط ⭐"}, {"q": "صلّ كل عملية بناتجها الصحيح يا بطل:", "options": [133, 113, 124, 123], "ans": 123, "hint": "مجموع العشرات يتجاوز 9: انقل 1 لخانة المئات.", "explain": "94 + 29 = 123", "vis": {"t": "board", "a": 94, "b": 29, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "94 + 29 = ?", "type": "صلّ كل عملية بناتجها", "level": "متوسط ⭐"}, {"q": "في مدرسة 66 تلميذًا في الصف الأول و57 تلميذًا في الصف الثاني. كم تلميذًا في الصفين؟", "options": [223, 123, 133, 113], "ans": 123, "hint": "مجموع العشرات يتجاوز 9: انقل 1 لخانة المئات.", "explain": "66 + 57 = 123", "vis": {"t": "board", "a": 66, "b": 57, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "متوسط ⭐"}, {"q": "تحدي: أوجد الناتج بالطريقة الرأسية يا بطل:", "options": [157, 137, 148, 147], "ans": 147, "hint": "مجموع العشرات يتجاوز 9: انقل 1 لخانة المئات.", "explain": "79 + 68 = 147", "vis": {"t": "board", "a": 79, "b": 68, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "79 + 68 = ?", "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أوجد الناتج بالطريقة الرأسية يا بطل:", "options": [172, 171, 181, 161], "ans": 171, "hint": "مجموع العشرات يتجاوز 9: انقل 1 لخانة المئات.", "explain": "95 + 76 = 171", "vis": {"t": "board", "a": 95, "b": 76, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": "95 + 76 = ?", "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أكمل العدد الناقص:", "options": [99, 79, 189, 89], "ans": 89, "hint": "فكّر في قيمة كل خانة.", "explain": "67 + 89 = 156", "vis": null, "eq": "67 + ? = 156", "type": "تحدي", "level": "تحدٍّ 🏆"}]}</script>
+<script id="data" type="application/json">{"title": "لعبة جمع المئات", "items": [{"q": "اجمع رأسيًا يا بطل", "options": [386, 376, 486], "ans": 386, "hint": "آحاد 6 وعشرات 8 ومئات 3.", "explain": "234 + 152 = 386", "vis": {"t": "board", "a": 234, "b": 152, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null, "level": "سهل 🌱", "type": "لاحظ ثم أجب"}, {"q": "نبدأ جمع 3 أرقام من أين؟", "options": ["العشرات", "الآحاد", "المئات"], "ans": "الآحاد", "hint": "نفس السر دائمًا.", "explain": "نبدأ بالآحاد.", "vis": null, "eq": null, "level": "سهل 🌱", "type": "اختر الإجابة الصحيحة"}, {"q": "اجمع رأسيًا يا بطل", "options": [678, 788, 688], "ans": 688, "hint": "آحاد 8 وعشرات 8 ومئات 6.", "explain": "423 + 265 = 688", "vis": {"t": "board", "a": 423, "b": 265, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null, "level": "سهل 🌱", "type": "لاحظ ثم أجب"}, {"q": "رقم المئات في الناتج كم؟", "options": [8, 9, 6], "ans": 8, "hint": "5 + 3 في المئات.", "explain": "542 + 354 = 896، فالمئات 8.", "vis": {"t": "board", "a": 542, "b": 354, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null, "level": "متوسط ⭐", "type": "لاحظ ثم أجب"}, {"q": "اجمع رأسيًا يا بطل", "options": [1035, 639, 675], "ans": 639, "hint": "الأربعة تحت الآحاد.", "explain": "635 + 4 = 639", "vis": {"t": "board", "a": 635, "b": 4, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null, "level": "متوسط ⭐", "type": "لاحظ ثم أجب"}, {"q": "اجمع رأسيًا يا بطل", "options": [578, 688, 588], "ans": 588, "hint": "آحاد 8 وعشرات 8 ومئات 5.", "explain": "361 + 227 = 588", "vis": {"t": "board", "a": 361, "b": 227, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null, "level": "متوسط ⭐", "type": "لاحظ ثم أجب"}, {"q": "رقم العشرات في الناتج كم؟", "options": [8, 6, 3], "ans": 8, "hint": "3 + 5 في العشرات.", "explain": "234 + 152 = 386، فالعشرات 8.", "vis": {"t": "board", "a": 234, "b": 152, "op": "+", "stage": 0, "hl": null, "carry": [], "ann": {}, "wrong": false, "res": null}, "eq": null, "level": "تحدٍّ 🏆", "type": "لاحظ ثم أجب"}, {"q": "لدينا 425 قلم و263 قلم، كم مجموعها؟", "options": [162, 688, 678], "ans": 688, "hint": "اجمع بيت بيت.", "explain": "425 + 263 = 688", "vis": null, "eq": "425 + 263 = ?", "level": "تحدٍّ 🏆", "type": "أكمل"}]}</script>
 <script>
 const DATA=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
@@ -100,8 +100,8 @@ function tone(f,t0,d,type='sine',v=.16){try{AC=AC||new (window.AudioContext||win
  o.connect(g).connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+d);}catch(e){}}
 function cheerSound(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.32,'triangle',.18));tone(1319,.46,.45,'triangle',.16);}
 function gentleSound(){tone(392,0,.25,'sine',.1);tone(330,.18,.3,'sine',.1);}
-const PRAISE=['برافو يا بطل! 🎉','ممتاز يا بطل! ⭐','أحسنت! أنت نجم الرياضيات! 🌟','رائع يا بطل! 🏆','عبقري! كمل كده! 🚀'];
-const GENTLE=['قربت يا بطل! جرّب تاني 💪','مش دي، بس أنت تقدر! 🌈','فكّر شوية كمان يا بطل 🧠'];
+const PRAISE=['أحسنت يا بطل! 🎉','ممتاز يا بطل! ⭐','أحسنت! أنت نجم الرياضيات! 🌟','رائع يا بطل! 🏆','عبقري! أكمل هكذا! 🚀'];
+const GENTLE=['اقتربت يا بطل! حاول مرة أخرى 💪','ليست هذه، لكنك تستطيع! 🌈','فكّر قليلًا أيضًا يا بطل 🧠'];
 function celebrate(big){
  const colors=['#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa','#ec407a'];
  const n=big?140:70;
@@ -327,7 +327,7 @@ function pick(i,btn){
     $('visual').innerHTML=visHTML(item,item.ans);
   celebrate(false);
   $('next').style.display='block';
-  $('next').textContent=cur===DATA.items.length-1?'شوف نتيجتك يا بطل 🏆':'المهمة اللي بعدها ←';
+  $('next').textContent=cur===DATA.items.length-1?'انظر إلى نتيجتك يا بطل 🏆':'المهمة التالية ←';
  }else{
   triedWrong=true;btn.classList.add('bad','shake');btn.disabled=true;
   $('fb').textContent=GENTLE[Math.floor(Math.random()*GENTLE.length)]+' '+bidi(item.hint);
@@ -340,10 +340,10 @@ $('next').onclick=()=>{
  else{
   $('bar').style.width='100%';
   $('main').innerHTML=`<div class="card center pop"><div class="hero">🏆</div>
-   <div class="mission">برافو يا بطل! خلصت اللعبة كلها!</div>
+   <div class="mission">أحسنت يا بطل! أنهيت اللعبة كلها!</div>
    <div style="font-size:30px;font-weight:900;color:#ef6c00">نقاطك: ${score} ⭐</div>
    <div style="font-size:26px;color:#f9a825;letter-spacing:3px;margin:10px 0">${'★'.repeat(stars)}</div>
-   <button class="bigbtn" onclick="location.reload()">العب تاني 🔄</button></div>`;
+   <button class="bigbtn" onclick="location.reload()">العب مرة أخرى 🔄</button></div>`;
   celebrate(true);setTimeout(()=>celebrate(true),700);
  }
 };

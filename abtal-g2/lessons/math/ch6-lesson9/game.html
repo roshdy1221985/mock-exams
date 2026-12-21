@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>⚖️ لعبة علامات المقارنة</title>
+<title>🧠 لعبة الجمع الذهني الكبير</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;overflow-x:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
@@ -75,8 +75,8 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 <body>
 <div class="wrap">
 <header><span class="stars" id="stars"></span><span class="points" id="points"><span id="score">0</span> ⭐<span class="plus10" id="plus"></span></span></header>
-<h1>⚖️ لعبة علامات المقارنة</h1>
-<p class="sub">أعداد أكبر من 100 - أعداد أكبر من 100 (الجزء التاسع) - سهل ثم متوسط ثم تحدٍّ - العب واجمع النجوم يا بطل!</p>
+<h1>🧠 لعبة الجمع الذهني الكبير</h1>
+<p class="sub">أعداد أكبر من 100 - جمع المئات والعشرات ذهنيًا - سهل ثم متوسط ثم تحدٍّ - العب واجمع النجوم يا بطل!</p>
 <div class="progress"><div id="bar" style="width:0%"></div></div>
 <div id="main"><div class="card">
 <div class="center"><span class="tag" id="tag"></span></div>
@@ -88,7 +88,7 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 </div></div>
 <p class="footer">رياضيات - الصف الثاني الابتدائي - أعداد أكبر من 100 - إعداد أ. رشدي سيد</p>
 </div>
-<script id="data" type="application/json">{"title": "لعبة علامات المقارنة", "items": [{"q": "ضع العلامة المناسبة بين العددين يا بطل:", "options": [">", "=", "+", "<"], "ans": "<", "hint": "قارن المئات أولًا ثم العشرات ثم الآحاد.", "explain": "325 < 327", "vis": {"t": "compare", "a": 325, "b": 327, "sym": "?", "la": "", "lb": ""}, "eq": null, "type": "ضع علامة > أو < أو =", "level": "سهل 🌱"}, {"q": "ضع العلامة المناسبة بين العددين يا بطل:", "options": ["+", ">", "<", "="], "ans": ">", "hint": "قارن المئات أولًا ثم العشرات ثم الآحاد.", "explain": "460 > 406", "vis": {"t": "compare", "a": 460, "b": 406, "sym": "?", "la": "", "lb": ""}, "eq": null, "type": "ضع علامة > أو < أو =", "level": "سهل 🌱"}, {"q": "ضع العلامة المناسبة بين العددين يا بطل:", "options": [">", "=", "+", "<"], "ans": "<", "hint": "قارن المئات أولًا ثم العشرات ثم الآحاد.", "explain": "718 < 781", "vis": {"t": "compare", "a": 718, "b": 781, "sym": "?", "la": "", "lb": ""}, "eq": null, "type": "ضع علامة > أو < أو =", "level": "سهل 🌱"}, {"q": "اختر العدد الأكبر:", "options": ["440", "540", "450", "459"], "ans": "540", "hint": "قارن المئات أولًا.", "explain": "الأكبر 540.", "vis": {"t": "compare", "a": 540, "b": 450, "sym": "?", "la": "", "lb": ""}, "eq": null, "type": "اختر الإجابة الصحيحة", "level": "متوسط ⭐"}, {"q": "اختر العدد الأصغر:", "options": ["630", "640", "703", "603"], "ans": "603", "hint": "قارن المئات ثم العشرات.", "explain": "الأصغر 603.", "vis": {"t": "compare", "a": 603, "b": 630, "sym": "?", "la": "", "lb": ""}, "eq": null, "type": "اختر الإجابة الصحيحة", "level": "متوسط ⭐"}, {"q": "ضع العلامة المناسبة: انتبه، العددان متشابهان يا بطل:", "options": ["+", "=", ">", "<"], "ans": "=", "hint": "قارن المئات أولًا ثم العشرات ثم الآحاد.", "explain": "289 = 289", "vis": {"t": "compare", "a": 289, "b": 289, "sym": "?", "la": "", "lb": ""}, "eq": null, "type": "ضع علامة > أو < أو =", "level": "متوسط ⭐"}, {"q": "تحدي: ضع العلامة المناسبة بين العددين:", "options": ["<", "=", "+", ">"], "ans": ">", "hint": "قارن المئات أولًا ثم العشرات ثم الآحاد.", "explain": "470 > 407", "vis": {"t": "compare", "a": 470, "b": 407, "sym": "?", "la": "", "lb": ""}, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: عدد من 3 أرقام وعدد من رقمين، ضع العلامة:", "options": ["+", ">", "<", "="], "ans": ">", "hint": "قارن المئات أولًا ثم العشرات ثم الآحاد.", "explain": "100 > 99", "vis": {"t": "compare", "a": 100, "b": 99, "sym": "?", "la": "", "lb": ""}, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أي عدد أكبر: 926 أم 962؟", "options": ["926", "متساويان", "لا نعرف", "962"], "ans": "962", "hint": "المئات متساوية، قارن العشرات: 6 أكبر من 2.", "explain": "962 أكبر.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}]}</script>
+<script id="data" type="application/json">{"title": "لعبة الجمع الذهني الكبير", "items": [{"q": "300 + 200 يساوي كم يا بطل؟", "options": [500, 320, 600], "ans": 500, "hint": "3 مئات + مئتين.", "explain": "300 + 200 = 500", "vis": null, "eq": null, "level": "سهل 🌱", "type": "اختر الإجابة الصحيحة"}, {"q": "340 + 50 يساوي كم؟", "options": [345, 390, 840], "ans": 390, "hint": "العشرات 4 + 5.", "explain": "340 + 50 = 390", "vis": null, "eq": null, "level": "سهل 🌱", "type": "اختر الإجابة الصحيحة"}, {"q": "450 + 300 يساوي كم؟", "options": [480, 700, 750], "ans": 750, "hint": "المئات 4 + 3.", "explain": "450 + 300 = 750", "vis": null, "eq": null, "level": "سهل 🌱", "type": "اختر الإجابة الصحيحة"}, {"q": "236 + 100 يساوي كم؟", "options": [336, 246, 326], "ans": 336, "hint": "أضف المئات فقط.", "explain": "236 + 100 = 336", "vis": null, "eq": null, "level": "متوسط ⭐", "type": "اختر الإجابة الصحيحة"}, {"q": "560 + 40 يساوي كم؟", "options": [564, 600, 510], "ans": 600, "hint": "60 + 40 تعمل 100.", "explain": "560 + 40 = 600", "vis": null, "eq": null, "level": "متوسط ⭐", "type": "اختر الإجابة الصحيحة"}, {"q": "320 + 240 يساوي كم؟", "options": [506, 660, 560], "ans": 560, "hint": "المئات 3 + 2 والعشرات 2 + 4.", "explain": "320 + 240 = 560", "vis": null, "eq": null, "level": "متوسط ⭐", "type": "اختر الإجابة الصحيحة"}, {"q": "600 + 300 يساوي كم؟", "options": [900, 630, 1000], "ans": 900, "hint": "6 مئات + 3 مئات.", "explain": "600 + 300 = 900", "vis": null, "eq": null, "level": "تحدٍّ 🏆", "type": "اختر الإجابة الصحيحة"}, {"q": "470 + 220 يساوي كم؟", "options": [790, 690, 609], "ans": 690, "hint": "المئات 4 + 2 والعشرات 7 + 2.", "explain": "470 + 220 = 690", "vis": null, "eq": null, "level": "تحدٍّ 🏆", "type": "اختر الإجابة الصحيحة"}]}</script>
 <script>
 const DATA=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
@@ -100,8 +100,8 @@ function tone(f,t0,d,type='sine',v=.16){try{AC=AC||new (window.AudioContext||win
  o.connect(g).connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+d);}catch(e){}}
 function cheerSound(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.32,'triangle',.18));tone(1319,.46,.45,'triangle',.16);}
 function gentleSound(){tone(392,0,.25,'sine',.1);tone(330,.18,.3,'sine',.1);}
-const PRAISE=['برافو يا بطل! 🎉','ممتاز يا بطل! ⭐','أحسنت! أنت نجم الرياضيات! 🌟','رائع يا بطل! 🏆','عبقري! كمل كده! 🚀'];
-const GENTLE=['قربت يا بطل! جرّب تاني 💪','مش دي، بس أنت تقدر! 🌈','فكّر شوية كمان يا بطل 🧠'];
+const PRAISE=['أحسنت يا بطل! 🎉','ممتاز يا بطل! ⭐','أحسنت! أنت نجم الرياضيات! 🌟','رائع يا بطل! 🏆','عبقري! أكمل هكذا! 🚀'];
+const GENTLE=['اقتربت يا بطل! حاول مرة أخرى 💪','ليست هذه، لكنك تستطيع! 🌈','فكّر قليلًا أيضًا يا بطل 🧠'];
 function celebrate(big){
  const colors=['#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa','#ec407a'];
  const n=big?140:70;
@@ -327,7 +327,7 @@ function pick(i,btn){
     $('visual').innerHTML=visHTML(item,item.ans);
   celebrate(false);
   $('next').style.display='block';
-  $('next').textContent=cur===DATA.items.length-1?'شوف نتيجتك يا بطل 🏆':'المهمة اللي بعدها ←';
+  $('next').textContent=cur===DATA.items.length-1?'انظر إلى نتيجتك يا بطل 🏆':'المهمة التالية ←';
  }else{
   triedWrong=true;btn.classList.add('bad','shake');btn.disabled=true;
   $('fb').textContent=GENTLE[Math.floor(Math.random()*GENTLE.length)]+' '+bidi(item.hint);
@@ -340,10 +340,10 @@ $('next').onclick=()=>{
  else{
   $('bar').style.width='100%';
   $('main').innerHTML=`<div class="card center pop"><div class="hero">🏆</div>
-   <div class="mission">برافو يا بطل! خلصت اللعبة كلها!</div>
+   <div class="mission">أحسنت يا بطل! أنهيت اللعبة كلها!</div>
    <div style="font-size:30px;font-weight:900;color:#ef6c00">نقاطك: ${score} ⭐</div>
    <div style="font-size:26px;color:#f9a825;letter-spacing:3px;margin:10px 0">${'★'.repeat(stars)}</div>
-   <button class="bigbtn" onclick="location.reload()">العب تاني 🔄</button></div>`;
+   <button class="bigbtn" onclick="location.reload()">العب مرة أخرى 🔄</button></div>`;
   celebrate(true);setTimeout(()=>celebrate(true),700);
  }
 };

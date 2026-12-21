@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🌞 لعبة محقق صباح ومساء</title>
+<title>⏰ لعبة محقق الوقت</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;overflow-x:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
@@ -75,8 +75,8 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 <body>
 <div class="wrap">
 <header><span class="stars" id="stars"></span><span class="points" id="points"><span id="score">0</span> ⭐<span class="plus10" id="plus"></span></span></header>
-<h1>🌞 لعبة محقق صباح ومساء</h1>
-<p class="sub">الوقت والمدة الزمنية - الوقت والمدة الزمنية (الجزء الثاني) - سهل ثم متوسط ثم تحدٍّ - العب واجمع النجوم يا بطل!</p>
+<h1>⏰ لعبة محقق الوقت</h1>
+<p class="sub">الوقت والمدة الزمنية - صباحًا ومساءً والظهر وحساب المدة - سهل ثم متوسط ثم تحدٍّ - العب واجمع النجوم يا بطل!</p>
 <div class="progress"><div id="bar" style="width:0%"></div></div>
 <div id="main"><div class="card">
 <div class="center"><span class="tag" id="tag"></span></div>
@@ -88,7 +88,7 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 </div></div>
 <p class="footer">رياضيات - الصف الثاني الابتدائي - الوقت والمدة الزمنية - إعداد أ. رشدي سيد</p>
 </div>
-<script id="data" type="application/json">{"title": "لعبة محقق صباح ومساء", "items": [{"q": "يستيقظ بطل ويذهب للمدرسة الساعة 7:00. هل هذا صباحًا أم مساءً؟", "options": ["ظهرًا", "منتصف الليل", "صباحًا", "مساءً"], "ans": "صباحًا", "hint": "قبل الظهر يكون صباحًا.", "explain": "7:00 قبل الظهر: صباحًا.", "vis": {"t": "clock", "h": 7, "m": 0, "label": ""}, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "يتناول بطل العشاء وينام الساعة 9:00 ليلًا. صباحًا أم مساءً؟", "options": ["مساءً", "صباحًا", "ظهرًا", "فجرًا"], "ans": "مساءً", "hint": "بعد الظهر يكون مساءً.", "explain": "9:00 ليلًا: مساءً.", "vis": {"t": "clock", "h": 9, "m": 0, "label": ""}, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "أكمل: اليوم الواحد فيه ؟ ساعة", "options": [60, 10, 24, 12], "ans": 24, "hint": "اليوم ينقسم فترتين كل واحدة 12 ساعة.", "explain": "اليوم 24 ساعة.", "vis": null, "eq": null, "type": "أكمل", "level": "سهل 🌱"}, {"q": "يستيقظ بطل الساعة 6:00 صباحًا، وبعد ساعتين يبدأ الدرس. متى يبدأ الدرس؟", "options": ["8:00 صباحًا", "8:00 مساءً", "4:00 صباحًا", "6:30 صباحًا"], "ans": "8:00 صباحًا", "hint": "اجمع ساعتين: 6 + 2.", "explain": "يبدأ 8:00 صباحًا.", "vis": {"t": "clock", "h": 6, "m": 0, "label": ""}, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "متوسط ⭐"}, {"q": "تنتهي المدرسة 2:00 مساءً، ويصل بطل البيت بعد ساعة. متى يصل؟", "options": ["1:00 مساءً", "2:30 مساءً", "3:00 مساءً", "3:00 صباحًا"], "ans": "3:00 مساءً", "hint": "2 + 1 = 3 بعد الظهر.", "explain": "يصل 3:00 مساءً.", "vis": {"t": "clock", "h": 2, "m": 0, "label": ""}, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "متوسط ⭐"}, {"q": "أكمل بكلمة صباحًا أو مساءً: تشرق الشمس الساعة 6:00 ؟", "options": ["صباحًا", "مساءً", "ظهرًا", "ليلًا"], "ans": "صباحًا", "hint": "شروق الشمس في أول اليوم.", "explain": "تشرق الشمس صباحًا.", "vis": null, "eq": null, "type": "أكمل", "level": "متوسط ⭐"}, {"q": "تحدي: يبدأ تدريب الكرة 5:00 مساءً وينتهي بعد ساعتين. متى ينتهي؟", "options": ["3:00 مساءً", "6:00 مساءً", "7:00 مساءً", "7:00 صباحًا"], "ans": "7:00 مساءً", "hint": "5 + 2 = 7 مساءً.", "explain": "ينتهي 7:00 مساءً.", "vis": {"t": "clock", "h": 5, "m": 0, "label": ""}, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: ينام بطل 9:00 مساءً. كم ساعة قبل النوم إذا كانت الساعة الآن 6:00 مساءً؟", "options": [3, 2, 4, 15], "ans": 3, "hint": "اطرح: 9 - 6.", "explain": "9 - 6 = 3 ساعات.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: قبل ساعتين من الظهر تكون الساعة كم؟", "options": ["2:00 مساءً", "12:00 ظهرًا", "10:00 صباحًا", "10:00 مساءً"], "ans": "10:00 صباحًا", "hint": "الظهر 12، اطرح ساعتين.", "explain": "10:00 صباحًا.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}]}</script>
+<script id="data" type="application/json">{"title": "لعبة محقق الوقت", "items": [{"q": "نذهب إلى المدرسة الساعة 7، ما هذا الوقت؟", "options": ["صباحًا", "مساءً", "ظهرًا"], "ans": "صباحًا", "hint": "مبكرًا والشمس طالعة.", "explain": "7 صباحًا وقت المدرسة.", "vis": {"t": "clock", "h": 7, "m": 0, "label": ""}, "eq": null, "level": "سهل 🌱", "type": "لاحظ ثم أجب"}, {"q": "الساعة 12 في نصف النهار ما اسمها؟", "options": ["المساء", "الظهر", "الصباح"], "ans": "الظهر", "hint": "الشمس في أعلى السماء.", "explain": "12 ظهرًا.", "vis": null, "eq": null, "level": "سهل 🌱", "type": "اختر الإجابة الصحيحة"}, {"q": "اللعب من 3 إلى 5، المدة كم ساعة؟", "options": [8, 5, 2], "ans": 2, "hint": "النهاية ناقص البداية: 5 - 3.", "explain": "5 - 3 = 2، المدة ساعتان.", "vis": null, "eq": null, "level": "سهل 🌱", "type": "اختر الإجابة الصحيحة"}, {"q": "الحصة من 9 إلى 10، المدة كم؟", "options": ["ساعة واحدة", "ساعتين", "10 ساعات"], "ans": "ساعة واحدة", "hint": "10 - 9.", "explain": "10 - 9 = 1، المدة ساعة واحدة.", "vis": null, "eq": null, "level": "متوسط ⭐", "type": "اختر الإجابة الصحيحة"}, {"q": "الساعة 6 قُرب المغرب، ما هذا الوقت؟", "options": ["ظهرًا", "مساءً", "صباحًا"], "ans": "مساءً", "hint": "بعد الظهر وقرب المغرب.", "explain": "6 مساءً.", "vis": {"t": "clock", "h": 6, "m": 0, "label": ""}, "eq": null, "level": "متوسط ⭐", "type": "لاحظ ثم أجب"}, {"q": "الفيلم من 4 إلى 6، المدة كم ساعة؟", "options": [10, 4, 2], "ans": 2, "hint": "6 - 4.", "explain": "6 - 4 = 2، المدة ساعتان.", "vis": null, "eq": null, "level": "متوسط ⭐", "type": "اختر الإجابة الصحيحة"}, {"q": "الفسحة من 10 إلى 10:30، المدة كم؟", "options": ["30 دقيقة", "ساعة", "10 دقائق"], "ans": "30 دقيقة", "hint": "نصف ساعة.", "explain": "من 10 إلى 10:30 مدتها 30 دقيقة.", "vis": null, "eq": null, "level": "تحدٍّ 🏆", "type": "اختر الإجابة الصحيحة"}, {"q": "التمرين من 5 إلى 8، المدة كم ساعة؟", "options": [5, 3, 13], "ans": 3, "hint": "8 - 5.", "explain": "8 - 5 = 3، المدة 3 ساعات.", "vis": null, "eq": null, "level": "تحدٍّ 🏆", "type": "اختر الإجابة الصحيحة"}]}</script>
 <script>
 const DATA=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
@@ -100,8 +100,8 @@ function tone(f,t0,d,type='sine',v=.16){try{AC=AC||new (window.AudioContext||win
  o.connect(g).connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+d);}catch(e){}}
 function cheerSound(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.32,'triangle',.18));tone(1319,.46,.45,'triangle',.16);}
 function gentleSound(){tone(392,0,.25,'sine',.1);tone(330,.18,.3,'sine',.1);}
-const PRAISE=['برافو يا بطل! 🎉','ممتاز يا بطل! ⭐','أحسنت! أنت نجم الرياضيات! 🌟','رائع يا بطل! 🏆','عبقري! كمل كده! 🚀'];
-const GENTLE=['قربت يا بطل! جرّب تاني 💪','مش دي، بس أنت تقدر! 🌈','فكّر شوية كمان يا بطل 🧠'];
+const PRAISE=['أحسنت يا بطل! 🎉','ممتاز يا بطل! ⭐','أحسنت! أنت نجم الرياضيات! 🌟','رائع يا بطل! 🏆','عبقري! أكمل هكذا! 🚀'];
+const GENTLE=['اقتربت يا بطل! حاول مرة أخرى 💪','ليست هذه، لكنك تستطيع! 🌈','فكّر قليلًا أيضًا يا بطل 🧠'];
 function celebrate(big){
  const colors=['#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa','#ec407a'];
  const n=big?140:70;
@@ -327,7 +327,7 @@ function pick(i,btn){
     $('visual').innerHTML=visHTML(item,item.ans);
   celebrate(false);
   $('next').style.display='block';
-  $('next').textContent=cur===DATA.items.length-1?'شوف نتيجتك يا بطل 🏆':'المهمة اللي بعدها ←';
+  $('next').textContent=cur===DATA.items.length-1?'انظر إلى نتيجتك يا بطل 🏆':'المهمة التالية ←';
  }else{
   triedWrong=true;btn.classList.add('bad','shake');btn.disabled=true;
   $('fb').textContent=GENTLE[Math.floor(Math.random()*GENTLE.length)]+' '+bidi(item.hint);
@@ -340,10 +340,10 @@ $('next').onclick=()=>{
  else{
   $('bar').style.width='100%';
   $('main').innerHTML=`<div class="card center pop"><div class="hero">🏆</div>
-   <div class="mission">برافو يا بطل! خلصت اللعبة كلها!</div>
+   <div class="mission">أحسنت يا بطل! أنهيت اللعبة كلها!</div>
    <div style="font-size:30px;font-weight:900;color:#ef6c00">نقاطك: ${score} ⭐</div>
    <div style="font-size:26px;color:#f9a825;letter-spacing:3px;margin:10px 0">${'★'.repeat(stars)}</div>
-   <button class="bigbtn" onclick="location.reload()">العب تاني 🔄</button></div>`;
+   <button class="bigbtn" onclick="location.reload()">العب مرة أخرى 🔄</button></div>`;
   celebrate(true);setTimeout(()=>celebrate(true),700);
  }
 };

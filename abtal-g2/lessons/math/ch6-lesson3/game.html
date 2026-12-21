@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🧩 لعبة ركّب العدد</title>
+<title>🧺 لعبة تجميع العشرات</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;overflow-x:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bbdefb,#e3f2fd 45%,#fff8e1);min-height:100vh;color:#263238}
@@ -75,8 +75,8 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 <body>
 <div class="wrap">
 <header><span class="stars" id="stars"></span><span class="points" id="points"><span id="score">0</span> ⭐<span class="plus10" id="plus"></span></span></header>
-<h1>🧩 لعبة ركّب العدد</h1>
-<p class="sub">أعداد أكبر من 100 - أعداد أكبر من 100 (الجزء الثالث) - سهل ثم متوسط ثم تحدٍّ - العب واجمع النجوم يا بطل!</p>
+<h1>🧺 لعبة تجميع العشرات</h1>
+<p class="sub">أعداد أكبر من 100 - تجميع العشرات لمئات - سهل ثم متوسط ثم تحدٍّ - العب واجمع النجوم يا بطل!</p>
 <div class="progress"><div id="bar" style="width:0%"></div></div>
 <div id="main"><div class="card">
 <div class="center"><span class="tag" id="tag"></span></div>
@@ -88,7 +88,7 @@ table.tbl td.hl{background:#fff8e1;border-color:#ffb300;color:#e65100}
 </div></div>
 <p class="footer">رياضيات - الصف الثاني الابتدائي - أعداد أكبر من 100 - إعداد أ. رشدي سيد</p>
 </div>
-<script id="data" type="application/json">{"title": "لعبة ركّب العدد", "items": [{"q": "أكمل الصورة الممتدة يا بطل:", "options": [55, 50, 60, 40], "ans": 50, "hint": "جزء العشرات 5 عشرات قيمتها 50.", "explain": "359 = 300 + 50 + 9", "vis": null, "eq": "359 = 300 + ? + 9", "type": "أكمل", "level": "سهل 🌱"}, {"q": "أكمل: العدد الناتج من جمع 4 مئات و6 عشرات و2 آحاد هو؟", "options": [426, 642, 402, 462], "ans": 462, "hint": "ركّب الخانات بالترتيب.", "explain": "العدد 462.", "vis": {"t": "blocks", "h": 4, "tens": 6, "o": 2, "show_num": false}, "eq": null, "type": "أكمل", "level": "سهل 🌱"}, {"q": "عندنا 13 آحادًا في خانة الآحاد. بعد إعادة التجميع تصبح؟", "options": ["3 عشرات وآحاد", "عشرة واحدة و3 آحاد", "13 عشرة", "مائة و3 آحاد"], "ans": "عشرة واحدة و3 آحاد", "hint": "كل 10 آحاد تعمل عشرة واحدة.", "explain": "13 آحادًا = عشرة و3 آحاد.", "vis": null, "eq": null, "type": "لاحظ ثم أجب", "level": "سهل 🌱"}, {"q": "أكمل تكوين العدد:", "options": [756, 736, 846, 746], "ans": 746, "hint": "اجمع المئات والعشرات والآحاد.", "explain": "700 + 40 + 6 = 746", "vis": null, "eq": "700 + 40 + 6 = ?", "type": "أكمل", "level": "متوسط ⭐"}, {"q": "أكمل: 684 يتكون من 6 مئات و؟ عشرات و4 آحاد", "options": [80, 8, 6, 4], "ans": 8, "hint": "الرقم الأوسط هو العشرات.", "explain": "فيه 8 عشرات.", "vis": {"t": "blocks", "h": 6, "tens": 8, "o": 4, "show_num": true}, "eq": null, "type": "أكمل", "level": "متوسط ⭐"}, {"q": "عدد مكون من 3 مئات و9 عشرات و5 آحاد. ما العدد؟", "options": [359, 953, 305, 395], "ans": 395, "hint": "رتّب: مئات ثم عشرات ثم آحاد.", "explain": "العدد 395.", "vis": null, "eq": null, "type": "اقرأ ثم اكتب العملية الحسابية والإجابة", "level": "متوسط ⭐"}, {"q": "تحدي: عندنا 2 مئات و15 عشرة و3 آحاد. ما العدد بعد إعادة التجميع؟", "options": [315, 353, 2153, 253], "ans": 353, "hint": "15 عشرة = مائة و5 عشرات.", "explain": "2 مئات + مائة = 3 مئات، والعدد 353.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أكمل الصورة الممتدة:", "options": [8, 9, 80, 0], "ans": 0, "hint": "لا توجد عشرات.", "explain": "908 = 900 + 0 + 8", "vis": null, "eq": "908 = 900 + ? + 8", "type": "تحدي", "level": "تحدٍّ 🏆"}, {"q": "تحدي: أكمل الناقص: 476 = 400 + 70 + ?", "options": [60, 6, 4, 7], "ans": 6, "hint": "جزء الآحاد هو آخر رقم.", "explain": "الناقص 6.", "vis": null, "eq": null, "type": "تحدي", "level": "تحدٍّ 🏆"}]}</script>
+<script id="data" type="application/json">{"title": "لعبة تجميع العشرات", "items": [{"q": "10 عشرات تساوي كم يا بطل؟", "options": [100, 10, 1000], "ans": 100, "hint": "القاعدة الذهبية.", "explain": "10 عشرات = 100", "vis": null, "eq": null, "level": "سهل 🌱", "type": "اختر الإجابة الصحيحة"}, {"q": "20 عشرة تساوي كم؟", "options": [120, 200, 20], "ans": 200, "hint": "مجموعتين في 100.", "explain": "20 عشرات = 200", "vis": null, "eq": null, "level": "سهل 🌱", "type": "اختر الإجابة الصحيحة"}, {"q": "30 عشرة تساوي كم؟", "options": [30, 130, 300], "ans": 300, "hint": "3 مجموعات في 100.", "explain": "30 عشرات = 300", "vis": null, "eq": null, "level": "سهل 🌱", "type": "اختر الإجابة الصحيحة"}, {"q": "كم عشرة في 400؟", "options": [40, 4, 400], "ans": 40, "hint": "كل 100 فيها 10 عشرات.", "explain": "400 = 40 عشرات", "vis": null, "eq": null, "level": "متوسط ⭐", "type": "اختر الإجابة الصحيحة"}, {"q": "25 عشرة تساوي كم؟", "options": [52, 250, 205], "ans": 250, "hint": "200 + 50.", "explain": "25 عشرات = 250", "vis": null, "eq": null, "level": "متوسط ⭐", "type": "اختر الإجابة الصحيحة"}, {"q": "كم عشرة في 340؟", "options": [43, 3, 34], "ans": 34, "hint": "300 فيها 30 و40 فيها 4.", "explain": "340 = 34 عشرات", "vis": null, "eq": null, "level": "متوسط ⭐", "type": "اختر الإجابة الصحيحة"}, {"q": "50 عشرة تساوي كم؟", "options": [500, 50, 150], "ans": 500, "hint": "5 مجموعات في 100.", "explain": "50 عشرات = 500", "vis": null, "eq": null, "level": "تحدٍّ 🏆", "type": "اختر الإجابة الصحيحة"}, {"q": "70 عشرة تساوي كم؟", "options": [170, 700, 70], "ans": 700, "hint": "7 مجموعات في 100.", "explain": "70 عشرات = 700", "vis": null, "eq": null, "level": "تحدٍّ 🏆", "type": "اختر الإجابة الصحيحة"}]}</script>
 <script>
 const DATA=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
@@ -100,8 +100,8 @@ function tone(f,t0,d,type='sine',v=.16){try{AC=AC||new (window.AudioContext||win
  o.connect(g).connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+d);}catch(e){}}
 function cheerSound(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.32,'triangle',.18));tone(1319,.46,.45,'triangle',.16);}
 function gentleSound(){tone(392,0,.25,'sine',.1);tone(330,.18,.3,'sine',.1);}
-const PRAISE=['برافو يا بطل! 🎉','ممتاز يا بطل! ⭐','أحسنت! أنت نجم الرياضيات! 🌟','رائع يا بطل! 🏆','عبقري! كمل كده! 🚀'];
-const GENTLE=['قربت يا بطل! جرّب تاني 💪','مش دي، بس أنت تقدر! 🌈','فكّر شوية كمان يا بطل 🧠'];
+const PRAISE=['أحسنت يا بطل! 🎉','ممتاز يا بطل! ⭐','أحسنت! أنت نجم الرياضيات! 🌟','رائع يا بطل! 🏆','عبقري! أكمل هكذا! 🚀'];
+const GENTLE=['اقتربت يا بطل! حاول مرة أخرى 💪','ليست هذه، لكنك تستطيع! 🌈','فكّر قليلًا أيضًا يا بطل 🧠'];
 function celebrate(big){
  const colors=['#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa','#ec407a'];
  const n=big?140:70;
@@ -327,7 +327,7 @@ function pick(i,btn){
     $('visual').innerHTML=visHTML(item,item.ans);
   celebrate(false);
   $('next').style.display='block';
-  $('next').textContent=cur===DATA.items.length-1?'شوف نتيجتك يا بطل 🏆':'المهمة اللي بعدها ←';
+  $('next').textContent=cur===DATA.items.length-1?'انظر إلى نتيجتك يا بطل 🏆':'المهمة التالية ←';
  }else{
   triedWrong=true;btn.classList.add('bad','shake');btn.disabled=true;
   $('fb').textContent=GENTLE[Math.floor(Math.random()*GENTLE.length)]+' '+bidi(item.hint);
@@ -340,10 +340,10 @@ $('next').onclick=()=>{
  else{
   $('bar').style.width='100%';
   $('main').innerHTML=`<div class="card center pop"><div class="hero">🏆</div>
-   <div class="mission">برافو يا بطل! خلصت اللعبة كلها!</div>
+   <div class="mission">أحسنت يا بطل! أنهيت اللعبة كلها!</div>
    <div style="font-size:30px;font-weight:900;color:#ef6c00">نقاطك: ${score} ⭐</div>
    <div style="font-size:26px;color:#f9a825;letter-spacing:3px;margin:10px 0">${'★'.repeat(stars)}</div>
-   <button class="bigbtn" onclick="location.reload()">العب تاني 🔄</button></div>`;
+   <button class="bigbtn" onclick="location.reload()">العب مرة أخرى 🔄</button></div>`;
   celebrate(true);setTimeout(()=>celebrate(true),700);
  }
 };
