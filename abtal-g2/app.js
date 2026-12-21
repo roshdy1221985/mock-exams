@@ -55,7 +55,7 @@ async function loadManifest() {
     if (r.ok) MANIFEST = await r.json();
   } catch (e) { /* file:// أو أوفلاين: نستخدم manifest.js المدمج */ }
   if (!MANIFEST) {
-    appEl.innerHTML = '<div class="empty">حصلت مشكلة في تحميل الدروس يا بطل 🙁<br>جرّب تفتح التطبيق من الرابط مرة تانية.</div>';
+    appEl.innerHTML = '<div class="empty">حدثت مشكلة في تحميل الدروس يا بطل 🙁<br>حاول فتح التطبيق من الرابط مرة أخرى.</div>';
     return;
   }
   route();
@@ -71,7 +71,7 @@ function renderHome() {
       <div class="mascot">🦸</div>
       <h1>${esc(MANIFEST.appTitle)}</h1>
       <p>${esc(MANIFEST.appSubtitle)}</p>
-      <p>أهلًا يا بطل! اختار مادة وابدأ المغامرة 🎈</p>
+      <p>أهلًا يا بطل! اختر مادة وابدأ المغامرة 🎈</p>
       <div class="stars-pill">⭐ نجومي: ${t.got} من ${t.max}</div>
     </div>
     <div class="subjects">
@@ -97,7 +97,7 @@ function renderSubject(subject) {
   appEl.innerHTML = `
     <div class="topbar">
       <button class="back-btn" id="back">➡️ رجوع</button>
-      <div><h2>${esc(subject.emoji)} ${esc(subject.title)}</h2><div class="sub">اختار وحدة يا بطل 👇</div></div>
+      <div><h2>${esc(subject.emoji)} ${esc(subject.title)}</h2><div class="sub">اختر وحدة يا بطل 👇</div></div>
     </div>
     <div class="lesson-list">
       ${units.length ? units.map((u, i) => {
@@ -107,11 +107,11 @@ function renderSubject(subject) {
         return `<button class="lesson-card" data-unit="${i}">
           <span class="emoji">${esc(u.emoji || "📂")}</span>
           <span class="texts"><span class="title">${esc(u.title || u.name)}</span>
-          <div class="subtitle">${ls.length} ${ls.length === 1 ? "درس" : "دروس"} · ⭐ ${stars} من ${ls.length * 3}${done ? ` · ✅ خلصت ${done}` : ""}</div></span>
+          <div class="subtitle">${ls.length} ${ls.length === 1 ? "درس" : "دروس"} · ⭐ ${stars} من ${ls.length * 3}${done ? ` · ✅ أنهيت ${done}` : ""}</div></span>
           <span class="stars">◀️</span>
         </button>`;
       }).join("")
-      : '<div class="empty">الدروس جاية قريبًا يا بطل 🚀</div>'}
+      : '<div class="empty">الدروس قادمة قريبًا يا بطل 🚀</div>'}
     </div>
     ${footerHtml()}`;
   document.getElementById("back").addEventListener("click", () => { location.hash = "#/"; });
@@ -128,7 +128,7 @@ function renderUnit(subject, unitIdx) {
   appEl.innerHTML = `
     <div class="topbar">
       <button class="back-btn" id="back">➡️ رجوع</button>
-      <div><h2>${esc(unit.emoji || "📂")} ${esc(unit.title || unit.name)}</h2><div class="sub">${esc(subject.title)} — اختار درس يا بطل 👇</div></div>
+      <div><h2>${esc(unit.emoji || "📂")} ${esc(unit.title || unit.name)}</h2><div class="sub">${esc(subject.title)} — اختر درسًا يا بطل 👇</div></div>
     </div>
     <div class="lesson-list">
       ${lessons.length ? lessons.map(l => `
@@ -136,10 +136,10 @@ function renderUnit(subject, unitIdx) {
           <span class="emoji">${esc(l.emoji || "📖")}</span>
           <span class="texts"><span class="title">${esc(l.title)}</span>
           <div class="subtitle">${esc(l.subtitle || "")}</div></span>
-          ${lessonDone(l) ? '<span class="done-badge">✅ خلصته</span>' : ""}
+          ${lessonDone(l) ? '<span class="done-badge">✅ أنهيته</span>' : ""}
           <span class="stars">${starsText(lessonStars(l))}</span>
         </button>`).join("")
-      : '<div class="empty">الدروس جاية قريبًا يا بطل 🚀</div>'}
+      : '<div class="empty">الدروس قادمة قريبًا يا بطل 🚀</div>'}
     </div>
     ${footerHtml()}`;
   document.getElementById("back").addEventListener("click", () => { location.hash = "#/s/" + subject.id; });
@@ -169,19 +169,19 @@ function renderLesson(subject, lesson) {
     </div>
     <div class="actions">
       <button class="big-btn video ${hasVideo ? "" : "soon"}" id="btn-video">
-        ${p.watched ? '<span class="tick">✅ شفته</span>' : ""}
+        ${p.watched ? '<span class="tick">✅ شاهدته</span>' : ""}
         🎬 شاهد الفيديو
-        <span class="hint">${hasVideo ? "اتفرج وتعلّم يا بطل" : "الفيديو جاي قريبًا يا بطل 🚀"}</span>
+        <span class="hint">${hasVideo ? "شاهد وتعلّم يا بطل" : "الفيديو قادم قريبًا يا بطل 🚀"}</span>
       </button>
       ${lesson.game ? `<button class="big-btn game" id="btn-game">
-        ${p.played ? '<span class="tick">✅ لعبته</span>' : ""}
+        ${p.played ? '<span class="tick">✅ لعبت</span>' : ""}
         🎮 العب
         <span class="hint">لعبة ممتعة على الدرس</span>
       </button>` : ""}
       ${lesson.test ? `<button class="big-btn test" id="btn-test">
         ${p.tested ? '<span class="tick">✅ اختبرت</span>' : ""}
         📝 اختبر نفسك
-        <span class="hint">${p.tested && p.scorePct != null ? `نتيجتك قبل كده: ${p.scorePct}% — تقدر تجيب أعلى!` : "أسئلة سريعة ونجوم"}</span>
+        <span class="hint">${p.tested && p.scorePct != null ? `نتيجتك السابقة: ${p.scorePct}% — تستطيع تحقيق نتيجة أعلى!` : "أسئلة سريعة ونجوم"}</span>
       </button>` : ""}
     </div>
     ${footerHtml()}`;
@@ -190,7 +190,7 @@ function renderLesson(subject, lesson) {
     location.hash = ui >= 0 ? `#/s/${subject.id}/u/${ui}` : "#/s/" + subject.id;
   });
   document.getElementById("btn-video").addEventListener("click", () => {
-    if (!hasVideo) { showToast("🎬 الفيديو جاي قريبًا يا بطل! العب واختبر نفسك دلوقتي 🎮"); return; }
+    if (!hasVideo) { showToast("🎬 الفيديو قادم قريبًا يا بطل! العب واختبر نفسك الآن 🎮"); return; }
     const embed = driveEmbedUrl(lesson.videoDriveUrl);
     p.watched = true; saveProgress();
     if (embed) openPlayer(subject, lesson, "video", embed);
@@ -211,7 +211,7 @@ function openPlayer(subject, lesson, kind, src) {
       <div class="player-bar">
         <button class="back-btn" id="player-back">➡️ رجوع</button>
         <div class="player-title">${KIND_LABEL[kind]} · ${esc(lesson.title)}</div>
-        ${kind !== "video" ? '<button class="finish-btn" id="player-finish">خلصت ⭐</button>'
+        ${kind !== "video" ? '<button class="finish-btn" id="player-finish">أنهيت ⭐</button>'
                              : '<button class="finish-btn" id="player-open-drive">افتح في Drive ↗</button>'}
       </div>
       <iframe id="player-frame" src="${esc(src)}" title="${esc(lesson.title)}" allow="autoplay; fullscreen" allowfullscreen></iframe>
@@ -274,17 +274,17 @@ function completeActivity(subject, lesson, kind, pct, manual) {
     /* نترك احتفال اللعبة/الاختبار نفسه يظهر أولًا، ثم احتفال إكمال الدرس */
     setTimeout(() => showCelebration(subject, lesson), manual ? 300 : 2600);
   } else if (manual) {
-    showToast(kind === "game" ? "⭐ أحسنت يا بطل! خلصت اللعبة" : "⭐ أحسنت يا بطل! خلصت الاختبار");
+    showToast(kind === "game" ? "⭐ أحسنت يا بطل! أنهيت اللعبة" : "⭐ أحسنت يا بطل! أنهيت الاختبار");
     stopPlayer(); location.hash = `#/s/${subject.id}/${lesson.id}`; route();
   } else {
-    showToast("⭐ أحسنت يا بطل! نجمة جديدة اتحفظت");
+    showToast("⭐ أحسنت يا بطل! حُفظت نجمة جديدة");
   }
 }
 
 function showCelebration(subject, lesson) {
   const box = document.getElementById("celebration");
   document.getElementById("celebration-title").textContent = "أحسنت يا بطل! 🎉";
-  document.getElementById("celebration-text").textContent = `خلصت درس «${lesson.title}» كله!`;
+  document.getElementById("celebration-text").textContent = `أنهيت درس «${lesson.title}» كاملًا!`;
   document.getElementById("celebration-stars").textContent = starsText(lessonStars(lesson));
   const confetti = document.getElementById("confetti");
   confetti.innerHTML = "";

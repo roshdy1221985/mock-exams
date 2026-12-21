@@ -56,11 +56,11 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <p class="sub">الوحدة الثالثة: الرياضة والتكنولوجيا — نص الاستماع — من الأسهل إلى الأصعب</p>
 <div class="card" id="introCard">
 <div class="scene">⚽</div>
-<p class="q">اسمع قصة «الرياضة لنا جميعًا» وبعدين العب</p>
+<p class="q">استمع إلى قصة «الرياضة لنا جميعًا» ثم العب</p>
 <div class="passage">كانت نور تمارس بعض التمرينات الرياضية، وكانت أختها ريم مشغولة بمشاهدة فيديوهات عن الرياضة في التلفاز. قالت ريم: أنا أحب مشاهدة الرياضيين وهم يتدربون، لكن لا أستطيع ممارسة الرياضة مثلهم. قالت نور: لكننا يمكننا أن نبدأ شيئًا بسيطًا، فالجري واللعب أمر ممتع. قالت ريم: كلامك صحيح، سأحاول أن أبدأ بممارسة الرياضة يوميًا، يمكنني أن أتعلم من الفيديوهات، لكن الأهم هو أن أتحرك بنفسي. أجابت نور مبتسمة: بالضبط، الرياضة تجعلنا أقوياء وتزيد من نشاطنا، والتكنولوجيا يمكن أن تساعدنا في تعلم الحركات الرياضية. ضحكت ريم وقالت: سأبدأ بالجري، وسأتعلم بعض الحركات من الفيديوهات.</div>
 <div class="vocab"><span>تمارس = تؤدي وتتدرب</span><span>مشغولة = منشغلة بشيء</span><span>بسيط = سهل</span><span>نشاط عكس كسل</span><span>التكنولوجيا تساعدنا في التعلم</span></div>
-<button class="listenbtn" id="listenBtn">🔊 اسمع نص الدرس يا بطل</button>
-<button class="bigbtn" id="startBtn">يلا نلعب 🎮</button>
+<button class="listenbtn" id="listenBtn">🔊 استمع إلى نص الدرس يا بطل</button>
+<button class="bigbtn" id="startBtn">هيا نلعب 🎮</button>
 </div>
 <div class="card hidden" id="gameCard">
 <span class="levelTag lv1" id="levelTag"></span> <span class="qnum" id="qnum"></span>
@@ -69,7 +69,7 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <p class="q" id="qtext"></p>
 <div class="opts" id="opts"></div>
 <div class="feedback" id="feedback"></div>
-<button class="bigbtn hidden" id="nextBtn">كمّل يا بطل ◀</button>
+<button class="bigbtn hidden" id="nextBtn">تابع يا بطل ◀</button>
 </div>
 <div class="card hidden" id="endCard">
 <div class="scene">🏆🎉⭐</div>
@@ -79,7 +79,7 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <footer>إعداد أ. رشدي سيد</footer></div>
 <div id="praise"><div id="praiseBox"></div></div>
 <script>
-const PRAISES=["برافو يا بطل! 🎉","رائع جدًا! ⭐","أحسنت يا نجم! 🌟","ممتاز! كمل كده 💪","يا سلام عليك! 🎊","عبقري! 🏅","صح الصح! 🎈"];
+const PRAISES=["أحسنت يا بطل! 🎉","رائع جدًا! ⭐","أحسنت يا نجم! 🌟","ممتاز! تابع هكذا 💪","ما أجمل إجابتك! 🎊","عبقري! 🏅","إجابة صحيحة! 🎈"];
 let praiseIdx=0,audioCtx=null;
 function sound(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const t=audioCtx.currentTime;
 [523,659,784,1047].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="triangle";o.frequency.value=f;
@@ -96,7 +96,7 @@ document.body.appendChild(st);setTimeout(()=>st.remove(),1400);}
 const p=document.getElementById("praise"),b=document.getElementById("praiseBox");
 if(p&&b){b.textContent=PRAISES[praiseIdx++%PRAISES.length];p.style.display="flex";setTimeout(()=>{p.style.display="none"},big?2400:1900);}
 const pb=document.getElementById("pointsBox");if(pb){pb.classList.remove("jump");void pb.offsetWidth;pb.classList.add("jump");}}
-function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="ar-EG";u.rate=.86;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="ar";u.rate=.86;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 const LEVELS=["المستوى 1: سهل 🌱","المستوى 2: متوسط ⭐","المستوى 3: تحدٍّ 🏆"];
 
 const QS=[{"scene": "🏃‍♀️", "q": "ماذا كانت نور تفعل؟", "opts": ["تشاهد التلفاز", "تمارس تمرينات رياضية", "ترسم صورة"], "a": 1, "why": "كانت نور تمارس بعض التمرينات الرياضية.", "lv": 0}, {"scene": "📺", "q": "بماذا كانت ريم مشغولة؟", "opts": ["بالقراءة", "بالنوم", "بمشاهدة فيديوهات عن الرياضة في التلفاز"], "a": 2, "why": "كانت ريم مشغولة بمشاهدة فيديوهات الرياضة في التلفاز.", "lv": 0}, {"scene": "👧", "q": "ريم أخت…", "opts": ["آمنة", "مريم", "نور"], "a": 2, "why": "ريم هي أخت نور.", "lv": 0}, {"scene": "💬", "q": "ماذا قالت ريم عن الرياضيين؟", "opts": ["لا أحب مشاهدتهم", "أحب مشاهدتهم وهم يتدربون لكن لا أستطيع ممارسة الرياضة مثلهم", "أنا أقوى منهم"], "a": 1, "why": "قالت ريم إنها تحب المشاهدة لكنها تظن أنها لا تستطيع الممارسة مثلهم.", "lv": 0}, {"scene": "💡", "q": "معنى كلمة «تمارس» هو…", "opts": ["تؤدي وتتدرب", "تترك", "تشاهد"], "a": 0, "why": "تمارس الرياضة يعني تؤديها وتتدرب عليها.", "lv": 1}, {"scene": "🌱", "q": "ماذا اقترحت نور على ريم؟", "opts": ["أن تنام مبكرًا", "أن تبدأ شيئًا بسيطًا كالجري واللعب", "أن تشاهد أكثر"], "a": 1, "why": "قالت نور: يمكننا أن نبدأ شيئًا بسيطًا، فالجري واللعب أمر ممتع.", "lv": 1}, {"scene": "🏃‍♀️", "q": "ماذا قررت ريم في النهاية؟", "opts": ["ممارسة الرياضة يوميًا والتحرك بنفسها", "المشاهدة فقط", "ترك الرياضة"], "a": 0, "why": "قررت ريم ممارسة الرياضة يوميًا وأن تتحرك بنفسها.", "lv": 1}, {"scene": "💪", "q": "الرياضة تجعلنا…", "opts": ["متعبين دائمًا", "كسولين", "أقوياء وتزيد نشاطنا"], "a": 2, "why": "قالت نور: الرياضة تجعلنا أقوياء وتزيد من نشاطنا.", "lv": 1}, {"scene": "📱", "q": "كيف تساعدنا التكنولوجيا في الرياضة؟", "opts": ["ترك اللعب", "تعلم الحركات الرياضية من الفيديوهات", "الجلوس دون حركة"], "a": 1, "why": "التكنولوجيا تساعدنا في تعلم الحركات الرياضية، لكن الأهم أن نتحرك بأنفسنا.", "lv": 2}, {"scene": "🔢", "q": "رتّب الأحداث: 1- قررت ريم البدء بالجري 2- نور تمارس الرياضة وريم تشاهد 3- اقترحت نور البدء بشيء بسيط", "opts": ["2 ثم 3 ثم 1", "1 ثم 2 ثم 3", "3 ثم 1 ثم 2"], "a": 0, "why": "المشاهدة والممارسة أولًا، ثم الاقتراح، ثم قرار ريم.", "lv": 2}, {"scene": "🔊 رِيَاضَة", "q": "حلّل كلمة «رِيَاضَة» إلى مقاطع صوتية:", "opts": ["رِيَا / ضَة", "رِيَاضَة مقطع واحد", "رِ / يَا / ضَة"], "a": 2, "why": "رِيَاضَة = رِ / يَا / ضَة.", "lv": 2}, {"scene": "🌟", "q": "الفكرة الرئيسية للقصة هي…", "opts": ["التلفاز أهم من اللعب", "المشاهدة تكفي", "الرياضة لنا جميعًا ونبدأ بخطوات بسيطة ونتحرك بأنفسنا"], "a": 2, "why": "الرياضة للجميع، ونبدأ بسيطًا ونتحرك بأنفسنا.", "lv": 2}];
@@ -122,14 +122,14 @@ if(i===item.a){locked=true;b.classList.add("good");points+=10;stars++;
 document.getElementById("points").textContent=points;celebrate(false);
 document.getElementById("feedback").textContent="✅ "+item.why;
 const nb=document.getElementById("nextBtn");nb.classList.remove("hidden");
-nb.textContent=cur===QS.length-1?"شوف نتيجتك 🏆":"كمّل يا بطل ◀";
+nb.textContent=cur===QS.length-1?"انظر إلى نتيجتك 🏆":"تابع يا بطل ◀";
 nb.onclick=()=>{cur++;if(cur<QS.length)render();else finish();};}
-else{b.classList.add("soft");document.getElementById("feedback").textContent="💪 قريب يا بطل! فكّر تاني وحاول مرة كمان.";
+else{b.classList.add("soft");document.getElementById("feedback").textContent="💪 اقتربت من الإجابة يا بطل! فكّر مرة أخرى وحاول من جديد.";
 setTimeout(()=>b.classList.remove("soft"),700);}};
 box.appendChild(b);});}
 function finish(){document.getElementById("gameCard").classList.add("hidden");
 document.getElementById("endCard").classList.remove("hidden");
 document.getElementById("bar").style.width="100%";
-document.getElementById("endText").textContent="برافو يا بطل! جمعت "+points+" نقطة و"+stars+" نجمة، وعدّيت السهل والمتوسط والتحدي في درس «الرياضة لنا جميعًا»! 🎉";
+document.getElementById("endText").textContent="أحسنت يا بطل! جمعت "+points+" نقطة و"+stars+" نجمة، وأكملت السهل والمتوسط والتحدي في درس «الرياضة لنا جميعًا»! 🎉";
 celebrate(true);}
 </script></body></html>

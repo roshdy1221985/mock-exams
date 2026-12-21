@@ -56,11 +56,11 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <p class="sub">الوحدة الأولى: المعاملة الطيبة — قراءة وأساليب وإملاء وتحدث وكتابة — من الأسهل إلى الأصعب</p>
 <div class="card" id="introCard">
 <div class="scene">💬</div>
-<p class="q">اقرأ درس «كلماتي الجميلة» وبعدين العب</p>
+<p class="q">اقرأ درس «كلماتي الجميلة» ثم العب</p>
 <div class="passage">حضرت ليلى إلى المدرسة وهي تحمل حقيبتها الجديدة، فقالت لها سلمى: حقيبتك جميلة يا ليلى، فابتسمت ليلى وقالت: شكرًا يا سلمى. وأثناء الحصة سقط قلم يوسف، فسألته ليلى: هل تريد أن أحضره لك؟ فقال: نعم، فأعطته القلم فشكرها. ابتسمت المعلمة وقالت للتلاميذ: ما أجمل كلماتكم! أشكر أمهاتكم وآباءكم لأنهم علموكم كلمات جميلة مثل: شكرًا، آسف، ملابسك جميلة، من فضلك. هذه الكلمات تسعد القلوب وتزيّن الكلام.</div>
 <div class="vocab"><span>حضرت = جاءت</span><span>أثناء = خلال</span><span>جميلة = حسنة</span><span>ابتسمت = ضحكت دون صوت</span><span>سقط = وقع</span><span>أحضر = آتي به</span><span>تزيّن = تجمّل</span></div>
-<button class="listenbtn" id="listenBtn">🔊 اسمع نص الدرس يا بطل</button>
-<button class="bigbtn" id="startBtn">يلا نلعب 🎮</button>
+<button class="listenbtn" id="listenBtn">🔊 استمع إلى نص الدرس يا بطل</button>
+<button class="bigbtn" id="startBtn">هيا نلعب 🎮</button>
 </div>
 <div class="card hidden" id="gameCard">
 <span class="levelTag lv1" id="levelTag"></span> <span class="qnum" id="qnum"></span>
@@ -69,7 +69,7 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <p class="q" id="qtext"></p>
 <div class="opts" id="opts"></div>
 <div class="feedback" id="feedback"></div>
-<button class="bigbtn hidden" id="nextBtn">كمّل يا بطل ◀</button>
+<button class="bigbtn hidden" id="nextBtn">تابع يا بطل ◀</button>
 </div>
 <div class="card hidden" id="endCard">
 <div class="scene">🏆🎉⭐</div>
@@ -79,7 +79,7 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <footer>إعداد أ. رشدي سيد</footer></div>
 <div id="praise"><div id="praiseBox"></div></div>
 <script>
-const PRAISES=["برافو يا بطل! 🎉","رائع جدًا! ⭐","أحسنت يا نجم! 🌟","ممتاز! كمل كده 💪","يا سلام عليك! 🎊","عبقري! 🏅","صح الصح! 🎈"];
+const PRAISES=["أحسنت يا بطل! 🎉","رائع جدًا! ⭐","أحسنت يا نجم! 🌟","ممتاز! تابع هكذا 💪","ما أجمل إجابتك! 🎊","عبقري! 🏅","إجابة صحيحة! 🎈"];
 let praiseIdx=0,audioCtx=null;
 function sound(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const t=audioCtx.currentTime;
 [523,659,784,1047].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="triangle";o.frequency.value=f;
@@ -96,10 +96,10 @@ document.body.appendChild(st);setTimeout(()=>st.remove(),1400);}
 const p=document.getElementById("praise"),b=document.getElementById("praiseBox");
 if(p&&b){b.textContent=PRAISES[praiseIdx++%PRAISES.length];p.style.display="flex";setTimeout(()=>{p.style.display="none"},big?2400:1900);}
 const pb=document.getElementById("pointsBox");if(pb){pb.classList.remove("jump");void pb.offsetWidth;pb.classList.add("jump");}}
-function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="ar-EG";u.rate=.86;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="ar";u.rate=.86;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 const LEVELS=["المستوى 1: سهل 🌱","المستوى 2: متوسط ⭐","المستوى 3: تحدٍّ 🏆"];
 
-const QS=[{"scene": "🎒", "q": "ماذا كانت ليلى تحمل عندما حضرت؟", "opts": ["حقيبتها الجديدة", "كرة كبيرة", "كتاب القصص"], "a": 0, "why": "حضرت ليلى وهي تحمل حقيبتها الجديدة.", "lv": 0}, {"scene": "💬", "q": "ماذا قالت سلمى لليلى؟", "opts": ["أين قلمك؟", "هيا نلعب", "حقيبتك جميلة يا ليلى"], "a": 2, "why": "قالت سلمى: حقيبتك جميلة يا ليلى، فشكرتها ليلى.", "lv": 0}, {"scene": "✏️", "q": "ماذا سقط أثناء الحصة؟", "opts": ["حقيبة ليلى", "كتاب يوسف", "قلم يوسف"], "a": 2, "why": "سقط قلم يوسف أثناء الحصة فأعادته ليلى إليه.", "lv": 0}, {"scene": "🙏", "q": "ردّ ليلى على كلام سلمى الجميل كان…", "opts": ["شكرًا يا سلمى", "لا أريد", "ابتعدي عني"], "a": 0, "why": "قالت ليلى: شكرًا يا سلمى، وهي تبتسم.", "lv": 0}, {"scene": "💡", "q": "معنى كلمة «حضرت» هو…", "opts": ["جاءت", "نامت", "غابت"], "a": 0, "why": "حضرت يعني جاءت، وعكسها غابت.", "lv": 1}, {"scene": "💡", "q": "معنى «أثناء الحصة» هو…", "opts": ["قبل الحصة", "بعد الحصة", "خلال الحصة"], "a": 2, "why": "أثناء يعني خلال.", "lv": 1}, {"scene": "👩‍🏫", "q": "لماذا شكرت المعلمة الأمهات والآباء؟", "opts": ["لأنهم اشتروا الحقائب", "لأنهم علموا أولادهم الكلمات الجميلة", "لأنهم حضروا الحصة"], "a": 1, "why": "شكرت المعلمة الأهل لأنهم علموا التلاميذ كلمات جميلة تسعد القلوب.", "lv": 1}, {"scene": "🔢", "q": "كلمة «قلم» مفرد، ومثناها…", "opts": ["قلمان", "قلمة", "أقلام"], "a": 0, "why": "المثنى يدل على اثنين ونضيف له (ان): قلمان.", "lv": 1}, {"scene": "🔢", "q": "مثنى كلمة «وردة» هو…", "opts": ["وردة واحدة", "ورود", "وردتان"], "a": 2, "why": "وردة + ان = وردتان، ويدل على اثنتين.", "lv": 2}, {"scene": "🔊 حَقِيبَة", "q": "حلّل كلمة «حَقِيبَة» إلى مقاطع صوتية:", "opts": ["حَ / قِي / بَة", "حَقِي / بَة", "حَ / قِيبَة"], "a": 0, "why": "حَقِيبَة = حَ / قِي / بَة، وحرف المد يمشي مع ما قبله.", "lv": 2}, {"scene": "🖼️", "q": "أحلى وصف لصورة تلميذة تعطي زميلها قلمًا هو…", "opts": ["تلميذة تساعد زميلها وتعطيه القلم في الفصل", "تلميذة", "قلم"], "a": 0, "why": "وصف الصورة الجيد يقول من يفعل ماذا وأين.", "lv": 2}, {"scene": "❤️", "q": "الكلمات الجميلة مثل «شكرًا» و«من فضلك»…", "opts": ["لا فائدة منها", "تسعد القلوب وتزيّن الكلام", "تجعل الناس حزانى"], "a": 1, "why": "الكلمات الجميلة تسعد القلوب وتزيّن الكلام.", "lv": 2}];
+const QS=[{"scene": "🎒", "q": "ماذا كانت ليلى تحمل عندما حضرت؟", "opts": ["حقيبتها الجديدة", "كرة كبيرة", "كتاب القصص"], "a": 0, "why": "حضرت ليلى وهي تحمل حقيبتها الجديدة.", "lv": 0}, {"scene": "💬", "q": "ماذا قالت سلمى لليلى؟", "opts": ["أين قلمك؟", "هيا نلعب", "حقيبتك جميلة يا ليلى"], "a": 2, "why": "قالت سلمى: حقيبتك جميلة يا ليلى، فشكرتها ليلى.", "lv": 0}, {"scene": "✏️", "q": "ماذا سقط أثناء الحصة؟", "opts": ["حقيبة ليلى", "كتاب يوسف", "قلم يوسف"], "a": 2, "why": "سقط قلم يوسف أثناء الحصة فأعادته ليلى إليه.", "lv": 0}, {"scene": "🙏", "q": "ردّ ليلى على كلام سلمى الجميل كان…", "opts": ["شكرًا يا سلمى", "لا أريد", "ابتعدي عني"], "a": 0, "why": "قالت ليلى: شكرًا يا سلمى، وهي تبتسم.", "lv": 0}, {"scene": "💡", "q": "معنى كلمة «حضرت» هو…", "opts": ["جاءت", "نامت", "غابت"], "a": 0, "why": "حضرت يعني جاءت، وعكسها غابت.", "lv": 1}, {"scene": "💡", "q": "معنى «أثناء الحصة» هو…", "opts": ["قبل الحصة", "بعد الحصة", "خلال الحصة"], "a": 2, "why": "أثناء يعني خلال.", "lv": 1}, {"scene": "👩‍🏫", "q": "لماذا شكرت المعلمة الأمهات والآباء؟", "opts": ["لأنهم اشتروا الحقائب", "لأنهم علموا أولادهم الكلمات الجميلة", "لأنهم حضروا الحصة"], "a": 1, "why": "شكرت المعلمة الأهل لأنهم علموا التلاميذ كلمات جميلة تسعد القلوب.", "lv": 1}, {"scene": "🔢", "q": "كلمة «قلم» مفرد، ومثناها…", "opts": ["قلمان", "قلمة", "أقلام"], "a": 0, "why": "المثنى يدل على اثنين ونضيف له (ان): قلمان.", "lv": 1}, {"scene": "🔢", "q": "مثنى كلمة «وردة» هو…", "opts": ["وردة واحدة", "ورود", "وردتان"], "a": 2, "why": "وردة + ان = وردتان، ويدل على اثنتين.", "lv": 2}, {"scene": "🔊 حَقِيبَة", "q": "حلّل كلمة «حَقِيبَة» إلى مقاطع صوتية:", "opts": ["حَ / قِي / بَة", "حَقِي / بَة", "حَ / قِيبَة"], "a": 0, "why": "حَقِيبَة = حَ / قِي / بَة، وحرف المد يبقى مع ما قبله.", "lv": 2}, {"scene": "🖼️", "q": "أجمل وصف لصورة تلميذة تعطي زميلها قلمًا هو…", "opts": ["تلميذة تساعد زميلها وتعطيه القلم في الفصل", "تلميذة", "قلم"], "a": 0, "why": "وصف الصورة الجيد يقول من يفعل ماذا وأين.", "lv": 2}, {"scene": "❤️", "q": "الكلمات الجميلة مثل «شكرًا» و«من فضلك»…", "opts": ["لا فائدة منها", "تسعد القلوب وتزيّن الكلام", "تجعل الناس حزانى"], "a": 1, "why": "الكلمات الجميلة تسعد القلوب وتزيّن الكلام.", "lv": 2}];
 const PASSAGE="حضرت ليلى إلى المدرسة وهي تحمل حقيبتها الجديدة، فقالت لها سلمى: حقيبتك جميلة يا ليلى، فابتسمت ليلى وقالت: شكرًا يا سلمى. وأثناء الحصة سقط قلم يوسف، فسألته ليلى: هل تريد أن أحضره لك؟ فقال: نعم، فأعطته القلم فشكرها. ابتسمت المعلمة وقالت للتلاميذ: ما أجمل كلماتكم! أشكر أمهاتكم وآباءكم لأنهم علموكم كلمات جميلة مثل: شكرًا، آسف، ملابسك جميلة، من فضلك. هذه الكلمات تسعد القلوب وتزيّن الكلام.";
 let cur=0,points=0,stars=0,locked=false;
 document.getElementById("listenBtn").onclick=()=>speak(PASSAGE);
@@ -122,14 +122,14 @@ if(i===item.a){locked=true;b.classList.add("good");points+=10;stars++;
 document.getElementById("points").textContent=points;celebrate(false);
 document.getElementById("feedback").textContent="✅ "+item.why;
 const nb=document.getElementById("nextBtn");nb.classList.remove("hidden");
-nb.textContent=cur===QS.length-1?"شوف نتيجتك 🏆":"كمّل يا بطل ◀";
+nb.textContent=cur===QS.length-1?"انظر إلى نتيجتك 🏆":"تابع يا بطل ◀";
 nb.onclick=()=>{cur++;if(cur<QS.length)render();else finish();};}
-else{b.classList.add("soft");document.getElementById("feedback").textContent="💪 قريب يا بطل! فكّر تاني وحاول مرة كمان.";
+else{b.classList.add("soft");document.getElementById("feedback").textContent="💪 اقتربت من الإجابة يا بطل! فكّر مرة أخرى وحاول من جديد.";
 setTimeout(()=>b.classList.remove("soft"),700);}};
 box.appendChild(b);});}
 function finish(){document.getElementById("gameCard").classList.add("hidden");
 document.getElementById("endCard").classList.remove("hidden");
 document.getElementById("bar").style.width="100%";
-document.getElementById("endText").textContent="برافو يا بطل! جمعت "+points+" نقطة و"+stars+" نجمة، وعدّيت السهل والمتوسط والتحدي في درس «كلماتي الجميلة»! 🎉";
+document.getElementById("endText").textContent="أحسنت يا بطل! جمعت "+points+" نقطة و"+stars+" نجمة، وأكملت السهل والمتوسط والتحدي في درس «كلماتي الجميلة»! 🎉";
 celebrate(true);}
 </script></body></html>

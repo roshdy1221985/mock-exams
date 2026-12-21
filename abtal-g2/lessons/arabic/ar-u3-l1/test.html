@@ -55,10 +55,10 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <h1>⚽ اختبار الرياضة لنا جميعًا</h1>
 <p class="sub">الوحدة الثالثة: الرياضة والتكنولوجيا — نص الاستماع — أسئلة متدرجة: سهل ثم متوسط ثم تحدٍّ</p>
 <div class="card" id="introCard">
-<p class="q">اقرأ أو اسمع أولًا يا بطل</p>
+<p class="q">اقرأ أو استمع أولًا يا بطل</p>
 <div class="passage">كانت نور تمارس بعض التمرينات الرياضية، وكانت أختها ريم مشغولة بمشاهدة فيديوهات عن الرياضة في التلفاز. قالت ريم: أنا أحب مشاهدة الرياضيين وهم يتدربون، لكن لا أستطيع ممارسة الرياضة مثلهم. قالت نور: لكننا يمكننا أن نبدأ شيئًا بسيطًا، فالجري واللعب أمر ممتع. قالت ريم: كلامك صحيح، سأحاول أن أبدأ بممارسة الرياضة يوميًا، يمكنني أن أتعلم من الفيديوهات، لكن الأهم هو أن أتحرك بنفسي. أجابت نور مبتسمة: بالضبط، الرياضة تجعلنا أقوياء وتزيد من نشاطنا، والتكنولوجيا يمكن أن تساعدنا في تعلم الحركات الرياضية. ضحكت ريم وقالت: سأبدأ بالجري، وسأتعلم بعض الحركات من الفيديوهات.</div>
 <div class="vocab"><span>تمارس = تؤدي وتتدرب</span><span>مشغولة = منشغلة بشيء</span><span>بسيط = سهل</span><span>نشاط عكس كسل</span><span>التكنولوجيا تساعدنا في التعلم</span></div>
-<button class="listenbtn" id="listenBtn">🔊 اسمع النص يا بطل</button>
+<button class="listenbtn" id="listenBtn">🔊 استمع إلى النص يا بطل</button>
 <button class="bigbtn" id="startBtn">ابدأ الاختبار ✏️</button>
 </div>
 <div class="card hidden" id="testCard">
@@ -84,7 +84,7 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <footer>إعداد أ. رشدي سيد</footer></div>
 <div id="praise"><div id="praiseBox"></div></div>
 <script>
-const PRAISES=["برافو يا بطل! 🎉","رائع جدًا! ⭐","أحسنت يا نجم! 🌟","ممتاز! كمل كده 💪","يا سلام عليك! 🎊","عبقري! 🏅","صح الصح! 🎈"];
+const PRAISES=["أحسنت يا بطل! 🎉","رائع جدًا! ⭐","أحسنت يا نجم! 🌟","ممتاز! تابع هكذا 💪","ما أجمل إجابتك! 🎊","عبقري! 🏅","إجابة صحيحة! 🎈"];
 let praiseIdx=0,audioCtx=null;
 function sound(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const t=audioCtx.currentTime;
 [523,659,784,1047].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="triangle";o.frequency.value=f;
@@ -101,7 +101,7 @@ document.body.appendChild(st);setTimeout(()=>st.remove(),1400);}
 const p=document.getElementById("praise"),b=document.getElementById("praiseBox");
 if(p&&b){b.textContent=PRAISES[praiseIdx++%PRAISES.length];p.style.display="flex";setTimeout(()=>{p.style.display="none"},big?2400:1900);}
 const pb=document.getElementById("pointsBox");if(pb){pb.classList.remove("jump");void pb.offsetWidth;pb.classList.add("jump");}}
-function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="ar-EG";u.rate=.86;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="ar";u.rate=.86;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 const LEVELS=["المستوى 1: سهل 🌱","المستوى 2: متوسط ⭐","المستوى 3: تحدٍّ 🏆"];
 
 const QS=[{"scene": "🏃‍♀️", "q": "من كانت تمارس التمرينات الرياضية؟", "opts": ["ريم", "نور", "الأم"], "a": 1, "why": "نور كانت تمارس التمرينات الرياضية.", "lv": 0}, {"scene": "📺", "q": "من كانت تشاهد فيديوهات الرياضة؟", "opts": ["ريم", "المعلمة", "نور"], "a": 0, "why": "ريم كانت مشغولة بمشاهدة الفيديوهات في التلفاز.", "lv": 0}, {"scene": "💬", "q": "الأهم عند ريم في النهاية هو أن…", "opts": ["تترك أختها", "تتحرك بنفسها", "تشاهد أكثر"], "a": 1, "why": "قالت ريم: يمكنني التعلم من الفيديوهات، لكن الأهم أن أتحرك بنفسي.", "lv": 0}, {"scene": "💡", "q": "معنى كلمة «بسيط» هو…", "opts": ["صعب", "سهل", "كبير"], "a": 1, "why": "شيء بسيط يعني سهل نبدأ به.", "lv": 0}, {"scene": "💡", "q": "عكس كلمة «نشاط» هو…", "opts": ["كسل", "سرعة", "قوة"], "a": 0, "why": "الرياضة تزيد النشاط، وعكسه الكسل.", "lv": 1}, {"scene": "🏃", "q": "بماذا ستبدأ ريم رياضتها؟", "opts": ["بكرة القدم", "بالسباحة", "بالجري"], "a": 2, "why": "قالت ريم: سأبدأ بالجري، وسأتعلم بعض الحركات من الفيديوهات.", "lv": 1}, {"scene": "📱", "q": "التكنولوجيا في القصة…", "opts": ["تساعدنا في تعلم الحركات الرياضية", "تمنعنا من الحركة", "لا فائدة منها"], "a": 0, "why": "نتعلم الحركات من الفيديوهات ثم نمارسها بأنفسنا.", "lv": 1}, {"scene": "🔊 نَشَاط", "q": "حلّل كلمة «نَشَاط» إلى مقاطع صوتية:", "opts": ["نَشَا / ط", "نَشَاط مقطع واحد", "نَ / شَاط"], "a": 2, "why": "نَشَاط = نَ / شَاط، مقطعان.", "lv": 2}, {"scene": "📚", "q": "جمع كلمة «حركة» هو…", "opts": ["حركة واحدة", "حركات", "حركتان"], "a": 1, "why": "حركة جمعها حركات.", "lv": 2}, {"scene": "🌟", "q": "ماذا نتعلم من القصة؟", "opts": ["نبدأ الرياضة بخطوات بسيطة ونتحرك كل يوم", "نشاهد الرياضة فقط", "الرياضة للكبار فقط"], "a": 0, "why": "الرياضة لنا جميعًا، والبداية البسيطة تصنع النشاط.", "lv": 2}];
@@ -130,15 +130,15 @@ document.getElementById("nextBtn").onclick=()=>{if(cur<QS.length-1){cur++;render
 document.getElementById("submitBtn").onclick=()=>{
 const missing=answers.indexOf(-1);
 if(missing>=0){cur=missing;render();
-document.getElementById("feedback").textContent="💪 لسه في سؤال من غير إجابة يا بطل، جاوبه وبعدين سلّم.";
+document.getElementById("feedback").textContent="💪 ما زال هناك سؤال بلا إجابة يا بطل، أجب عنه ثم سلّم الاختبار.";
 return;}
 let score=0;QS.forEach((item,i)=>{if(answers[i]===item.a)score++;});
 document.getElementById("testCard").classList.add("hidden");
 document.getElementById("resultCard").classList.remove("hidden");
-const praise=score===QS.length?"علامة كاملة! انت نجم الدرس! 🌟":
-score>=QS.length-2?"برافو يا بطل! نتيجة رائعة! 🎉":
-score>=Math.ceil(QS.length/2)?"أحسنت يا بطل! راجع الشرح وهتبقى نجم! ⭐":
-"محاولة شجاعة يا بطل! راجع الشرح والعب تاني 💪";
+const praise=score===QS.length?"علامة كاملة! أنت نجم الدرس! 🌟":
+score>=QS.length-2?"أحسنت يا بطل! نتيجة رائعة! 🎉":
+score>=Math.ceil(QS.length/2)?"أحسنت يا بطل! راجع الشرح وستصبح نجمًا! ⭐":
+"محاولة شجاعة يا بطل! راجع الشرح والعب مرة أخرى 💪";
 document.getElementById("scoreText").textContent=praise+" نتيجتك: "+score+" من "+QS.length;
 document.getElementById("starsText").textContent="★".repeat(score)+"☆".repeat(QS.length-score);
 celebrate(true);
@@ -147,7 +147,7 @@ QS.forEach((item,i)=>{const ok=answers[i]===item.a;const div=document.createElem
 div.className="review "+(ok?"ok":"no");
 div.innerHTML=(ok?'<div class="ministars">★ ★ ★ 🎉</div>':"")+
 '<div>'+(i+1)+". ["+LEVELS[item.lv]+"] "+item.scene+" "+item.q+"</div>"+
-'<div>'+(ok?"✅ إجابتك صح: ":"💪 إجابتك: ")+item.opts[answers[i]]+"</div>"+
+'<div>'+(ok?"✅ إجابتك صحيحة: ":"💪 إجابتك: ")+item.opts[answers[i]]+"</div>"+
 (ok?"":'<div>الإجابة الصحيحة: '+item.opts[item.a]+"</div>")+
 '<div class="why">'+item.why+"</div>";
 list.appendChild(div);

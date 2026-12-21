@@ -56,11 +56,11 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <p class="sub">الوحدة الثانية: عادات صحية — اقرأ مع الأسرة — من الأسهل إلى الأصعب</p>
 <div class="card" id="introCard">
 <div class="scene">🦌</div>
-<p class="q">اقرأ قصة «غزال في ورطة» مع أسرتك وبعدين العب</p>
+<p class="q">اقرأ قصة «غزال في ورطة» مع أسرتك ثم العب</p>
 <div class="passage">في يوم من الأيام، تحت شجرة ضخمة في الغابة، صرخ الغزال الصغير قائلًا: آه، لا أستطيع الخروج! وقعت في شبكة الصياد. قال الأرنب: لا تخف، سوف نساعدك. قال السنجاب: هيا نفكر معًا في حل للمشكلة. قال الطائر: سأبحث عن الفأر وأحضره ليقرض الشبكة. قال الأرنب: فكرة رائعة، ونحن أيضًا سنبحث عن الفأر. وجد الطائر الفأر بين الأشجار فطلب منه المساعدة، فقال الأرنب: هيا أيها الفأر، اقرض الشبكة، والطائر سيحاول رفعها، وأنا والسنجاب سنشدها بعيدًا عن الغزال. قال الغزال الصغير: أنا الآن حر، شكرًا لكم، نجوت من الصياد بمساعدتكم. قال الأرنب: معًا نستطيع حل أي مشكلة، وقال السنجاب: الأصدقاء دائمًا متعاونون، وقال الطائر: الحياة أجمل بالتعاون.</div>
 <div class="vocab"><span>ضخمة = كبيرة</span><span>الشبكة = ما يصيد به الصياد</span><span>يقرض = يقطع بأسنانه</span><span>نجوت = سلمت</span><span>متعاونون = يساعدون بعضهم</span></div>
-<button class="listenbtn" id="listenBtn">🔊 اسمع نص الدرس يا بطل</button>
-<button class="bigbtn" id="startBtn">يلا نلعب 🎮</button>
+<button class="listenbtn" id="listenBtn">🔊 استمع إلى نص الدرس يا بطل</button>
+<button class="bigbtn" id="startBtn">هيا نلعب 🎮</button>
 </div>
 <div class="card hidden" id="gameCard">
 <span class="levelTag lv1" id="levelTag"></span> <span class="qnum" id="qnum"></span>
@@ -69,7 +69,7 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <p class="q" id="qtext"></p>
 <div class="opts" id="opts"></div>
 <div class="feedback" id="feedback"></div>
-<button class="bigbtn hidden" id="nextBtn">كمّل يا بطل ◀</button>
+<button class="bigbtn hidden" id="nextBtn">تابع يا بطل ◀</button>
 </div>
 <div class="card hidden" id="endCard">
 <div class="scene">🏆🎉⭐</div>
@@ -79,7 +79,7 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <footer>إعداد أ. رشدي سيد</footer></div>
 <div id="praise"><div id="praiseBox"></div></div>
 <script>
-const PRAISES=["برافو يا بطل! 🎉","رائع جدًا! ⭐","أحسنت يا نجم! 🌟","ممتاز! كمل كده 💪","يا سلام عليك! 🎊","عبقري! 🏅","صح الصح! 🎈"];
+const PRAISES=["أحسنت يا بطل! 🎉","رائع جدًا! ⭐","أحسنت يا نجم! 🌟","ممتاز! تابع هكذا 💪","ما أجمل إجابتك! 🎊","عبقري! 🏅","إجابة صحيحة! 🎈"];
 let praiseIdx=0,audioCtx=null;
 function sound(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const t=audioCtx.currentTime;
 [523,659,784,1047].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="triangle";o.frequency.value=f;
@@ -96,7 +96,7 @@ document.body.appendChild(st);setTimeout(()=>st.remove(),1400);}
 const p=document.getElementById("praise"),b=document.getElementById("praiseBox");
 if(p&&b){b.textContent=PRAISES[praiseIdx++%PRAISES.length];p.style.display="flex";setTimeout(()=>{p.style.display="none"},big?2400:1900);}
 const pb=document.getElementById("pointsBox");if(pb){pb.classList.remove("jump");void pb.offsetWidth;pb.classList.add("jump");}}
-function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="ar-EG";u.rate=.86;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="ar";u.rate=.86;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 const LEVELS=["المستوى 1: سهل 🌱","المستوى 2: متوسط ⭐","المستوى 3: تحدٍّ 🏆"];
 
 const QS=[{"scene": "🦌", "q": "أين وقع الغزال الصغير؟", "opts": ["في حفرة", "في شبكة الصياد", "في النهر"], "a": 1, "why": "وقع الغزال في شبكة الصياد تحت شجرة ضخمة في الغابة.", "lv": 0}, {"scene": "🌳", "q": "أين كانت شبكة الصياد؟", "opts": ["بجانب النهر", "في الحديقة", "تحت شجرة ضخمة في الغابة"], "a": 2, "why": "تحت شجرة ضخمة في الغابة صرخ الغزال الصغير.", "lv": 0}, {"scene": "🐰", "q": "ماذا قال الأرنب للغزال أولًا؟", "opts": ["لا نستطيع مساعدتك", "لا تخف، سوف نساعدك", "اهرب بسرعة"], "a": 1, "why": "طمأن الأرنب الغزال وقال: لا تخف، سوف نساعدك.", "lv": 0}, {"scene": "🐿️", "q": "ماذا اقترح السنجاب؟", "opts": ["أن يتركوا الغزال", "أن يفكروا معًا في حل للمشكلة", "أن يناموا"], "a": 1, "why": "قال السنجاب: هيا نفكر معًا في حل للمشكلة.", "lv": 0}, {"scene": "🐦", "q": "ماذا اقترح الطائر؟", "opts": ["قطع الشجرة", "مناداة الصياد", "إحضار الفأر ليقرض الشبكة"], "a": 2, "why": "قال الطائر: سأبحث عن الفأر وأحضره ليقرض الشبكة.", "lv": 1}, {"scene": "🐭", "q": "من الذي قرض الشبكة بأسنانه؟", "opts": ["السنجاب", "الأرنب", "الفأر"], "a": 2, "why": "قرض الفأر الشبكة، ورفعها الطائر، وشدها الأرنب والسنجاب بعيدًا.", "lv": 1}, {"scene": "💡", "q": "معنى كلمة «يقرض» هو…", "opts": ["يرفع", "يقطع بأسنانه", "يشد"], "a": 1, "why": "يقرض الشبكة يعني يقطعها بأسنانه.", "lv": 1}, {"scene": "🦌", "q": "ماذا قال الغزال بعد نجاته؟", "opts": ["لن ألعب هنا", "أين الصياد؟", "أنا الآن حر، شكرًا لكم"], "a": 2, "why": "قال الغزال: أنا الآن حر، شكرًا لكم، نجوت من الصياد بمساعدتكم.", "lv": 1}, {"scene": "🔢", "q": "رتّب الأحداث: 1- قرض الفأر الشبكة ونجا الغزال 2- وقع الغزال في الشبكة 3- فكر الأصدقاء في الحل وأحضروا الفأر", "opts": ["3 ثم 1 ثم 2", "2 ثم 3 ثم 1", "1 ثم 2 ثم 3"], "a": 1, "why": "الوقوع أولًا، ثم التفكير في الحل، ثم النجاة.", "lv": 2}, {"scene": "🔊 غَزَال", "q": "حلّل كلمة «غَزَال» إلى مقاطع صوتية:", "opts": ["غَ / زَال", "غَزَا / ل", "غَزَال مقطع واحد"], "a": 0, "why": "غَزَال = غَ / زَال، مقطعان.", "lv": 2}, {"scene": "🤝", "q": "قال الأرنب في نهاية القصة…", "opts": ["كل واحد وحده", "المشكلات لا حل لها", "معًا نستطيع حل أي مشكلة"], "a": 2, "why": "قال الأرنب: معًا نستطيع حل أي مشكلة.", "lv": 2}, {"scene": "🌟", "q": "ماذا نتعلم من القصة؟", "opts": ["الفأر أقوى الحيوانات", "الحياة أجمل بالتعاون", "الغابة خطرة دائمًا"], "a": 1, "why": "قال الطائر: الحياة أجمل بالتعاون.", "lv": 2}];
@@ -122,14 +122,14 @@ if(i===item.a){locked=true;b.classList.add("good");points+=10;stars++;
 document.getElementById("points").textContent=points;celebrate(false);
 document.getElementById("feedback").textContent="✅ "+item.why;
 const nb=document.getElementById("nextBtn");nb.classList.remove("hidden");
-nb.textContent=cur===QS.length-1?"شوف نتيجتك 🏆":"كمّل يا بطل ◀";
+nb.textContent=cur===QS.length-1?"انظر إلى نتيجتك 🏆":"تابع يا بطل ◀";
 nb.onclick=()=>{cur++;if(cur<QS.length)render();else finish();};}
-else{b.classList.add("soft");document.getElementById("feedback").textContent="💪 قريب يا بطل! فكّر تاني وحاول مرة كمان.";
+else{b.classList.add("soft");document.getElementById("feedback").textContent="💪 اقتربت من الإجابة يا بطل! فكّر مرة أخرى وحاول من جديد.";
 setTimeout(()=>b.classList.remove("soft"),700);}};
 box.appendChild(b);});}
 function finish(){document.getElementById("gameCard").classList.add("hidden");
 document.getElementById("endCard").classList.remove("hidden");
 document.getElementById("bar").style.width="100%";
-document.getElementById("endText").textContent="برافو يا بطل! جمعت "+points+" نقطة و"+stars+" نجمة، وعدّيت السهل والمتوسط والتحدي في درس «غزال في ورطة»! 🎉";
+document.getElementById("endText").textContent="أحسنت يا بطل! جمعت "+points+" نقطة و"+stars+" نجمة، وأكملت السهل والمتوسط والتحدي في درس «غزال في ورطة»! 🎉";
 celebrate(true);}
 </script></body></html>

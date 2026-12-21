@@ -56,11 +56,11 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <p class="sub">الوحدة الثانية: عادات صحية — قراءة وأساليب وإملاء وتحدث وكتابة — من الأسهل إلى الأصعب</p>
 <div class="card" id="introCard">
 <div class="scene">🦷</div>
-<p class="q">اقرأ درس «أسناني قوية» وبعدين العب</p>
+<p class="q">اقرأ درس «أسناني قوية» ثم العب</p>
 <div class="passage">جلس أشرف على سريره، ثم تذكر أنه لم يغسل أسنانه بالفرشاة، لكنه تكاسل ثم نام، فرأى في الحلم حشرة كبيرة تهاجمه، حاول أشرف أن يبعدها لكنها كانت تقترب أكثر فأكثر. هرب أشرف وهو يصرخ: لا.. لا، ابتعدي! فجأة ظهرت فرشاة أسنان ضخمة وقالت له: هذه سوسة الأسنان، لا تخف سوف أحميك منها. عندما رأت الحشرة الفرشاة الضخمة خافت وهربت بسرعة. استيقظ أشرف وأسرع إلى الحمام وأمسك الفرشاة وغسل أسنانه جيدًا، ثم ابتسم في المرآة وقال: الآن لن تقترب السوسة مني أبدًا. ضحكت الأم وقالت: فرشاتك تحبك وتحميك مثل الحارس الشخصي، فلا تتركها يومًا.</div>
 <div class="vocab"><span>جلس = قعد</span><span>تهاجمه = تدخل عليه فجأة</span><span>الحلم = ما يراه النائم</span><span>استيقظ = صحا</span><span>ضخمة = كبيرة</span><span>فرّ = هرب</span></div>
-<button class="listenbtn" id="listenBtn">🔊 اسمع نص الدرس يا بطل</button>
-<button class="bigbtn" id="startBtn">يلا نلعب 🎮</button>
+<button class="listenbtn" id="listenBtn">🔊 استمع إلى نص الدرس يا بطل</button>
+<button class="bigbtn" id="startBtn">هيا نلعب 🎮</button>
 </div>
 <div class="card hidden" id="gameCard">
 <span class="levelTag lv1" id="levelTag"></span> <span class="qnum" id="qnum"></span>
@@ -69,7 +69,7 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <p class="q" id="qtext"></p>
 <div class="opts" id="opts"></div>
 <div class="feedback" id="feedback"></div>
-<button class="bigbtn hidden" id="nextBtn">كمّل يا بطل ◀</button>
+<button class="bigbtn hidden" id="nextBtn">تابع يا بطل ◀</button>
 </div>
 <div class="card hidden" id="endCard">
 <div class="scene">🏆🎉⭐</div>
@@ -79,7 +79,7 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <footer>إعداد أ. رشدي سيد</footer></div>
 <div id="praise"><div id="praiseBox"></div></div>
 <script>
-const PRAISES=["برافو يا بطل! 🎉","رائع جدًا! ⭐","أحسنت يا نجم! 🌟","ممتاز! كمل كده 💪","يا سلام عليك! 🎊","عبقري! 🏅","صح الصح! 🎈"];
+const PRAISES=["أحسنت يا بطل! 🎉","رائع جدًا! ⭐","أحسنت يا نجم! 🌟","ممتاز! تابع هكذا 💪","ما أجمل إجابتك! 🎊","عبقري! 🏅","إجابة صحيحة! 🎈"];
 let praiseIdx=0,audioCtx=null;
 function sound(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const t=audioCtx.currentTime;
 [523,659,784,1047].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="triangle";o.frequency.value=f;
@@ -96,7 +96,7 @@ document.body.appendChild(st);setTimeout(()=>st.remove(),1400);}
 const p=document.getElementById("praise"),b=document.getElementById("praiseBox");
 if(p&&b){b.textContent=PRAISES[praiseIdx++%PRAISES.length];p.style.display="flex";setTimeout(()=>{p.style.display="none"},big?2400:1900);}
 const pb=document.getElementById("pointsBox");if(pb){pb.classList.remove("jump");void pb.offsetWidth;pb.classList.add("jump");}}
-function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="ar-EG";u.rate=.86;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="ar";u.rate=.86;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 const LEVELS=["المستوى 1: سهل 🌱","المستوى 2: متوسط ⭐","المستوى 3: تحدٍّ 🏆"];
 
 const QS=[{"scene": "🛏️", "q": "ماذا تذكر أشرف وهو على سريره؟", "opts": ["أنه لم يغسل أسنانه", "أنه نسي واجبه", "أنه جائع"], "a": 0, "why": "تذكر أشرف أنه لم يغسل أسنانه بالفرشاة، لكنه تكاسل ونام.", "lv": 0}, {"scene": "💤", "q": "ماذا رأى أشرف في الحلم؟", "opts": ["حشرة كبيرة تهاجمه", "فرشاة صغيرة", "عصفورًا جميلًا"], "a": 0, "why": "رأى أشرف في الحلم حشرة كبيرة تهاجمه وتقترب منه.", "lv": 0}, {"scene": "🪥", "q": "من الذي ظهر فجأة ليحمي أشرف؟", "opts": ["أمه", "طبيب الأسنان", "فرشاة أسنان ضخمة"], "a": 2, "why": "ظهرت فرشاة أسنان ضخمة وقالت: لا تخف سوف أحميك منها.", "lv": 0}, {"scene": "🦷", "q": "الحشرة الكبيرة في الحلم هي…", "opts": ["سوسة الأسنان", "نملة", "فراشة"], "a": 0, "why": "قالت الفرشاة: هذه سوسة الأسنان.", "lv": 0}, {"scene": "💡", "q": "معنى كلمة «ضخمة» هو…", "opts": ["كبيرة", "سريعة", "صغيرة"], "a": 0, "why": "ضخمة يعني كبيرة، وعكسها صغيرة.", "lv": 1}, {"scene": "💡", "q": "معنى كلمة «استيقظ» هو…", "opts": ["هرب", "نام", "صحا من النوم"], "a": 2, "why": "استيقظ أشرف يعني صحا من نومه.", "lv": 1}, {"scene": "🚿", "q": "ماذا فعل أشرف بعدما استيقظ؟", "opts": ["نام مرة أخرى", "أسرع إلى الحمام وغسل أسنانه جيدًا", "خرج يلعب"], "a": 1, "why": "أسرع أشرف إلى الحمام وغسل أسنانه بالفرشاة جيدًا.", "lv": 1}, {"scene": "👉", "q": "«___ طبيب الأسنان» والطبيب بعيد عنا:", "opts": ["ذلك", "تلك", "هذا"], "a": 0, "why": "ذلك للمفرد المذكر البعيد.", "lv": 1}, {"scene": "👉", "q": "«___ فرشاة أسناني» والفرشاة بعيدة:", "opts": ["تلك", "ذلك", "هذا"], "a": 0, "why": "تلك للمفرد المؤنث البعيد.", "lv": 2}, {"scene": "☀️", "q": "اللام في كلمة «الشمس»…", "opts": ["شمسية لا تُنطق", "قمرية تُنطق", "غير موجودة"], "a": 0, "why": "الشَّمس: اللام تُكتب ولا تُنطق، والشين مشددة.", "lv": 2}, {"scene": "🌙", "q": "اللام في كلمة «القمر»…", "opts": ["قمرية تُنطق واضحة", "غير موجودة", "شمسية لا تُنطق"], "a": 0, "why": "الْقمر: اللام تُكتب وتُنطق واضحة.", "lv": 2}, {"scene": "🪪", "q": "البطاقة التعريفية نكتب فيها…", "opts": ["الأكل فقط", "الاسم والصف والمدرسة والهواية", "الألعاب فقط"], "a": 1, "why": "البطاقة التعريفية تعرّف الناس بنا: الاسم والصف والمدرسة والهواية.", "lv": 2}];
@@ -122,14 +122,14 @@ if(i===item.a){locked=true;b.classList.add("good");points+=10;stars++;
 document.getElementById("points").textContent=points;celebrate(false);
 document.getElementById("feedback").textContent="✅ "+item.why;
 const nb=document.getElementById("nextBtn");nb.classList.remove("hidden");
-nb.textContent=cur===QS.length-1?"شوف نتيجتك 🏆":"كمّل يا بطل ◀";
+nb.textContent=cur===QS.length-1?"انظر إلى نتيجتك 🏆":"تابع يا بطل ◀";
 nb.onclick=()=>{cur++;if(cur<QS.length)render();else finish();};}
-else{b.classList.add("soft");document.getElementById("feedback").textContent="💪 قريب يا بطل! فكّر تاني وحاول مرة كمان.";
+else{b.classList.add("soft");document.getElementById("feedback").textContent="💪 اقتربت من الإجابة يا بطل! فكّر مرة أخرى وحاول من جديد.";
 setTimeout(()=>b.classList.remove("soft"),700);}};
 box.appendChild(b);});}
 function finish(){document.getElementById("gameCard").classList.add("hidden");
 document.getElementById("endCard").classList.remove("hidden");
 document.getElementById("bar").style.width="100%";
-document.getElementById("endText").textContent="برافو يا بطل! جمعت "+points+" نقطة و"+stars+" نجمة، وعدّيت السهل والمتوسط والتحدي في درس «أسناني قوية»! 🎉";
+document.getElementById("endText").textContent="أحسنت يا بطل! جمعت "+points+" نقطة و"+stars+" نجمة، وأكملت السهل والمتوسط والتحدي في درس «أسناني قوية»! 🎉";
 celebrate(true);}
 </script></body></html>

@@ -55,10 +55,10 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <h1>🥗 اختبار طعامي الصحي</h1>
 <p class="sub">الوحدة الثانية: عادات صحية — قراءة وأساليب وإملاء وتحدث وكتابة — أسئلة متدرجة: سهل ثم متوسط ثم تحدٍّ</p>
 <div class="card" id="introCard">
-<p class="q">اقرأ أو اسمع أولًا يا بطل</p>
+<p class="q">اقرأ أو استمع أولًا يا بطل</p>
 <div class="passage">ذات يوم كانت آمنة تشعر بالتعب وهي في طريق العودة من المدرسة، فقد كانت تمشي بصعوبة وتجر حقيبتها لأنها لا تقدر على حملها. وصلت آمنة إلى البيت ثم اشتكت لأمها: لماذا أشعر بالتعب دائمًا؟ قالت الأم: سلامتك يا آمنة، لقد لاحظت أنك لا تأكلين بعض الأطعمة الضرورية للجسم، فيجب عليك تغيير عاداتك الغذائية. أعدّت الأم لابنتها طبقًا صحيًا يحتوي على خضراوات وأرز ودجاج وفاكهة، فبدأت آمنة تتناول طعامها وقالت: طعام صحي ولذيذ أيضًا. قالت الأم: الغذاء الصحي يجعل جسمك قويًا وعقلك نشيطًا. ومنذ ذلك اليوم نفذت آمنة نصيحة أمها وأكلت طعامًا صحيًا، وبعد فترة تحسنت صحتها وأصبحت تمشي بنشاط وتحمل حقيبتها دون تعب.</div>
-<div class="vocab"><span>تشعر = تحس</span><span>تجر = تسحب</span><span>تقدر = تستطيع</span><span>الضرورية = اللازمة</span><span>لذيذ = شهي</span><span>أعدّت = حضّرت</span><span>فترة = مدة</span></div>
-<button class="listenbtn" id="listenBtn">🔊 اسمع النص يا بطل</button>
+<div class="vocab"><span>تشعر = تحسّ</span><span>تجر = تسحب</span><span>تقدر = تستطيع</span><span>الضرورية = اللازمة</span><span>لذيذ = شهي</span><span>أعدّت = حضّرت</span><span>فترة = مدة</span></div>
+<button class="listenbtn" id="listenBtn">🔊 استمع إلى النص يا بطل</button>
 <button class="bigbtn" id="startBtn">ابدأ الاختبار ✏️</button>
 </div>
 <div class="card hidden" id="testCard">
@@ -84,7 +84,7 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <footer>إعداد أ. رشدي سيد</footer></div>
 <div id="praise"><div id="praiseBox"></div></div>
 <script>
-const PRAISES=["برافو يا بطل! 🎉","رائع جدًا! ⭐","أحسنت يا نجم! 🌟","ممتاز! كمل كده 💪","يا سلام عليك! 🎊","عبقري! 🏅","صح الصح! 🎈"];
+const PRAISES=["أحسنت يا بطل! 🎉","رائع جدًا! ⭐","أحسنت يا نجم! 🌟","ممتاز! تابع هكذا 💪","ما أجمل إجابتك! 🎊","عبقري! 🏅","إجابة صحيحة! 🎈"];
 let praiseIdx=0,audioCtx=null;
 function sound(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const t=audioCtx.currentTime;
 [523,659,784,1047].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="triangle";o.frequency.value=f;
@@ -101,7 +101,7 @@ document.body.appendChild(st);setTimeout(()=>st.remove(),1400);}
 const p=document.getElementById("praise"),b=document.getElementById("praiseBox");
 if(p&&b){b.textContent=PRAISES[praiseIdx++%PRAISES.length];p.style.display="flex";setTimeout(()=>{p.style.display="none"},big?2400:1900);}
 const pb=document.getElementById("pointsBox");if(pb){pb.classList.remove("jump");void pb.offsetWidth;pb.classList.add("jump");}}
-function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="ar-EG";u.rate=.86;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="ar";u.rate=.86;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 const LEVELS=["المستوى 1: سهل 🌱","المستوى 2: متوسط ⭐","المستوى 3: تحدٍّ 🏆"];
 
 const QS=[{"scene": "😫", "q": "اشتكت آمنة لأمها من…", "opts": ["التعب دائمًا", "الصداع", "الجوع"], "a": 0, "why": "قالت آمنة: لماذا أشعر بالتعب دائمًا؟", "lv": 0}, {"scene": "👩", "q": "نصحت الأم آمنة أن…", "opts": ["تنام أكثر", "تلعب أقل", "تغير عاداتها الغذائية"], "a": 2, "why": "قالت الأم: يجب عليك تغيير عاداتك الغذائية.", "lv": 0}, {"scene": "🍽️", "q": "أي طبق يعد طبقًا صحيًا؟", "opts": ["مشروب غازي وبطاطس مقلية فقط", "خضراوات وأرز ودجاج وفاكهة", "حلويات كثيرة"], "a": 1, "why": "الطبق الصحي يجمع الخضراوات والأرز والدجاج والفاكهة.", "lv": 0}, {"scene": "💡", "q": "معنى كلمة «لذيذ» هو…", "opts": ["شهي", "مر", "ساخن"], "a": 0, "why": "لذيذ يعني شهي الطعم.", "lv": 0}, {"scene": "💡", "q": "عكس كلمة «التعب» هو…", "opts": ["النشاط في اللعب", "النوم", "الراحة"], "a": 2, "why": "عكس التعب: الراحة، وعكس بصعوبة: بسهولة.", "lv": 1}, {"scene": "📍", "q": "أكمل بظرف مكان: «الكرة ___ الصديقين»", "opts": ["غدًا", "بين", "صباحًا"], "a": 1, "why": "بين ظرف مكان يدل على أين الكرة.", "lv": 1}, {"scene": "🕐", "q": "«أزور جدتي غدًا» — كلمة «غدًا» ظرف…", "opts": ["مكان", "زمان", "إشارة"], "a": 1, "why": "غدًا تدل على متى أزور جدتي، فهي ظرف زمان.", "lv": 1}, {"scene": "☀️", "q": "مراجعة: اللام في «الشمس» شمسية، واللام في «القمر»…", "opts": ["قمرية تُنطق", "غير موجودة", "شمسية أيضًا"], "a": 0, "why": "الْقمر لامها قمرية تُنطق واضحة.", "lv": 2}, {"scene": "🔊 طَعَام", "q": "حلّل كلمة «طَعَام» إلى مقاطع صوتية:", "opts": ["طَعَام مقطع واحد", "طَ / عَام", "طَعَا / م"], "a": 1, "why": "طَعَام = طَ / عَام، مقطعان.", "lv": 2}, {"scene": "🪪", "q": "في بطاقتي التعريفية أكتب…", "opts": ["اسمي وصفي ومدرستي وهوايتي", "أسماء الأطعمة", "أسماء أصدقائي فقط"], "a": 0, "why": "البطاقة التعريفية فيها الاسم والصف والمدرسة والهواية.", "lv": 2}];
@@ -130,15 +130,15 @@ document.getElementById("nextBtn").onclick=()=>{if(cur<QS.length-1){cur++;render
 document.getElementById("submitBtn").onclick=()=>{
 const missing=answers.indexOf(-1);
 if(missing>=0){cur=missing;render();
-document.getElementById("feedback").textContent="💪 لسه في سؤال من غير إجابة يا بطل، جاوبه وبعدين سلّم.";
+document.getElementById("feedback").textContent="💪 ما زال هناك سؤال بلا إجابة يا بطل، أجب عنه ثم سلّم الاختبار.";
 return;}
 let score=0;QS.forEach((item,i)=>{if(answers[i]===item.a)score++;});
 document.getElementById("testCard").classList.add("hidden");
 document.getElementById("resultCard").classList.remove("hidden");
-const praise=score===QS.length?"علامة كاملة! انت نجم الدرس! 🌟":
-score>=QS.length-2?"برافو يا بطل! نتيجة رائعة! 🎉":
-score>=Math.ceil(QS.length/2)?"أحسنت يا بطل! راجع الشرح وهتبقى نجم! ⭐":
-"محاولة شجاعة يا بطل! راجع الشرح والعب تاني 💪";
+const praise=score===QS.length?"علامة كاملة! أنت نجم الدرس! 🌟":
+score>=QS.length-2?"أحسنت يا بطل! نتيجة رائعة! 🎉":
+score>=Math.ceil(QS.length/2)?"أحسنت يا بطل! راجع الشرح وستصبح نجمًا! ⭐":
+"محاولة شجاعة يا بطل! راجع الشرح والعب مرة أخرى 💪";
 document.getElementById("scoreText").textContent=praise+" نتيجتك: "+score+" من "+QS.length;
 document.getElementById("starsText").textContent="★".repeat(score)+"☆".repeat(QS.length-score);
 celebrate(true);
@@ -147,7 +147,7 @@ QS.forEach((item,i)=>{const ok=answers[i]===item.a;const div=document.createElem
 div.className="review "+(ok?"ok":"no");
 div.innerHTML=(ok?'<div class="ministars">★ ★ ★ 🎉</div>':"")+
 '<div>'+(i+1)+". ["+LEVELS[item.lv]+"] "+item.scene+" "+item.q+"</div>"+
-'<div>'+(ok?"✅ إجابتك صح: ":"💪 إجابتك: ")+item.opts[answers[i]]+"</div>"+
+'<div>'+(ok?"✅ إجابتك صحيحة: ":"💪 إجابتك: ")+item.opts[answers[i]]+"</div>"+
 (ok?"":'<div>الإجابة الصحيحة: '+item.opts[item.a]+"</div>")+
 '<div class="why">'+item.why+"</div>";
 list.appendChild(div);

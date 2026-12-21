@@ -55,10 +55,10 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <h1>🌞 اختبار يوم جميل</h1>
 <p class="sub">الوحدة الأولى: المعاملة الطيبة — نص الاستماع — أسئلة متدرجة: سهل ثم متوسط ثم تحدٍّ</p>
 <div class="card" id="introCard">
-<p class="q">اقرأ أو اسمع أولًا يا بطل</p>
+<p class="q">اقرأ أو استمع أولًا يا بطل</p>
 <div class="passage">مريم تستيقظ مبكرًا، وتبتسم لأمها وأبيها وتقول: صباح الخير. تتناول فطورها ثم تذهب إلى المدرسة. هناك تلاحظ أن صديقتها ليلى حزينة لأنها نسيت قلمها، فتعطيها قلمًا معها، فتشكرها ليلى. وفي الفسحة تصدم مريم زميلتها فاطمة دون قصد وهي تلعب، فتعتذر لها، فتقبل فاطمة الاعتذار بابتسامة. كان يوم مريم جميلًا لأنها عاملت الجميع معاملة طيبة، وهم أيضًا عاملوها كذلك.</div>
 <div class="vocab"><span>أُحيّي = أُسلّم</span><span>استيقظت = صحوت</span><span>مبكرًا = أول النهار</span><span>تناولت = أكلت</span><span>لاحظت = انتبهت</span><span>قصد = عمد</span><span>حسنة = طيبة</span></div>
-<button class="listenbtn" id="listenBtn">🔊 اسمع النص يا بطل</button>
+<button class="listenbtn" id="listenBtn">🔊 استمع إلى النص يا بطل</button>
 <button class="bigbtn" id="startBtn">ابدأ الاختبار ✏️</button>
 </div>
 <div class="card hidden" id="testCard">
@@ -84,7 +84,7 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <footer>إعداد أ. رشدي سيد</footer></div>
 <div id="praise"><div id="praiseBox"></div></div>
 <script>
-const PRAISES=["برافو يا بطل! 🎉","رائع جدًا! ⭐","أحسنت يا نجم! 🌟","ممتاز! كمل كده 💪","يا سلام عليك! 🎊","عبقري! 🏅","صح الصح! 🎈"];
+const PRAISES=["أحسنت يا بطل! 🎉","رائع جدًا! ⭐","أحسنت يا نجم! 🌟","ممتاز! تابع هكذا 💪","ما أجمل إجابتك! 🎊","عبقري! 🏅","إجابة صحيحة! 🎈"];
 let praiseIdx=0,audioCtx=null;
 function sound(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const t=audioCtx.currentTime;
 [523,659,784,1047].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="triangle";o.frequency.value=f;
@@ -101,10 +101,10 @@ document.body.appendChild(st);setTimeout(()=>st.remove(),1400);}
 const p=document.getElementById("praise"),b=document.getElementById("praiseBox");
 if(p&&b){b.textContent=PRAISES[praiseIdx++%PRAISES.length];p.style.display="flex";setTimeout(()=>{p.style.display="none"},big?2400:1900);}
 const pb=document.getElementById("pointsBox");if(pb){pb.classList.remove("jump");void pb.offsetWidth;pb.classList.add("jump");}}
-function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="ar-EG";u.rate=.86;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="ar";u.rate=.86;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 const LEVELS=["المستوى 1: سهل 🌱","المستوى 2: متوسط ⭐","المستوى 3: تحدٍّ 🏆"];
 
-const QS=[{"scene": "🌞", "q": "متى استيقظت مريم؟", "opts": ["مبكرًا", "متأخرة", "بعد الظهر"], "a": 0, "why": "استيقظت مريم مبكرًا في أول النهار.", "lv": 0}, {"scene": "💬", "q": "ماذا قالت مريم لوالديها؟", "opts": ["صباح الخير", "شكرًا لكم", "مساء الخير"], "a": 0, "why": "قالت مريم: صباح الخير، وهي تبتسم.", "lv": 0}, {"scene": "✏️", "q": "ماذا نسيت ليلى؟", "opts": ["قلمها", "حقيبتها", "كتابها"], "a": 0, "why": "نسيت ليلى قلمها فكانت حزينة.", "lv": 0}, {"scene": "🤝", "q": "ماذا فعلت مريم عندما رأت ليلى حزينة؟", "opts": ["تركتها وحدها", "سألتها وأعطتها قلمًا", "ضحكت عليها"], "a": 1, "why": "سألت مريم ليلى عن سبب حزنها وأعطتها قلمًا.", "lv": 0}, {"scene": "💡", "q": "معنى كلمة «مبكرًا» هو…", "opts": ["أول النهار", "في الليل", "آخر النهار"], "a": 0, "why": "مبكرًا يعني في أول النهار.", "lv": 1}, {"scene": "💡", "q": "معنى «دون قصد» هو…", "opts": ["بسرعة", "بعمد", "من غير قصد"], "a": 2, "why": "صدمت مريم فاطمة من غير قصد، أي دون عمد.", "lv": 1}, {"scene": "😊", "q": "كيف قبلت فاطمة اعتذار مريم؟", "opts": ["بغضب", "بابتسامة وقالت: لا مشكلة", "ببكاء"], "a": 1, "why": "قبلت فاطمة الاعتذار بابتسامة لأنها عرفت أن مريم لم تقصد.", "lv": 1}, {"scene": "🔢", "q": "رتّب أحداث القصة: 1- أعطت مريم ليلى قلمًا 2- استيقظت مريم مبكرًا 3- اعتذرت مريم لفاطمة", "opts": ["1 ثم 2 ثم 3", "3 ثم 2 ثم 1", "2 ثم 1 ثم 3"], "a": 2, "why": "أولًا الاستيقاظ، ثم مساعدة ليلى، ثم الاعتذار في الفسحة.", "lv": 2}, {"scene": "📚", "q": "جمع كلمة «صديقتي» هو…", "opts": ["صديقة", "صديقاتي", "أصدقاء"], "a": 1, "why": "صديقتي جمعها صديقاتي، ومفرد أصدقائي: صديقي.", "lv": 2}, {"scene": "🌟", "q": "الفكرة الرئيسية للقصة هي…", "opts": ["اللعب في الفسحة", "المعاملة الطيبة تجعل اليوم جميلًا", "الفطور الصحي"], "a": 1, "why": "عاملت مريم الجميع معاملة طيبة فكان يومها جميلًا.", "lv": 2}];
+const QS=[{"scene": "🌞", "q": "متى استيقظت مريم؟", "opts": ["مبكرًا", "متأخرة", "بعد الظهر"], "a": 0, "why": "استيقظت مريم مبكرًا في أول النهار.", "lv": 0}, {"scene": "💬", "q": "ماذا قالت مريم لوالديها؟", "opts": ["صباح الخير", "شكرًا لكم", "مساء الخير"], "a": 0, "why": "قالت مريم: صباح الخير، وهي تبتسم.", "lv": 0}, {"scene": "✏️", "q": "ماذا نسيت ليلى؟", "opts": ["قلمها", "حقيبتها", "كتابها"], "a": 0, "why": "نسيت ليلى قلمها فكانت حزينة.", "lv": 0}, {"scene": "🤝", "q": "ماذا فعلت مريم عندما رأت ليلى حزينة؟", "opts": ["تركتها وحدها", "سألتها وأعطتها قلمًا", "ضحكت عليها"], "a": 1, "why": "سألت مريم ليلى عن سبب حزنها وأعطتها قلمًا.", "lv": 0}, {"scene": "💡", "q": "معنى كلمة «مبكرًا» هو…", "opts": ["أول النهار", "في الليل", "آخر النهار"], "a": 0, "why": "مبكرًا يعني في أول النهار.", "lv": 1}, {"scene": "💡", "q": "معنى «دون قصد» هو…", "opts": ["بسرعة", "بعمد", "بلا قصد"], "a": 2, "why": "صدمت مريم فاطمة دون قصد، أي بلا عمد.", "lv": 1}, {"scene": "😊", "q": "كيف قبلت فاطمة اعتذار مريم؟", "opts": ["بغضب", "بابتسامة وقالت: لا مشكلة", "ببكاء"], "a": 1, "why": "قبلت فاطمة الاعتذار بابتسامة لأنها عرفت أن مريم لم تقصد.", "lv": 1}, {"scene": "🔢", "q": "رتّب أحداث القصة: 1- أعطت مريم ليلى قلمًا 2- استيقظت مريم مبكرًا 3- اعتذرت مريم لفاطمة", "opts": ["1 ثم 2 ثم 3", "3 ثم 2 ثم 1", "2 ثم 1 ثم 3"], "a": 2, "why": "أولًا الاستيقاظ، ثم مساعدة ليلى، ثم الاعتذار في الفسحة.", "lv": 2}, {"scene": "📚", "q": "جمع كلمة «صديقتي» هو…", "opts": ["صديقة", "صديقاتي", "أصدقاء"], "a": 1, "why": "صديقتي جمعها صديقاتي، ومفرد أصدقائي: صديقي.", "lv": 2}, {"scene": "🌟", "q": "الفكرة الرئيسية للقصة هي…", "opts": ["اللعب في الفسحة", "المعاملة الطيبة تجعل اليوم جميلًا", "الفطور الصحي"], "a": 1, "why": "عاملت مريم الجميع معاملة طيبة فكان يومها جميلًا.", "lv": 2}];
 const PASSAGE="مريم تستيقظ مبكرًا، وتبتسم لأمها وأبيها وتقول: صباح الخير. تتناول فطورها ثم تذهب إلى المدرسة. هناك تلاحظ أن صديقتها ليلى حزينة لأنها نسيت قلمها، فتعطيها قلمًا معها، فتشكرها ليلى. وفي الفسحة تصدم مريم زميلتها فاطمة دون قصد وهي تلعب، فتعتذر لها، فتقبل فاطمة الاعتذار بابتسامة. كان يوم مريم جميلًا لأنها عاملت الجميع معاملة طيبة، وهم أيضًا عاملوها كذلك.";
 let cur=0;const answers=new Array(QS.length).fill(-1);
 document.getElementById("listenBtn").onclick=()=>speak(PASSAGE);
@@ -130,15 +130,15 @@ document.getElementById("nextBtn").onclick=()=>{if(cur<QS.length-1){cur++;render
 document.getElementById("submitBtn").onclick=()=>{
 const missing=answers.indexOf(-1);
 if(missing>=0){cur=missing;render();
-document.getElementById("feedback").textContent="💪 لسه في سؤال من غير إجابة يا بطل، جاوبه وبعدين سلّم.";
+document.getElementById("feedback").textContent="💪 ما زال هناك سؤال بلا إجابة يا بطل، أجب عنه ثم سلّم الاختبار.";
 return;}
 let score=0;QS.forEach((item,i)=>{if(answers[i]===item.a)score++;});
 document.getElementById("testCard").classList.add("hidden");
 document.getElementById("resultCard").classList.remove("hidden");
-const praise=score===QS.length?"علامة كاملة! انت نجم الدرس! 🌟":
-score>=QS.length-2?"برافو يا بطل! نتيجة رائعة! 🎉":
-score>=Math.ceil(QS.length/2)?"أحسنت يا بطل! راجع الشرح وهتبقى نجم! ⭐":
-"محاولة شجاعة يا بطل! راجع الشرح والعب تاني 💪";
+const praise=score===QS.length?"علامة كاملة! أنت نجم الدرس! 🌟":
+score>=QS.length-2?"أحسنت يا بطل! نتيجة رائعة! 🎉":
+score>=Math.ceil(QS.length/2)?"أحسنت يا بطل! راجع الشرح وستصبح نجمًا! ⭐":
+"محاولة شجاعة يا بطل! راجع الشرح والعب مرة أخرى 💪";
 document.getElementById("scoreText").textContent=praise+" نتيجتك: "+score+" من "+QS.length;
 document.getElementById("starsText").textContent="★".repeat(score)+"☆".repeat(QS.length-score);
 celebrate(true);
@@ -147,7 +147,7 @@ QS.forEach((item,i)=>{const ok=answers[i]===item.a;const div=document.createElem
 div.className="review "+(ok?"ok":"no");
 div.innerHTML=(ok?'<div class="ministars">★ ★ ★ 🎉</div>':"")+
 '<div>'+(i+1)+". ["+LEVELS[item.lv]+"] "+item.scene+" "+item.q+"</div>"+
-'<div>'+(ok?"✅ إجابتك صح: ":"💪 إجابتك: ")+item.opts[answers[i]]+"</div>"+
+'<div>'+(ok?"✅ إجابتك صحيحة: ":"💪 إجابتك: ")+item.opts[answers[i]]+"</div>"+
 (ok?"":'<div>الإجابة الصحيحة: '+item.opts[item.a]+"</div>")+
 '<div class="why">'+item.why+"</div>";
 list.appendChild(div);

@@ -56,11 +56,11 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <p class="sub">الوحدة الأولى: المعاملة الطيبة — نشيد — من الأسهل إلى الأصعب</p>
 <div class="card" id="introCard">
 <div class="scene">🎵</div>
-<p class="q">اقرأ نشيد «الطفل المهذب» وبعدين العب</p>
+<p class="q">اقرأ نشيد «الطفل المهذب» ثم العب</p>
 <div class="passage">أنا الطفل المؤدب، مع الناس مهذب. أقول الصدق دومًا، وما كذبت يومًا. أساعد الكبار، وأنصح الصغار. بأخلاق الكرام، سنحيا في سلام. النشيد يعلمنا أن الطفل المهذب يقول الصدق دائمًا، ويساعد الكبار، وينصح الصغار، ويعيش مع الناس بأخلاق طيبة في سلام.</div>
 <div class="vocab"><span>مؤدب = مهذب</span><span>دومًا = دائمًا</span><span>الكرام = كثيري العطاء</span><span>سنحيا = سنعيش</span><span>الصدق عكس الكذب</span></div>
-<button class="listenbtn" id="listenBtn">🔊 اسمع نص الدرس يا بطل</button>
-<button class="bigbtn" id="startBtn">يلا نلعب 🎮</button>
+<button class="listenbtn" id="listenBtn">🔊 استمع إلى نص الدرس يا بطل</button>
+<button class="bigbtn" id="startBtn">هيا نلعب 🎮</button>
 </div>
 <div class="card hidden" id="gameCard">
 <span class="levelTag lv1" id="levelTag"></span> <span class="qnum" id="qnum"></span>
@@ -69,7 +69,7 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <p class="q" id="qtext"></p>
 <div class="opts" id="opts"></div>
 <div class="feedback" id="feedback"></div>
-<button class="bigbtn hidden" id="nextBtn">كمّل يا بطل ◀</button>
+<button class="bigbtn hidden" id="nextBtn">تابع يا بطل ◀</button>
 </div>
 <div class="card hidden" id="endCard">
 <div class="scene">🏆🎉⭐</div>
@@ -79,7 +79,7 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <footer>إعداد أ. رشدي سيد</footer></div>
 <div id="praise"><div id="praiseBox"></div></div>
 <script>
-const PRAISES=["برافو يا بطل! 🎉","رائع جدًا! ⭐","أحسنت يا نجم! 🌟","ممتاز! كمل كده 💪","يا سلام عليك! 🎊","عبقري! 🏅","صح الصح! 🎈"];
+const PRAISES=["أحسنت يا بطل! 🎉","رائع جدًا! ⭐","أحسنت يا نجم! 🌟","ممتاز! تابع هكذا 💪","ما أجمل إجابتك! 🎊","عبقري! 🏅","إجابة صحيحة! 🎈"];
 let praiseIdx=0,audioCtx=null;
 function sound(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const t=audioCtx.currentTime;
 [523,659,784,1047].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="triangle";o.frequency.value=f;
@@ -96,7 +96,7 @@ document.body.appendChild(st);setTimeout(()=>st.remove(),1400);}
 const p=document.getElementById("praise"),b=document.getElementById("praiseBox");
 if(p&&b){b.textContent=PRAISES[praiseIdx++%PRAISES.length];p.style.display="flex";setTimeout(()=>{p.style.display="none"},big?2400:1900);}
 const pb=document.getElementById("pointsBox");if(pb){pb.classList.remove("jump");void pb.offsetWidth;pb.classList.add("jump");}}
-function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="ar-EG";u.rate=.86;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="ar";u.rate=.86;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 const LEVELS=["المستوى 1: سهل 🌱","المستوى 2: متوسط ⭐","المستوى 3: تحدٍّ 🏆"];
 
 const QS=[{"scene": "🎵", "q": "أكمل من النشيد: «أنا الطفل المؤدب، مع الناس ___»", "opts": ["مهذب", "غاضب", "صامت"], "a": 0, "why": "أنا الطفل المؤدب، مع الناس مهذب.", "lv": 0}, {"scene": "🎵", "q": "أكمل: «أقول الصدق ___»", "opts": ["دومًا", "نادرًا", "أحيانًا"], "a": 0, "why": "أقول الصدق دومًا، وما كذبت يومًا.", "lv": 0}, {"scene": "🎵", "q": "أكمل: «أساعد ___»", "opts": ["لا أحد", "الكبار", "نفسي فقط"], "a": 1, "why": "أساعد الكبار، وأنصح الصغار.", "lv": 0}, {"scene": "🎵", "q": "أكمل: «بأخلاق الكرام، سنحيا في ___»", "opts": ["حرب", "سلام", "تعب"], "a": 1, "why": "بأخلاق الكرام، سنحيا في سلام.", "lv": 0}, {"scene": "💡", "q": "معنى كلمة «دومًا» هو…", "opts": ["دائمًا", "أحيانًا", "أبدًا"], "a": 0, "why": "دومًا يعني دائمًا.", "lv": 1}, {"scene": "💡", "q": "معنى «سنحيا» هو…", "opts": ["سنلعب", "سننام", "سنعيش"], "a": 2, "why": "سنحيا يعني سنعيش.", "lv": 1}, {"scene": "👴", "q": "الطفل المهذب مع الكبار…", "opts": ["يساعدهم", "يزعجهم", "يتجاهلهم"], "a": 0, "why": "في النشيد: أساعد الكبار.", "lv": 1}, {"scene": "🧒", "q": "الطفل المهذب مع الصغار…", "opts": ["يضربهم", "يخيفهم", "ينصحهم"], "a": 2, "why": "في النشيد: وأنصح الصغار.", "lv": 1}, {"scene": "💡", "q": "عكس كلمة «الصدق» هو…", "opts": ["الصمت", "الكلام", "الكذب"], "a": 2, "why": "عكس الصدق: الكذب.", "lv": 2}, {"scene": "💡", "q": "معنى «الكرام» هو…", "opts": ["البخلاء", "كثيري العطاء", "الأقوياء"], "a": 1, "why": "الكرام هم كثيري العطاء والخير.", "lv": 2}, {"scene": "🔊 مُهَذَّب", "q": "حلّل كلمة «مُهَذَّب» إلى مقاطع صوتية:", "opts": ["مُهَ / ذَّب", "مُهَذَّب مقطع واحد", "مُ / هَذْ / ذَب"], "a": 2, "why": "مُهَذَّب = مُ / هَذْ / ذَب.", "lv": 2}, {"scene": "🌟", "q": "الفكرة الرئيسية في النشيد هي…", "opts": ["الذهاب للمدرسة", "صفات الطفل المهذب", "حب اللعب"], "a": 1, "why": "النشيد يتكلم عن صفات الطفل المؤدب المهذب.", "lv": 2}];
@@ -122,14 +122,14 @@ if(i===item.a){locked=true;b.classList.add("good");points+=10;stars++;
 document.getElementById("points").textContent=points;celebrate(false);
 document.getElementById("feedback").textContent="✅ "+item.why;
 const nb=document.getElementById("nextBtn");nb.classList.remove("hidden");
-nb.textContent=cur===QS.length-1?"شوف نتيجتك 🏆":"كمّل يا بطل ◀";
+nb.textContent=cur===QS.length-1?"انظر إلى نتيجتك 🏆":"تابع يا بطل ◀";
 nb.onclick=()=>{cur++;if(cur<QS.length)render();else finish();};}
-else{b.classList.add("soft");document.getElementById("feedback").textContent="💪 قريب يا بطل! فكّر تاني وحاول مرة كمان.";
+else{b.classList.add("soft");document.getElementById("feedback").textContent="💪 اقتربت من الإجابة يا بطل! فكّر مرة أخرى وحاول من جديد.";
 setTimeout(()=>b.classList.remove("soft"),700);}};
 box.appendChild(b);});}
 function finish(){document.getElementById("gameCard").classList.add("hidden");
 document.getElementById("endCard").classList.remove("hidden");
 document.getElementById("bar").style.width="100%";
-document.getElementById("endText").textContent="برافو يا بطل! جمعت "+points+" نقطة و"+stars+" نجمة، وعدّيت السهل والمتوسط والتحدي في درس «نشيد الطفل المهذب»! 🎉";
+document.getElementById("endText").textContent="أحسنت يا بطل! جمعت "+points+" نقطة و"+stars+" نجمة، وأكملت السهل والمتوسط والتحدي في درس «نشيد الطفل المهذب»! 🎉";
 celebrate(true);}
 </script></body></html>

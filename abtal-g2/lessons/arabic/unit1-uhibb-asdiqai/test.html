@@ -55,10 +55,10 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <h1>🤝 اختبار أحب أصدقائي</h1>
 <p class="sub">الوحدة الأولى: المعاملة الطيبة — قراءة وأساليب وإملاء وتحدث وكتابة — أسئلة متدرجة: سهل ثم متوسط ثم تحدٍّ</p>
 <div class="card" id="introCard">
-<p class="q">اقرأ أو اسمع أولًا يا بطل</p>
+<p class="q">اقرأ أو استمع أولًا يا بطل</p>
 <div class="passage">أحمد يحكي: دخلنا الفصل فوجدنا زميلًا جديدًا يجلس وحده في ركن الفصل، فقالت المعلمة: هذا شريف زميلكم الجديد، رحّبوا به، فقلنا بصوت واحد: أهلًا بك يا شريف. اقترب أحمد من شريف وتحدث معه، فعرف أنه بارع في الرسم مثله، فرسما معًا شجرة جميلة أوراقها كثيرة. وفي وقت الفسحة جمع أحمد أصدقاءه وذهبوا إلى شريف وتحدثوا معًا، وحكى شريف عن مدرسته القديمة وعن أصدقائه، فضحكوا كثيرًا وعادوا إلى الفصل. وفي نهاية اليوم قال أحمد لشريف: أنا سعيد بوجودك، فابتسم شريف وقال: وأنا سعيد أيضًا.</div>
 <div class="vocab"><span>زميل = صاحب</span><span>يجلس = يقعد</span><span>وحده = منفردًا</span><span>بارع = ماهر</span><span>عدنا = رجعنا</span><span>سعيد = مسرور</span></div>
-<button class="listenbtn" id="listenBtn">🔊 اسمع النص يا بطل</button>
+<button class="listenbtn" id="listenBtn">🔊 استمع إلى النص يا بطل</button>
 <button class="bigbtn" id="startBtn">ابدأ الاختبار ✏️</button>
 </div>
 <div class="card hidden" id="testCard">
@@ -84,7 +84,7 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <footer>إعداد أ. رشدي سيد</footer></div>
 <div id="praise"><div id="praiseBox"></div></div>
 <script>
-const PRAISES=["برافو يا بطل! 🎉","رائع جدًا! ⭐","أحسنت يا نجم! 🌟","ممتاز! كمل كده 💪","يا سلام عليك! 🎊","عبقري! 🏅","صح الصح! 🎈"];
+const PRAISES=["أحسنت يا بطل! 🎉","رائع جدًا! ⭐","أحسنت يا نجم! 🌟","ممتاز! تابع هكذا 💪","ما أجمل إجابتك! 🎊","عبقري! 🏅","إجابة صحيحة! 🎈"];
 let praiseIdx=0,audioCtx=null;
 function sound(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const t=audioCtx.currentTime;
 [523,659,784,1047].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="triangle";o.frequency.value=f;
@@ -101,7 +101,7 @@ document.body.appendChild(st);setTimeout(()=>st.remove(),1400);}
 const p=document.getElementById("praise"),b=document.getElementById("praiseBox");
 if(p&&b){b.textContent=PRAISES[praiseIdx++%PRAISES.length];p.style.display="flex";setTimeout(()=>{p.style.display="none"},big?2400:1900);}
 const pb=document.getElementById("pointsBox");if(pb){pb.classList.remove("jump");void pb.offsetWidth;pb.classList.add("jump");}}
-function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="ar-EG";u.rate=.86;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="ar";u.rate=.86;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 const LEVELS=["المستوى 1: سهل 🌱","المستوى 2: متوسط ⭐","المستوى 3: تحدٍّ 🏆"];
 
 const QS=[{"scene": "🏫", "q": "ماذا وجد التلاميذ عندما دخلوا الفصل؟", "opts": ["زميلًا جديدًا يجلس وحده", "معلمة جديدة", "كتبًا جديدة"], "a": 0, "why": "وجدوا زميلًا جديدًا يجلس وحده في ركن الفصل.", "lv": 0}, {"scene": "💬", "q": "كيف رحّب التلاميذ بشريف؟", "opts": ["بالضحك عليه", "بتركه وحده", "بصوت واحد: أهلًا بك يا شريف"], "a": 2, "why": "قالوا بصوت واحد: أهلًا بك يا شريف.", "lv": 0}, {"scene": "🎨", "q": "ماذا اكتشف أحمد عن شريف؟", "opts": ["أنه لا يحب المدرسة", "أنه يحب السباحة", "أنه بارع في الرسم مثله"], "a": 2, "why": "اكتشف أحمد أن شريف بارع في الرسم.", "lv": 0}, {"scene": "💡", "q": "معنى كلمة «زميل» هو…", "opts": ["صاحب", "جار", "معلم"], "a": 0, "why": "زميل يعني صاحب.", "lv": 0}, {"scene": "👉", "q": "«___ معلمتي» — اسم الإشارة الصحيح:", "opts": ["هذه", "هؤلاء", "هذا"], "a": 0, "why": "هذه للمفرد المؤنث القريب.", "lv": 1}, {"scene": "👉", "q": "«___ تلميذتان» — اسم الإشارة الصحيح:", "opts": ["هذه", "هذان", "هاتان"], "a": 2, "why": "هاتان للمثنى المؤنث.", "lv": 1}, {"scene": "👉", "q": "«___ أشجار كبيرة» — اسم الإشارة الصحيح:", "opts": ["هذه", "هؤلاء", "هذا"], "a": 0, "why": "هذه لجمع غير العاقل.", "lv": 1}, {"scene": "🔊 أَصْدِقَاء", "q": "حلّل كلمة «أَصْدِقَاء» إلى مقاطع صوتية:", "opts": ["أَصْ / دِ / قَاء", "أَصْدِ / قَاء", "أَ / صْدِ / قَاء"], "a": 0, "why": "أَصْدِقَاء = أَصْ / دِ / قَاء، والصاد الساكنة مع ما قبلها.", "lv": 2}, {"scene": "📚", "q": "مفرد كلمة «أصدقاء» هو…", "opts": ["أصحاب", "صديقة", "صديق"], "a": 2, "why": "مفرد أصدقاء: صديق، وجمع ورقة: أوراق.", "lv": 2}, {"scene": "🌟", "q": "ماذا قال أحمد لشريف في نهاية اليوم؟", "opts": ["إلى اللقاء", "أنا سعيد بوجودك", "لا تلعب معنا"], "a": 1, "why": "قال أحمد: أنا سعيد بوجودك، فقال شريف: وأنا سعيد أيضًا.", "lv": 2}];
@@ -130,15 +130,15 @@ document.getElementById("nextBtn").onclick=()=>{if(cur<QS.length-1){cur++;render
 document.getElementById("submitBtn").onclick=()=>{
 const missing=answers.indexOf(-1);
 if(missing>=0){cur=missing;render();
-document.getElementById("feedback").textContent="💪 لسه في سؤال من غير إجابة يا بطل، جاوبه وبعدين سلّم.";
+document.getElementById("feedback").textContent="💪 ما زال هناك سؤال بلا إجابة يا بطل، أجب عنه ثم سلّم الاختبار.";
 return;}
 let score=0;QS.forEach((item,i)=>{if(answers[i]===item.a)score++;});
 document.getElementById("testCard").classList.add("hidden");
 document.getElementById("resultCard").classList.remove("hidden");
-const praise=score===QS.length?"علامة كاملة! انت نجم الدرس! 🌟":
-score>=QS.length-2?"برافو يا بطل! نتيجة رائعة! 🎉":
-score>=Math.ceil(QS.length/2)?"أحسنت يا بطل! راجع الشرح وهتبقى نجم! ⭐":
-"محاولة شجاعة يا بطل! راجع الشرح والعب تاني 💪";
+const praise=score===QS.length?"علامة كاملة! أنت نجم الدرس! 🌟":
+score>=QS.length-2?"أحسنت يا بطل! نتيجة رائعة! 🎉":
+score>=Math.ceil(QS.length/2)?"أحسنت يا بطل! راجع الشرح وستصبح نجمًا! ⭐":
+"محاولة شجاعة يا بطل! راجع الشرح والعب مرة أخرى 💪";
 document.getElementById("scoreText").textContent=praise+" نتيجتك: "+score+" من "+QS.length;
 document.getElementById("starsText").textContent="★".repeat(score)+"☆".repeat(QS.length-score);
 celebrate(true);
@@ -147,7 +147,7 @@ QS.forEach((item,i)=>{const ok=answers[i]===item.a;const div=document.createElem
 div.className="review "+(ok?"ok":"no");
 div.innerHTML=(ok?'<div class="ministars">★ ★ ★ 🎉</div>':"")+
 '<div>'+(i+1)+". ["+LEVELS[item.lv]+"] "+item.scene+" "+item.q+"</div>"+
-'<div>'+(ok?"✅ إجابتك صح: ":"💪 إجابتك: ")+item.opts[answers[i]]+"</div>"+
+'<div>'+(ok?"✅ إجابتك صحيحة: ":"💪 إجابتك: ")+item.opts[answers[i]]+"</div>"+
 (ok?"":'<div>الإجابة الصحيحة: '+item.opts[item.a]+"</div>")+
 '<div class="why">'+item.why+"</div>";
 list.appendChild(div);

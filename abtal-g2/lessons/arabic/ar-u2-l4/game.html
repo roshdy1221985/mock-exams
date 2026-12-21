@@ -56,11 +56,11 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <p class="sub">الوحدة الثانية: عادات صحية — نشيد — من الأسهل إلى الأصعب</p>
 <div class="card" id="introCard">
 <div class="scene">🎵</div>
-<p class="q">اقرأ نشيد «البطل الصغير» وبعدين العب</p>
+<p class="q">اقرأ نشيد «البطل الصغير» ثم العب</p>
 <div class="passage">البطل الصغير، عاداته مفيدة. يقوم في البكور، للصحة والسرور. ينظف الأسنان، يرتب المكان. طعامه صحي، وجسمه قوي. البطل الصغير، حياته سعيدة. النشيد يعلمنا أن البطل الصغير يستيقظ مبكرًا في أول النهار، وينظف أسنانه، ويرتب مكانه، ويأكل طعامًا صحيًا، فيكون جسمه قويًا وحياته سعيدة.</div>
 <div class="vocab"><span>مفيدة = نافعة</span><span>البكور = أول النهار</span><span>السرور = السعادة والفرح</span><span>صحي = مفيد للصحة</span><span>قوي عكس ضعيف</span></div>
-<button class="listenbtn" id="listenBtn">🔊 اسمع نص الدرس يا بطل</button>
-<button class="bigbtn" id="startBtn">يلا نلعب 🎮</button>
+<button class="listenbtn" id="listenBtn">🔊 استمع إلى نص الدرس يا بطل</button>
+<button class="bigbtn" id="startBtn">هيا نلعب 🎮</button>
 </div>
 <div class="card hidden" id="gameCard">
 <span class="levelTag lv1" id="levelTag"></span> <span class="qnum" id="qnum"></span>
@@ -69,7 +69,7 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <p class="q" id="qtext"></p>
 <div class="opts" id="opts"></div>
 <div class="feedback" id="feedback"></div>
-<button class="bigbtn hidden" id="nextBtn">كمّل يا بطل ◀</button>
+<button class="bigbtn hidden" id="nextBtn">تابع يا بطل ◀</button>
 </div>
 <div class="card hidden" id="endCard">
 <div class="scene">🏆🎉⭐</div>
@@ -79,7 +79,7 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <footer>إعداد أ. رشدي سيد</footer></div>
 <div id="praise"><div id="praiseBox"></div></div>
 <script>
-const PRAISES=["برافو يا بطل! 🎉","رائع جدًا! ⭐","أحسنت يا نجم! 🌟","ممتاز! كمل كده 💪","يا سلام عليك! 🎊","عبقري! 🏅","صح الصح! 🎈"];
+const PRAISES=["أحسنت يا بطل! 🎉","رائع جدًا! ⭐","أحسنت يا نجم! 🌟","ممتاز! تابع هكذا 💪","ما أجمل إجابتك! 🎊","عبقري! 🏅","إجابة صحيحة! 🎈"];
 let praiseIdx=0,audioCtx=null;
 function sound(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const t=audioCtx.currentTime;
 [523,659,784,1047].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="triangle";o.frequency.value=f;
@@ -96,7 +96,7 @@ document.body.appendChild(st);setTimeout(()=>st.remove(),1400);}
 const p=document.getElementById("praise"),b=document.getElementById("praiseBox");
 if(p&&b){b.textContent=PRAISES[praiseIdx++%PRAISES.length];p.style.display="flex";setTimeout(()=>{p.style.display="none"},big?2400:1900);}
 const pb=document.getElementById("pointsBox");if(pb){pb.classList.remove("jump");void pb.offsetWidth;pb.classList.add("jump");}}
-function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="ar-EG";u.rate=.86;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="ar";u.rate=.86;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 const LEVELS=["المستوى 1: سهل 🌱","المستوى 2: متوسط ⭐","المستوى 3: تحدٍّ 🏆"];
 
 const QS=[{"scene": "🎵", "q": "أكمل من النشيد: «البطل الصغير، عاداته ___»", "opts": ["مفيدة", "سيئة", "قليلة"], "a": 0, "why": "البطل الصغير، عاداته مفيدة.", "lv": 0}, {"scene": "🎵", "q": "أكمل: «يقوم في ___، للصحة والسرور»", "opts": ["البكور", "الظهر", "الليل"], "a": 0, "why": "يقوم في البكور، للصحة والسرور.", "lv": 0}, {"scene": "🎵", "q": "أكمل: «ينظف ___، يرتب المكان»", "opts": ["الحديقة", "الأسنان", "السيارة"], "a": 1, "why": "ينظف الأسنان، يرتب المكان.", "lv": 0}, {"scene": "🎵", "q": "أكمل: «طعامه صحي، وجسمه ___»", "opts": ["ضعيف", "قوي", "متعب"], "a": 1, "why": "طعامه صحي، وجسمه قوي.", "lv": 0}, {"scene": "💡", "q": "معنى كلمة «البكور» هو…", "opts": ["أول النهار", "وقت الظهر", "آخر الليل"], "a": 0, "why": "البكور يعني أول النهار، أي الاستيقاظ مبكرًا.", "lv": 1}, {"scene": "💡", "q": "معنى كلمة «السرور» هو…", "opts": ["التعب", "الحزن", "السعادة والفرح"], "a": 2, "why": "السرور يعني السعادة والفرح.", "lv": 1}, {"scene": "🪥", "q": "ماذا يفعل البطل الصغير لأسنانه؟", "opts": ["ينظفها", "يتركها", "يؤذيها بالحلويات"], "a": 0, "why": "في النشيد: ينظف الأسنان.", "lv": 1}, {"scene": "🧹", "q": "البطل الصغير يرتب…", "opts": ["ألعاب الجيران", "الكتب في المكتبة", "المكان"], "a": 2, "why": "في النشيد: يرتب المكان.", "lv": 1}, {"scene": "💡", "q": "عكس كلمة «قوي» هو…", "opts": ["صحي", "سعيد", "ضعيف"], "a": 2, "why": "عكس قوي: ضعيف.", "lv": 2}, {"scene": "🎵", "q": "أكمل آخر النشيد: «البطل الصغير، حياته ___»", "opts": ["سعيدة", "حزينة", "طويلة"], "a": 0, "why": "البطل الصغير، حياته سعيدة.", "lv": 2}, {"scene": "🔊 بَطَل", "q": "حلّل كلمة «بَطَل» إلى مقاطع صوتية:", "opts": ["بَطَ / ل", "بَطَل مقطع واحد", "بَ / طَل"], "a": 2, "why": "بَطَل = بَ / طَل، مقطعان.", "lv": 2}, {"scene": "🌟", "q": "الفكرة الرئيسية في النشيد هي…", "opts": ["اللعب طوال اليوم", "عادات البطل الصغير الصحية المفيدة", "حب الأبطال الخارقين"], "a": 1, "why": "النشيد عن عادات صحية مفيدة: استيقاظ مبكر ونظافة وترتيب وطعام صحي.", "lv": 2}];
@@ -122,14 +122,14 @@ if(i===item.a){locked=true;b.classList.add("good");points+=10;stars++;
 document.getElementById("points").textContent=points;celebrate(false);
 document.getElementById("feedback").textContent="✅ "+item.why;
 const nb=document.getElementById("nextBtn");nb.classList.remove("hidden");
-nb.textContent=cur===QS.length-1?"شوف نتيجتك 🏆":"كمّل يا بطل ◀";
+nb.textContent=cur===QS.length-1?"انظر إلى نتيجتك 🏆":"تابع يا بطل ◀";
 nb.onclick=()=>{cur++;if(cur<QS.length)render();else finish();};}
-else{b.classList.add("soft");document.getElementById("feedback").textContent="💪 قريب يا بطل! فكّر تاني وحاول مرة كمان.";
+else{b.classList.add("soft");document.getElementById("feedback").textContent="💪 اقتربت من الإجابة يا بطل! فكّر مرة أخرى وحاول من جديد.";
 setTimeout(()=>b.classList.remove("soft"),700);}};
 box.appendChild(b);});}
 function finish(){document.getElementById("gameCard").classList.add("hidden");
 document.getElementById("endCard").classList.remove("hidden");
 document.getElementById("bar").style.width="100%";
-document.getElementById("endText").textContent="برافو يا بطل! جمعت "+points+" نقطة و"+stars+" نجمة، وعدّيت السهل والمتوسط والتحدي في درس «نشيد البطل الصغير»! 🎉";
+document.getElementById("endText").textContent="أحسنت يا بطل! جمعت "+points+" نقطة و"+stars+" نجمة، وأكملت السهل والمتوسط والتحدي في درس «نشيد البطل الصغير»! 🎉";
 celebrate(true);}
 </script></body></html>

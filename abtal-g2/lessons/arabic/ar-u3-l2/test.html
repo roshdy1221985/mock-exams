@@ -55,10 +55,10 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <h1>💻 اختبار حسام والكمبيوتر</h1>
 <p class="sub">الوحدة الثالثة: الرياضة والتكنولوجيا — قراءة وأساليب وإملاء وتحدث وكتابة — أسئلة متدرجة: سهل ثم متوسط ثم تحدٍّ</p>
 <div class="card" id="introCard">
-<p class="q">اقرأ أو اسمع أولًا يا بطل</p>
+<p class="q">اقرأ أو استمع أولًا يا بطل</p>
 <div class="passage">يجلس حسام فترات طويلة أمام الكمبيوتر، واليوم وضع يده على عينه متألمًا وقال: أمي، عيني تؤلمني. قالت الأم: سلامتك يا حسام، أعرف أنك تحب الكمبيوتر، لكن الجلوس أمام الشاشة لفترة طويلة يؤذي عينيك. قال حسام: لكني أريد أن أكمل اللعبة. قالت الأم بابتسامة: يا بني، ألعاب الكمبيوتر ممتعة، لكن النظر لفترات طويلة إلى الشاشات يسبب مشكلات للعين، ويقلل فترات النوم اللازمة أيضًا، وقلة الحركة تضر بصحتك، فأنت تحتاج إلى الحركة واللعب. قال حسام: ماذا أفعل يا أمي؟ قالت الأم: ما رأيك أن تحدد وقتًا قصيرًا للألعاب الإلكترونية، ووقتًا آخر تلعب فيه مع أصحابك وتمارس الرياضة، وتجعل وقتًا للمذاكرة والصلاة؟ ومنذ ذلك اليوم أصبح حسام يوزع وقته بين الألعاب الإلكترونية وممارسة الأنشطة البدنية ليحافظ على صحته.</div>
 <div class="vocab"><span>متألمًا = متوجعًا</span><span>يؤذي = يضر</span><span>أكمل = أتم</span><span>اللازمة = الضرورية</span><span>تمارس = تؤدي</span><span>البدنية = الجسدية</span></div>
-<button class="listenbtn" id="listenBtn">🔊 اسمع النص يا بطل</button>
+<button class="listenbtn" id="listenBtn">🔊 استمع إلى النص يا بطل</button>
 <button class="bigbtn" id="startBtn">ابدأ الاختبار ✏️</button>
 </div>
 <div class="card hidden" id="testCard">
@@ -84,7 +84,7 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <footer>إعداد أ. رشدي سيد</footer></div>
 <div id="praise"><div id="praiseBox"></div></div>
 <script>
-const PRAISES=["برافو يا بطل! 🎉","رائع جدًا! ⭐","أحسنت يا نجم! 🌟","ممتاز! كمل كده 💪","يا سلام عليك! 🎊","عبقري! 🏅","صح الصح! 🎈"];
+const PRAISES=["أحسنت يا بطل! 🎉","رائع جدًا! ⭐","أحسنت يا نجم! 🌟","ممتاز! تابع هكذا 💪","ما أجمل إجابتك! 🎊","عبقري! 🏅","إجابة صحيحة! 🎈"];
 let praiseIdx=0,audioCtx=null;
 function sound(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const t=audioCtx.currentTime;
 [523,659,784,1047].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="triangle";o.frequency.value=f;
@@ -101,7 +101,7 @@ document.body.appendChild(st);setTimeout(()=>st.remove(),1400);}
 const p=document.getElementById("praise"),b=document.getElementById("praiseBox");
 if(p&&b){b.textContent=PRAISES[praiseIdx++%PRAISES.length];p.style.display="flex";setTimeout(()=>{p.style.display="none"},big?2400:1900);}
 const pb=document.getElementById("pointsBox");if(pb){pb.classList.remove("jump");void pb.offsetWidth;pb.classList.add("jump");}}
-function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="ar-EG";u.rate=.86;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="ar";u.rate=.86;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 const LEVELS=["المستوى 1: سهل 🌱","المستوى 2: متوسط ⭐","المستوى 3: تحدٍّ 🏆"];
 
 const QS=[{"scene": "👁️", "q": "قال حسام لأمه: أمي، عيني…", "opts": ["تؤلمني", "ترى جيدًا", "نائمة"], "a": 0, "why": "وضع حسام يده على عينه متألمًا وقال: عيني تؤلمني.", "lv": 0}, {"scene": "👩", "q": "قلة الحركة…", "opts": ["تقوي الجسم", "تساعد على النوم", "تضر بالصحة"], "a": 2, "why": "قالت الأم: قلة الحركة تضر بصحتك، فأنت تحتاج إلى الحركة واللعب.", "lv": 0}, {"scene": "⏰", "q": "منذ ذلك اليوم أصبح حسام…", "opts": ["يترك المذاكرة", "يلعب أكثر", "يوزع وقته بين الألعاب والأنشطة البدنية"], "a": 2, "why": "صار حسام يوزع وقته ليحافظ على صحته.", "lv": 0}, {"scene": "💡", "q": "معنى كلمة «اللازمة» هو…", "opts": ["الضرورية", "الزائدة", "القصيرة"], "a": 0, "why": "فترات النوم اللازمة يعني الضرورية.", "lv": 0}, {"scene": "💡", "q": "عكس كلمة «طويلة» هو…", "opts": ["كبيرة", "سريعة", "قصيرة"], "a": 2, "why": "عكس طويلة: قصيرة، وعكس أمام: خلف.", "lv": 1}, {"scene": "📢", "q": "أي جملة أسلوب أمر؟", "opts": ["هل تحب الكمبيوتر؟", "لا تلعب وقتًا طويلًا", "العب رياضة كل يوم"], "a": 2, "why": "العب فعل أمر، فالجملة أسلوب أمر.", "lv": 1}, {"scene": "🚫", "q": "أي جملة أسلوب نهي؟", "opts": ["اغسل يديك", "لا تنسَ واجبك", "اكتبي الدرس"], "a": 1, "why": "لا تنسَ أسلوب نهي.", "lv": 1}, {"scene": "🔤", "q": "كلمة «ذهب» بالذال، وكلمة «زهرة» تبدأ بحرف…", "opts": ["ز", "ظ", "ذ"], "a": 0, "why": "زهرة بالزاي، وذهب بالذال.", "lv": 2}, {"scene": "🔤", "q": "كلمة «تمر» بالتاء، وكلمة «طائرة» تبدأ بحرف…", "opts": ["ث", "ت", "ط"], "a": 2, "why": "طائرة بالطاء، وتمر بالتاء.", "lv": 2}, {"scene": "🔤", "q": "أي كلمة تبدأ بحرف الضاد؟", "opts": ["درس", "ضرس", "ظبي"], "a": 1, "why": "ضرس بالضاد، ودرس بالدال، وهما متشابهان في النطق.", "lv": 2}];
@@ -130,15 +130,15 @@ document.getElementById("nextBtn").onclick=()=>{if(cur<QS.length-1){cur++;render
 document.getElementById("submitBtn").onclick=()=>{
 const missing=answers.indexOf(-1);
 if(missing>=0){cur=missing;render();
-document.getElementById("feedback").textContent="💪 لسه في سؤال من غير إجابة يا بطل، جاوبه وبعدين سلّم.";
+document.getElementById("feedback").textContent="💪 ما زال هناك سؤال بلا إجابة يا بطل، أجب عنه ثم سلّم الاختبار.";
 return;}
 let score=0;QS.forEach((item,i)=>{if(answers[i]===item.a)score++;});
 document.getElementById("testCard").classList.add("hidden");
 document.getElementById("resultCard").classList.remove("hidden");
-const praise=score===QS.length?"علامة كاملة! انت نجم الدرس! 🌟":
-score>=QS.length-2?"برافو يا بطل! نتيجة رائعة! 🎉":
-score>=Math.ceil(QS.length/2)?"أحسنت يا بطل! راجع الشرح وهتبقى نجم! ⭐":
-"محاولة شجاعة يا بطل! راجع الشرح والعب تاني 💪";
+const praise=score===QS.length?"علامة كاملة! أنت نجم الدرس! 🌟":
+score>=QS.length-2?"أحسنت يا بطل! نتيجة رائعة! 🎉":
+score>=Math.ceil(QS.length/2)?"أحسنت يا بطل! راجع الشرح وستصبح نجمًا! ⭐":
+"محاولة شجاعة يا بطل! راجع الشرح والعب مرة أخرى 💪";
 document.getElementById("scoreText").textContent=praise+" نتيجتك: "+score+" من "+QS.length;
 document.getElementById("starsText").textContent="★".repeat(score)+"☆".repeat(QS.length-score);
 celebrate(true);
@@ -147,7 +147,7 @@ QS.forEach((item,i)=>{const ok=answers[i]===item.a;const div=document.createElem
 div.className="review "+(ok?"ok":"no");
 div.innerHTML=(ok?'<div class="ministars">★ ★ ★ 🎉</div>':"")+
 '<div>'+(i+1)+". ["+LEVELS[item.lv]+"] "+item.scene+" "+item.q+"</div>"+
-'<div>'+(ok?"✅ إجابتك صح: ":"💪 إجابتك: ")+item.opts[answers[i]]+"</div>"+
+'<div>'+(ok?"✅ إجابتك صحيحة: ":"💪 إجابتك: ")+item.opts[answers[i]]+"</div>"+
 (ok?"":'<div>الإجابة الصحيحة: '+item.opts[item.a]+"</div>")+
 '<div class="why">'+item.why+"</div>";
 list.appendChild(div);

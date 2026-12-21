@@ -56,11 +56,11 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <p class="sub">الوحدة الثالثة: الرياضة والتكنولوجيا — نشيد — من الأسهل إلى الأصعب</p>
 <div class="card" id="introCard">
 <div class="scene">🎵</div>
-<p class="q">اقرأ نشيد «رياضتي» وبعدين العب</p>
+<p class="q">اقرأ نشيد «رياضتي» ثم العب</p>
 <div class="passage">رياضتي الجديدة، نافعة مفيدة. جسمي بها قوي، عقلي بها ذكي. ترتب الأوقات، تجمّل الحياة. تعلّم النظام، وتصنع السلام. النشيد يعلمنا أن الرياضة نافعة ومفيدة، تجعل الجسم قويًا والعقل ذكيًا سريع الفهم، وترتب أوقاتنا وتجمل حياتنا، وتعلمنا النظام وتصنع السلام.</div>
 <div class="vocab"><span>نافعة = مفيدة</span><span>ذكي = سريع الفهم</span><span>ترتب / تجمّل</span><span>النظام = الترتيب</span><span>قوي عكس ضعيف</span></div>
-<button class="listenbtn" id="listenBtn">🔊 اسمع نص الدرس يا بطل</button>
-<button class="bigbtn" id="startBtn">يلا نلعب 🎮</button>
+<button class="listenbtn" id="listenBtn">🔊 استمع إلى نص الدرس يا بطل</button>
+<button class="bigbtn" id="startBtn">هيا نلعب 🎮</button>
 </div>
 <div class="card hidden" id="gameCard">
 <span class="levelTag lv1" id="levelTag"></span> <span class="qnum" id="qnum"></span>
@@ -69,7 +69,7 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <p class="q" id="qtext"></p>
 <div class="opts" id="opts"></div>
 <div class="feedback" id="feedback"></div>
-<button class="bigbtn hidden" id="nextBtn">كمّل يا بطل ◀</button>
+<button class="bigbtn hidden" id="nextBtn">تابع يا بطل ◀</button>
 </div>
 <div class="card hidden" id="endCard">
 <div class="scene">🏆🎉⭐</div>
@@ -79,7 +79,7 @@ footer{text-align:center;font-size:19px;font-weight:800;color:#607d8b;padding:10
 <footer>إعداد أ. رشدي سيد</footer></div>
 <div id="praise"><div id="praiseBox"></div></div>
 <script>
-const PRAISES=["برافو يا بطل! 🎉","رائع جدًا! ⭐","أحسنت يا نجم! 🌟","ممتاز! كمل كده 💪","يا سلام عليك! 🎊","عبقري! 🏅","صح الصح! 🎈"];
+const PRAISES=["أحسنت يا بطل! 🎉","رائع جدًا! ⭐","أحسنت يا نجم! 🌟","ممتاز! تابع هكذا 💪","ما أجمل إجابتك! 🎊","عبقري! 🏅","إجابة صحيحة! 🎈"];
 let praiseIdx=0,audioCtx=null;
 function sound(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const t=audioCtx.currentTime;
 [523,659,784,1047].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="triangle";o.frequency.value=f;
@@ -96,7 +96,7 @@ document.body.appendChild(st);setTimeout(()=>st.remove(),1400);}
 const p=document.getElementById("praise"),b=document.getElementById("praiseBox");
 if(p&&b){b.textContent=PRAISES[praiseIdx++%PRAISES.length];p.style.display="flex";setTimeout(()=>{p.style.display="none"},big?2400:1900);}
 const pb=document.getElementById("pointsBox");if(pb){pb.classList.remove("jump");void pb.offsetWidth;pb.classList.add("jump");}}
-function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="ar-EG";u.rate=.86;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="ar";u.rate=.86;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 const LEVELS=["المستوى 1: سهل 🌱","المستوى 2: متوسط ⭐","المستوى 3: تحدٍّ 🏆"];
 
 const QS=[{"scene": "🎵", "q": "أكمل من النشيد: «رياضتي الجديدة، نافعة ___»", "opts": ["مفيدة", "صعبة", "قليلة"], "a": 0, "why": "رياضتي الجديدة، نافعة مفيدة.", "lv": 0}, {"scene": "🎵", "q": "أكمل: «جسمي بها قوي، عقلي بها ___»", "opts": ["ذكي", "متعب", "نائم"], "a": 0, "why": "جسمي بها قوي، عقلي بها ذكي.", "lv": 0}, {"scene": "🎵", "q": "أكمل: «ترتب ___، تجمّل الحياة»", "opts": ["الألعاب", "الأوقات", "الكتب"], "a": 1, "why": "ترتب الأوقات، تجمّل الحياة.", "lv": 0}, {"scene": "🎵", "q": "أكمل: «تعلّم النظام، وتصنع ___»", "opts": ["الضجيج", "السلام", "التعب"], "a": 1, "why": "تعلّم النظام، وتصنع السلام.", "lv": 0}, {"scene": "💡", "q": "معنى كلمة «نافعة» هو…", "opts": ["ضارة", "جديدة", "مفيدة"], "a": 2, "why": "نافعة يعني مفيدة.", "lv": 1}, {"scene": "💡", "q": "معنى كلمة «ذكي» هو…", "opts": ["هادئ", "سريع الفهم", "قوي الجسم"], "a": 1, "why": "عقلي بها ذكي يعني سريع الفهم.", "lv": 1}, {"scene": "💪", "q": "الرياضة تجعل الجسم…", "opts": ["ضعيفًا", "قويًا", "كسولًا"], "a": 1, "why": "جسمي بها قوي.", "lv": 1}, {"scene": "⏰", "q": "الرياضة ترتب…", "opts": ["الغرفة فقط", "الحقيبة", "الأوقات"], "a": 2, "why": "في النشيد: ترتب الأوقات.", "lv": 1}, {"scene": "💡", "q": "عكس كلمة «الجديدة» هو…", "opts": ["القوية", "القديمة", "المفيدة"], "a": 1, "why": "عكس الجديدة: القديمة.", "lv": 2}, {"scene": "🕊️", "q": "الرياضة تصنع…", "opts": ["الخصام", "السلام", "الكسل"], "a": 1, "why": "تعلّم النظام، وتصنع السلام.", "lv": 2}, {"scene": "🔊 جَدِيدَة", "q": "حلّل كلمة «جَدِيدَة» إلى مقاطع صوتية:", "opts": ["جَدِي / دَة", "جَدِيدَة مقطع واحد", "جَ / دِي / دَة"], "a": 2, "why": "جَدِيدَة = جَ / دِي / دَة.", "lv": 2}, {"scene": "🌟", "q": "الفكرة الرئيسية في النشيد هي…", "opts": ["الذهاب للنادي", "فوائد الرياضة للجسم والعقل والحياة", "حب الألعاب الإلكترونية"], "a": 1, "why": "الرياضة تقوي الجسم وتنشط العقل وترتب الوقت.", "lv": 2}];
@@ -122,14 +122,14 @@ if(i===item.a){locked=true;b.classList.add("good");points+=10;stars++;
 document.getElementById("points").textContent=points;celebrate(false);
 document.getElementById("feedback").textContent="✅ "+item.why;
 const nb=document.getElementById("nextBtn");nb.classList.remove("hidden");
-nb.textContent=cur===QS.length-1?"شوف نتيجتك 🏆":"كمّل يا بطل ◀";
+nb.textContent=cur===QS.length-1?"انظر إلى نتيجتك 🏆":"تابع يا بطل ◀";
 nb.onclick=()=>{cur++;if(cur<QS.length)render();else finish();};}
-else{b.classList.add("soft");document.getElementById("feedback").textContent="💪 قريب يا بطل! فكّر تاني وحاول مرة كمان.";
+else{b.classList.add("soft");document.getElementById("feedback").textContent="💪 اقتربت من الإجابة يا بطل! فكّر مرة أخرى وحاول من جديد.";
 setTimeout(()=>b.classList.remove("soft"),700);}};
 box.appendChild(b);});}
 function finish(){document.getElementById("gameCard").classList.add("hidden");
 document.getElementById("endCard").classList.remove("hidden");
 document.getElementById("bar").style.width="100%";
-document.getElementById("endText").textContent="برافو يا بطل! جمعت "+points+" نقطة و"+stars+" نجمة، وعدّيت السهل والمتوسط والتحدي في درس «نشيد رياضتي»! 🎉";
+document.getElementById("endText").textContent="أحسنت يا بطل! جمعت "+points+" نقطة و"+stars+" نجمة، وأكملت السهل والمتوسط والتحدي في درس «نشيد رياضتي»! 🎉";
 celebrate(true);}
 </script></body></html>
