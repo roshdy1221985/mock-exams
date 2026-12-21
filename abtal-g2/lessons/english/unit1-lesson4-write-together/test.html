@@ -69,7 +69,7 @@
 
   <section class="card" id="screen-start">
     <div class="bigEmoji" style="font-size:58px">✍️📝⭐</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 12 سؤالًا عن نكتب معًا، من السهل للمتوسط للتحدي.<br>اختار إجابة لكل سؤال، ولما تخلص دوس «سلّم الاختبار»<br>وهنحتفل بيك ونراجع مع بعض! 🎉</p>
+    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 12 سؤالًا في درس «نكتب معًا»، من السهل إلى المتوسط إلى التحدي.<br>اختر إجابة لكل سؤال، وعندما تنتهي اضغط «سلّم الاختبار»<br>وسنحتفل بك ونراجع معًا! 🎉</p>
     <button class="bigbtn" onclick="startTest()">ابدأ الاختبار ▶</button>
   </section>
 
@@ -85,7 +85,7 @@
     <p class="mission" id="resultText"></p>
     <div class="scoreBig" id="scoreBig"></div>
     <div class="scoreStars" id="scoreStars"></div>
-    <button class="bigbtn blue" onclick="showReview()">شوف المراجعة 👀</button>
+    <button class="bigbtn blue" onclick="showReview()">شاهد المراجعة 👀</button>
     <button class="bigbtn" onclick="location.reload()">حل الاختبار مرة أخرى 🔁</button>
   </section>
 
@@ -101,7 +101,7 @@ const QUESTIONS = [
   "level": "سهل ⭐",
   "idea": "مفردة قلم جاف",
   "emoji": "🖊️",
-  "q": "قلم جاف بالإنجليزي إيه يا بطل؟",
+  "q": "كيف نقول «قلم جاف» بالإنجليزية يا بطل؟",
   "opts": [
    "hen",
    "pen",
@@ -109,13 +109,13 @@ const QUESTIONS = [
   ],
   "a": 1,
   "speak": "This is my pen.",
-  "why": "🖊️ قلم جاف بالإنجليزي <b class='en'>pen</b>."
+  "why": "🖊️ «قلم جاف» بالإنجليزية <b class='en'>pen</b>."
  },
  {
   "level": "سهل ⭐",
   "idea": "مفردة دجاجة",
   "emoji": "🐔",
-  "q": "دجاجة بالإنجليزي إيه يا بطل؟",
+  "q": "كيف نقول «دجاجة» بالإنجليزية يا بطل؟",
   "opts": [
    "hen",
    "bin",
@@ -123,13 +123,13 @@ const QUESTIONS = [
   ],
   "a": 0,
   "speak": "This is a hen.",
-  "why": "🐔 دجاجة بالإنجليزي <b class='en'>hen</b>."
+  "why": "🐔 «دجاجة» بالإنجليزية <b class='en'>hen</b>."
  },
  {
   "level": "سهل ⭐",
   "idea": "مفردة سلة مهملات",
   "emoji": "🗑️",
-  "q": "سلة مهملات بالإنجليزي إيه يا بطل؟",
+  "q": "كيف نقول «سلة مهملات» بالإنجليزية يا بطل؟",
   "opts": [
    "pen",
    "hen",
@@ -137,13 +137,13 @@ const QUESTIONS = [
   ],
   "a": 2,
   "speak": "This is a bin.",
-  "why": "🗑️ سلة مهملات بالإنجليزي <b class='en'>bin</b>."
+  "why": "🗑️ «سلة مهملات» بالإنجليزية <b class='en'>bin</b>."
  },
  {
   "level": "سهل ⭐",
   "idea": "معنى ten",
   "emoji": "🔟",
-  "q": "كلمة <span class='en'>ten</span> معناها إيه؟",
+  "q": "ما معنى كلمة <span class='en'>ten</span>؟",
   "opts": [
    "عشرة",
    "سلة مهملات",
@@ -157,7 +157,7 @@ const QUESTIONS = [
   "level": "متوسط ⭐⭐",
   "idea": "تركيب",
   "emoji": "✍️",
-  "q": "أي جملة مكتوبة صح؟",
+  "q": "أي جملة مكتوبة بصورة صحيحة؟",
   "opts": [
    "This is my pencil case.",
    "Pencil case my is this.",
@@ -165,13 +165,13 @@ const QUESTIONS = [
   ],
   "a": 0,
   "speak": "This is my pencil case.",
-  "why": "✍️ نبدأ بـ<b class=\"en\">This is my</b> ثم اسم الحاجة."
+  "why": "✍️ نبدأ بـ<b class=\"en\">This is my</b> ثم اسم الشيء."
  },
  {
   "level": "متوسط ⭐⭐",
   "idea": "تركيب",
   "emoji": "🎒",
-  "q": "رتب الكلمات: bag / my / is / This",
+  "q": "رتّب الكلمات: bag / my / is / This",
   "opts": [
    "bag my is This",
    "This is my bag.",
@@ -179,7 +179,7 @@ const QUESTIONS = [
   ],
   "a": 1,
   "speak": "This is my bag.",
-  "why": "🎒 الترتيب الصح <b class=\"en\">This is my bag.</b>"
+  "why": "🎒 الترتيب الصحيح <b class=\"en\">This is my bag.</b>"
  },
  {
   "level": "متوسط ⭐⭐",
@@ -213,7 +213,7 @@ const QUESTIONS = [
   "level": "تحدٍّ ⭐⭐⭐",
   "idea": "صوتا e و i",
   "emoji": "🐔",
-  "q": "صوتا e و i — دجاجة بالإنجليزي إيه؟",
+  "q": "صوتا e و i — كيف نقول «دجاجة» بالإنجليزية؟",
   "opts": [
    "hen",
    "bin",
@@ -221,13 +221,13 @@ const QUESTIONS = [
   ],
   "a": 0,
   "speak": "The hen is red.",
-  "why": "🐔 دجاجة بالإنجليزي <b class='en'>hen</b>."
+  "why": "🐔 «دجاجة» بالإنجليزية <b class='en'>hen</b>."
  },
  {
   "level": "تحدٍّ ⭐⭐⭐",
   "idea": "صوتا e و i",
   "emoji": "🔟",
-  "q": "صوتا e و i — عشرة بالإنجليزي إيه؟",
+  "q": "صوتا e و i — كيف نقول «عشرة» بالإنجليزية؟",
   "opts": [
    "fig",
    "ten",
@@ -235,13 +235,13 @@ const QUESTIONS = [
   ],
   "a": 1,
   "speak": "Ten, nine, eight!",
-  "why": "🔟 عشرة بالإنجليزي <b class='en'>ten</b>."
+  "why": "🔟 «عشرة» بالإنجليزية <b class='en'>ten</b>."
  },
  {
   "level": "تحدٍّ ⭐⭐⭐",
   "idea": "حرف ناقص",
   "emoji": "🗑️",
-  "q": "الحرف الناقص في كلمة سلة إيه؟",
+  "q": "ما الحرف الناقص في كلمة «سلة»؟",
   "word": "b _ n",
   "opts": [
    "o",
@@ -256,7 +256,7 @@ const QUESTIONS = [
   "level": "تحدٍّ ⭐⭐⭐",
   "idea": "ترتيب حروف",
   "emoji": "🤐",
-  "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+  "q": "رتّب الحروف واختر الكلمة الصحيحة يا بطل!",
   "word": "p/i/z",
   "opts": [
    "ten",
@@ -265,7 +265,7 @@ const QUESTIONS = [
   ],
   "a": 1,
   "speak": "Zip it up!",
-  "why": "🤐 الكلمة الصحيحة <b class='en'>zip</b> يعني سوستة."
+  "why": "🤐 الكلمة الصحيحة <b class='en'>zip</b> يعني سحّاب."
  }
 ];
 const LETTERS=["A","B","C"];
@@ -362,12 +362,12 @@ function pick(qi,oi){
 }
 function updateCount(){
   const n=answers.filter(a=>a>=0).length;
-  document.getElementById("answeredCount").textContent="جاوبت على "+n+" من "+QUESTIONS.length+" أسئلة يا بطل 💪";
+  document.getElementById("answeredCount").textContent="أجبت عن "+n+" من "+QUESTIONS.length+" أسئلة يا بطل 💪";
 }
 function submitTest(){
   const missing=answers.findIndex(a=>a<0);
   if(missing>=0){
-    document.getElementById("answeredCount").textContent="لسه في سؤال من غير إجابة يا بطل! بص على السؤال "+(missing+1)+" 👀";
+    document.getElementById("answeredCount").textContent="ما زال هناك سؤال من دون إجابة يا بطل! انظر إلى السؤال "+(missing+1)+" 👀";
     document.getElementById("q"+missing).scrollIntoView({behavior:"smooth",block:"center"});
     return;
   }
@@ -377,9 +377,9 @@ function submitTest(){
   document.getElementById("submitBox").classList.add("hidden");
   const res=document.getElementById("screen-result"); res.classList.remove("hidden");
   const praise = score===QUESTIONS.length ? "🌟 عبقري يا بطل! علامة كاملة!" :
-                 score>=Math.ceil(QUESTIONS.length*0.8)  ? "🏆 ممتاز يا نجم الإنجليزي!" :
-                 score>=Math.ceil(QUESTIONS.length*0.6)  ? "🎉 برافو يا بطل! شغل جميل!" :
-                             "💪 برافو إنك كملت يا بطل! المراجعة هتخليك أقوى!";
+                 score>=Math.ceil(QUESTIONS.length*0.8)  ? "🏆 ممتاز يا نجم الإنجليزية!" :
+                 score>=Math.ceil(QUESTIONS.length*0.6)  ? "🎉 أحسنت يا بطل! عمل جميل!" :
+                             "💪 أحسنت لأنك أكملت يا بطل! المراجعة ستجعلك أقوى!";
   document.getElementById("resultText").textContent=praise;
   document.getElementById("scoreBig").innerHTML="<span class='en'>"+score+" / "+QUESTIONS.length+"</span>";
   const stars = score===10?5 : score>=Math.ceil(QUESTIONS.length*0.8)?4 : score>=Math.ceil(QUESTIONS.length*0.6)?3 : score>=4?2 : 1;
@@ -414,7 +414,7 @@ function showReview(){
            +(oi===q.a?" ✅":oi===answers[qi]?" ❌":"")+"</button>";
     });
     html+="</div>";
-    html+="<div class='explain "+(ok?"good":"bad")+"'>"+(ok?"🎉 صح يا بطل! ":"💪 قربت يا بطل! ")+q.why+"</div>";
+    html+="<div class='explain "+(ok?"good":"bad")+"'>"+(ok?"🎉 إجابة صحيحة يا بطل! ":"💪 اقتربت يا بطل! ")+q.why+"</div>";
     card.innerHTML=html; box.appendChild(card);
   });
   // احتفال صغير عند كل سؤال صحيح في المراجعة عند ظهوره على الشاشة

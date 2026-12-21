@@ -72,7 +72,7 @@
 
   <section class="card" id="screen-start">
     <div class="bigEmoji" style="font-size:58px">📝⭐🎉</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>أهلًا يا بطل! يلا نكتب جمل عن اللي بنعمله في الفصل!<br>هنلعب من السهل للمتوسط للتحدي، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <p class="mission">أهلًا يا بطل! 🌟<br>هيا نكتب جملًا عما نفعله في الفصل!<br>سنلعب من السهل إلى المتوسط إلى التحدي، وكل إجابة صحيحة لها احتفال كبير! 🎉</p>
     <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
   </section>
 
@@ -103,7 +103,7 @@ const MISSIONS = [
   "tag": "المستوى السهل ⭐ — كلماتي الجديدة 📝",
   "rounds": [
    {
-    "q": "يقف بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «يقف» بالإنجليزية يا بطل؟",
     "emoji": "🧍",
     "speak": "I stand up.",
     "opts": [
@@ -115,7 +115,7 @@ const MISSIONS = [
     "ar": "يقف"
    },
    {
-    "q": "يجلس بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «يجلس» بالإنجليزية يا بطل؟",
     "emoji": "🪑",
     "speak": "I sit down.",
     "opts": [
@@ -127,7 +127,7 @@ const MISSIONS = [
     "ar": "يجلس"
    },
    {
-    "q": "يقرأ بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «يقرأ» بالإنجليزية يا بطل؟",
     "emoji": "📖",
     "speak": "I read a book.",
     "opts": [
@@ -139,7 +139,7 @@ const MISSIONS = [
     "ar": "يقرأ"
    },
    {
-    "q": "يكتب بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «يكتب» بالإنجليزية يا بطل؟",
     "emoji": "✍️",
     "speak": "I write my name.",
     "opts": [
@@ -151,7 +151,7 @@ const MISSIONS = [
     "ar": "يكتب"
    },
    {
-    "q": "يلعب بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «يلعب» بالإنجليزية يا بطل؟",
     "emoji": "⚽",
     "speak": "I play with my friends.",
     "opts": [
@@ -163,7 +163,7 @@ const MISSIONS = [
     "ar": "يلعب"
    },
    {
-    "q": "يرسم بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «يرسم» بالإنجليزية يا بطل؟",
     "emoji": "🎨",
     "speak": "I draw a picture.",
     "opts": [
@@ -180,7 +180,7 @@ const MISSIONS = [
   "tag": "المستوى السهل ⭐ — كلمة ومعنى وحرف ناقص 🔤",
   "rounds": [
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "q": "ما معنى هذه الكلمة يا بطل؟",
     "emoji": "🧍",
     "speak": "I stand up.",
     "word": "stand",
@@ -193,7 +193,7 @@ const MISSIONS = [
     "ar": "يقف"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "q": "ما معنى هذه الكلمة يا بطل؟",
     "emoji": "🪑",
     "speak": "I sit down.",
     "word": "sit",
@@ -206,7 +206,7 @@ const MISSIONS = [
     "ar": "يجلس"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "q": "ما معنى هذه الكلمة يا بطل؟",
     "emoji": "📖",
     "speak": "I read a book.",
     "word": "read",
@@ -219,20 +219,20 @@ const MISSIONS = [
     "ar": "يقرأ"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "q": "ما معنى هذه الكلمة يا بطل؟",
     "emoji": "✍️",
     "speak": "I write my name.",
     "word": "write",
     "opts": [
      "ينظف",
-     "يلون",
+     "يلوّن",
      "يكتب"
     ],
     "a": 2,
     "ar": "يكتب"
    },
    {
-    "q": "الحرف الناقص في كلمة ينظف إيه؟",
+    "q": "ما الحرف الناقص في كلمة «ينظف»؟",
     "emoji": "🧹",
     "speak": "clean",
     "word": "cl _ an",
@@ -245,7 +245,7 @@ const MISSIONS = [
     "ar": "ينظف"
    },
    {
-    "q": "الحرف الناقص في كلمة يغني إيه؟",
+    "q": "ما الحرف الناقص في كلمة «يغني»؟",
     "emoji": "🎵",
     "speak": "sing",
     "word": "s _ ng",
@@ -272,10 +272,10 @@ const MISSIONS = [
      "stand"
     ],
     "a": 0,
-    "ar": "أكتب في كراستي"
+    "ar": "أكتب في دفتري"
    },
    {
-    "q": "رتب: desk / my / clean / I",
+    "q": "رتّب: desk / my / clean / I",
     "emoji": "🧹",
     "speak": "I clean my desk.",
     "opts": [
@@ -287,7 +287,7 @@ const MISSIONS = [
     "ar": "أنظف مكتبي"
    },
    {
-    "q": "أي جملة مكتوبة صح؟",
+    "q": "أي جملة مكتوبة بصورة صحيحة؟",
     "emoji": "📖",
     "speak": "I read my book.",
     "opts": [
@@ -299,7 +299,7 @@ const MISSIONS = [
     "ar": "أقرأ كتابي"
    },
    {
-    "q": "يلون بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «يلوّن» بالإنجليزية يا بطل؟",
     "emoji": "🖍️",
     "speak": "I color a picture.",
     "opts": [
@@ -308,7 +308,7 @@ const MISSIONS = [
      "draw"
     ],
     "a": 0,
-    "ar": "يلون"
+    "ar": "يلوّن"
    }
   ]
  },
@@ -316,7 +316,7 @@ const MISSIONS = [
   "tag": "مستوى التحدي ⭐⭐⭐ — كلمات الكتابة 🏆",
   "rounds": [
    {
-    "q": "كلمات الكتابة — ينظف بالإنجليزي إيه؟",
+    "q": "كلمات الكتابة — كيف نقول «ينظف» بالإنجليزية؟",
     "emoji": "🧹",
     "speak": "I clean.",
     "opts": [
@@ -328,7 +328,7 @@ const MISSIONS = [
     "ar": "ينظف"
    },
    {
-    "q": "كلمات الكتابة — يغني بالإنجليزي إيه؟",
+    "q": "كلمات الكتابة — كيف نقول «يغني» بالإنجليزية؟",
     "emoji": "🎵",
     "speak": "I sing.",
     "opts": [
@@ -340,7 +340,7 @@ const MISSIONS = [
     "ar": "يغني"
    },
    {
-    "q": "كلمات الكتابة — يلون بالإنجليزي إيه؟",
+    "q": "كلمات الكتابة — كيف نقول «يلوّن» بالإنجليزية؟",
     "emoji": "🖍️",
     "speak": "I color a picture.",
     "opts": [
@@ -349,10 +349,10 @@ const MISSIONS = [
      "clean"
     ],
     "a": 1,
-    "ar": "يلون"
+    "ar": "يلوّن"
    },
    {
-    "q": "كلمات الكتابة — يصفق بالإنجليزي إيه؟",
+    "q": "كلمات الكتابة — كيف نقول «يصفّق» بالإنجليزية؟",
     "emoji": "👏",
     "speak": "Clap!",
     "opts": [
@@ -361,10 +361,10 @@ const MISSIONS = [
      "clap"
     ],
     "a": 2,
-    "ar": "يصفق"
+    "ar": "يصفّق"
    },
    {
-    "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+    "q": "رتّب الحروف واختر الكلمة الصحيحة يا بطل!",
     "emoji": "⚽",
     "speak": "I play with my friends.",
     "word": "y/a/l/p",
@@ -379,7 +379,7 @@ const MISSIONS = [
   ]
  }
 ];
-const PRAISE = ["🎉 برافو يا بطل!","🌟 Great job!","🏆 ممتاز يا نجم!","🎊 Excellent!","💪 أحسنت يا بطل!","⭐ Wonderful!","🥳 رائع جدًا!","👏 Well done!"];
+const PRAISE = ["🎉 أحسنت يا بطل!","🌟 Great job!","🏆 ممتاز يا نجم!","🎊 Excellent!","💪 أحسنت يا بطل!","⭐ Wonderful!","🥳 رائع جدًا!","👏 Well done!"];
 let mission=0, round=0, points=0, stars=0, wrongs=0, locked=false, praiseIdx=0;
 
 // ===== الصوت: احتفال وتصفيق بـ WebAudio =====
@@ -491,13 +491,13 @@ function answer(i,btn){
     locked=true; btn.classList.add("right");
     celebrate(false); addPoints(10);
     fb.className="feedback good";
-    fb.innerHTML="✅ صح يا بطل! <span class='en'>"+r.opts[r.a]+"</span> = "+r.ar;
+    fb.innerHTML="✅ إجابة صحيحة يا بطل! <span class='en'>"+r.opts[r.a]+"</span> = "+r.ar;
     if(r.speak) setTimeout(()=>speak(r.speak),650);
     document.getElementById("nextBtn").classList.remove("hidden");
   }else{
     wrongs++; btn.classList.add("wrong"); trySound();
     fb.className="feedback try";
-    fb.textContent=wrongs>=2?"💪 قربت يا بطل! بص على الاختيار اللي بيبرق وحاول تاني":"💪 حاول مرة أخرى يا بطل، أنت تقدر!";
+    fb.textContent=wrongs>=2?"💪 اقتربت يا بطل! انظر إلى الاختيار الذي يلمع وحاول مرة أخرى":"💪 حاول مرة أخرى يا بطل، أنت تستطيع!";
     if(wrongs>=2) document.querySelectorAll(".opt")[r.a].classList.add("hint");
     setTimeout(()=>btn.classList.remove("wrong"),700);
   }
@@ -512,7 +512,7 @@ function nextRound(){
     setTimeout(drawRound,900);
   }else{
     show("screen-win"); drawProgress();
-    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت الـ 4 مهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
+    document.getElementById("winText").innerHTML="🏆 أحسنت يا بطل الإنجليزية!<br>أنهيت المهمات الأربع كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
     celebrate(true); setTimeout(()=>celebrate(true),1400);
     speak("Great job! You are a star!");
   }

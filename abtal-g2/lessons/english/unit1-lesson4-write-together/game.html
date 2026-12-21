@@ -72,7 +72,7 @@
 
   <section class="card" id="screen-start">
     <div class="bigEmoji" style="font-size:58px">✍️⭐🎉</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>أهلًا يا بطل! النهارده هنكتب جمل جميلة عن فصلنا ونسمع أصوات الحروف القصيرة!<br>هنلعب من السهل للمتوسط للتحدي، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <p class="mission">أهلًا يا بطل! 🌟<br>اليوم سنكتب جملًا جميلة عن فصلنا ونستمع إلى أصوات الحروف القصيرة!<br>سنلعب من السهل إلى المتوسط إلى التحدي، وكل إجابة صحيحة لها احتفال كبير! 🎉</p>
     <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
   </section>
 
@@ -103,7 +103,7 @@ const MISSIONS = [
   "tag": "المستوى السهل ⭐ — كلماتي الجديدة ✍️",
   "rounds": [
    {
-    "q": "قلم جاف بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «قلم جاف» بالإنجليزية يا بطل؟",
     "emoji": "🖊️",
     "speak": "This is my pen.",
     "opts": [
@@ -115,7 +115,7 @@ const MISSIONS = [
     "ar": "قلم جاف"
    },
    {
-    "q": "عشرة بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «عشرة» بالإنجليزية يا بطل؟",
     "emoji": "🔟",
     "speak": "I see ten pens.",
     "opts": [
@@ -127,7 +127,7 @@ const MISSIONS = [
     "ar": "عشرة"
    },
    {
-    "q": "دجاجة بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «دجاجة» بالإنجليزية يا بطل؟",
     "emoji": "🐔",
     "speak": "This is a hen.",
     "opts": [
@@ -139,7 +139,7 @@ const MISSIONS = [
     "ar": "دجاجة"
    },
    {
-    "q": "سوستة بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «سحّاب» بالإنجليزية يا بطل؟",
     "emoji": "🤐",
     "speak": "Zip your bag.",
     "opts": [
@@ -148,10 +148,10 @@ const MISSIONS = [
      "ten"
     ],
     "a": 1,
-    "ar": "سوستة"
+    "ar": "سحّاب"
    },
    {
-    "q": "سلة مهملات بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «سلة مهملات» بالإنجليزية يا بطل؟",
     "emoji": "🗑️",
     "speak": "This is a bin.",
     "opts": [
@@ -163,7 +163,7 @@ const MISSIONS = [
     "ar": "سلة مهملات"
    },
    {
-    "q": "تين بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «تين» بالإنجليزية يا بطل؟",
     "emoji": "🫐",
     "speak": "This is a fig.",
     "opts": [
@@ -180,12 +180,12 @@ const MISSIONS = [
   "tag": "المستوى السهل ⭐ — كلمة ومعنى وحرف ناقص 🔤",
   "rounds": [
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "q": "ما معنى هذه الكلمة يا بطل؟",
     "emoji": "🖊️",
     "speak": "This is my pen.",
     "word": "pen",
     "opts": [
-     "سوستة",
+     "سحّاب",
      "تين",
      "قلم جاف"
     ],
@@ -193,7 +193,7 @@ const MISSIONS = [
     "ar": "قلم جاف"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "q": "ما معنى هذه الكلمة يا بطل؟",
     "emoji": "🔟",
     "speak": "I see ten pens.",
     "word": "ten",
@@ -206,7 +206,7 @@ const MISSIONS = [
     "ar": "عشرة"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "q": "ما معنى هذه الكلمة يا بطل؟",
     "emoji": "🐔",
     "speak": "This is a hen.",
     "word": "hen",
@@ -219,20 +219,20 @@ const MISSIONS = [
     "ar": "دجاجة"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "q": "ما معنى هذه الكلمة يا بطل؟",
     "emoji": "🤐",
     "speak": "Zip your bag.",
     "word": "zip",
     "opts": [
      "سلة",
      "عشرة",
-     "سوستة"
+     "سحّاب"
     ],
     "a": 2,
-    "ar": "سوستة"
+    "ar": "سحّاب"
    },
    {
-    "q": "الحرف الناقص في كلمة دجاجة إيه؟",
+    "q": "ما الحرف الناقص في كلمة «دجاجة»؟",
     "emoji": "🐔",
     "speak": "hen",
     "word": "h _ n",
@@ -245,7 +245,7 @@ const MISSIONS = [
     "ar": "دجاجة"
    },
    {
-    "q": "الحرف الناقص في كلمة عشرة إيه؟",
+    "q": "ما الحرف الناقص في كلمة «عشرة»؟",
     "emoji": "🔟",
     "speak": "ten",
     "word": "t _ n",
@@ -263,7 +263,7 @@ const MISSIONS = [
   "tag": "المستوى المتوسط ⭐⭐ — جملتي الجميلة 💬",
   "rounds": [
    {
-    "q": "أي جملة مكتوبة صح؟",
+    "q": "أي جملة مكتوبة بصورة صحيحة؟",
     "emoji": "✍️",
     "speak": "This is my pencil case.",
     "opts": [
@@ -275,7 +275,7 @@ const MISSIONS = [
     "ar": "هذه مقلمتي"
    },
    {
-    "q": "رتب الكلمات: bag / my / is / This",
+    "q": "رتّب الكلمات: bag / my / is / This",
     "emoji": "🎒",
     "speak": "This is my bag.",
     "opts": [
@@ -284,7 +284,7 @@ const MISSIONS = [
      "my This bag is"
     ],
     "a": 1,
-    "ar": "هذه شنطتي"
+    "ar": "هذه حقيبتي"
    },
    {
     "q": "الحرف الناقص: p _ n",
@@ -299,7 +299,7 @@ const MISSIONS = [
     "ar": "قلم جاف"
    },
    {
-    "q": "سلة بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «سلة» بالإنجليزية يا بطل؟",
     "emoji": "🗑️",
     "speak": "Put it in the bin.",
     "opts": [
@@ -316,7 +316,7 @@ const MISSIONS = [
   "tag": "مستوى التحدي ⭐⭐⭐ — صوتا e و i 🏆",
   "rounds": [
    {
-    "q": "صوتا e و i — دجاجة بالإنجليزي إيه؟",
+    "q": "صوتا e و i — كيف نقول «دجاجة» بالإنجليزية؟",
     "emoji": "🐔",
     "speak": "The hen is red.",
     "opts": [
@@ -328,7 +328,7 @@ const MISSIONS = [
     "ar": "دجاجة"
    },
    {
-    "q": "صوتا e و i — عشرة بالإنجليزي إيه؟",
+    "q": "صوتا e و i — كيف نقول «عشرة» بالإنجليزية؟",
     "emoji": "🔟",
     "speak": "Ten, nine, eight!",
     "opts": [
@@ -340,7 +340,7 @@ const MISSIONS = [
     "ar": "عشرة"
    },
    {
-    "q": "صوتا e و i — سلة بالإنجليزي إيه؟",
+    "q": "صوتا e و i — كيف نقول «سلة» بالإنجليزية؟",
     "emoji": "🗑️",
     "speak": "Put it in the bin.",
     "opts": [
@@ -352,7 +352,7 @@ const MISSIONS = [
     "ar": "سلة"
    },
    {
-    "q": "صوتا e و i — سوستة بالإنجليزي إيه؟",
+    "q": "صوتا e و i — كيف نقول «سحّاب» بالإنجليزية؟",
     "emoji": "🤐",
     "speak": "Zip it up!",
     "opts": [
@@ -361,10 +361,10 @@ const MISSIONS = [
      "zip"
     ],
     "a": 2,
-    "ar": "سوستة"
+    "ar": "سحّاب"
    },
    {
-    "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+    "q": "رتّب الحروف واختر الكلمة الصحيحة يا بطل!",
     "emoji": "🗑️",
     "speak": "This is a bin.",
     "word": "n/i/b",
@@ -379,7 +379,7 @@ const MISSIONS = [
   ]
  }
 ];
-const PRAISE = ["🎉 برافو يا بطل!","🌟 Great job!","🏆 ممتاز يا نجم!","🎊 Excellent!","💪 أحسنت يا بطل!","⭐ Wonderful!","🥳 رائع جدًا!","👏 Well done!"];
+const PRAISE = ["🎉 أحسنت يا بطل!","🌟 Great job!","🏆 ممتاز يا نجم!","🎊 Excellent!","💪 أحسنت يا بطل!","⭐ Wonderful!","🥳 رائع جدًا!","👏 Well done!"];
 let mission=0, round=0, points=0, stars=0, wrongs=0, locked=false, praiseIdx=0;
 
 // ===== الصوت: احتفال وتصفيق بـ WebAudio =====
@@ -491,13 +491,13 @@ function answer(i,btn){
     locked=true; btn.classList.add("right");
     celebrate(false); addPoints(10);
     fb.className="feedback good";
-    fb.innerHTML="✅ صح يا بطل! <span class='en'>"+r.opts[r.a]+"</span> = "+r.ar;
+    fb.innerHTML="✅ إجابة صحيحة يا بطل! <span class='en'>"+r.opts[r.a]+"</span> = "+r.ar;
     if(r.speak) setTimeout(()=>speak(r.speak),650);
     document.getElementById("nextBtn").classList.remove("hidden");
   }else{
     wrongs++; btn.classList.add("wrong"); trySound();
     fb.className="feedback try";
-    fb.textContent=wrongs>=2?"💪 قربت يا بطل! بص على الاختيار اللي بيبرق وحاول تاني":"💪 حاول مرة أخرى يا بطل، أنت تقدر!";
+    fb.textContent=wrongs>=2?"💪 اقتربت يا بطل! انظر إلى الاختيار الذي يلمع وحاول مرة أخرى":"💪 حاول مرة أخرى يا بطل، أنت تستطيع!";
     if(wrongs>=2) document.querySelectorAll(".opt")[r.a].classList.add("hint");
     setTimeout(()=>btn.classList.remove("wrong"),700);
   }
@@ -512,7 +512,7 @@ function nextRound(){
     setTimeout(drawRound,900);
   }else{
     show("screen-win"); drawProgress();
-    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت الـ 4 مهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
+    document.getElementById("winText").innerHTML="🏆 أحسنت يا بطل الإنجليزية!<br>أنهيت المهمات الأربع كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
     celebrate(true); setTimeout(()=>celebrate(true),1400);
     speak("Great job! You are a star!");
   }

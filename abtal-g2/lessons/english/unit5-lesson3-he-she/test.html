@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>📝 اختبار أوضتي المفضلة — Unit 5 · Lesson 3: My Favorite Room</title>
+<title>📝 اختبار غرفتي المفضلة — Unit 5 · Lesson 3: My Favorite Room</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -61,7 +61,7 @@
 <div id="praise" class="hidden"><span id="praiseText"></span></div>
 <div class="wrap">
   <header>
-    <div>📝 اختبار أوضتي المفضلة</div>
+    <div>📝 اختبار غرفتي المفضلة</div>
     <div>⭐ <span class="en">Unit 5 · Lesson 3</span></div>
   </header>
   <h1><span class="en">My Favorite Room</span></h1>
@@ -69,7 +69,7 @@
 
   <section class="card" id="screen-start">
     <div class="bigEmoji" style="font-size:58px">⭐📝⭐</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 12 سؤالًا عن أوضتي المفضلة، من السهل للمتوسط للتحدي.<br>اختار إجابة لكل سؤال، ولما تخلص دوس «سلّم الاختبار»<br>وهنحتفل بيك ونراجع مع بعض! 🎉</p>
+    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 12 سؤالًا في درس «غرفتي المفضلة»، من السهل إلى المتوسط إلى التحدي.<br>اختر إجابة لكل سؤال، وعندما تنتهي اضغط «سلّم الاختبار»<br>وسنحتفل بك ونراجع معًا! 🎉</p>
     <button class="bigbtn" onclick="startTest()">ابدأ الاختبار ▶</button>
   </section>
 
@@ -85,7 +85,7 @@
     <p class="mission" id="resultText"></p>
     <div class="scoreBig" id="scoreBig"></div>
     <div class="scoreStars" id="scoreStars"></div>
-    <button class="bigbtn blue" onclick="showReview()">شوف المراجعة 👀</button>
+    <button class="bigbtn blue" onclick="showReview()">شاهد المراجعة 👀</button>
     <button class="bigbtn" onclick="location.reload()">حل الاختبار مرة أخرى 🔁</button>
   </section>
 
@@ -101,7 +101,7 @@ const QUESTIONS = [
   "level": "سهل ⭐",
   "idea": "مفردة سرير",
   "emoji": "🛏️",
-  "q": "سرير بالإنجليزي إيه يا بطل؟",
+  "q": "كيف نقول «سرير» بالإنجليزية يا بطل؟",
   "opts": [
    "lamp",
    "bed",
@@ -109,13 +109,13 @@ const QUESTIONS = [
   ],
   "a": 1,
   "speak": "There is a bed in my room.",
-  "why": "🛏️ سرير بالإنجليزي <b class='en'>bed</b>."
+  "why": "🛏️ «سرير» بالإنجليزية <b class='en'>bed</b>."
  },
  {
   "level": "سهل ⭐",
   "idea": "مفردة مصباح",
   "emoji": "💡",
-  "q": "مصباح بالإنجليزي إيه يا بطل؟",
+  "q": "كيف نقول «مصباح» بالإنجليزية يا بطل؟",
   "opts": [
    "lamp",
    "door",
@@ -123,13 +123,13 @@ const QUESTIONS = [
   ],
   "a": 0,
   "speak": "The lamp is on the table.",
-  "why": "💡 مصباح بالإنجليزي <b class='en'>lamp</b>."
+  "why": "💡 «مصباح» بالإنجليزية <b class='en'>lamp</b>."
  },
  {
   "level": "سهل ⭐",
   "idea": "مفردة باب",
   "emoji": "🚪",
-  "q": "باب بالإنجليزي إيه يا بطل؟",
+  "q": "كيف نقول «باب» بالإنجليزية يا بطل؟",
   "opts": [
    "mother",
    "brother",
@@ -137,13 +137,13 @@ const QUESTIONS = [
   ],
   "a": 2,
   "speak": "There is a door.",
-  "why": "🚪 باب بالإنجليزي <b class='en'>door</b>."
+  "why": "🚪 «باب» بالإنجليزية <b class='en'>door</b>."
  },
  {
   "level": "سهل ⭐",
   "idea": "معنى table",
   "emoji": "🪑",
-  "q": "كلمة <span class='en'>table</span> معناها إيه؟",
+  "q": "ما معنى كلمة <span class='en'>table</span>؟",
   "opts": [
    "طاولة",
    "باب",
@@ -185,7 +185,7 @@ const QUESTIONS = [
   "level": "متوسط ⭐⭐",
   "idea": "تركيب",
   "emoji": "💡",
-  "q": "«بجانب» بالإنجليزي إيه؟",
+  "q": "كيف نقول «بجانب» بالإنجليزية؟",
   "opts": [
    "under",
    "on",
@@ -211,9 +211,9 @@ const QUESTIONS = [
  },
  {
   "level": "تحدٍّ ⭐⭐⭐",
-  "idea": "صوت th في العيلة",
+  "idea": "صوت th في العائلة",
   "emoji": "👩",
-  "q": "صوت th في العيلة — أم بالإنجليزي إيه؟",
+  "q": "صوت th في العائلة — كيف نقول «أم» بالإنجليزية؟",
   "opts": [
    "mother",
    "window",
@@ -221,13 +221,13 @@ const QUESTIONS = [
   ],
   "a": 0,
   "speak": "This is my mother.",
-  "why": "👩 أم بالإنجليزي <b class='en'>mother</b>."
+  "why": "👩 «أم» بالإنجليزية <b class='en'>mother</b>."
  },
  {
   "level": "تحدٍّ ⭐⭐⭐",
-  "idea": "صوت th في العيلة",
+  "idea": "صوت th في العائلة",
   "emoji": "👨",
-  "q": "صوت th في العيلة — أب بالإنجليزي إيه؟",
+  "q": "صوت th في العائلة — كيف نقول «أب» بالإنجليزية؟",
   "opts": [
    "door",
    "father",
@@ -235,13 +235,13 @@ const QUESTIONS = [
   ],
   "a": 1,
   "speak": "This is my father.",
-  "why": "👨 أب بالإنجليزي <b class='en'>father</b>."
+  "why": "👨 «أب» بالإنجليزية <b class='en'>father</b>."
  },
  {
   "level": "تحدٍّ ⭐⭐⭐",
   "idea": "حرف ناقص",
   "emoji": "👦",
-  "q": "الحرف الناقص في كلمة أخ إيه؟",
+  "q": "ما الحرف الناقص في كلمة «أخ»؟",
   "word": "br _ ther",
   "opts": [
    "i",
@@ -256,7 +256,7 @@ const QUESTIONS = [
   "level": "تحدٍّ ⭐⭐⭐",
   "idea": "ترتيب حروف",
   "emoji": "👉",
-  "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+  "q": "رتّب الحروف واختر الكلمة الصحيحة يا بطل!",
   "word": "t/a/h/t",
   "opts": [
    "table",
@@ -362,12 +362,12 @@ function pick(qi,oi){
 }
 function updateCount(){
   const n=answers.filter(a=>a>=0).length;
-  document.getElementById("answeredCount").textContent="جاوبت على "+n+" من "+QUESTIONS.length+" أسئلة يا بطل 💪";
+  document.getElementById("answeredCount").textContent="أجبت عن "+n+" من "+QUESTIONS.length+" أسئلة يا بطل 💪";
 }
 function submitTest(){
   const missing=answers.findIndex(a=>a<0);
   if(missing>=0){
-    document.getElementById("answeredCount").textContent="لسه في سؤال من غير إجابة يا بطل! بص على السؤال "+(missing+1)+" 👀";
+    document.getElementById("answeredCount").textContent="ما زال هناك سؤال من دون إجابة يا بطل! انظر إلى السؤال "+(missing+1)+" 👀";
     document.getElementById("q"+missing).scrollIntoView({behavior:"smooth",block:"center"});
     return;
   }
@@ -377,9 +377,9 @@ function submitTest(){
   document.getElementById("submitBox").classList.add("hidden");
   const res=document.getElementById("screen-result"); res.classList.remove("hidden");
   const praise = score===QUESTIONS.length ? "🌟 عبقري يا بطل! علامة كاملة!" :
-                 score>=Math.ceil(QUESTIONS.length*0.8)  ? "🏆 ممتاز يا نجم الإنجليزي!" :
-                 score>=Math.ceil(QUESTIONS.length*0.6)  ? "🎉 برافو يا بطل! شغل جميل!" :
-                             "💪 برافو إنك كملت يا بطل! المراجعة هتخليك أقوى!";
+                 score>=Math.ceil(QUESTIONS.length*0.8)  ? "🏆 ممتاز يا نجم الإنجليزية!" :
+                 score>=Math.ceil(QUESTIONS.length*0.6)  ? "🎉 أحسنت يا بطل! عمل جميل!" :
+                             "💪 أحسنت لأنك أكملت يا بطل! المراجعة ستجعلك أقوى!";
   document.getElementById("resultText").textContent=praise;
   document.getElementById("scoreBig").innerHTML="<span class='en'>"+score+" / "+QUESTIONS.length+"</span>";
   const stars = score===10?5 : score>=Math.ceil(QUESTIONS.length*0.8)?4 : score>=Math.ceil(QUESTIONS.length*0.6)?3 : score>=4?2 : 1;
@@ -414,7 +414,7 @@ function showReview(){
            +(oi===q.a?" ✅":oi===answers[qi]?" ❌":"")+"</button>";
     });
     html+="</div>";
-    html+="<div class='explain "+(ok?"good":"bad")+"'>"+(ok?"🎉 صح يا بطل! ":"💪 قربت يا بطل! ")+q.why+"</div>";
+    html+="<div class='explain "+(ok?"good":"bad")+"'>"+(ok?"🎉 إجابة صحيحة يا بطل! ":"💪 اقتربت يا بطل! ")+q.why+"</div>";
     card.innerHTML=html; box.appendChild(card);
   });
   // احتفال صغير عند كل سؤال صحيح في المراجعة عند ظهوره على الشاشة

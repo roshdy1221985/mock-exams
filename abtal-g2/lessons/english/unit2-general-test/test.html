@@ -69,7 +69,7 @@
 
   <section class="card" id="screen-start">
     <div class="bigEmoji" style="font-size:58px">🎨📝⭐</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار العام 15 سؤالًا عن وحدة الألوان والأشكال والأعداد كلها، من السهل للمتوسط للتحدي.<br>اختار إجابة لكل سؤال، ولما تخلص دوس «سلّم الاختبار»<br>وهنحتفل بيك ونراجع مع بعض! 🎉</p>
+    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار العام 15 سؤالًا في وحدة «الألوان والأشكال والأعداد» كلها، من السهل إلى المتوسط إلى التحدي.<br>اختر إجابة لكل سؤال، وعندما تنتهي اضغط «سلّم الاختبار»<br>وسنحتفل بك ونراجع معًا! 🎉</p>
     <button class="bigbtn" onclick="startTest()">ابدأ الاختبار ▶</button>
   </section>
 
@@ -85,7 +85,7 @@
     <p class="mission" id="resultText"></p>
     <div class="scoreBig" id="scoreBig"></div>
     <div class="scoreStars" id="scoreStars"></div>
-    <button class="bigbtn blue" onclick="showReview()">شوف المراجعة 👀</button>
+    <button class="bigbtn blue" onclick="showReview()">شاهد المراجعة 👀</button>
     <button class="bigbtn" onclick="location.reload()">حل الاختبار مرة أخرى 🔁</button>
   </section>
 
@@ -101,7 +101,7 @@ const QUESTIONS = [
   "level": "سهل ⭐",
   "idea": "مفردة أحمر",
   "emoji": "🔴",
-  "q": "أحمر بالإنجليزي إيه يا بطل؟",
+  "q": "كيف نقول «أحمر» بالإنجليزية يا بطل؟",
   "opts": [
    "green",
    "red",
@@ -109,13 +109,13 @@ const QUESTIONS = [
   ],
   "a": 1,
   "speak": "This is red.",
-  "why": "🔴 أحمر بالإنجليزي <b class='en'>red</b>."
+  "why": "🔴 «أحمر» بالإنجليزية <b class='en'>red</b>."
  },
  {
   "level": "سهل ⭐",
   "idea": "مفردة أخضر",
   "emoji": "🟢",
-  "q": "أخضر بالإنجليزي إيه يا بطل؟",
+  "q": "كيف نقول «أخضر» بالإنجليزية يا بطل؟",
   "opts": [
    "green",
    "circle",
@@ -123,13 +123,13 @@ const QUESTIONS = [
   ],
   "a": 0,
   "speak": "This is green.",
-  "why": "🟢 أخضر بالإنجليزي <b class='en'>green</b>."
+  "why": "🟢 «أخضر» بالإنجليزية <b class='en'>green</b>."
  },
  {
   "level": "سهل ⭐",
   "idea": "مفردة مثلث",
   "emoji": "🔺",
-  "q": "مثلث بالإنجليزي إيه يا بطل؟",
+  "q": "كيف نقول «مثلث» بالإنجليزية يا بطل؟",
   "opts": [
    "circle",
    "triangle",
@@ -137,13 +137,13 @@ const QUESTIONS = [
   ],
   "a": 1,
   "speak": "I see a green triangle.",
-  "why": "🔺 مثلث بالإنجليزي <b class='en'>triangle</b>."
+  "why": "🔺 «مثلث» بالإنجليزية <b class='en'>triangle</b>."
  },
  {
   "level": "سهل ⭐",
   "idea": "مفردة دائرة",
   "emoji": "⭕",
-  "q": "دائرة بالإنجليزي إيه يا بطل؟",
+  "q": "كيف نقول «دائرة» بالإنجليزية يا بطل؟",
   "opts": [
    "circle",
    "orange",
@@ -151,13 +151,13 @@ const QUESTIONS = [
   ],
   "a": 0,
   "speak": "I see a red circle.",
-  "why": "⭕ دائرة بالإنجليزي <b class='en'>circle</b>."
+  "why": "⭕ «دائرة» بالإنجليزية <b class='en'>circle</b>."
  },
  {
   "level": "سهل ⭐",
   "idea": "مفردة واحد",
   "emoji": "1️⃣",
-  "q": "واحد بالإنجليزي إيه يا بطل؟",
+  "q": "كيف نقول «واحد» بالإنجليزية يا بطل؟",
   "opts": [
    "three",
    "one",
@@ -165,13 +165,13 @@ const QUESTIONS = [
   ],
   "a": 1,
   "speak": "I have one book.",
-  "why": "1️⃣ واحد بالإنجليزي <b class='en'>one</b>."
+  "why": "1️⃣ «واحد» بالإنجليزية <b class='en'>one</b>."
  },
  {
   "level": "سهل ⭐",
   "idea": "مفردة ثلاثة",
   "emoji": "3️⃣",
-  "q": "ثلاثة بالإنجليزي إيه يا بطل؟",
+  "q": "كيف نقول «ثلاثة» بالإنجليزية يا بطل؟",
   "opts": [
    "three",
    "five",
@@ -179,13 +179,13 @@ const QUESTIONS = [
   ],
   "a": 0,
   "speak": "I have three pencils.",
-  "why": "3️⃣ ثلاثة بالإنجليزي <b class='en'>three</b>."
+  "why": "3️⃣ «ثلاثة» بالإنجليزية <b class='en'>three</b>."
  },
  {
   "level": "سهل ⭐",
   "idea": "مفردة عشرة",
   "emoji": "🔟",
-  "q": "عشرة بالإنجليزي إيه يا بطل؟",
+  "q": "كيف نقول «عشرة» بالإنجليزية يا بطل؟",
   "opts": [
    "thirty",
    "ten",
@@ -193,13 +193,13 @@ const QUESTIONS = [
   ],
   "a": 1,
   "speak": "Ten pencils.",
-  "why": "🔟 عشرة بالإنجليزي <b class='en'>ten</b>."
+  "why": "🔟 «عشرة» بالإنجليزية <b class='en'>ten</b>."
  },
  {
   "level": "سهل ⭐",
   "idea": "مفردة ثلاثون",
   "emoji": "3️⃣",
-  "q": "ثلاثون بالإنجليزي إيه يا بطل؟",
+  "q": "كيف نقول «ثلاثون» بالإنجليزية يا بطل؟",
   "opts": [
    "thirty",
    "one hundred",
@@ -207,13 +207,13 @@ const QUESTIONS = [
   ],
   "a": 0,
   "speak": "Thirty books.",
-  "why": "3️⃣ ثلاثون بالإنجليزي <b class='en'>thirty</b>."
+  "why": "3️⃣ «ثلاثون» بالإنجليزية <b class='en'>thirty</b>."
  },
  {
   "level": "متوسط ⭐⭐",
   "idea": "تركيب",
   "emoji": "🔺",
-  "q": "المثلث بالإنجليزي إيه؟",
+  "q": "كيف نقول «مثلث» بالإنجليزية؟",
   "opts": [
    "triangle",
    "circle",
@@ -227,7 +227,7 @@ const QUESTIONS = [
   "level": "متوسط ⭐⭐",
   "idea": "تركيب",
   "emoji": "❓",
-  "q": "نسأل عن الشكل إزاي؟",
+  "q": "كيف نسأل عن الشكل؟",
   "opts": [
    "What shape is this?",
    "What color is this?",
@@ -241,7 +241,7 @@ const QUESTIONS = [
   "level": "متوسط ⭐⭐",
   "idea": "تركيب",
   "emoji": "❓",
-  "q": "نسأل عن العدد إزاي؟",
+  "q": "كيف نسأل عن العدد؟",
   "opts": [
    "How many pencils do you have?",
    "What color is this?",
@@ -255,7 +255,7 @@ const QUESTIONS = [
   "level": "متوسط ⭐⭐",
   "idea": "تركيب",
   "emoji": "🪑",
-  "q": "«يوجد أربعة كراسي» بالإنجليزي؟",
+  "q": "«يوجد أربعة كراسي» بالإنجليزية؟",
   "opts": [
    "There are four chairs.",
    "There is four chairs.",
@@ -267,9 +267,9 @@ const QUESTIONS = [
  },
  {
   "level": "تحدٍّ ⭐⭐⭐",
-  "idea": "ألوان أكتر",
+  "idea": "ألوان أكثر",
   "emoji": "🟡",
-  "q": "ألوان أكتر — أصفر بالإنجليزي إيه؟",
+  "q": "ألوان أكثر — كيف نقول «أصفر» بالإنجليزية؟",
   "opts": [
    "yellow",
    "orange",
@@ -277,13 +277,13 @@ const QUESTIONS = [
   ],
   "a": 0,
   "speak": "This is yellow.",
-  "why": "🟡 أصفر بالإنجليزي <b class='en'>yellow</b>."
+  "why": "🟡 «أصفر» بالإنجليزية <b class='en'>yellow</b>."
  },
  {
   "level": "تحدٍّ ⭐⭐⭐",
   "idea": "صوتا o و u",
   "emoji": "🐶",
-  "q": "صوتا o و u — كلب بالإنجليزي إيه؟",
+  "q": "صوتا o و u — كيف نقول «كلب» بالإنجليزية؟",
   "opts": [
    "dog",
    "yellow",
@@ -291,13 +291,13 @@ const QUESTIONS = [
   ],
   "a": 0,
   "speak": "This is a dog.",
-  "why": "🐶 كلب بالإنجليزي <b class='en'>dog</b>."
+  "why": "🐶 «كلب» بالإنجليزية <b class='en'>dog</b>."
  },
  {
   "level": "تحدٍّ ⭐⭐⭐",
-  "idea": "أعداد أكتر",
+  "idea": "أعداد أكثر",
   "emoji": "6️⃣",
-  "q": "أعداد أكتر — ستة بالإنجليزي إيه؟",
+  "q": "أعداد أكثر — كيف نقول «ستة» بالإنجليزية؟",
   "opts": [
    "six",
    "four",
@@ -305,7 +305,7 @@ const QUESTIONS = [
   ],
   "a": 0,
   "speak": "I see six bags.",
-  "why": "6️⃣ ستة بالإنجليزي <b class='en'>six</b>."
+  "why": "6️⃣ «ستة» بالإنجليزية <b class='en'>six</b>."
  }
 ];
 const LETTERS=["A","B","C"];
@@ -402,12 +402,12 @@ function pick(qi,oi){
 }
 function updateCount(){
   const n=answers.filter(a=>a>=0).length;
-  document.getElementById("answeredCount").textContent="جاوبت على "+n+" من "+QUESTIONS.length+" أسئلة يا بطل 💪";
+  document.getElementById("answeredCount").textContent="أجبت عن "+n+" من "+QUESTIONS.length+" أسئلة يا بطل 💪";
 }
 function submitTest(){
   const missing=answers.findIndex(a=>a<0);
   if(missing>=0){
-    document.getElementById("answeredCount").textContent="لسه في سؤال من غير إجابة يا بطل! بص على السؤال "+(missing+1)+" 👀";
+    document.getElementById("answeredCount").textContent="ما زال هناك سؤال من دون إجابة يا بطل! انظر إلى السؤال "+(missing+1)+" 👀";
     document.getElementById("q"+missing).scrollIntoView({behavior:"smooth",block:"center"});
     return;
   }
@@ -417,9 +417,9 @@ function submitTest(){
   document.getElementById("submitBox").classList.add("hidden");
   const res=document.getElementById("screen-result"); res.classList.remove("hidden");
   const praise = score===QUESTIONS.length ? "🌟 عبقري يا بطل! علامة كاملة!" :
-                 score>=Math.ceil(QUESTIONS.length*0.8)  ? "🏆 ممتاز يا نجم الإنجليزي!" :
-                 score>=Math.ceil(QUESTIONS.length*0.6)  ? "🎉 برافو يا بطل! شغل جميل!" :
-                             "💪 برافو إنك كملت يا بطل! المراجعة هتخليك أقوى!";
+                 score>=Math.ceil(QUESTIONS.length*0.8)  ? "🏆 ممتاز يا نجم الإنجليزية!" :
+                 score>=Math.ceil(QUESTIONS.length*0.6)  ? "🎉 أحسنت يا بطل! عمل جميل!" :
+                             "💪 أحسنت لأنك أكملت يا بطل! المراجعة ستجعلك أقوى!";
   document.getElementById("resultText").textContent=praise;
   document.getElementById("scoreBig").innerHTML="<span class='en'>"+score+" / "+QUESTIONS.length+"</span>";
   const stars = score===10?5 : score>=Math.ceil(QUESTIONS.length*0.8)?4 : score>=Math.ceil(QUESTIONS.length*0.6)?3 : score>=4?2 : 1;
@@ -454,7 +454,7 @@ function showReview(){
            +(oi===q.a?" ✅":oi===answers[qi]?" ❌":"")+"</button>";
     });
     html+="</div>";
-    html+="<div class='explain "+(ok?"good":"bad")+"'>"+(ok?"🎉 صح يا بطل! ":"💪 قربت يا بطل! ")+q.why+"</div>";
+    html+="<div class='explain "+(ok?"good":"bad")+"'>"+(ok?"🎉 إجابة صحيحة يا بطل! ":"💪 اقتربت يا بطل! ")+q.why+"</div>";
     card.innerHTML=html; box.appendChild(card);
   });
   // احتفال صغير عند كل سؤال صحيح في المراجعة عند ظهوره على الشاشة

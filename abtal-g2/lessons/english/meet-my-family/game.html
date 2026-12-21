@@ -72,7 +72,7 @@
 
   <section class="card" id="screen-start">
     <div class="bigEmoji" style="font-size:58px">👋⭐🎉</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>أهلًا يا بطل! أول يوم في الفصل، يلا نتعلم نحيي بعض ونعرف نفسنا بالإنجليزي!<br>هنلعب من السهل للمتوسط للتحدي، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <p class="mission">أهلًا يا بطل! 🌟<br>أول يوم في الفصل، هيا نتعلم أن نحيّي بعضنا بعضًا وأن نعرّف بأنفسنا بالإنجليزية!<br>سنلعب من السهل إلى المتوسط إلى التحدي، وكل إجابة صحيحة لها احتفال كبير! 🎉</p>
     <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
   </section>
 
@@ -103,7 +103,7 @@ const MISSIONS = [
   "tag": "المستوى السهل ⭐ — كلماتي الجديدة 👋",
   "rounds": [
    {
-    "q": "مرحبًا بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «مرحبًا» بالإنجليزية يا بطل؟",
     "emoji": "👋",
     "speak": "Hello!",
     "opts": [
@@ -115,7 +115,7 @@ const MISSIONS = [
     "ar": "مرحبًا"
    },
    {
-    "q": "صباح الخير بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «صباح الخير» بالإنجليزية يا بطل؟",
     "emoji": "🌅",
     "speak": "Good morning!",
     "opts": [
@@ -127,7 +127,7 @@ const MISSIONS = [
     "ar": "صباح الخير"
    },
    {
-    "q": "معلمة بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «معلمة» بالإنجليزية يا بطل؟",
     "emoji": "👩‍🏫",
     "speak": "This is my teacher.",
     "opts": [
@@ -139,7 +139,7 @@ const MISSIONS = [
     "ar": "معلمة"
    },
    {
-    "q": "طالب بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «طالب» بالإنجليزية يا بطل؟",
     "emoji": "🧒",
     "speak": "I am a student.",
     "opts": [
@@ -151,7 +151,7 @@ const MISSIONS = [
     "ar": "طالب"
    },
    {
-    "q": "كرسي بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «كرسي» بالإنجليزية يا بطل؟",
     "emoji": "🪑",
     "speak": "This is a chair.",
     "opts": [
@@ -163,7 +163,7 @@ const MISSIONS = [
     "ar": "كرسي"
    },
    {
-    "q": "مكتب بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «مكتب» بالإنجليزية يا بطل؟",
     "emoji": "🗄️",
     "speak": "That is a desk.",
     "opts": [
@@ -180,7 +180,7 @@ const MISSIONS = [
   "tag": "المستوى السهل ⭐ — كلمة ومعنى وحرف ناقص 🔤",
   "rounds": [
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "q": "ما معنى هذه الكلمة يا بطل؟",
     "emoji": "👋",
     "speak": "Hello!",
     "word": "hello",
@@ -193,20 +193,20 @@ const MISSIONS = [
     "ar": "مرحبًا"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "q": "ما معنى هذه الكلمة يا بطل؟",
     "emoji": "🌅",
     "speak": "Good morning!",
     "word": "good morning",
     "opts": [
      "صباح الخير",
      "كرسي",
-     "مع السلامة"
+     "إلى اللقاء"
     ],
     "a": 0,
     "ar": "صباح الخير"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "q": "ما معنى هذه الكلمة يا بطل؟",
     "emoji": "👩‍🏫",
     "speak": "This is my teacher.",
     "word": "teacher",
@@ -219,20 +219,20 @@ const MISSIONS = [
     "ar": "معلمة"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "q": "ما معنى هذه الكلمة يا بطل؟",
     "emoji": "🧒",
     "speak": "I am a student.",
     "word": "student",
     "opts": [
-     "مع السلامة",
-     "نهارك سعيد",
+     "إلى اللقاء",
+     "طاب يومك",
      "طالب"
     ],
     "a": 2,
     "ar": "طالب"
    },
    {
-    "q": "الحرف الناقص في كلمة مع السلامة إيه؟",
+    "q": "ما الحرف الناقص في كلمة «إلى اللقاء»؟",
     "emoji": "👋",
     "speak": "goodbye",
     "word": "g _ odbye",
@@ -242,10 +242,10 @@ const MISSIONS = [
      "u"
     ],
     "a": 1,
-    "ar": "مع السلامة"
+    "ar": "إلى اللقاء"
    },
    {
-    "q": "الحرف الناقص في كلمة شكرًا إيه؟",
+    "q": "ما الحرف الناقص في كلمة «شكرًا»؟",
     "emoji": "🙏",
     "speak": "thank you",
     "word": "th _ nk",
@@ -263,7 +263,7 @@ const MISSIONS = [
   "tag": "المستوى المتوسط ⭐⭐ — جملتي الجميلة 💬",
   "rounds": [
    {
-    "q": "نسأل عن الاسم إزاي؟",
+    "q": "كيف نسأل عن الاسم؟",
     "emoji": "🙋",
     "speak": "What is your name?",
     "opts": [
@@ -275,7 +275,7 @@ const MISSIONS = [
     "ar": "ما اسمك؟"
    },
    {
-    "q": "نقول «اسمي» إزاي؟",
+    "q": "كيف نقول «اسمي»؟",
     "emoji": "😊",
     "speak": "My name is...",
     "opts": [
@@ -287,7 +287,7 @@ const MISSIONS = [
     "ar": "اسمي..."
    },
    {
-    "q": "نستأذن نقعد إزاي؟",
+    "q": "كيف نستأذن في الجلوس؟",
     "emoji": "🪑",
     "speak": "May I sit down?",
     "opts": [
@@ -299,7 +299,7 @@ const MISSIONS = [
     "ar": "هل يمكنني الجلوس؟"
    },
    {
-    "q": "نهارك سعيد بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «طاب يومك» بالإنجليزية يا بطل؟",
     "emoji": "🌆",
     "speak": "Good afternoon!",
     "opts": [
@@ -308,7 +308,7 @@ const MISSIONS = [
      "desk"
     ],
     "a": 0,
-    "ar": "نهارك سعيد"
+    "ar": "طاب يومك"
    }
   ]
  },
@@ -316,7 +316,7 @@ const MISSIONS = [
   "tag": "مستوى التحدي ⭐⭐⭐ — كلمات التحية 🏆",
   "rounds": [
    {
-    "q": "كلمات التحية — مع السلامة بالإنجليزي إيه؟",
+    "q": "كلمات التحية — كيف نقول «إلى اللقاء» بالإنجليزية؟",
     "emoji": "👋",
     "speak": "Goodbye!",
     "opts": [
@@ -325,10 +325,10 @@ const MISSIONS = [
      "goodbye"
     ],
     "a": 2,
-    "ar": "مع السلامة"
+    "ar": "إلى اللقاء"
    },
    {
-    "q": "كلمات التحية — شكرًا بالإنجليزي إيه؟",
+    "q": "كلمات التحية — كيف نقول «شكرًا» بالإنجليزية؟",
     "emoji": "🙏",
     "speak": "Thank you!",
     "opts": [
@@ -340,7 +340,7 @@ const MISSIONS = [
     "ar": "شكرًا"
    },
    {
-    "q": "كلمات التحية — نهارك سعيد بالإنجليزي إيه؟",
+    "q": "كلمات التحية — كيف نقول «طاب يومك» بالإنجليزية؟",
     "emoji": "🌆",
     "speak": "Good afternoon!",
     "opts": [
@@ -349,10 +349,10 @@ const MISSIONS = [
      "goodbye"
     ],
     "a": 1,
-    "ar": "نهارك سعيد"
+    "ar": "طاب يومك"
    },
    {
-    "q": "كلمات التحية — أنا سعيد بالإنجليزي إيه؟",
+    "q": "كلمات التحية — كيف نقول «أنا سعيد» بالإنجليزية؟",
     "emoji": "😀",
     "speak": "I am happy.",
     "opts": [
@@ -364,7 +364,7 @@ const MISSIONS = [
     "ar": "أنا سعيد"
    },
    {
-    "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+    "q": "رتّب الحروف واختر الكلمة الصحيحة يا بطل!",
     "emoji": "🪑",
     "speak": "This is a chair.",
     "word": "r/i/a/h/c",
@@ -379,7 +379,7 @@ const MISSIONS = [
   ]
  }
 ];
-const PRAISE = ["🎉 برافو يا بطل!","🌟 Great job!","🏆 ممتاز يا نجم!","🎊 Excellent!","💪 أحسنت يا بطل!","⭐ Wonderful!","🥳 رائع جدًا!","👏 Well done!"];
+const PRAISE = ["🎉 أحسنت يا بطل!","🌟 Great job!","🏆 ممتاز يا نجم!","🎊 Excellent!","💪 أحسنت يا بطل!","⭐ Wonderful!","🥳 رائع جدًا!","👏 Well done!"];
 let mission=0, round=0, points=0, stars=0, wrongs=0, locked=false, praiseIdx=0;
 
 // ===== الصوت: احتفال وتصفيق بـ WebAudio =====
@@ -491,13 +491,13 @@ function answer(i,btn){
     locked=true; btn.classList.add("right");
     celebrate(false); addPoints(10);
     fb.className="feedback good";
-    fb.innerHTML="✅ صح يا بطل! <span class='en'>"+r.opts[r.a]+"</span> = "+r.ar;
+    fb.innerHTML="✅ إجابة صحيحة يا بطل! <span class='en'>"+r.opts[r.a]+"</span> = "+r.ar;
     if(r.speak) setTimeout(()=>speak(r.speak),650);
     document.getElementById("nextBtn").classList.remove("hidden");
   }else{
     wrongs++; btn.classList.add("wrong"); trySound();
     fb.className="feedback try";
-    fb.textContent=wrongs>=2?"💪 قربت يا بطل! بص على الاختيار اللي بيبرق وحاول تاني":"💪 حاول مرة أخرى يا بطل، أنت تقدر!";
+    fb.textContent=wrongs>=2?"💪 اقتربت يا بطل! انظر إلى الاختيار الذي يلمع وحاول مرة أخرى":"💪 حاول مرة أخرى يا بطل، أنت تستطيع!";
     if(wrongs>=2) document.querySelectorAll(".opt")[r.a].classList.add("hint");
     setTimeout(()=>btn.classList.remove("wrong"),700);
   }
@@ -512,7 +512,7 @@ function nextRound(){
     setTimeout(drawRound,900);
   }else{
     show("screen-win"); drawProgress();
-    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت الـ 4 مهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
+    document.getElementById("winText").innerHTML="🏆 أحسنت يا بطل الإنجليزية!<br>أنهيت المهمات الأربع كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
     celebrate(true); setTimeout(()=>celebrate(true),1400);
     speak("Great job! You are a star!");
   }

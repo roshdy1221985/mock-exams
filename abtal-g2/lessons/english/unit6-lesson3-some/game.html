@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>📍 لعبة الحاجات في بيتي فين؟ — Unit 6 · Lesson 3: Where Things Are in My House!</title>
+<title>📍 لعبة أين الأشياء في بيتي؟ — Unit 6 · Lesson 3: Where Things Are in My House!</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -63,7 +63,7 @@
 <div class="wrap">
   <header>
     <div class="stars" id="starsBar">☆☆☆☆</div>
-    <div>📍 الحاجات في بيتي فين؟</div>
+    <div>📍 أين الأشياء في بيتي؟</div>
     <div class="points" id="pointsBox">⭐ <span id="points">0</span></div>
   </header>
   <h1><span class="en">Where Things Are in My House!</span></h1>
@@ -72,7 +72,7 @@
 
   <section class="card" id="screen-start">
     <div class="bigEmoji" style="font-size:58px">📍⭐🎉</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>أهلًا يا بطل! يلا نقول كل حاجة مكانها فين في البيت ونسمع صوت ch!<br>هنلعب من السهل للمتوسط للتحدي، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <p class="mission">أهلًا يا بطل! 🌟<br>هيا نقول أين مكان كل شيء في البيت ونستمع إلى صوت ch!<br>سنلعب من السهل إلى المتوسط إلى التحدي، وكل إجابة صحيحة لها احتفال كبير! 🎉</p>
     <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
   </section>
 
@@ -103,7 +103,7 @@ const MISSIONS = [
   "tag": "المستوى السهل ⭐ — كلماتي الجديدة 📍",
   "rounds": [
    {
-    "q": "مطبخ بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «مطبخ» بالإنجليزية يا بطل؟",
     "emoji": "🍳",
     "speak": "There is a kitchen in my house.",
     "opts": [
@@ -115,7 +115,7 @@ const MISSIONS = [
     "ar": "مطبخ"
    },
    {
-    "q": "غرفة نوم بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «غرفة نوم» بالإنجليزية يا بطل؟",
     "emoji": "🛏️",
     "speak": "There are two bedrooms.",
     "opts": [
@@ -127,7 +127,7 @@ const MISSIONS = [
     "ar": "غرفة نوم"
    },
    {
-    "q": "طاولة بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «طاولة» بالإنجليزية يا بطل؟",
     "emoji": "🪑",
     "speak": "The table is in the dining room.",
     "opts": [
@@ -139,7 +139,7 @@ const MISSIONS = [
     "ar": "طاولة"
    },
    {
-    "q": "سرير بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «سرير» بالإنجليزية يا بطل؟",
     "emoji": "🛏️",
     "speak": "The bed is next to the window.",
     "opts": [
@@ -151,7 +151,7 @@ const MISSIONS = [
     "ar": "سرير"
    },
    {
-    "q": "تلفزيون بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «تلفزيون» بالإنجليزية يا بطل؟",
     "emoji": "📺",
     "speak": "There is a TV in the living room.",
     "opts": [
@@ -163,7 +163,7 @@ const MISSIONS = [
     "ar": "تلفزيون"
    },
    {
-    "q": "زهور بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «زهور» بالإنجليزية يا بطل؟",
     "emoji": "🌸",
     "speak": "The flowers are in the garden.",
     "opts": [
@@ -180,7 +180,7 @@ const MISSIONS = [
   "tag": "المستوى السهل ⭐ — كلمة ومعنى وحرف ناقص 🔤",
   "rounds": [
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "q": "ما معنى هذه الكلمة يا بطل؟",
     "emoji": "🍳",
     "speak": "There is a kitchen in my house.",
     "word": "kitchen",
@@ -193,7 +193,7 @@ const MISSIONS = [
     "ar": "مطبخ"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "q": "ما معنى هذه الكلمة يا بطل؟",
     "emoji": "🛏️",
     "speak": "There are two bedrooms.",
     "word": "bedroom",
@@ -206,7 +206,7 @@ const MISSIONS = [
     "ar": "غرفة نوم"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "q": "ما معنى هذه الكلمة يا بطل؟",
     "emoji": "🪑",
     "speak": "The table is in the dining room.",
     "word": "table",
@@ -219,7 +219,7 @@ const MISSIONS = [
     "ar": "طاولة"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "q": "ما معنى هذه الكلمة يا بطل؟",
     "emoji": "🛏️",
     "speak": "The bed is next to the window.",
     "word": "bed",
@@ -232,7 +232,7 @@ const MISSIONS = [
     "ar": "سرير"
    },
    {
-    "q": "الحرف الناقص في كلمة كرسي إيه؟",
+    "q": "ما الحرف الناقص في كلمة «كرسي»؟",
     "emoji": "🪑",
     "speak": "chair",
     "word": "ch _ ir",
@@ -245,7 +245,7 @@ const MISSIONS = [
     "ar": "كرسي"
    },
    {
-    "q": "الحرف الناقص في كلمة جبن إيه؟",
+    "q": "ما الحرف الناقص في كلمة «جبن»؟",
     "emoji": "🧀",
     "speak": "cheese",
     "word": "ch _ ese",
@@ -299,7 +299,7 @@ const MISSIONS = [
     "ar": "السرير بجانب النافذة"
    },
    {
-    "q": "دجاجة بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «دجاجة» بالإنجليزية يا بطل؟",
     "emoji": "🐔",
     "speak": "This is a chicken.",
     "opts": [
@@ -316,7 +316,7 @@ const MISSIONS = [
   "tag": "مستوى التحدي ⭐⭐⭐ — صوت ch 🏆",
   "rounds": [
    {
-    "q": "صوت ch — كرسي بالإنجليزي إيه؟",
+    "q": "صوت ch — كيف نقول «كرسي» بالإنجليزية؟",
     "emoji": "🪑",
     "speak": "This is a chair.",
     "opts": [
@@ -328,7 +328,7 @@ const MISSIONS = [
     "ar": "كرسي"
    },
    {
-    "q": "صوت ch — جبن بالإنجليزي إيه؟",
+    "q": "صوت ch — كيف نقول «جبن» بالإنجليزية؟",
     "emoji": "🧀",
     "speak": "I like cheese.",
     "opts": [
@@ -340,7 +340,7 @@ const MISSIONS = [
     "ar": "جبن"
    },
    {
-    "q": "صوت ch — دجاجة بالإنجليزي إيه؟",
+    "q": "صوت ch — كيف نقول «دجاجة» بالإنجليزية؟",
     "emoji": "🐔",
     "speak": "This is a chicken.",
     "opts": [
@@ -352,7 +352,7 @@ const MISSIONS = [
     "ar": "دجاجة"
    },
    {
-    "q": "صوت ch — غداء بالإنجليزي إيه؟",
+    "q": "صوت ch — كيف نقول «غداء» بالإنجليزية؟",
     "emoji": "🍱",
     "speak": "I eat lunch.",
     "opts": [
@@ -364,7 +364,7 @@ const MISSIONS = [
     "ar": "غداء"
    },
    {
-    "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+    "q": "رتّب الحروف واختر الكلمة الصحيحة يا بطل!",
     "emoji": "📺",
     "speak": "There is a TV in the living room.",
     "word": "V/T",
@@ -379,7 +379,7 @@ const MISSIONS = [
   ]
  }
 ];
-const PRAISE = ["🎉 برافو يا بطل!","🌟 Great job!","🏆 ممتاز يا نجم!","🎊 Excellent!","💪 أحسنت يا بطل!","⭐ Wonderful!","🥳 رائع جدًا!","👏 Well done!"];
+const PRAISE = ["🎉 أحسنت يا بطل!","🌟 Great job!","🏆 ممتاز يا نجم!","🎊 Excellent!","💪 أحسنت يا بطل!","⭐ Wonderful!","🥳 رائع جدًا!","👏 Well done!"];
 let mission=0, round=0, points=0, stars=0, wrongs=0, locked=false, praiseIdx=0;
 
 // ===== الصوت: احتفال وتصفيق بـ WebAudio =====
@@ -491,13 +491,13 @@ function answer(i,btn){
     locked=true; btn.classList.add("right");
     celebrate(false); addPoints(10);
     fb.className="feedback good";
-    fb.innerHTML="✅ صح يا بطل! <span class='en'>"+r.opts[r.a]+"</span> = "+r.ar;
+    fb.innerHTML="✅ إجابة صحيحة يا بطل! <span class='en'>"+r.opts[r.a]+"</span> = "+r.ar;
     if(r.speak) setTimeout(()=>speak(r.speak),650);
     document.getElementById("nextBtn").classList.remove("hidden");
   }else{
     wrongs++; btn.classList.add("wrong"); trySound();
     fb.className="feedback try";
-    fb.textContent=wrongs>=2?"💪 قربت يا بطل! بص على الاختيار اللي بيبرق وحاول تاني":"💪 حاول مرة أخرى يا بطل، أنت تقدر!";
+    fb.textContent=wrongs>=2?"💪 اقتربت يا بطل! انظر إلى الاختيار الذي يلمع وحاول مرة أخرى":"💪 حاول مرة أخرى يا بطل، أنت تستطيع!";
     if(wrongs>=2) document.querySelectorAll(".opt")[r.a].classList.add("hint");
     setTimeout(()=>btn.classList.remove("wrong"),700);
   }
@@ -512,7 +512,7 @@ function nextRound(){
     setTimeout(drawRound,900);
   }else{
     show("screen-win"); drawProgress();
-    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت الـ 4 مهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
+    document.getElementById("winText").innerHTML="🏆 أحسنت يا بطل الإنجليزية!<br>أنهيت المهمات الأربع كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
     celebrate(true); setTimeout(()=>celebrate(true),1400);
     speak("Great job! You are a star!");
   }

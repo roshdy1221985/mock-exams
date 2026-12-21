@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>📝 اختبار إيه اللي في بيتي؟ — Unit 5 · Lesson 2: What's in My Home?</title>
+<title>📝 اختبار ما الذي في بيتي؟ — Unit 5 · Lesson 2: What's in My Home?</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#b3e5fc,#e1f5fe 45%,#fff8e1);min-height:100vh;color:#263238;overflow-x:hidden}
@@ -61,7 +61,7 @@
 <div id="praise" class="hidden"><span id="praiseText"></span></div>
 <div class="wrap">
   <header>
-    <div>📝 اختبار إيه اللي في بيتي؟</div>
+    <div>📝 اختبار ما الذي في بيتي؟</div>
     <div>🔍 <span class="en">Unit 5 · Lesson 2</span></div>
   </header>
   <h1><span class="en">What's in My Home?</span></h1>
@@ -69,7 +69,7 @@
 
   <section class="card" id="screen-start">
     <div class="bigEmoji" style="font-size:58px">🔍📝⭐</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 12 سؤالًا عن إيه اللي في بيتي؟، من السهل للمتوسط للتحدي.<br>اختار إجابة لكل سؤال، ولما تخلص دوس «سلّم الاختبار»<br>وهنحتفل بيك ونراجع مع بعض! 🎉</p>
+    <p class="mission">أهلًا يا بطل! 🌟<br>الاختبار 12 سؤالًا في درس «ما الذي في بيتي؟»، من السهل إلى المتوسط إلى التحدي.<br>اختر إجابة لكل سؤال، وعندما تنتهي اضغط «سلّم الاختبار»<br>وسنحتفل بك ونراجع معًا! 🎉</p>
     <button class="bigbtn" onclick="startTest()">ابدأ الاختبار ▶</button>
   </section>
 
@@ -85,7 +85,7 @@
     <p class="mission" id="resultText"></p>
     <div class="scoreBig" id="scoreBig"></div>
     <div class="scoreStars" id="scoreStars"></div>
-    <button class="bigbtn blue" onclick="showReview()">شوف المراجعة 👀</button>
+    <button class="bigbtn blue" onclick="showReview()">شاهد المراجعة 👀</button>
     <button class="bigbtn" onclick="location.reload()">حل الاختبار مرة أخرى 🔁</button>
   </section>
 
@@ -101,7 +101,7 @@ const QUESTIONS = [
   "level": "سهل ⭐",
   "idea": "مفردة مطبخ",
   "emoji": "🍳",
-  "q": "مطبخ بالإنجليزي إيه يا بطل؟",
+  "q": "كيف نقول «مطبخ» بالإنجليزية يا بطل؟",
   "opts": [
    "living room",
    "kitchen",
@@ -109,13 +109,13 @@ const QUESTIONS = [
   ],
   "a": 1,
   "speak": "This is the kitchen.",
-  "why": "🍳 مطبخ بالإنجليزي <b class='en'>kitchen</b>."
+  "why": "🍳 «مطبخ» بالإنجليزية <b class='en'>kitchen</b>."
  },
  {
   "level": "سهل ⭐",
   "idea": "مفردة غرفة معيشة",
   "emoji": "🛋️",
-  "q": "غرفة معيشة بالإنجليزي إيه يا بطل؟",
+  "q": "كيف نقول «غرفة معيشة» بالإنجليزية يا بطل؟",
   "opts": [
    "living room",
    "table",
@@ -123,13 +123,13 @@ const QUESTIONS = [
   ],
   "a": 0,
   "speak": "This is the living room.",
-  "why": "🛋️ غرفة معيشة بالإنجليزي <b class='en'>living room</b>."
+  "why": "🛋️ «غرفة معيشة» بالإنجليزية <b class='en'>living room</b>."
  },
  {
   "level": "سهل ⭐",
   "idea": "مفردة طاولة",
   "emoji": "🪑",
-  "q": "طاولة بالإنجليزي إيه يا بطل؟",
+  "q": "كيف نقول «طاولة» بالإنجليزية يا بطل؟",
   "opts": [
    "dining room",
    "hall",
@@ -137,13 +137,13 @@ const QUESTIONS = [
   ],
   "a": 2,
   "speak": "There is a table.",
-  "why": "🪑 طاولة بالإنجليزي <b class='en'>table</b>."
+  "why": "🪑 «طاولة» بالإنجليزية <b class='en'>table</b>."
  },
  {
   "level": "سهل ⭐",
   "idea": "معنى bedroom",
   "emoji": "🛏️",
-  "q": "كلمة <span class='en'>bedroom</span> معناها إيه؟",
+  "q": "ما معنى كلمة <span class='en'>bedroom</span>؟",
   "opts": [
    "غرفة نوم",
    "طاولة",
@@ -157,7 +157,7 @@ const QUESTIONS = [
   "level": "متوسط ⭐⭐",
   "idea": "تركيب",
   "emoji": "🛏️",
-  "q": "السرير بيكون فين؟",
+  "q": "أين يكون السرير؟",
   "opts": [
    "in the bedroom",
    "in the kitchen",
@@ -171,7 +171,7 @@ const QUESTIONS = [
   "level": "متوسط ⭐⭐",
   "idea": "تركيب",
   "emoji": "🍽️",
-  "q": "رتب: room / dining / the / in / eat / We",
+  "q": "رتّب: room / dining / the / in / eat / We",
   "opts": [
    "room dining the in eat We",
    "We eat in the dining room.",
@@ -179,7 +179,7 @@ const QUESTIONS = [
   ],
   "a": 1,
   "speak": "We eat in the dining room.",
-  "why": "🍽️ الترتيب الصح <b class=\"en\">We eat in the dining room.</b>"
+  "why": "🍽️ الترتيب الصحيح <b class=\"en\">We eat in the dining room.</b>"
  },
  {
   "level": "متوسط ⭐⭐",
@@ -211,9 +211,9 @@ const QUESTIONS = [
  },
  {
   "level": "تحدٍّ ⭐⭐⭐",
-  "idea": "غرف أكتر",
+  "idea": "غرف أكثر",
   "emoji": "🍽️",
-  "q": "غرف أكتر — غرفة طعام بالإنجليزي إيه؟",
+  "q": "غرف أكثر — كيف نقول «غرفة طعام» بالإنجليزية؟",
   "opts": [
    "dining room",
    "bathroom",
@@ -221,13 +221,13 @@ const QUESTIONS = [
   ],
   "a": 0,
   "speak": "This is the dining room.",
-  "why": "🍽️ غرفة طعام بالإنجليزي <b class='en'>dining room</b>."
+  "why": "🍽️ «غرفة طعام» بالإنجليزية <b class='en'>dining room</b>."
  },
  {
   "level": "تحدٍّ ⭐⭐⭐",
-  "idea": "غرف أكتر",
+  "idea": "غرف أكثر",
   "emoji": "🌳",
-  "q": "غرف أكتر — حديقة بالإنجليزي إيه؟",
+  "q": "غرف أكثر — كيف نقول «حديقة» بالإنجليزية؟",
   "opts": [
    "table",
    "garden",
@@ -235,13 +235,13 @@ const QUESTIONS = [
   ],
   "a": 1,
   "speak": "This is the garden.",
-  "why": "🌳 حديقة بالإنجليزي <b class='en'>garden</b>."
+  "why": "🌳 «حديقة» بالإنجليزية <b class='en'>garden</b>."
  },
  {
   "level": "تحدٍّ ⭐⭐⭐",
   "idea": "حرف ناقص",
   "emoji": "🚪",
-  "q": "الحرف الناقص في كلمة صالة إيه؟",
+  "q": "ما الحرف الناقص في كلمة «صالة»؟",
   "word": "h _ ll",
   "opts": [
    "o",
@@ -256,7 +256,7 @@ const QUESTIONS = [
   "level": "تحدٍّ ⭐⭐⭐",
   "idea": "ترتيب حروف",
   "emoji": "🌅",
-  "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+  "q": "رتّب الحروف واختر الكلمة الصحيحة يا بطل!",
   "word": "y/n/o/c/l/a/b",
   "opts": [
    "bedroom",
@@ -265,7 +265,7 @@ const QUESTIONS = [
   ],
   "a": 1,
   "speak": "This is the balcony.",
-  "why": "🌅 الكلمة الصحيحة <b class='en'>balcony</b> يعني بلكونة."
+  "why": "🌅 الكلمة الصحيحة <b class='en'>balcony</b> يعني شرفة."
  }
 ];
 const LETTERS=["A","B","C"];
@@ -362,12 +362,12 @@ function pick(qi,oi){
 }
 function updateCount(){
   const n=answers.filter(a=>a>=0).length;
-  document.getElementById("answeredCount").textContent="جاوبت على "+n+" من "+QUESTIONS.length+" أسئلة يا بطل 💪";
+  document.getElementById("answeredCount").textContent="أجبت عن "+n+" من "+QUESTIONS.length+" أسئلة يا بطل 💪";
 }
 function submitTest(){
   const missing=answers.findIndex(a=>a<0);
   if(missing>=0){
-    document.getElementById("answeredCount").textContent="لسه في سؤال من غير إجابة يا بطل! بص على السؤال "+(missing+1)+" 👀";
+    document.getElementById("answeredCount").textContent="ما زال هناك سؤال من دون إجابة يا بطل! انظر إلى السؤال "+(missing+1)+" 👀";
     document.getElementById("q"+missing).scrollIntoView({behavior:"smooth",block:"center"});
     return;
   }
@@ -377,9 +377,9 @@ function submitTest(){
   document.getElementById("submitBox").classList.add("hidden");
   const res=document.getElementById("screen-result"); res.classList.remove("hidden");
   const praise = score===QUESTIONS.length ? "🌟 عبقري يا بطل! علامة كاملة!" :
-                 score>=Math.ceil(QUESTIONS.length*0.8)  ? "🏆 ممتاز يا نجم الإنجليزي!" :
-                 score>=Math.ceil(QUESTIONS.length*0.6)  ? "🎉 برافو يا بطل! شغل جميل!" :
-                             "💪 برافو إنك كملت يا بطل! المراجعة هتخليك أقوى!";
+                 score>=Math.ceil(QUESTIONS.length*0.8)  ? "🏆 ممتاز يا نجم الإنجليزية!" :
+                 score>=Math.ceil(QUESTIONS.length*0.6)  ? "🎉 أحسنت يا بطل! عمل جميل!" :
+                             "💪 أحسنت لأنك أكملت يا بطل! المراجعة ستجعلك أقوى!";
   document.getElementById("resultText").textContent=praise;
   document.getElementById("scoreBig").innerHTML="<span class='en'>"+score+" / "+QUESTIONS.length+"</span>";
   const stars = score===10?5 : score>=Math.ceil(QUESTIONS.length*0.8)?4 : score>=Math.ceil(QUESTIONS.length*0.6)?3 : score>=4?2 : 1;
@@ -414,7 +414,7 @@ function showReview(){
            +(oi===q.a?" ✅":oi===answers[qi]?" ❌":"")+"</button>";
     });
     html+="</div>";
-    html+="<div class='explain "+(ok?"good":"bad")+"'>"+(ok?"🎉 صح يا بطل! ":"💪 قربت يا بطل! ")+q.why+"</div>";
+    html+="<div class='explain "+(ok?"good":"bad")+"'>"+(ok?"🎉 إجابة صحيحة يا بطل! ":"💪 اقتربت يا بطل! ")+q.why+"</div>";
     card.innerHTML=html; box.appendChild(card);
   });
   // احتفال صغير عند كل سؤال صحيح في المراجعة عند ظهوره على الشاشة

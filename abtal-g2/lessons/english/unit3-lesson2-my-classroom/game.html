@@ -72,7 +72,7 @@
 
   <section class="card" id="screen-start">
     <div class="bigEmoji" style="font-size:58px">🙋⭐🎉</div>
-    <p class="mission">أهلًا يا بطل! 🌟<br>أهلًا يا بطل! يلا نتعلم كلام الروتين في الفصل وننفذ الأوامر!<br>هنلعب من السهل للمتوسط للتحدي، وكل إجابة صحيحة عليها احتفال كبير! 🎉</p>
+    <p class="mission">أهلًا يا بطل! 🌟<br>هيا نتعلم عبارات الروتين في الفصل وننفّذ الأوامر!<br>سنلعب من السهل إلى المتوسط إلى التحدي، وكل إجابة صحيحة لها احتفال كبير! 🎉</p>
     <button class="bigbtn" onclick="startMission(0)">ابدأ المهمة الأولى ▶</button>
   </section>
 
@@ -103,7 +103,7 @@ const MISSIONS = [
   "tag": "المستوى السهل ⭐ — كلماتي الجديدة 🙋",
   "rounds": [
    {
-    "q": "قف بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «قف» بالإنجليزية يا بطل؟",
     "emoji": "🧍",
     "speak": "Stand up, please.",
     "opts": [
@@ -115,7 +115,7 @@ const MISSIONS = [
     "ar": "قف"
    },
    {
-    "q": "اجلس بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «اجلس» بالإنجليزية يا بطل؟",
     "emoji": "🪑",
     "speak": "Sit down, please.",
     "opts": [
@@ -127,7 +127,7 @@ const MISSIONS = [
     "ar": "اجلس"
    },
    {
-    "q": "افتح كتابك بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «افتح كتابك» بالإنجليزية يا بطل؟",
     "emoji": "📖",
     "speak": "Open your book.",
     "opts": [
@@ -139,7 +139,7 @@ const MISSIONS = [
     "ar": "افتح كتابك"
    },
    {
-    "q": "اقفل كتابك بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «أغلق كتابك» بالإنجليزية يا بطل؟",
     "emoji": "📕",
     "speak": "Close your book.",
     "opts": [
@@ -148,10 +148,10 @@ const MISSIONS = [
      "close the window"
     ],
     "a": 1,
-    "ar": "اقفل كتابك"
+    "ar": "أغلق كتابك"
    },
    {
-    "q": "ارفع يدك بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «ارفع يدك» بالإنجليزية يا بطل؟",
     "emoji": "🙋",
     "speak": "Raise your hand.",
     "opts": [
@@ -163,7 +163,7 @@ const MISSIONS = [
     "ar": "ارفع يدك"
    },
    {
-    "q": "صفق بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «صفّق» بالإنجليزية يا بطل؟",
     "emoji": "👏",
     "speak": "Clap your hands!",
     "opts": [
@@ -172,7 +172,7 @@ const MISSIONS = [
      "look"
     ],
     "a": 0,
-    "ar": "صفق"
+    "ar": "صفّق"
    }
   ]
  },
@@ -180,20 +180,20 @@ const MISSIONS = [
   "tag": "المستوى السهل ⭐ — كلمة ومعنى وحرف ناقص 🔤",
   "rounds": [
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "q": "ما معنى هذه الكلمة يا بطل؟",
     "emoji": "🧍",
     "speak": "Stand up, please.",
     "word": "stand up",
     "opts": [
-     "اقفل كتابك",
-     "صفق",
+     "أغلق كتابك",
+     "صفّق",
      "قف"
     ],
     "a": 2,
     "ar": "قف"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "q": "ما معنى هذه الكلمة يا بطل؟",
     "emoji": "🪑",
     "speak": "Sit down, please.",
     "word": "sit down",
@@ -206,33 +206,33 @@ const MISSIONS = [
     "ar": "اجلس"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "q": "ما معنى هذه الكلمة يا بطل؟",
     "emoji": "📖",
     "speak": "Open your book.",
     "word": "open your book",
     "opts": [
-     "صفق",
+     "صفّق",
      "افتح كتابك",
-     "اقفل الشباك"
+     "أغلق النافذة"
     ],
     "a": 1,
     "ar": "افتح كتابك"
    },
    {
-    "q": "الكلمة دي معناها إيه يا بطل؟",
+    "q": "ما معنى هذه الكلمة يا بطل؟",
     "emoji": "📕",
     "speak": "Close your book.",
     "word": "close your book",
     "opts": [
      "افتح الباب",
      "استمع",
-     "اقفل كتابك"
+     "أغلق كتابك"
     ],
     "a": 2,
-    "ar": "اقفل كتابك"
+    "ar": "أغلق كتابك"
    },
    {
-    "q": "الحرف الناقص في كلمة افتح الباب إيه؟",
+    "q": "ما الحرف الناقص في كلمة «افتح الباب»؟",
     "emoji": "🚪",
     "speak": "open the door",
     "word": "op _ n",
@@ -245,7 +245,7 @@ const MISSIONS = [
     "ar": "افتح الباب"
    },
    {
-    "q": "الحرف الناقص في كلمة اقفل الشباك إيه؟",
+    "q": "ما الحرف الناقص في كلمة «أغلق النافذة»؟",
     "emoji": "🪟",
     "speak": "close the window",
     "word": "cl _ se",
@@ -255,7 +255,7 @@ const MISSIONS = [
      "o"
     ],
     "a": 2,
-    "ar": "اقفل الشباك"
+    "ar": "أغلق النافذة"
    }
   ]
  },
@@ -263,7 +263,7 @@ const MISSIONS = [
   "tag": "المستوى المتوسط ⭐⭐ — جملتي الجميلة 💬",
   "rounds": [
    {
-    "q": "نسأل «ماذا تفعل؟» إزاي؟",
+    "q": "كيف نسأل «ماذا تفعل؟»؟",
     "emoji": "❓",
     "speak": "What do you do in the classroom?",
     "opts": [
@@ -275,7 +275,7 @@ const MISSIONS = [
     "ar": "ماذا تفعل في الفصل؟"
    },
    {
-    "q": "رتب: name / my / write / I",
+    "q": "رتّب: name / my / write / I",
     "emoji": "✍️",
     "speak": "I write my name.",
     "opts": [
@@ -287,7 +287,7 @@ const MISSIONS = [
     "ar": "أكتب اسمي"
    },
    {
-    "q": "«ارسم دائرة» بالإنجليزي؟",
+    "q": "«ارسم دائرة» بالإنجليزية؟",
     "emoji": "⭕",
     "speak": "Draw a circle.",
     "opts": [
@@ -299,7 +299,7 @@ const MISSIONS = [
     "ar": "ارسم دائرة"
    },
    {
-    "q": "استمع بالإنجليزي إيه يا بطل؟",
+    "q": "كيف نقول «استمع» بالإنجليزية يا بطل؟",
     "emoji": "👂",
     "speak": "Listen, please.",
     "opts": [
@@ -316,7 +316,7 @@ const MISSIONS = [
   "tag": "مستوى التحدي ⭐⭐⭐ — أوامر الفصل 🏆",
   "rounds": [
    {
-    "q": "أوامر الفصل — افتح الباب بالإنجليزي إيه؟",
+    "q": "أوامر الفصل — كيف نقول «افتح الباب» بالإنجليزية؟",
     "emoji": "🚪",
     "speak": "Open the door.",
     "opts": [
@@ -328,7 +328,7 @@ const MISSIONS = [
     "ar": "افتح الباب"
    },
    {
-    "q": "أوامر الفصل — اقفل الشباك بالإنجليزي إيه؟",
+    "q": "أوامر الفصل — كيف نقول «أغلق النافذة» بالإنجليزية؟",
     "emoji": "🪟",
     "speak": "Close the window.",
     "opts": [
@@ -337,10 +337,10 @@ const MISSIONS = [
      "clap"
     ],
     "a": 0,
-    "ar": "اقفل الشباك"
+    "ar": "أغلق النافذة"
    },
    {
-    "q": "أوامر الفصل — استمع بالإنجليزي إيه؟",
+    "q": "أوامر الفصل — كيف نقول «استمع» بالإنجليزية؟",
     "emoji": "👂",
     "speak": "Listen, please.",
     "opts": [
@@ -352,7 +352,7 @@ const MISSIONS = [
     "ar": "استمع"
    },
    {
-    "q": "أوامر الفصل — انظر بالإنجليزي إيه؟",
+    "q": "أوامر الفصل — كيف نقول «انظر» بالإنجليزية؟",
     "emoji": "👀",
     "speak": "Look at the board.",
     "opts": [
@@ -364,7 +364,7 @@ const MISSIONS = [
     "ar": "انظر"
    },
    {
-    "q": "رتب الحروف واختار الكلمة الصحيحة يا بطل!",
+    "q": "رتّب الحروف واختر الكلمة الصحيحة يا بطل!",
     "emoji": "🙋",
     "speak": "Raise your hand.",
     "word": "d/n/a/h/r/u/o/y/e/s/i/a/r",
@@ -379,7 +379,7 @@ const MISSIONS = [
   ]
  }
 ];
-const PRAISE = ["🎉 برافو يا بطل!","🌟 Great job!","🏆 ممتاز يا نجم!","🎊 Excellent!","💪 أحسنت يا بطل!","⭐ Wonderful!","🥳 رائع جدًا!","👏 Well done!"];
+const PRAISE = ["🎉 أحسنت يا بطل!","🌟 Great job!","🏆 ممتاز يا نجم!","🎊 Excellent!","💪 أحسنت يا بطل!","⭐ Wonderful!","🥳 رائع جدًا!","👏 Well done!"];
 let mission=0, round=0, points=0, stars=0, wrongs=0, locked=false, praiseIdx=0;
 
 // ===== الصوت: احتفال وتصفيق بـ WebAudio =====
@@ -491,13 +491,13 @@ function answer(i,btn){
     locked=true; btn.classList.add("right");
     celebrate(false); addPoints(10);
     fb.className="feedback good";
-    fb.innerHTML="✅ صح يا بطل! <span class='en'>"+r.opts[r.a]+"</span> = "+r.ar;
+    fb.innerHTML="✅ إجابة صحيحة يا بطل! <span class='en'>"+r.opts[r.a]+"</span> = "+r.ar;
     if(r.speak) setTimeout(()=>speak(r.speak),650);
     document.getElementById("nextBtn").classList.remove("hidden");
   }else{
     wrongs++; btn.classList.add("wrong"); trySound();
     fb.className="feedback try";
-    fb.textContent=wrongs>=2?"💪 قربت يا بطل! بص على الاختيار اللي بيبرق وحاول تاني":"💪 حاول مرة أخرى يا بطل، أنت تقدر!";
+    fb.textContent=wrongs>=2?"💪 اقتربت يا بطل! انظر إلى الاختيار الذي يلمع وحاول مرة أخرى":"💪 حاول مرة أخرى يا بطل، أنت تستطيع!";
     if(wrongs>=2) document.querySelectorAll(".opt")[r.a].classList.add("hint");
     setTimeout(()=>btn.classList.remove("wrong"),700);
   }
@@ -512,7 +512,7 @@ function nextRound(){
     setTimeout(drawRound,900);
   }else{
     show("screen-win"); drawProgress();
-    document.getElementById("winText").innerHTML="🏆 برافو يا بطل الإنجليزي!<br>خلصت الـ 4 مهمات كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
+    document.getElementById("winText").innerHTML="🏆 أحسنت يا بطل الإنجليزية!<br>أنهيت المهمات الأربع كلها وجمعت <b>"+points+"</b> نقطة ⭐<br><span class='en'>Great job! You are a star!</span> 🌟";
     celebrate(true); setTimeout(()=>celebrate(true),1400);
     speak("Great job! You are a star!");
   }
